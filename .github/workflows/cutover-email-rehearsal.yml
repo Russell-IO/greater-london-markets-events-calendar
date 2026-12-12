@@ -9,13 +9,13 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: annual-calendar-2027-email-rehearsal
+  group: annual-calendar-2027-cutover-writer
   cancel-in-progress: false
 jobs:
   drill:
     if: github.repository == 'SachinKainth/greater-london-markets-events-calendar' && github.ref == 'refs/heads/main' && vars.CUTOVER_ARMED != 'calendar-2027' && inputs.confirmation == 'send-cutover-test-email'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v7
         with:
@@ -23,12 +23,19 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
+      - uses: actions/create-github-app-token@v3
+        id: app
+        with:
+          client-id: ${{ vars.CUTOVER_APP_CLIENT_ID }}
+          private-key: ${{ secrets.CUTOVER_APP_PRIVATE_KEY }}
+          permission-contents: write
       - name: Rehearse identical delivery requests
         env:
           CUTOVER_ARMED: ${{ vars.CUTOVER_ARMED }}
           CONFIRM_DELIVERY_TEST: ${{ inputs.confirmation }}
-          CUTOVER_EMAIL_ENDPOINT: ${{ vars.CUTOVER_EMAIL_ENDPOINT }}
-          CUTOVER_EMAIL_TOKEN: ${{ secrets.CUTOVER_EMAIL_TOKEN }}
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          CUTOVER_RESEND_TOKEN: ${{ secrets.CUTOVER_RESEND_TOKEN }}
+          CUTOVER_EMAIL_SENDER: ${{ secrets.CUTOVER_EMAIL_SENDER }}
           CUTOVER_EMAIL_RECIPIENT: ${{ secrets.CUTOVER_EMAIL_RECIPIENT }}
         run: node scripts/ci/drill-cutover-email.mjs "$RUNNER_TEMP/cutover-email-rehearsal.json"
       - uses: actions/upload-artifact@v7

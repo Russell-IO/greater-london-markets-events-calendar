@@ -41,3 +41,23 @@ test("orphaned acceptance receipt blocks a new reservation",async()=>{
  const path=[...f.files.keys()].find(p=>p.endsWith("-reservation.json"));f.files.delete(path);
  await expect(f.journal().reserve(r)).rejects.toThrow("Receipt without reservation");expect(f.writes()).toBe(2);
 });
+
+test("isolated journal accepts only its exact run key and never the production branch",async()=>{
+ const drillBranch="ops/cutover-email-drill-123",key="calendar-2027:delivery-drill:123";
+ const fixtureRecord={...r,key};
+ const calls=[];
+ const fetchImpl=async(url,opts)=>{
+  calls.push({url,method:opts.method});
+  expect(opts.method).toBe("GET");
+  expect(url).toContain(encodeURIComponent(drillBranch));
+  throw Error("stop before write");
+ };
+ const journal=createEmailDeliveryJournal({token:"test",drillBranch,fetchImpl});
+ await expect(journal.reserve(r)).rejects.toThrow("outside journal scope");
+ await expect(journal.reserve({...fixtureRecord,key:"calendar-2027:delivery-drill:124"})).rejects.toThrow("outside journal scope");
+ expect(calls).toHaveLength(0);
+ await expect(journal.reserve(fixtureRecord)).rejects.toThrow("transport uncertain");
+ expect(calls).toHaveLength(1);
+ await expect(fixture().journal().reserve(fixtureRecord)).rejects.toThrow("outside journal scope");
+ expect(()=>createEmailDeliveryJournal({token:"test",drillBranch:"main"})).toThrow("Invalid isolated");
+});
