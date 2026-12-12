@@ -24,12 +24,14 @@ export function createMergeRehearsalPreflight({token,rulesetId,fetchImpl=globalT
   need(res.ok,"Public rehearsal baseline HTTP "+res.status);
   const raw=await res.text();
   need(raw.length<=8192,"Unexpected public build metadata size");
-  const match=raw.match(/^\s*(?:globalThis|window)\.CALENDAR_BUILD_INFO\s*=\s*(\{.*\})\s*;?\s*$/s);
+  // Pages emits a JavaScript object literal with unquoted keys; Cloudflare
+  // emits JSON. Accept only these exact generated formats, never eval.
+  const match=raw.match(/^\s*globalThis\.CALENDAR_BUILD_INFO\s*=\s*\{\s*(?:"sha"|sha)\s*:\s*"([a-f0-9]{40})"\s*,\s*(?:"deployedAt"|deployedAt)\s*:\s*"([0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2} UTC)"\s*\}\s*;\s*$/);
   need(match,"Invalid public build metadata");
-  let metadata;
-  try{metadata=JSON.parse(match[1]);}catch{throw Error("Invalid public build metadata");}
-  need(metadata.sha===expected,"Production deployment identity not at expected main");
-  return metadata.sha;
+  need(match[1]===expected,"Production deployment identity not at expected main");
+  const timestamp=Date.parse(match[2]);
+  need(Number.isFinite(timestamp)&&new Date(timestamp).toISOString().slice(0,16).replace("T"," ")+" UTC"===match[2],"Invalid public deployment timestamp");
+  return {sha:match[1],deployedAt:match[2]};
  }
  async function capture(expectedMain){
   need(sha(expectedMain),"Invalid expected production main");

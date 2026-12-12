@@ -10,7 +10,10 @@ function fixture(mode="ok"){
   calls.push({url,opts});expect(opts.method).toBe("GET");
   if(!url.startsWith("https://api.github.com/")){
    expect(opts.headers.Authorization).toBeUndefined();
-   return {ok:true,text:async()=>"globalThis.CALENDAR_BUILD_INFO = "+JSON.stringify({sha:mode==="stale-host"&&url.includes("workers.dev")?base:main})+";"};
+   const sha=mode==="stale-host"&&url.includes("workers.dev")?base:main;
+   const deployedAt=mode==="invalid-time"?"2026-02-30 12:00 UTC":"2026-12-12 22:40 UTC";
+   const raw=url.includes("github.io")?'globalThis.CALENDAR_BUILD_INFO = { sha: "'+sha+'", deployedAt: "'+deployedAt+'" };':"globalThis.CALENDAR_BUILD_INFO = "+JSON.stringify({sha,deployedAt})+";";
+   return {ok:true,text:async()=>raw};
   }
   expect(opts.headers.Authorization).toBe("Bearer test");
   if(url.endsWith("/branches/main"))return response({name:"main",protected:true,commit:{sha:mode==="main-moved"&&++mainReads>1?base:main}});
@@ -22,7 +25,7 @@ function fixture(mode="ok"){
  return {calls,reader:createMergeRehearsalPreflight({token:"test",rulesetId,fetchImpl})};
 }
 test("capture exact protected base and both public identities without forwarding credential",async()=>{
- const f=fixture();await expect(f.reader.capture(main)).resolves.toEqual({mainSha:main,baseSha:base,rulesetId,hosts:{pages:main,cloudflare:main}});expect(f.calls).toHaveLength(8);
+ const f=fixture();await expect(f.reader.capture(main)).resolves.toEqual({mainSha:main,baseSha:base,rulesetId,hosts:{pages:{sha:main,deployedAt:"2026-12-12 22:40 UTC"},cloudflare:{sha:main,deployedAt:"2026-12-12 22:40 UTC"}}});expect(f.calls).toHaveLength(8);
 });
-test.each([["wrong-rule","Ruleset not limited"],["unprotected","not protected"],["stale-host","deployment identity"],["main-moved","changed during"]])("fail closed on %s",async(mode,message)=>{await expect(fixture(mode).reader.capture(main)).rejects.toThrow(message);});
+test.each([["wrong-rule","Ruleset not limited"],["unprotected","not protected"],["stale-host","deployment identity"],["main-moved","changed during"],["invalid-time","timestamp"]])("fail closed on %s",async(mode,message)=>{await expect(fixture(mode).reader.capture(main)).rejects.toThrow(message);});
 test("cannot select production main ruleset as rehearsal ruleset",()=>{expect(()=>createMergeRehearsalPreflight({token:"test",rulesetId:28251953})).toThrow("Invalid");});
