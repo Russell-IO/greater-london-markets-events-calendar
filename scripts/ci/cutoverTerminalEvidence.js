@@ -22,10 +22,12 @@ export function terminalEvidenceLines(ledger,records){
   const failedBaseline=label==="Baseline"&&!entry&&terminal.revision===1;
   if(!failedBaseline&&(!sha(commit)||!entry))continue;
   const boundary=failedBaseline?0:label==="Baseline"?entry.revision-1:entry.revision;
-  const selected=records.filter(r=>(failedBaseline?sha(r.commit):r.commit===commit)&&r.revision===boundary&&Date.parse(r.at)<=Date.parse(terminal.at)).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)||b.digest.localeCompare(a.digest))[0];
+  const matching=records.filter(r=>(failedBaseline?sha(r.commit):r.commit===commit)&&r.revision===boundary&&Date.parse(r.at)<=Date.parse(terminal.at));
+  if(failedBaseline&&new Set(matching.map(r=>r.commit)).size>1){lines.push("Baseline diagnostic identity ambiguous; review ledger evidence manually");continue;}
+  const selected=matching.sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)||b.digest.localeCompare(a.digest))[0];
   if(!selected){lines.push(label+" detailed verification: not recorded");continue;}
   lines.push(label+" verification ("+selected.at+"): GitHub Pages "+selected.hosts["github-pages"]+"; Cloudflare "+selected.hosts["cloudflare-production"]+"; privacy "+selected.privacy);
-  lines.push(label+" observed commit: "+selected.commit);
+  lines.push(label+" observed commit: "+selected.commit+(failedBaseline?" (attempted, not authorized)":""));
   lines.push(label+" evidence digest: "+selected.digest);
   if(selected.diagnostics){
    const d=selected.diagnostics;

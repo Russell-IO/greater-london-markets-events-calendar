@@ -69,3 +69,23 @@ Terminal notification payloads are reserved on the state branch before sending. 
 Official references: [registering an App](https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/registering-a-github-app), [private keys](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/managing-private-keys-for-github-apps), [installation authentication](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/authenticating-as-a-github-app-installation), [user lookup API](https://docs.github.com/en/rest/users/users).
 
 No new production installation, credentials, state branch, or arming variable is created by this documentation change. App preflight and the dedicated rehearsal are the next owner-driven live gates, not the final arming decision.
+
+### Independent watchdog and delivery rehearsal
+
+The independent watchdog entry point is `node scripts/ci/run-independent-cutover-watchdog.mjs` on an **external** Node 24 host, running a reviewed, pinned checkout of the final release code. Do not schedule it through the same GitHub Actions service it monitors. The host must have a separate scheduler, process-failure alerting, and delivery credentials/service that remain usable if the primary email gateway or GitHub is unavailable. A five-minute tick is the proposed cadence; review cost and hosting with the owner. Keep it running through the approved cutover and recovery until the terminal outcome is confirmed, or the owner explicitly resolves the incident.
+
+Set environment values in the external host's secret/settings facility:
+
+| Name | Purpose |
+| --- | --- |
+| CUTOVER_WATCHDOG_EXPECTED | calendar-2027; independent release expectation, not authority to arm GitHub |
+| CUTOVER_WATCHDOG_READ_TOKEN | Separate, repository-scoped read-only Contents/Actions/Metadata access |
+| CUTOVER_WATCHDOG_EMAIL_ENDPOINT | Independent HTTPS delivery gateway |
+| CUTOVER_WATCHDOG_EMAIL_TOKEN | Independent gateway credential |
+| CUTOVER_WATCHDOG_EMAIL_RECIPIENT | Owner-approved inbox |
+
+Never give the watchdog write access or the release App's private key. It reads the ledger and recent authenticated execution runs and sends stable, identical alert messages for each deterministic reason/key. It never dispatches a workflow, opens a PR, initializes state or changes arming. An absent GitHub arming variable can result in no progress rather than an explicit not-armed reason because the watchdog expectation is intentionally independent. Two-hour run lookback bounds pagination; no recent run may produce a missed-run alert even if an earlier run existed. Review the history when investigating an alert. If the gateway is unavailable, the process exits nonzero: the external host must alert through its own failure channel rather than relying on the failed gateway. Validate this before arming.
+
+For primary email, use the manually triggered workflow `cutover-email-rehearsal.yml` on main while unarmed. Enter exactly `send-cutover-test-email` only after approving the gateway and inbox. It sends two identical requests with one synthetic idempotency key and reports gateway acceptance, not actual inbox delivery. The owner checks that exactly one message arrived and records the run link and observation (without posting an email address or private content). A failed or uncertain result requires investigation before another test; a new run creates a new synthetic key. An actual provider/gateway must implement persistent deduplication and the documented acknowledgement contract; no provider has been chosen or deployed by this code.
+
+Exercise the independent watchdog outside GitHub Actions with synthetic ledger and run evidence before the live schedule: missed run, invalid ledger, cancellation, failed workflow, stalled state, unconfirmed notification, GitHub API outage and secondary delivery outage. Confirm stable alert deduplication and independent receipt. The automated integration tests use fake transports, not live delivery. Record actual provider/host, permissions, test evidence and recovery/escalation steps before approving release.

@@ -1,0 +1,40 @@
+name: Annual cutover email delivery rehearsal
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: 'Type send-cutover-test-email to send a synthetic test to the configured owner'
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: annual-calendar-2027-email-rehearsal
+  cancel-in-progress: false
+jobs:
+  drill:
+    if: github.repository == 'SachinKainth/greater-london-markets-events-calendar' && github.ref == 'refs/heads/main' && vars.CUTOVER_ARMED != 'calendar-2027' && inputs.confirmation == 'send-cutover-test-email'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Rehearse identical delivery requests
+        env:
+          CUTOVER_ARMED: ${{ vars.CUTOVER_ARMED }}
+          CONFIRM_DELIVERY_TEST: ${{ inputs.confirmation }}
+          CUTOVER_EMAIL_ENDPOINT: ${{ vars.CUTOVER_EMAIL_ENDPOINT }}
+          CUTOVER_EMAIL_TOKEN: ${{ secrets.CUTOVER_EMAIL_TOKEN }}
+          CUTOVER_EMAIL_RECIPIENT: ${{ secrets.CUTOVER_EMAIL_RECIPIENT }}
+        run: node scripts/ci/drill-cutover-email.mjs "$RUNNER_TEMP/cutover-email-rehearsal.json"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: cutover-email-rehearsal
+          path: ${{ runner.temp }}/cutover-email-rehearsal.json
+          if-no-files-found: warn
+          retention-days: 30
