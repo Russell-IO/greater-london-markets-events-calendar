@@ -1,7 +1,13 @@
 name: Hosted static postcode preview verification
+run-name: ${{ inputs.cutover_request_id != '' && format('cutover-verification:{0}', inputs.cutover_request_id) || github.workflow }}
 on:
   workflow_dispatch:
     inputs:
+      cutover_request_id:
+        description: 'Optional deterministic cutover verification correlation ID'
+        required: false
+        type: string
+        default: ''
       preview_url:
         description: 'Non-production Cloudflare Workers preview URL'
         required: true

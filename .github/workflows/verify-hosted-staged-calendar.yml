@@ -1,7 +1,13 @@
 name: Verify hosted staged calendar
+run-name: ${{ inputs.cutover_request_id != '' && format('cutover-verification:{0}', inputs.cutover_request_id) || github.workflow }}
 on:
   workflow_dispatch:
     inputs:
+      cutover_request_id:
+        description: 'Optional deterministic cutover verification correlation ID'
+        required: false
+        type: string
+        default: ''
       strict_production:
         description: 'Verify both canonical production hosts against this exact main commit'
         required: false

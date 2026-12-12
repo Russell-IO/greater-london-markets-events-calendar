@@ -1,7 +1,13 @@
 name: Cloudflare build configuration audit
+run-name: ${{ inputs.cutover_request_id != '' && format('cutover-verification:{0}', inputs.cutover_request_id) || github.workflow }}
 on:
   workflow_dispatch:
     inputs:
+      cutover_request_id:
+        description: 'Optional deterministic cutover verification correlation ID'
+        required: false
+        type: string
+        default: ''
       strict_production:
         description: 'Require production identity and privacy gates against this exact main commit'
         required: false

@@ -37,3 +37,39 @@ test("dispatch boundary uses API whole-second precision",async()=>{
  const ticket=await d.dispatch({kind:"production",workflowSha:sha});
  expect(Date.parse(ticket.notBefore)%1000).toBe(0);
 });
+
+const requestId="c".repeat(64),actorId=42;
+const recovery={kind:"production",workflowSha:sha,notBefore:new Date(start).toISOString(),requestId,actorId};
+const run={id:17,actor:{id:actorId},repository:{id:repoId},head_repository:{id:repoId},head_sha:sha,head_branch:"main",event:"workflow_dispatch",path:".github/workflows/verify-hosted-staged-calendar.yml",created_at:new Date(start).toISOString(),display_title:"cutover-verification:"+requestId,status:"completed",conclusion:"success"};
+function recoveryFixture(rows=[run],total=rows.length){
+ const calls=[];
+ const fetchImpl=async(url,opts)=>{
+  calls.push({url,method:opts.method,body:opts.body?JSON.parse(opts.body):null});
+  const reply=data=>({status:200,json:async()=>data});
+  if(url.endsWith("/branches/main"))return reply({commit:{sha}});
+  if(url.endsWith("/dispatches"))return reply({workflow_run_id:17,run_url:api+"/actions/runs/17"});
+  if(url.includes("/runs?"))return reply({total_count:total,workflow_runs:rows});
+  return reply(rows[0]);
+ };
+ return {calls,d:createVerificationDispatcher({token:"test",fetchImpl,clock:()=>start})};
+}
+test("correlate dispatch and recover the same run with authenticated identity, without additional POST",async()=>{
+ const {calls,d}=recoveryFixture();
+ const ticket=await d.dispatch({kind:"production",workflowSha:sha,requestId});
+ expect(calls.find(c=>c.method==="POST").body.inputs.cutover_request_id).toBe(requestId);
+ expect(await d.recover(recovery)).toEqual(ticket);
+ expect(await d.wait(ticket)).toEqual(ticket);
+ expect(calls.filter(c=>c.method==="POST")).toHaveLength(1);
+});
+test("missing correlated run does not cause redispatch",async()=>{
+ const {calls,d}=recoveryFixture([]);
+ expect(await d.recover(recovery)).toBeNull();
+ expect(calls.every(c=>c.method==="GET")).toBe(true);
+});
+test.each([[[run,run],"Ambiguous"],[[{...run,actor:{id:99}}],"identity mismatch"],[[{...run,head_sha:"b".repeat(40)}],"identity mismatch"],[[{...run,created_at:"2026-01-01T00:00:00Z"}],"identity mismatch"]])("reject ambiguous or mismatched recovery %#",async(rows,message)=>{
+ await expect(recoveryFixture(rows).d.recover(recovery)).rejects.toThrow(message);
+});
+test("reject incomplete listing or malformed request identity",async()=>{
+ await expect(recoveryFixture([run],2).d.recover(recovery)).rejects.toThrow("Incomplete");
+ await expect(recoveryFixture().d.recover({...recovery,requestId:"bad"})).rejects.toThrow("Invalid");
+});
