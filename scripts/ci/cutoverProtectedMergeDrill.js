@@ -5,11 +5,25 @@ import {assertRehearsalPR,assertRehearsalCommit} from "./cutoverMergeRehearsalGu
 const need=(ok,msg)=>{if(!ok)throw Error(msg);};
 const sha=v=>typeof v==="string"&&/^[a-f0-9]{40}$/.test(v);
 export async function runProtectedMergeDrill({intent,ops,report}){
- const unchanged=async()=>{
-  const r=await ops.capture();
-  need(r.mainSha===intent.mainSha&&r.baseSha===intent.baseSha,"Rehearsal baseline changed");
+ const baseline=await ops.capture();
+ const hosts=r=>{
+  const result={};
+  for(const name of ["pages","cloudflare"]){
+   const h=r?.hosts?.[name];
+   need(h?.sha===intent.mainSha&&typeof h.deployedAt==="string"&&/^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2} UTC$/.test(h.deployedAt),"Incomplete production deployment identity");
+   result[name]={sha:h.sha,deployedAt:h.deployedAt};
+  }
+  return result;
  };
- await unchanged();
+ const before=hosts(baseline);
+ const assertUnchanged=(r,base)=>{
+  need(r.mainSha===intent.mainSha&&r.baseSha===base&&r.rulesetId===baseline.rulesetId,"Rehearsal baseline changed");
+  need(JSON.stringify(hosts(r))===JSON.stringify(before),"Production deployment identity changed");
+ };
+ need(Number.isSafeInteger(baseline.rulesetId)&&baseline.rulesetId>0,"Missing rehearsal ruleset ID");
+ assertUnchanged(baseline,intent.baseSha);
+ report.baseline={mainSha:baseline.mainSha,baseSha:baseline.baseSha,rulesetId:baseline.rulesetId,hosts:before};
+ const unchanged=async()=>assertUnchanged(await ops.capture(),intent.baseSha);
  const initial=await ops.createInvalid(intent);
  need(sha(initial)&&initial!==intent.baseSha,"Invalid synthetic head");
  const p=await ops.open(intent,initial),number=assertRehearsalPR(p,intent,initial);
@@ -46,7 +60,8 @@ export async function runProtectedMergeDrill({intent,ops,report}){
  report.mergeSha=commit;
  need(responseLost,"Actual merge succeeded but injected lost response not demonstrated");
  const final=await ops.capture();
- need(final.mainSha===intent.mainSha&&final.baseSha===commit,"Unexpected final rehearsal or production identity");
+ assertUnchanged(final,commit);
+ report.final={mainSha:final.mainSha,baseSha:final.baseSha,rulesetId:final.rulesetId,hosts:hosts(final)};
  report.checks.protectedSquash="passed";
  report.checks.lostResponseReconciled="passed";
  report.checks.productionUnchanged="passed";

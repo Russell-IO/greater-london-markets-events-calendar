@@ -6,7 +6,7 @@ function fixture(mode="ok"){
  let current=initial,merged=false,merges=0,base=baseSha;const calls=[],report={checks:{}};
  const pr=()=>({number:9,user:{id:actorId},head:{repo:{id:1187438579},ref:intent.branch,sha:current},base:{repo:{id:1187438579},ref:REHEARSAL_BASE,sha:baseSha},draft:false,state:merged?"closed":"open",merged,merge_commit_sha:merged?mergeSha:null});
  const ops={
-  capture:async()=>({mainSha:mode==="drift"?head:mainSha,baseSha:base}),
+  capture:async()=>({mainSha:mode==="drift"?head:mainSha,baseSha:base,rulesetId:mode==="ruleset-drift"&&merges>0?322:321,hosts:{pages:{sha:mainSha,deployedAt:mode==="redeployed"&&merged?"2026-12-12 22:01 UTC":"2026-12-12 22:00 UTC"},cloudflare:{sha:mainSha,deployedAt:"2026-12-12 22:00 UTC"}}}),
   createInvalid:async()=>initial,open:async()=>pr(),readPR:async()=>pr(),
   waitChecks:async(number,sha,verdict)=>{calls.push([number,sha,verdict]);if(mode==="check-error")throw Error("checks unavailable");},
   correct:async()=>{current=head;return head;},
@@ -18,4 +18,4 @@ function fixture(mode="ok"){
 test("exact failed check then green check, stale head refusal and reconciled merge",async()=>{
  const f=fixture();await expect(f.run()).resolves.toEqual({prNumber:9,mergeSha});expect(f.calls).toEqual([[9,initial,"failure"],[9,head,"success"]]);expect(f.merges()).toBe(3);expect(f.report.checks.productionUnchanged).toBe("passed");
 });
-test.each([["drift",0],["check-error",0],["wrong-rejection",1],["wrong-stale",2],["wrong-parent",3],["transport",3]])("fail closed without repeating writes: %s",async(mode,count)=>{const f=fixture(mode);await expect(f.run()).rejects.toThrow();expect(f.merges()).toBe(count);});
+test.each([["drift",0],["check-error",0],["wrong-rejection",1],["wrong-stale",2],["wrong-parent",3],["transport",3],["redeployed",3],["ruleset-drift",1]])("fail closed without repeating writes: %s",async(mode,count)=>{const f=fixture(mode);await expect(f.run()).rejects.toThrow();expect(f.merges()).toBe(count);});
