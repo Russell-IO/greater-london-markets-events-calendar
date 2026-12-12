@@ -8,6 +8,9 @@ const isSha=v=>typeof v==="string"&&/^[a-f0-9]{40}$/.test(v);
 const isId=v=>Number.isSafeInteger(v)&&v>0;
 const correlation=v=>typeof v==="string"&&/^[a-f0-9]{64}$/.test(v);
 const need=(condition,message)=>{if(!condition)throw new Error(message);};
+export class VerificationRunFailed extends Error {
+ constructor(){super("Verification workflow did not succeed");this.name="VerificationRunFailed";}
+}
 export function createVerificationDispatcher({token,fetchImpl=globalThis.fetch,clock=Date.now,delay=sleep}){
  need(typeof token==="string"&&token.length>0,"Missing verification dispatch credential");
  async function request(path,body){
@@ -58,8 +61,9 @@ export function createVerificationDispatcher({token,fetchImpl=globalThis.fetch,c
    const run=await request("/actions/runs/"+ticket.runId);
    need(run.id===ticket.runId&&run.repository?.id===repoId&&run.head_repository?.id===repoId&&run.head_sha===ticket.workflowSha&&run.head_branch==="main"&&run.event==="workflow_dispatch"&&run.path===".github/workflows/"+paths[ticket.kind]&&Date.parse(run.created_at)>=Date.parse(ticket.notBefore),"Dispatched run identity mismatch");
    if(ticket.requestId!==undefined)need(correlation(ticket.requestId)&&run.display_title==="cutover-verification:"+ticket.requestId,"Dispatched run correlation mismatch");
+   if(ticket.actorId!==undefined)need(isId(ticket.actorId)&&run.actor?.id===ticket.actorId,"Dispatched run actor mismatch");
    if(run.status==="completed"){
-    need(run.conclusion==="success","Verification workflow did not succeed");
+    if(run.conclusion!=="success")throw new VerificationRunFailed();
     await assertMain(ticket.workflowSha);
     return ticket;
    }

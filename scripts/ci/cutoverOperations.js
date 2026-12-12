@@ -5,6 +5,10 @@ import {TextDecoder} from "node:util";
 import {CUTOVER} from "./cutoverPlan.js";
 import {createCutoverWriter} from "./cutoverWriter.js";
 import {createCutoverVerification} from "./cutoverVerification.js";
+import {createVerificationDispatcher} from "./cutoverVerificationDispatch.js";
+import {createArtifactReader} from "./cutoverArtifactReader.js";
+import {createVerificationJournal} from "./cutoverVerificationJournal.js";
+import {createDurableVerificationCollector} from "./cutoverDurableVerification.js";
 import {createCloudflarePreviewResolver} from "./cutoverPreviewDiscovery.js";
 const repo="SachinKainth/greater-london-markets-events-calendar",api="https://api.github.com/repos/"+repo;
 const need=(ok,msg)=>{if(!ok)throw new Error(msg);};
@@ -54,10 +58,18 @@ export function createCurrentReader({token,fetchImpl=globalThis.fetch}){
   return {sha:ref,year,postcode:gate,lock,data};
  };
 }
-export function createCutoverOperations({token,fetchImpl=globalThis.fetch,clock=Date.now}){
+export function createCutoverOperations({token,fetchImpl=globalThis.fetch,clock=Date.now,verificationContext,recordProduction}){
  const current=createCurrentReader({token,fetchImpl});
  const writer=createCutoverWriter({token,fetchImpl,clock});
  const resolvePreview=createCloudflarePreviewResolver({token,fetchImpl});
- const verification=createCutoverVerification({token,fetchImpl,clock,resolvePreview});
- return {current,...writer,...verification};
+ const dispatcher=createVerificationDispatcher({token,fetchImpl,clock});
+ const reader=createArtifactReader({token,fetchImpl});
+ const collectEvidence=verificationContext?createDurableVerificationCollector({journal:verificationContext.journal??createVerificationJournal({token,fetchImpl}),dispatcher,reader,actorId:verificationContext.actorId,revision:verificationContext.revision,attempt:1,clock}):undefined;
+ const verification=createCutoverVerification({token,fetchImpl,clock,resolvePreview,dispatcher,reader,collectEvidence});
+ const verifyProduction=async intent=>{
+  const result=await verification.verifyProduction(intent);
+  if(recordProduction)await recordProduction({intent,result});
+  return result;
+ };
+ return {current,...writer,...verification,verifyProduction};
 }
