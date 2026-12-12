@@ -10,9 +10,10 @@ const sha=v=>typeof v==="string"&&/^[a-f0-9]{40}$/.test(v);
 const need=(ok,msg)=>{if(!ok)throw new Error(msg);};
 export function createCutoverVerification({token,fetchImpl=globalThis.fetch,clock=Date.now,
  dispatcher=createVerificationDispatcher({token,fetchImpl,clock}),reader=createArtifactReader({token,fetchImpl}),
- github=createGitHubEvidenceReader({token,fetchImpl}),resolvePreview}){
+ github=createGitHubEvidenceReader({token,fetchImpl}),resolvePreview,collectEvidence}){
  need(typeof resolvePreview==="function","Missing exact preview resolver");
  async function collect(kind,workflowSha,preview,timeoutMs){
+  if(collectEvidence)return collectEvidence(kind,workflowSha,preview,timeoutMs);
   const ticket=await dispatcher.dispatch({kind,workflowSha,...(preview?{preview}:{})});
   await dispatcher.wait(ticket,{timeoutMs});
   return reader.read({...ticket,now:new Date(clock())});
