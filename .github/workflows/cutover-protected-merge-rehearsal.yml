@@ -1,0 +1,61 @@
+name: Annual cutover protected merge rehearsal
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: 'Type rehearse-protected-merge after reviewing branch protections'
+        required: true
+        type: string
+      owner_confirmed_isolation:
+        description: 'Confirmed Cloudflare production main only, Pages main only, rehearsal branch protected'
+        required: true
+        default: false
+        type: boolean
+permissions:
+  contents: read
+concurrency:
+  group: annual-calendar-2027-cutover-writer
+  cancel-in-progress: false
+jobs:
+  drill:
+    if: github.repository == 'SachinKainth/greater-london-markets-events-calendar' && github.ref == 'refs/heads/main' && vars.CUTOVER_ARMED != 'calendar-2027' && inputs.confirmation == 'rehearse-protected-merge' && inputs.owner_confirmed_isolation == true && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - uses: actions/create-github-app-token@v3
+        id: app
+        with:
+          client-id: ${{ vars.CUTOVER_APP_CLIENT_ID }}
+          private-key: ${{ secrets.CUTOVER_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-actions: read
+          permission-checks: read
+      - name: Verify exact installation and main protections
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: node scripts/ci/preflight-cutover-app.mjs "$RUNNER_TEMP/protected-merge-app.json"
+      - name: Rehearse real protected merge on isolated base
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          CUTOVER_ARMED: ${{ vars.CUTOVER_ARMED }}
+          CUTOVER_APP_ACTOR_ID: ${{ vars.CUTOVER_APP_ACTOR_ID }}
+          CUTOVER_REHEARSAL_RULESET_ID: ${{ vars.CUTOVER_REHEARSAL_RULESET_ID }}
+          CONFIRM_REHEARSAL: ${{ inputs.confirmation }}
+          OWNER_CONFIRMED_ISOLATION: ${{ inputs.owner_confirmed_isolation }}
+        run: node scripts/ci/drill-cutover-protected-merge.mjs "$RUNNER_TEMP/protected-merge-rehearsal.json"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: cutover-protected-merge-rehearsal
+          path: |
+            ${{ runner.temp }}/protected-merge-app.json
+            ${{ runner.temp }}/protected-merge-rehearsal.json
+          if-no-files-found: warn
+          retention-days: 30
