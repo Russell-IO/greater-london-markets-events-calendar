@@ -43,6 +43,12 @@ try{
  const privacy=normalizePrivacy(evidence.report,env.GITHUB_SHA);
  if(privacy.status!=="passed")throw Error("Privacy proof not passed");
  Object.assign(report,{status:"passed",stage:"completed",actorId,requestId,runId:ticket.runId,evidence:evidence.evidence});
-}catch{report.error="App dispatch, actor, correlation or artifact verification failed; inspect exact workflow runs";process.exitCode=1;}
+}catch(error){
+ // Only fixed error categories and field names are emitted, never raw API data,
+ // request URLs, credentials, or arbitrary exception text.
+ const message=error instanceof Error?error.message:"";
+ const safe=/^(?:Dispatched run identity mismatch: (?:run-id|repository|head-repository|head-sha|head-branch|event|path|created-at|correlation|actor)(?:,(?:run-id|repository|head-repository|head-sha|head-branch|event|path|created-at|correlation|actor))*|Verification (?:GET|POST) HTTP [1-5][0-9]{2}|Verification (?:GET|POST) request failed; do not blindly retry dispatch|Verification workflow timed out|Verification workflow did not succeed|Invalid verification (?:response|ticket|timeout)|Incomplete verification (?:run listing|recovery listing)|Recovered verification identity mismatch|Ambiguous verification correlation|Main changed; verification must stop|Artifact metadata HTTP [1-5][0-9]{2}|Artifact request failed|Untrusted or unsuccessful evidence workflow|Missing or ambiguous report artifact|Evidence workflow not fresh: (?:started before dispatch second|completion precedes start|completion is in the future)|Unexpected artifact storage host|Artifact digest or size mismatch|Correlated App run not recovered|Dispatch acknowledgement unresolved|Privacy proof not passed)$/;
+ report.error=safe.test(message)?message:"App dispatch, actor, correlation or artifact verification failed; inspect exact workflow runs";process.exitCode=1;
+}
 console.log(JSON.stringify(report,null,2));
 if(process.argv[2])await writeFile(process.argv[2],JSON.stringify(report,null,2)+"\n");

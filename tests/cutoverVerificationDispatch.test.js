@@ -93,3 +93,26 @@ test.each([false,true])("bounded exact-run visibility retry without duplicate di
  expect(posts).toBe(1);
  expect(reads).toBe(missing?3:2);
 });
+
+test.each([false,true])("queued run metadata must settle before acceptance (completed mismatch=%s)",async mismatch=>{
+ let now=start,reads=0,posts=0;
+ const fetchImpl=async(url,opts)=>{
+  const reply=data=>({status:200,json:async()=>data});
+  if(url.endsWith("/dispatches")){
+   expect(opts.headers["X-GitHub-Api-Version"]).toBe("2026-03-10");
+   posts++;return reply({workflow_run_id:17,run_url:api+"/actions/runs/17"});
+  }
+  expect(opts.headers["X-GitHub-Api-Version"]).toBe("2022-11-28");
+  if(url.endsWith("/branches/main"))return reply({commit:{sha}});
+  reads++;
+  if(reads===1)return reply({...run,status:"queued",display_title:"Workflow",actor:null,head_repository:null});
+  return reply(mismatch?{...run,actor:{id:99}}:run);
+ };
+ const d=createVerificationDispatcher({token:"test",fetchImpl,clock:()=>now,delay:async ms=>{now+=ms;}});
+ const ticket=await d.dispatch({kind:"production",workflowSha:sha,requestId});
+ const result=d.wait({...ticket,actorId},{timeoutMs:3000,pollMs:1000});
+ if(mismatch)await expect(result).rejects.toThrow("identity mismatch: actor");
+ else await expect(result).resolves.toMatchObject({runId:17});
+ expect(posts).toBe(1);
+ expect(reads).toBe(2);
+});

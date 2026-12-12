@@ -16,7 +16,7 @@ export function createVerificationDispatcher({token,fetchImpl=globalThis.fetch,c
  async function request(path,body,allowMissing=false){
   const method=body?"POST":"GET";
   let res;
-  try{res=await fetchImpl(api+path,{method,redirect:"error",signal:AbortSignal.timeout(20000),headers:{Accept:"application/vnd.github+json",Authorization:"Bearer "+token,"X-GitHub-Api-Version":"2026-03-10",...(body?{"Content-Type":"application/json"}:{})},...(body?{body:JSON.stringify(body)}:{})});}
+  try{res=await fetchImpl(api+path,{method,redirect:"error",signal:AbortSignal.timeout(20000),headers:{Accept:"application/vnd.github+json",Authorization:"Bearer "+token,"X-GitHub-Api-Version":method==="POST"?"2026-03-10":"2022-11-28",...(body?{"Content-Type":"application/json"}:{})},...(body?{body:JSON.stringify(body)}:{})});}
   catch{throw new Error("Verification "+method+" request failed; do not blindly retry dispatch");}
   if(allowMissing&&method==="GET"&&res.status===404)return null;
   need(res.status===200,"Verification "+method+" HTTP "+res.status);
@@ -63,9 +63,29 @@ export function createVerificationDispatcher({token,fetchImpl=globalThis.fetch,c
    // Retry only the exact read, never dispatch another workflow.
    const run=await request("/actions/runs/"+ticket.runId,undefined,true);
    if(run===null){await delay(Math.min(pollMs,Math.max(0,deadline-clock())));continue;}
-   need(run.id===ticket.runId&&run.repository?.id===repoId&&run.head_repository?.id===repoId&&run.head_sha===ticket.workflowSha&&run.head_branch==="main"&&run.event==="workflow_dispatch"&&run.path===".github/workflows/"+paths[ticket.kind]&&Date.parse(run.created_at)>=Date.parse(ticket.notBefore),"Dispatched run identity mismatch");
-   if(ticket.requestId!==undefined)need(correlation(ticket.requestId)&&run.display_title==="cutover-verification:"+ticket.requestId,"Dispatched run correlation mismatch");
-   if(ticket.actorId!==undefined)need(isId(ticket.actorId)&&run.actor?.id===ticket.actorId,"Dispatched run actor mismatch");
+   // The run resource can be visible before its identity metadata is fully
+   // populated. Keep polling only the acknowledged ID until completion;
+   // never accept an incomplete or mismatched completed run.
+   const fields=[
+    ["run-id",run.id===ticket.runId],
+    ["repository",run.repository?.id===repoId],
+    ["head-repository",run.head_repository?.id===repoId],
+    ["head-sha",run.head_sha===ticket.workflowSha],
+    ["head-branch",run.head_branch==="main"],
+    ["event",run.event==="workflow_dispatch"],
+    ["path",run.path===".github/workflows/"+paths[ticket.kind]],
+    ["created-at",Date.parse(run.created_at)>=Date.parse(ticket.notBefore)],
+    ["correlation",ticket.requestId===undefined||(correlation(ticket.requestId)&&run.display_title==="cutover-verification:"+ticket.requestId)],
+    ["actor",ticket.actorId===undefined||(isId(ticket.actorId)&&run.actor?.id===ticket.actorId)]
+   ];
+   const mismatches=fields.filter(([,ok])=>!ok).map(([name])=>name);
+   if(mismatches.length){
+    // Never ignore an unexpected resource ID. Other fields may be pending
+    // while queued; no success or further action until all are validated.
+    need(run.id===ticket.runId&&run.status!=="completed","Dispatched run identity mismatch: "+mismatches.join(","));
+    await delay(Math.min(pollMs,Math.max(0,deadline-clock())));
+    continue;
+   }
    if(run.status==="completed"){
     if(run.conclusion!=="success")throw new VerificationRunFailed();
     await assertMain(ticket.workflowSha);
