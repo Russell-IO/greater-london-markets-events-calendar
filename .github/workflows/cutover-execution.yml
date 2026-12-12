@@ -1,0 +1,55 @@
+name: Annual cutover execution
+on:
+  workflow_dispatch:
+  schedule:
+    # Midnight UTC on 1 Jan and bounded catch-up ticks through 3 Jan.
+    # The CLI additionally restricts scheduled execution to 2027.
+    - cron: '0,15,30,45 * 1-3 1 *'
+permissions:
+  contents: read
+concurrency:
+  group: annual-calendar-2027-cutover-writer
+  cancel-in-progress: false
+jobs:
+  execute:
+    if: github.repository == 'SachinKainth/greater-london-markets-events-calendar' && github.ref == 'refs/heads/main' && vars.CUTOVER_ARMED == 'calendar-2027'
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - uses: actions/create-github-app-token@v3
+        id: app
+        with:
+          client-id: ${{ vars.CUTOVER_APP_CLIENT_ID }}
+          private-key: ${{ secrets.CUTOVER_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-actions: write
+          permission-checks: read
+      - name: Confirm repository and protected main
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: node scripts/ci/preflight-cutover-app.mjs "$RUNNER_TEMP/cutover-execution-preflight.json"
+      - name: Execute bounded controller transitions
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          CUTOVER_ARMED: ${{ vars.CUTOVER_ARMED }}
+          CUTOVER_APP_ACTOR_ID: ${{ vars.CUTOVER_APP_ACTOR_ID }}
+          CUTOVER_EMAIL_ENDPOINT: ${{ vars.CUTOVER_EMAIL_ENDPOINT }}
+          CUTOVER_EMAIL_TOKEN: ${{ secrets.CUTOVER_EMAIL_TOKEN }}
+          CUTOVER_EMAIL_RECIPIENT: ${{ secrets.CUTOVER_EMAIL_RECIPIENT }}
+        run: node scripts/ci/execute-cutover.mjs "$RUNNER_TEMP/cutover-execution.json"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: cutover-execution
+          path: |
+            ${{ runner.temp }}/cutover-execution.json
+            ${{ runner.temp }}/cutover-execution-preflight.json
+          if-no-files-found: warn
+          retention-days: 30
