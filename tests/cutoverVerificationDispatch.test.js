@@ -73,3 +73,23 @@ test("reject incomplete listing or malformed request identity",async()=>{
  await expect(recoveryFixture([run],2).d.recover(recovery)).rejects.toThrow("Incomplete");
  await expect(recoveryFixture().d.recover({...recovery,requestId:"bad"})).rejects.toThrow("Invalid");
 });
+
+test.each([false,true])("bounded exact-run visibility retry without duplicate dispatch (permanently missing=%s)",async missing=>{
+ let now=start,reads=0,posts=0;
+ const fetchImpl=async(url)=>{
+  const reply=(data,status=200)=>({status,json:async()=>data});
+  if(url.endsWith("/branches/main"))return reply({commit:{sha}});
+  if(url.endsWith("/dispatches")){posts++;return reply({workflow_run_id:17,run_url:api+"/actions/runs/17"});}
+  expect(url).toBe(api+"/actions/runs/17");
+  reads++;
+  if(missing||reads===1)return reply({},404);
+  return reply(run);
+ };
+ const d=createVerificationDispatcher({token:"test",fetchImpl,clock:()=>now,delay:async ms=>{now+=ms;}});
+ const ticket=await d.dispatch({kind:"production",workflowSha:sha,requestId});
+ const result=d.wait({...ticket,actorId},{timeoutMs:3000,pollMs:1000});
+ if(missing)await expect(result).rejects.toThrow("timed out");
+ else await expect(result).resolves.toMatchObject({runId:17});
+ expect(posts).toBe(1);
+ expect(reads).toBe(missing?3:2);
+});

@@ -13,11 +13,12 @@ export class VerificationRunFailed extends Error {
 }
 export function createVerificationDispatcher({token,fetchImpl=globalThis.fetch,clock=Date.now,delay=sleep}){
  need(typeof token==="string"&&token.length>0,"Missing verification dispatch credential");
- async function request(path,body){
+ async function request(path,body,allowMissing=false){
   const method=body?"POST":"GET";
   let res;
   try{res=await fetchImpl(api+path,{method,redirect:"error",signal:AbortSignal.timeout(20000),headers:{Accept:"application/vnd.github+json",Authorization:"Bearer "+token,"X-GitHub-Api-Version":"2026-03-10",...(body?{"Content-Type":"application/json"}:{})},...(body?{body:JSON.stringify(body)}:{})});}
   catch{throw new Error("Verification "+method+" request failed; do not blindly retry dispatch");}
+  if(allowMissing&&method==="GET"&&res.status===404)return null;
   need(res.status===200,"Verification "+method+" HTTP "+res.status);
   need(!res.headers?.get("link")?.includes('rel="next"'),"Incomplete verification run listing");
   try{return await res.json();}catch{throw new Error("Invalid verification response");}
@@ -58,7 +59,10 @@ export function createVerificationDispatcher({token,fetchImpl=globalThis.fetch,c
   need(Number.isSafeInteger(timeoutMs)&&timeoutMs>0&&timeoutMs<=25*60*1000&&Number.isSafeInteger(pollMs)&&pollMs>0&&pollMs<=60000,"Invalid verification timeout");
   const deadline=clock()+timeoutMs;
   while(clock()<deadline){
-   const run=await request("/actions/runs/"+ticket.runId);
+   // An acknowledged dispatch can precede visibility of its run record.
+   // Retry only the exact read, never dispatch another workflow.
+   const run=await request("/actions/runs/"+ticket.runId,undefined,true);
+   if(run===null){await delay(Math.min(pollMs,Math.max(0,deadline-clock())));continue;}
    need(run.id===ticket.runId&&run.repository?.id===repoId&&run.head_repository?.id===repoId&&run.head_sha===ticket.workflowSha&&run.head_branch==="main"&&run.event==="workflow_dispatch"&&run.path===".github/workflows/"+paths[ticket.kind]&&Date.parse(run.created_at)>=Date.parse(ticket.notBefore),"Dispatched run identity mismatch");
    if(ticket.requestId!==undefined)need(correlation(ticket.requestId)&&run.display_title==="cutover-verification:"+ticket.requestId,"Dispatched run correlation mismatch");
    if(ticket.actorId!==undefined)need(isId(ticket.actorId)&&run.actor?.id===ticket.actorId,"Dispatched run actor mismatch");
