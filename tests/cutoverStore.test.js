@@ -1,6 +1,6 @@
 import {Buffer} from "node:buffer";
 import {createHash} from "node:crypto";
-import {createCutoverStore,STATE_BRANCH,STATE_PATH} from "../scripts/ci/cutoverStore.js";
+import {createCutoverStore,STATE_BRANCH,STATE_PATH,InvalidCutoverLedgerError} from "../scripts/ci/cutoverStore.js";
 import {newLedger,nextLedger} from "../scripts/ci/cutoverLedger.js";
 const initial=newLedger,transition=nextLedger;
 const event={type:"blocked",runId:"123",at:"2027-01-01T00:00:00.000Z"};
@@ -136,4 +136,13 @@ test("bound stale read retries and preserve original write failure",async()=>{
  await expect(store.advance({expectedBlobSha:before.blobSha,expectedRevision:0,event,transition})).rejects.toThrow("HTTP 409");
  expect(delays).toEqual([250,500,1000,2000,4000]);
  expect(calls.filter(c=>c.method==="PUT")).toHaveLength(1);
+});
+
+test.each(["corrupt","invalid-json","missing-sha"])("classifies retrieved invalid ledger %s",async mode=>{
+ const {store}=fake(mode);
+ await expect(store.read()).rejects.toBeInstanceOf(InvalidCutoverLedgerError);
+});
+test.each(["missing","invalid-response"])("does not classify unavailable evidence %s as corrupt",async mode=>{
+ const {store}=fake(mode);
+ await expect(store.read()).rejects.not.toBeInstanceOf(InvalidCutoverLedgerError);
 });

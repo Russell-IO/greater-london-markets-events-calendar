@@ -1,3 +1,5 @@
+import {InvalidCutoverLedgerError} from "../scripts/ci/cutoverStore.js";
+import {assessCutoverWatchdog} from "../scripts/ci/cutoverWatchdog.js";
 import {createManagedWatchdogTick} from "../scripts/ci/cutoverManagedWatchdog.js";
 const heartbeatUrl="https://hc-ping.com/12345678-abcd-4321-abcd-123456789abc",healthUrl="https://hc-ping.com/22345678-abcd-4321-abcd-123456789abc";
 function fixture(decision,{outage=false,signalFailure=false}={}){
@@ -21,4 +23,12 @@ test.each(["not-due","observing"])("ordinary tick %s does not claim completion",
 });
 test("reject untrusted URL, identical checks and unrecognized reason",async()=>{
  const f=fixture({status:"alert",reason:"secret value"});expect(()=>createManagedWatchdogTick({...f.options,heartbeatUrl:"https://example.com/"})).toThrow("configuration");expect(()=>createManagedWatchdogTick({...f.options,heartbeatUrl:healthUrl})).toThrow("separate");await expect(f.tick()).rejects.toThrow("Unknown");expect(f.calls).toHaveLength(0);
+});
+
+test("actual policy distinguishes invalid stored ledger from unavailable data",async()=>{
+ const f=fixture({status:"alert",reason:"ledger-invalid"});
+ const tick=createManagedWatchdogTick({...f.options,readLedger:async()=>{throw new InvalidCutoverLedgerError("Private invalid data");},assess:assessCutoverWatchdog,clock:()=>Date.parse("2027-01-01T00:31:00Z")});
+ await expect(tick()).resolves.toEqual({status:"alert",reason:"ledger-invalid"});
+ expect(f.calls[0].body).toBe("Cutover watchdog: ledger-invalid");
+ expect(f.calls[0].url).toBe(healthUrl+"/fail");
 });

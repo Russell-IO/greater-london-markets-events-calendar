@@ -14,6 +14,9 @@ const shaPattern=/^[a-f0-9]{40}$/;
 const maxBytes=128*1024;
 const blobSha=bytes=>createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex");
 function checked(condition,message){if(!condition)throw new Error(message);}
+export class InvalidCutoverLedgerError extends Error {
+ constructor(message){super(message);this.name="InvalidCutoverLedgerError";}
+}
 const validate=validatePersistedLedger;
 function encode(ledger){
  validate(ledger);
@@ -39,13 +42,15 @@ export function createCutoverStore({token,fetchImpl=globalThis.fetch,drillBranch
  }
  async function read(){
   const result=await request("GET",endpoint+"?ref="+encodeURIComponent(branch));
-  checked(result?.type==="file"&&result.path===STATE_PATH&&result.encoding==="base64"&&typeof result.content==="string"&&shaPattern.test(result.sha??""),"Invalid ledger file response");
-  const bytes=Buffer.from(result.content,"base64");
-  checked(bytes.length<=maxBytes&&bytes.length===result.size&&blobSha(bytes)===result.sha,"Ledger content integrity mismatch");
-  let ledger;
-  try{ledger=JSON.parse(bytes.toString("utf8"));}catch{throw new Error("Invalid ledger JSON");}
-  validate(ledger);
-  return {ledger,blobSha:result.sha};
+  try{
+   checked(result?.type==="file"&&result.path===STATE_PATH&&result.encoding==="base64"&&typeof result.content==="string"&&shaPattern.test(result.sha??""),"Invalid ledger file response");
+   const bytes=Buffer.from(result.content,"base64");
+   checked(bytes.length<=maxBytes&&bytes.length===result.size&&blobSha(bytes)===result.sha,"Ledger content integrity mismatch");
+   let ledger;
+   try{ledger=JSON.parse(bytes.toString("utf8"));}catch{throw new Error("Invalid ledger JSON");}
+   validate(ledger);
+   return {ledger,blobSha:result.sha};
+  }catch(error){throw new InvalidCutoverLedgerError(error.message);}
  }
  async function advance({expectedBlobSha,expectedRevision,event,transition}){
   checked(shaPattern.test(expectedBlobSha??"")&&Number.isSafeInteger(expectedRevision)&&typeof transition==="function","Missing expected ledger identity");

@@ -1,3 +1,4 @@
+import {InvalidCutoverLedgerError} from "./cutoverStore.js";
 // Managed signal adapter; no deployment or scheduling in this module.
 // Healthchecks transition deduplication is not per-revision durable delivery.
 const need=(ok,msg)=>{if(!ok)throw Error(msg);};
@@ -18,7 +19,7 @@ export function createManagedWatchdogTick({readLedger,readRuns,assess,clock=Date
  }
  return async function tick(){
   const [state,runs]=await Promise.allSettled([Promise.resolve().then(readLedger),Promise.resolve().then(readRuns)]);
-  const decision=assess({now:clock(),armed:true,ledger:state.status==="fulfilled"?state.value.ledger:null,runs:runs.status==="fulfilled"?runs.value:null});
+  const decision=assess({now:clock(),armed:true,ledger:state.status==="fulfilled"?state.value.ledger:state.reason instanceof InvalidCutoverLedgerError?{}:null,runs:runs.status==="fulfilled"?runs.value:null});
   need(decision&&["not-due","observing","terminal","alert"].includes(decision.status),"Invalid managed watchdog assessment");
   if(decision.status==="alert"){
    need(reasons.has(decision.reason),"Unknown managed watchdog reason");
