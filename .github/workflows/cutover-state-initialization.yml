@@ -1,0 +1,53 @@
+name: Annual cutover state initialization
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: 'Type initialize-calendar-2027 only after owner review of prerequisites'
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: annual-calendar-2027-cutover-writer
+  cancel-in-progress: false
+jobs:
+  initialize:
+    if: github.repository == 'SachinKainth/greater-london-markets-events-calendar' && github.ref == 'refs/heads/main' && vars.CUTOVER_ARMED != 'calendar-2027' && inputs.confirmation == 'initialize-calendar-2027'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - uses: actions/create-github-app-token@v3
+        id: app
+        with:
+          client-id: ${{ vars.CUTOVER_APP_CLIENT_ID }}
+          private-key: ${{ secrets.CUTOVER_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-actions: write
+          permission-checks: read
+      - name: Confirm repository and protected main
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: node scripts/ci/preflight-cutover-app.mjs "$RUNNER_TEMP/cutover-initialization-preflight.json"
+      - name: Create and verify state branch once
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          CUTOVER_ARMED: ${{ vars.CUTOVER_ARMED }}
+          INITIALIZATION_CONFIRMATION: ${{ inputs.confirmation }}
+        run: node scripts/ci/initialize-cutover-state.mjs "$RUNNER_TEMP/cutover-initialization.json"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: cutover-initialization
+          path: |
+            ${{ runner.temp }}/cutover-initialization.json
+            ${{ runner.temp }}/cutover-initialization-preflight.json
+          if-no-files-found: warn
+          retention-days: 30
