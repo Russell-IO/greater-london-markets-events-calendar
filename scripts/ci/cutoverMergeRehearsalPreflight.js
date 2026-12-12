@@ -1,0 +1,51 @@
+// Live read-only protection and public deployment baseline for the synthetic
+// rehearsal. Never creates a branch, dispatches a workflow, or merges a PR.
+import {REHEARSAL_BASE,REHEARSAL_REPO,assertRehearsalRules} from "./cutoverMergeRehearsalGuards.js";
+const api="https://api.github.com/repos/"+REHEARSAL_REPO;
+const hosts={
+ pages:"https://sachinkainth.github.io/greater-london-markets-events-calendar/js/build-meta.js",
+ cloudflare:"https://greater-london-markets-events-calendar.sachinkainth.workers.dev/js/build-meta.js"
+};
+const need=(ok,msg)=>{if(!ok)throw Error(msg);};
+const sha=v=>typeof v==="string"&&/^[a-f0-9]{40}$/.test(v);
+export function createMergeRehearsalPreflight({token,rulesetId,fetchImpl=globalThis.fetch}){
+ need(typeof token==="string"&&token.length>0&&Number.isSafeInteger(rulesetId)&&rulesetId>0&&rulesetId!==28251953,"Invalid rehearsal preflight configuration");
+ async function get(path){
+  let res;
+  try{res=await fetchImpl(api+path,{method:"GET",redirect:"error",signal:AbortSignal.timeout(15000),headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}});}
+  catch{throw Error("Rehearsal API read failed");}
+  need(res.ok&&!res.headers?.get("link")?.includes('rel="next"'),"Rehearsal API evidence incomplete");
+  return res.json();
+ }
+ async function hosted(name,expected){
+  let res;
+  try{res=await fetchImpl(hosts[name]+"?verify="+expected,{method:"GET",redirect:"error",signal:AbortSignal.timeout(15000),headers:{"Cache-Control":"no-cache",Accept:"application/javascript, text/javascript, */*"}});}
+  catch{throw Error("Public rehearsal baseline unavailable");}
+  need(res.ok,"Public rehearsal baseline HTTP "+res.status);
+  const raw=await res.text();
+  need(raw.length<=8192,"Unexpected public build metadata size");
+  const match=raw.match(/^\s*(?:globalThis|window)\.CALENDAR_BUILD_INFO\s*=\s*(\{.*\})\s*;?\s*$/s);
+  need(match,"Invalid public build metadata");
+  let metadata;
+  try{metadata=JSON.parse(match[1]);}catch{throw Error("Invalid public build metadata");}
+  need(metadata.sha===expected,"Production deployment identity not at expected main");
+  return metadata.sha;
+ }
+ async function capture(expectedMain){
+  need(sha(expectedMain),"Invalid expected production main");
+  const [main,branch,rules,ruleset,mainRules]=await Promise.all([
+   get("/branches/main"),get("/branches/"+encodeURIComponent(REHEARSAL_BASE)),
+   get("/rules/branches/"+encodeURIComponent(REHEARSAL_BASE)+"?per_page=100"),
+   get("/rulesets/"+rulesetId),get("/rulesets/28251953")
+  ]);
+  need(main.name==="main"&&main.protected===true&&main.commit?.sha===expectedMain,"Production main changed or unprotected");
+  need(mainRules.id===28251953&&mainRules.enforcement==="active"&&mainRules.source===REHEARSAL_REPO&&mainRules.bypass_actors?.length===0&&mainRules.conditions?.ref_name?.include?.length===1&&mainRules.conditions.ref_name.include[0]==="~DEFAULT_BRANCH","Production ruleset identity changed");
+  need(ruleset.id===rulesetId,"Unexpected rehearsal ruleset ID");
+  const baseSha=assertRehearsalRules({branch,rules,ruleset});
+  const [pages,cloudflare]=await Promise.all([hosted("pages",expectedMain),hosted("cloudflare",expectedMain)]);
+  const after=await get("/branches/main");
+  need(after.commit?.sha===expectedMain,"Production main changed during baseline capture");
+  return {mainSha:expectedMain,baseSha,rulesetId,hosts:{pages,cloudflare}};
+ }
+ return {capture};
+}
