@@ -9,7 +9,8 @@ import {createTerminalNotifier} from "./cutoverNotification.js";
 import {createCutoverOperations} from "./cutoverOperations.js";
 import {createVerificationJournal} from "./cutoverVerificationJournal.js";
 import {executionConfig} from "./cutoverExecutionConfig.js";
-import {createCutoverEmailTransport} from "./cutoverEmailTransport.js";
+import {createDirectResendTransport} from "./cutoverDirectResend.js";
+import {createEmailDeliveryJournal} from "./cutoverEmailDeliveryJournal.js";
 import {createTerminalEvidenceReader,terminalEvidenceLines} from "./cutoverTerminalEvidence.js";
 import {createDeploymentEvidenceStore} from "./cutoverDeploymentEvidenceStore.js";
 const report={schemaVersion:1,scope:"2027 cutover controller",status:"failed"};
@@ -25,7 +26,7 @@ try{
   const store=createCutoverStore({token});
   const journal=createVerificationJournal({token});
   const record=createDeploymentEvidenceStore({token});
-  const send=createCutoverEmailTransport({endpoint:env.CUTOVER_EMAIL_ENDPOINT,token:env.CUTOVER_EMAIL_TOKEN,recipient:env.CUTOVER_EMAIL_RECIPIENT});
+  const send=createDirectResendTransport({token:env.CUTOVER_RESEND_TOKEN,sender:env.CUTOVER_EMAIL_SENDER,recipient:env.CUTOVER_EMAIL_RECIPIENT,journal:createEmailDeliveryJournal({token})});
   const readEvidence=createTerminalEvidenceReader({token});
   const notify=createTerminalNotifier({store,send,prepareEmail:createNotificationOutbox({token}),readEvidence:async ledger=>terminalEvidenceLines(ledger,await readEvidence())});
   const makeOps=async({ledger})=>createCutoverOperations({token,verificationContext:{journal,actorId:config.actorId,revision:ledger.revision},recordProduction:async({intent,result})=>{

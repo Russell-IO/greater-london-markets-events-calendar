@@ -40,8 +40,8 @@ jobs:
           GH_TOKEN: ${{ steps.app.outputs.token }}
           CUTOVER_ARMED: ${{ vars.CUTOVER_ARMED }}
           CUTOVER_APP_ACTOR_ID: ${{ vars.CUTOVER_APP_ACTOR_ID }}
-          CUTOVER_EMAIL_ENDPOINT: ${{ vars.CUTOVER_EMAIL_ENDPOINT }}
-          CUTOVER_EMAIL_TOKEN: ${{ secrets.CUTOVER_EMAIL_TOKEN }}
+          CUTOVER_RESEND_TOKEN: ${{ secrets.CUTOVER_RESEND_TOKEN }}
+          CUTOVER_EMAIL_SENDER: ${{ secrets.CUTOVER_EMAIL_SENDER }}
           CUTOVER_EMAIL_RECIPIENT: ${{ secrets.CUTOVER_EMAIL_RECIPIENT }}
         run: node scripts/ci/execute-cutover.mjs "$RUNNER_TEMP/cutover-execution.json"
       - uses: actions/upload-artifact@v7
