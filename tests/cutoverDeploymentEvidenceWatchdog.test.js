@@ -45,3 +45,17 @@ test("watchdog rejects partial evidence",async()=>{
  const fetchImpl=async()=>({ok:true,json:async()=>({total_count:2,workflow_runs:[run]})});
  await expect(createWatchdogRunReader({token:"test",fetchImpl})()).rejects.toThrow("Incomplete");
 });
+
+test("failed production diagnostics are sanitized and cannot certify either host",()=>{
+ const diagnostic={hosts:{"github-pages":"checks-passed-in-failed-run","cloudflare-production":"checks-incomplete"},evidence:proof};
+ const privacy={...proof,kind:"privacy",runId:3,artifactId:4};
+ const result={hosts:input.result.hosts,privacy:input.result.privacy,evidence:[privacy],diagnostics:diagnostic};
+ const r=deploymentEvidence({...input,result});
+ expect(r.hosts).toEqual({"github-pages":"unconfirmed","cloudflare-production":"unconfirmed"});
+ expect(r.privacy).toBe("verified");
+ expect(r.diagnostics.hosts).toEqual(diagnostic.hosts);
+ expect(r.diagnostics.artifact).not.toHaveProperty("secret");
+ expect(()=>deploymentEvidence({...input,result:{...result,evidence:[proof]}})).toThrow("Invalid diagnostic artifact");
+ expect(()=>deploymentEvidence({...input,result:{...result,diagnostics:{...diagnostic,hosts:{}}}})).toThrow("Invalid diagnostic host result");
+ expect(()=>deploymentEvidence({...input,result:{...result,diagnostics:{...diagnostic,evidence:{...proof,workflowSha:"c".repeat(40)}}}})).toThrow("Invalid diagnostic artifact");
+});

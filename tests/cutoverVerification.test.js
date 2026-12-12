@@ -61,3 +61,11 @@ test("pending preview and stale candidate do not authorize merge",async()=>{
  expect(await f.make({github:{collect:async()=>++n===1?candidate:{...candidate,mainSha:head}}}).verifyCandidate(intent)).toEqual({status:"failed"});
  await expect(f.make({reader:{read:async()=>({report:{}})}}).verifyCandidate(intent)).rejects.toThrow();
 });
+
+test("failed-run diagnostic proof never becomes authoritative production evidence",async()=>{
+ const f=fixture(),report=JSON.parse(JSON.stringify(prod));report.hosts[1].errors.push("failed");
+ const r=await f.make({collectEvidence:async kind=>kind==="production"?{report,diagnosticOnly:true,evidence:{kind,workflowSha:base}}:f.reader.read({kind,workflowSha:base})}).verifyProduction({sha:base,year:2026,enabled:false});
+ expect(r.hosts).toEqual({});
+ expect(r.evidence.map(e=>e.kind)).toEqual(["privacy"]);
+ expect(r.diagnostics.hosts).toEqual({"github-pages":"checks-passed-in-failed-run","cloudflare-production":"checks-incomplete"});
+});

@@ -21,13 +21,14 @@ function expected({commit,year,enabled}){
  need(sha(commit)&&typeof enabled==="boolean"&&year===(enabled?CUTOVER.targetYear:CUTOVER.previousYear),"Invalid expected release identity");
  return {sha:commit,year,postcode:{enabled,snapshotSha256:enabled?CUTOVER.snapshot:null}};
 }
-export function normalizeProduction(report,input){
+function productionIdentity(report,input){
  const target=expected(input);
  need(report?.schemaVersion===2&&report.expectedProduction?.sha===target.sha&&report.expectedProduction.year===target.year&&
  report.expectedProduction.postcode?.enabled===target.postcode.enabled&&report.expectedProduction.postcode?.snapshotSha256===target.postcode.snapshotSha256,"Strict production identity absent or incorrect");
  need(Array.isArray(report.hosts)&&report.hosts.length===2,"Missing or unexpected hosts");
- const output={};
- for(const [name,url] of Object.entries(hosts)){
+ return target;
+}
+function normalizeHost(report,target,name,url){
   const rows=report.hosts.filter(x=>x.name===name);
   need(rows.length===1,"Missing or duplicate canonical host");
   const h=rows[0];
@@ -35,9 +36,19 @@ export function normalizeProduction(report,input){
   need(privatePaths.every(path=>Array.isArray(h.excluded)&&h.excluded.some(x=>x.path===path&&privateStatus(x.status))),"Private asset exclusion unverified");
   need(target.postcode.enabled?h.snapshotStatus===200:privateStatus(h.snapshotStatus),"Snapshot exposure mismatch");
   need(twoViewports(h.browsers)&&h.browsers.every(x=>x.publicGate===(target.postcode.enabled?"enabled":"disabled")&&x.postcodeRequests===(target.postcode.enabled?2:0)&&(!target.postcode.enabled||countsOk(x.counts))),"Production browser evidence incomplete");
-  output[name]={status:"passed",...target};
- }
- return output;
+  return {status:"passed",...target};
+}
+export function normalizeProduction(report,input){
+ const target=productionIdentity(report,input);
+ return Object.fromEntries(Object.entries(hosts).map(([name,url])=>[name,normalizeHost(report,target,name,url)]));
+}
+// Diagnostic status is deliberately not the controller\'s authoritative host proof.
+export function diagnoseProduction(report,input){
+ const target=productionIdentity(report,input);
+ return Object.fromEntries(Object.entries(hosts).map(([name,url])=>{
+  try{normalizeHost(report,target,name,url);return [name,"checks-passed-in-failed-run"];}
+  catch{return [name,"checks-incomplete"];}
+ }));
 }
 export function normalizePrivacy(report,commit){
  need(sha(commit)&&report?.schemaVersion===1&&report.status==="success"&&report.expectedProductionSha===commit&&report.observedProductionSha===commit&&report.productionPrivacyGatePassed===true&&report.repositoryMatches===true&&report.productionBranchIsMain===true&&report.currentWorkerSettingsRead===true&&report.currentWorkerLogpush===false&&report.currentWorkerTailConsumerCount===0,"Exact production privacy evidence incomplete");

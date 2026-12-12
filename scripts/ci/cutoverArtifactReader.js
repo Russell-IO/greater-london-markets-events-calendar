@@ -33,11 +33,14 @@ export function createArtifactReader({token,fetchImpl=globalThis.fetch}){
   need(!r.headers?.get("link")?.includes('rel="next"'),"Artifact metadata pagination exceeds bound");
   try{return await r.json();}catch{throw new Error("Invalid artifact metadata");}
  }
- async function read({kind,runId,workflowSha,notBefore,now=new Date()}){
+ async function readArtifact({kind,runId,workflowSha,notBefore,now=new Date(),actorId,requestId},diagnostic=false){
+  if(diagnostic)need(kind==="production"&&id(actorId)&&typeof requestId==="string"&&/^[a-f0-9]{64}$/.test(requestId),"Invalid diagnostic identity");
+  const conclusion=diagnostic?"failure":"success";
+  const correlationMatches=run=>!diagnostic||(run.event==="workflow_dispatch"&&run.actor?.id===actorId&&run.display_title==="cutover-verification:"+requestId);
   const spec=specs[kind];
   need(spec&&id(runId)&&sha(workflowSha)&&Number.isFinite(date(notBefore))&&now instanceof Date&&Number.isFinite(now.getTime())&&date(notBefore)<=now.getTime(),"Invalid artifact request identity");
   const run=await json("/actions/runs/"+runId);
-  need(run.id===runId&&run.repository?.id===repoId&&run.head_repository?.id===repoId&&run.head_sha===workflowSha&&run.head_branch==="main"&&run.path===".github/workflows/"+spec.path&&spec.events.includes(run.event)&&run.status==="completed"&&run.conclusion==="success"&&id(run.run_attempt),"Untrusted or unsuccessful evidence workflow");
+  need(run.id===runId&&run.repository?.id===repoId&&run.head_repository?.id===repoId&&run.head_sha===workflowSha&&run.head_branch==="main"&&run.path===".github/workflows/"+spec.path&&spec.events.includes(run.event)&&run.status==="completed"&&run.conclusion===conclusion&&correlationMatches(run)&&id(run.run_attempt),"Untrusted or unsuccessful evidence workflow");
   // Compare whole-second timestamps. Preserve the exact run/commit/attempt
   // checks, and distinguish malformed, stale and future metadata in diagnostics.
   const earliest=Math.floor(date(notBefore)/1000)*1000;
@@ -49,7 +52,7 @@ export function createArtifactReader({token,fetchImpl=globalThis.fetch}){
   const jobs=await json("/actions/runs/"+runId+"/attempts/"+run.run_attempt+"/jobs?per_page=100");
   need(Array.isArray(jobs.jobs)&&jobs.total_count===jobs.jobs.length,"Incomplete artifact job evidence");
   const matches=jobs.jobs.filter(j=>j.name===spec.job);
-  need(matches.length===1&&matches[0].run_id===runId&&matches[0].status==="completed"&&matches[0].conclusion==="success","Artifact job not successful");
+  need(matches.length===1&&matches[0].run_id===runId&&matches[0].status==="completed"&&matches[0].conclusion===conclusion,"Artifact job not successful");
   const list=await json("/actions/runs/"+runId+"/artifacts?per_page=100");
   need(Array.isArray(list.artifacts)&&list.total_count===list.artifacts.length,"Incomplete artifact list");
   const found=list.artifacts.filter(a=>a.name===spec.name);
@@ -73,8 +76,8 @@ export function createArtifactReader({token,fetchImpl=globalThis.fetch}){
   const report=unzipReport(bytes,spec.member);
   // A rerun or replacement during collection cannot silently reuse older evidence.
   const latest=await json("/actions/runs/"+runId);
-  need(latest.run_attempt===run.run_attempt&&latest.head_sha===workflowSha&&latest.status==="completed"&&latest.conclusion==="success","Evidence run changed during download");
-  return {report,evidence:{kind,runId,runAttempt:run.run_attempt,artifactId:a.id,digest:a.digest,workflowSha,createdAt:a.created_at}};
+  need(latest.run_attempt===run.run_attempt&&latest.head_sha===workflowSha&&latest.status==="completed"&&latest.conclusion===conclusion&&correlationMatches(latest),"Evidence run changed during download");
+  return {report,evidence:{kind,runId,runAttempt:run.run_attempt,artifactId:a.id,digest:a.digest,workflowSha,createdAt:a.created_at},...(diagnostic?{diagnosticOnly:true}:{})};
  }
- return {read};
+ return {read:ticket=>readArtifact(ticket),readFailedProduction:ticket=>readArtifact(ticket,true)};
 }

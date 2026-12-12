@@ -4,10 +4,7 @@ export default {
   collectCoverageFrom: [
     "js/core/**/*.js",
     "!js/core/**/*.test.js",
-    "scripts/ci/cutoverLedger.js",
-    "scripts/ci/cutoverLedgerIntegrity.js",
-    "scripts/ci/cutoverStore.js",
-    "scripts/ci/cutoverController.js"
+    "scripts/ci/cutover*.js"
   ],
   coverageThreshold: {
     "./scripts/ci/cutoverLedger.js": {branches: 100, functions: 100, lines: 100, statements: 100},

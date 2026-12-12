@@ -1,5 +1,5 @@
 import {CUTOVER} from "../scripts/ci/cutoverPlan.js";
-import {normalizeProduction,normalizePrivacy,normalizePreview} from "../scripts/ci/cutoverHostedEvidence.js";
+import {normalizeProduction,diagnoseProduction,normalizePrivacy,normalizePreview} from "../scripts/ci/cutoverHostedEvidence.js";
 const commit="a".repeat(40),other="b".repeat(40),url="https://abc123-greater-london-markets-events-calendar.sachinkainth.workers.dev/";
 const privatePaths=["README.md","scripts/metadata/stage_public_site.py","docs/architecture/postcode-published-lock.json"];
 const counts={initialCount:6420,boroughCount:1275,quarterCount:0,freeCount:0};
@@ -45,4 +45,12 @@ test("privacy requires exact deployed commit and explicit successful privacy gat
  for(const patch of [{observedProductionSha:other},{productionPrivacyGatePassed:false},{expectedProductionSha:null},{currentWorkerLogpush:true},{currentWorkerTailConsumerCount:1}]){
   expect(()=>normalizePrivacy({...privacy(),...patch},commit)).toThrow();
  }
+});
+
+test("partial diagnostics retain successful host observations but strict proof still fails",()=>{
+ const r=prod();r.hosts[1].errors.push("failed");
+ expect(diagnoseProduction(r,input(true))).toEqual({"github-pages":"checks-passed-in-failed-run","cloudflare-production":"checks-incomplete"});
+ expect(()=>normalizeProduction(r,input(true))).toThrow();
+ r.expectedProduction.sha=other;
+ expect(()=>diagnoseProduction(r,input(true))).toThrow();
 });

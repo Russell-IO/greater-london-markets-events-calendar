@@ -2,7 +2,7 @@
 // No release writes, scheduling or credential configuration in this adapter.
 import {CUTOVER} from "./cutoverPlan.js";
 import {assessCandidate} from "./cutoverCandidate.js";
-import {normalizeProduction,normalizePrivacy,normalizePreview} from "./cutoverHostedEvidence.js";
+import {normalizeProduction,diagnoseProduction,normalizePrivacy,normalizePreview} from "./cutoverHostedEvidence.js";
 import {createVerificationDispatcher} from "./cutoverVerificationDispatch.js";
 import {createArtifactReader} from "./cutoverArtifactReader.js";
 import {createGitHubEvidenceReader} from "./cutoverGitHubEvidence.js";
@@ -23,13 +23,17 @@ export function createCutoverVerification({token,fetchImpl=globalThis.fetch,cloc
   // Independently fresh production and privacy runs, in parallel. Both must
   // finish, even if one fails, before another controller step can dispatch.
   const [production,privacy]=await Promise.allSettled([
-   collect("production",commit,null,20*60*1000).then(r=>({hosts:normalizeProduction(r.report,{commit,year,enabled}),evidence:r.evidence})),
+   collect("production",commit,null,20*60*1000).then(r=>r.diagnosticOnly===true?{hosts:{},diagnostics:diagnoseProduction(r.report,{commit,year,enabled}),evidence:r.evidence}:{hosts:normalizeProduction(r.report,{commit,year,enabled}),evidence:r.evidence}),
    collect("privacy",commit,null,6*60*1000).then(r=>({privacy:normalizePrivacy(r.report,commit),evidence:r.evidence}))
   ]);
   // Do not convert an advanced main into a release verification success.
   await dispatcher.assertMain(commit);
   const output={hosts:{},privacy:{status:"failed",sha:commit},evidence:[]};
-  if(production.status==="fulfilled"){output.hosts=production.value.hosts;output.evidence.push(production.value.evidence);}
+  if(production.status==="fulfilled"){
+   output.hosts=production.value.hosts;
+   if(production.value.diagnostics)output.diagnostics={hosts:production.value.diagnostics,evidence:production.value.evidence};
+   else output.evidence.push(production.value.evidence);
+  }
   if(privacy.status==="fulfilled"){output.privacy=privacy.value.privacy;output.evidence.push(privacy.value.evidence);}
   return output;
  }

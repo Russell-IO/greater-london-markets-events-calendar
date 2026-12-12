@@ -26,17 +26,23 @@ export function terminalEmail(ledger){
  for(const proof of ledger.baselineEvidence??[])lines.push("Baseline "+proof.kind+" evidence: "+root+"/actions/runs/"+proof.runId);
  return {key:ledger.release+":"+e.revision+":"+ledger.state,subject:"Calendar 2027 cutover — "+ledger.state,text:lines.join("\n")};
 }
-export function createTerminalNotifier({store,send,clock=Date.now,readEvidence}){
+export function createTerminalNotifier({store,send,clock=Date.now,readEvidence,prepareEmail}){
  need(typeof send==="function","Missing idempotent email transport");
  return async function notify({runId}){
   const {ledger,blobSha}=await store.read();
-  const email=terminalEmail(ledger);
+  const base=terminalEmail(ledger);
   if(ledger.notification==="sent")return {status:"already-sent"};
-  if(readEvidence){
-   const lines=await readEvidence(ledger);
-   need(Array.isArray(lines)&&lines.every(x=>typeof x==="string"),"Invalid terminal evidence lines");
-   email.text+="\n"+lines.join("\n");
-  }
+  const build=async()=>{
+   const email={...base};
+   if(readEvidence){
+    const lines=await readEvidence(ledger);
+    need(Array.isArray(lines)&&lines.every(x=>typeof x==="string"),"Invalid terminal evidence lines");
+    email.text+="\n"+lines.join("\n");
+   }
+   return email;
+  };
+  const email=prepareEmail?await prepareEmail(base.key,build):await build();
+  need(email.key===base.key,"Unexpected prepared notification key");
   let accepted=false;
   try{const receipt=await send(email);accepted=receipt?.accepted===true&&receipt.key===email.key;}catch{/* No raw provider error or credentials in ledger. */}
   const result=await store.advance({expectedBlobSha:blobSha,expectedRevision:ledger.revision,event:{type:accepted?"notification-sent":"notification-failed",at:new Date(clock()).toISOString(),runId},transition:nextLedger});

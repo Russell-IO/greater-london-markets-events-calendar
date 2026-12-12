@@ -7,7 +7,7 @@ const need=(ok,msg)=>{if(!ok)throw Error(msg);};
 export function createDurableVerificationCollector({journal,dispatcher,reader,actorId,revision,attempt,clock=Date.now,maxAttempts=2}){
  need(Number.isSafeInteger(actorId)&&actorId>0,"Missing trusted verification actor");
  need(Number.isSafeInteger(maxAttempts)&&maxAttempts>=1&&maxAttempts<=2,"Invalid verification retry budget");
- async function collectAttempt(kind,workflowSha,preview,timeoutMs,number){
+ async function collectAttempt(kind,workflowSha,preview,timeoutMs,number,last){
   const input={kind,workflowSha,revision,attempt:number,preview:preview??null};
   const request=verificationRequest(input);
   const {record,created}=await journal.reserve(input,new Date(Math.floor(clock()/1000)*1000).toISOString());
@@ -22,14 +22,20 @@ export function createDurableVerificationCollector({journal,dispatcher,reader,ac
   await journal.recordRun(request.requestId,ticket.runId);
   // Preserve original freshness boundary and refuse a substituted run.
   const exact={kind,workflowSha,requestId:request.requestId,notBefore:record.notBefore,runId:ticket.runId,actorId};
-  await dispatcher.wait(exact,{timeoutMs});
+  try{await dispatcher.wait(exact,{timeoutMs});}
+  catch(error){
+   if(last&&kind==="production"&&error instanceof VerificationRunFailed&&typeof reader.readFailedProduction==="function"){
+    return reader.readFailedProduction({...exact,now:new Date(clock())});
+   }
+   throw error;
+  }
   return reader.read({...exact,now:new Date(clock())});
  }
  return async function collect(kind,workflowSha,preview,timeoutMs){
   // Only an authenticated, completed unsuccessful run allows another attempt.
   // Timeouts, lost acknowledgements and invalid artifacts never authorize one.
   for(let i=0;i<maxAttempts;i++){
-   try{return await collectAttempt(kind,workflowSha,preview,timeoutMs,attempt+i);}
+   try{return await collectAttempt(kind,workflowSha,preview,timeoutMs,attempt+i,i===maxAttempts-1);}
    catch(error){if(!(error instanceof VerificationRunFailed)||i===maxAttempts-1)throw error;}
   }
  };

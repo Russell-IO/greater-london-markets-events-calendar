@@ -12,13 +12,13 @@ function fixture(mode="valid"){
  const bytes=archive(mode==="bad-member"?"../report.json":"report.json");
  const digest="sha256:"+createHash("sha256").update(bytes).digest("hex");
  const calls=[];let runReads=0;
- const run={id:runId,repository:{id:repoId},head_repository:{id:repoId},head_sha:sha,head_branch:"main",path:".github/workflows/verify-hosted-staged-calendar.yml",event:"push",status:"completed",conclusion:"success",run_attempt:1,run_started_at:start,updated_at:end};
+ const run={id:runId,repository:{id:repoId},head_repository:{id:repoId},head_sha:sha,head_branch:"main",path:".github/workflows/verify-hosted-staged-calendar.yml",event:mode==="failed-diagnostic"?"workflow_dispatch":"push",actor:{id:42},display_title:"cutover-verification:"+"b".repeat(64),status:"completed",conclusion:mode==="failed-diagnostic"?"failure":"success",run_attempt:1,run_started_at:start,updated_at:end};
  const a={id:23,name:"hosted-staged-calendar",expired:false,size_in_bytes:bytes.length,digest,created_at:created,expires_at:"2027-01-15T00:00:00Z",workflow_run:{id:runId,repository_id:repoId,head_repository_id:repoId,head_branch:"main",head_sha:sha}};
  const fetchImpl=async(url,options)=>{
   calls.push({url,options});
   const reply=(data,status=200,location=null)=>({ok:status===200,status,headers:{get:k=>k==="location"?location:null},json:async()=>data});
   if(url===origin+"/actions/runs/17"){runReads++;return reply({...run,...(mode==="wrong-workflow"?{path:".github/workflows/other.yml"}:{}),...(mode==="rerun"&&runReads>1?{run_attempt:2}:{}),...(mode==="stale"?{run_started_at:"2026-12-31T00:00:00Z"}:{})});}
-  if(url.includes("/attempts/1/jobs"))return reply({total_count:1,jobs:[{name:"verify",run_id:runId,status:"completed",conclusion:mode==="skipped"?"skipped":"success"}]});
+  if(url.includes("/attempts/1/jobs"))return reply({total_count:1,jobs:[{name:"verify",run_id:runId,status:"completed",conclusion:mode==="skipped"?"skipped":mode==="failed-diagnostic"?"failure":"success"}]});
   if(url.includes("/runs/17/artifacts"))return reply({total_count:1,artifacts:[{...a,...(mode==="wrong-digest"?{digest:"sha256:"+"0".repeat(64)}:{}),...(mode==="wrong-repo"?{workflow_run:{...a.workflow_run,repository_id:1}}:{}),...(mode==="expired"?{expired:true}:{})}]});
   if(url.endsWith("/artifacts/23/zip"))return reply(null,302,mode==="bad-redirect"?"https://evil.example/report":"https://artifact-test.blob.core.windows.net/report?sig=private");
   let finished=false;
@@ -48,4 +48,12 @@ test("accept exact dispatch run in same whole second, reject genuinely older run
  const {reader}=fixture();
  await expect(reader.read({...request,notBefore:"2027-01-01T00:00:00.076Z"})).resolves.toMatchObject({report:{ok:true}});
  await expect(reader.read({...request,notBefore:"2027-01-01T00:00:01.000Z"})).rejects.toThrow("started before dispatch second");
+});
+
+test("failed diagnostic artifact requires exact actor/correlation and cannot pass strict reader",async()=>{
+ const {reader}=fixture("failed-diagnostic");
+ await expect(reader.read(request)).rejects.toThrow("Untrusted");
+ await expect(reader.readFailedProduction({...request,actorId:43,requestId:"b".repeat(64)})).rejects.toThrow("Untrusted");
+ await expect(reader.readFailedProduction({...request,actorId:42,requestId:"c".repeat(64)})).rejects.toThrow("Untrusted");
+ expect(await reader.readFailedProduction({...request,actorId:42,requestId:"b".repeat(64)})).toMatchObject({diagnosticOnly:true,report:{ok:true}});
 });

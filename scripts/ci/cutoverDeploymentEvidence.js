@@ -22,5 +22,13 @@ export function deploymentEvidence({commit,year,enabled,result,revision,attempt,
   outcomes[name]=passed?"verified":"unconfirmed";
  }
  const privacy=artifacts.some(e=>e.kind==="privacy")&&result?.privacy?.status==="passed"&&result.privacy.sha===commit?"verified":"unconfirmed";
- return {schemaVersion:1,release:"calendar-2027",revision,attempt,at,commit,year,postcode:gate,hosts:outcomes,privacy,artifacts};
+ const d=result?.diagnostics;
+ let diagnostics;
+ if(d){
+  const e=d.evidence;
+  need(e?.kind==="production"&&id(e.runId)&&id(e.runAttempt)&&id(e.artifactId)&&e.workflowSha===commit&&/^sha256:[a-f0-9]{64}$/.test(e.digest??"")&&!artifacts.some(a=>a.kind==="production"||a.runId===e.runId||a.artifactId===e.artifactId),"Invalid diagnostic artifact");
+  need(hosts.every(name=>["checks-passed-in-failed-run","checks-incomplete"].includes(d.hosts?.[name])),"Invalid diagnostic host result");
+  diagnostics={hosts:Object.fromEntries(hosts.map(name=>[name,d.hosts[name]])),artifact:{kind:e.kind,runId:e.runId,runAttempt:e.runAttempt,artifactId:e.artifactId,digest:e.digest,workflowSha:commit}};
+ }
+ return {schemaVersion:1,release:"calendar-2027",revision,attempt,at,commit,year,postcode:gate,hosts:outcomes,privacy,artifacts,...(diagnostics?{diagnostics}:{})};
 }
