@@ -1,7 +1,7 @@
 name: Annual metadata provenance
 on:
   pull_request:
-    branches: [main]
+    branches: [main, ops/cutover-merge-rehearsal]
 permissions:
   contents: read
 jobs:
