@@ -6,7 +6,7 @@ import {newLedger,nextLedger} from "./cutoverLedger.js";
 import {CUTOVER} from "./cutoverPlan.js";
 const start=Date.parse(CUTOVER.start),at=new Date(start).toISOString();
 const run={id:1,created_at:at,status:"in_progress",conclusion:null};
-const scenarios=new Set(["observing","missed","cancelled","failed","invalid","stalled","notification-unconfirmed","github-unavailable"]);
+const scenarios=new Set(["observing","missed","cancelled","failed","invalid","stalled","notification-unconfirmed","github-unavailable","delivery-unavailable"]);
 export function createSandboxWatchdog({env,fetchImpl=globalThis.fetch}){
  const scenario=env?.CUTOVER_WATCHDOG_SANDBOX_SCENARIO;
  if(!scenarios.has(scenario))throw Error("Unknown synthetic watchdog scenario");
@@ -30,7 +30,7 @@ export function createSandboxWatchdog({env,fetchImpl=globalThis.fetch}){
   assess:assessCutoverWatchdog,clock:()=>now,
   heartbeatUrl:env.CUTOVER_WATCHDOG_HEARTBEAT_URL,
   healthUrl:env.CUTOVER_WATCHDOG_HEALTH_URL,
-  fetchImpl
+  fetchImpl:scenario==="delivery-unavailable"?async()=>({status:503}):fetchImpl
  });
 }
 export default {

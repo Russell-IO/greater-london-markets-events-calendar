@@ -41,3 +41,9 @@ test("scheduled entrypoint invokes policy and sends heartbeat only after health 
   log.mockRestore();if(previous===undefined)delete globalThis.fetch;else globalThis.fetch=previous;
  }
 });
+
+test("injected delivery outage makes no real outbound calls",async()=>{
+ const fetchImpl=jest.fn();
+ const tick=createSandboxWatchdog({env:{...env,CUTOVER_WATCHDOG_SANDBOX_SCENARIO:"delivery-unavailable"},fetchImpl});
+ await expect(tick()).rejects.toThrow("not acknowledged");expect(fetchImpl).not.toHaveBeenCalled();
+});
