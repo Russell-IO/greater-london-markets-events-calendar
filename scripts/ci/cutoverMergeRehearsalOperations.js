@@ -80,7 +80,10 @@ export function createMergeRehearsalOperations({token,intent,capture,fetchImpl=g
  async function check(file,job,expected){
   const list=await get("/actions/workflows/"+file+"/runs?event=pull_request&head_sha="+expected+"&per_page=100");
   need(Array.isArray(list.workflow_runs)&&list.total_count===list.workflow_runs.length,"Incomplete rehearsal runs");
-  const matches=list.workflow_runs.filter(r=>r.head_sha===expected&&r.event==="pull_request"&&r.path===".github/workflows/"+file&&r.head_repository?.id===1187438579&&r.pull_requests?.some(p=>p.number===number&&p.head?.sha===expected));
+  // GitHub can hydrate historical run PR associations with the current PR head.
+  // Only accept the exact verified initial/corrected pair; the run, job and
+  // check-run head SHAs must still independently equal the requested commit.
+  const matches=list.workflow_runs.filter(r=>r.head_sha===expected&&r.event==="pull_request"&&r.path===".github/workflows/"+file&&r.head_repository?.id===1187438579&&r.pull_requests?.some(p=>p.number===number&&p.head?.repo?.id===1187438579&&p.head.ref===fixed.branch&&p.base?.repo?.id===1187438579&&p.base.ref===REHEARSAL_BASE&&p.base.sha===fixed.baseSha&&(p.head.sha===expected||(expected===initial&&head!==initial&&p.head.sha===head))));
   if(!matches.length)return null;
   const run=matches.sort((a,b)=>b.id-a.id)[0];
   if(run.status!=="completed")return null;
