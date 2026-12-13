@@ -20,6 +20,9 @@ function execute(command,args,env){
  return r.stdout;
 }
 export async function main(){
+ const report={schemaVersion:1,commit:null,startedAt:iso(Date.now()),results:[],restoration:"not-attempted",emailReceipt:"not-verified",cpuTime:"not-measured"};
+ const path=join(tmpdir(),"calendar-watchdog-sandbox-"+Date.now()+".json");
+ try{
  const key=process.env.CUTOVER_SANDBOX_READ_KEY;
  delete process.env.CUTOVER_SANDBOX_READ_KEY;
  need(typeof key==="string"&&key.length>0,"Missing local read-only project API key");
@@ -29,11 +32,16 @@ export async function main(){
  stage="Git commit validation";
  const sha=execute("git",["rev-parse","HEAD"],process.env).trim();
  need(/^[a-f0-9]{40}$/.test(sha),"Invalid Git commit");
+ report.commit=sha;
  stage="Git working tree cleanliness (run git status --porcelain)";
  need(!execute("git",["status","--porcelain"],process.env).trim(),"Use a clean reviewed checkout");
  const api=async path=>{
   const r=await fetch("https://healthchecks.io/api/v3/"+path,{method:"GET",redirect:"error",headers:{"X-Api-Key":key},signal:AbortSignal.timeout(15000)});
-  need(r.ok,"Healthchecks read-only API unavailable");
+  if(!r.ok){
+   // Preserve all HTTP errors, including any during restoration, without URLs or bodies.
+   (report.apiHttpStatuses??=[]).push(r.status);
+   throw Error("Healthchecks read-only API unavailable");
+  }
   return r.json();
  };
  const deploy=async scenario=>{
@@ -45,16 +53,19 @@ export async function main(){
   const output=process.platform==="win32"?execute("cmd.exe",["/d","/s","/c","npx.cmd "+args.join(" ")],env):execute("npx",args,env);
   need(output.includes(worker),"Sandbox Worker identity not confirmed");
  };
- stage="sandbox evidence report initialization";
- const report={schemaVersion:1,commit:sha,startedAt:iso(Date.now()),results:[],restoration:"not-attempted",emailReceipt:"not-verified",cpuTime:"not-measured"};
- const path=join(tmpdir(),"calendar-watchdog-sandbox-"+Date.now()+".json");
- try{await runSandbox({read:async()=>parseChecks(await api("checks/")),flips:key=>api("checks/"+encodeURIComponent(key)+"/flips/?seconds=3600"),deploy,report,log:console.log});}
- catch{report.failure="Preflight failed: verify API key, exact check names, period and grace";}
+ stage="Healthchecks preflight and initial check listing";
+ await runSandbox({read:async()=>parseChecks(await api("checks/")),flips:key=>api("checks/"+encodeURIComponent(key)+"/flips/?seconds=3600"),deploy,report,log:console.log});
+ }catch{
+  report.failure="Sandbox runner failed";
+  report.failureStage=stage;
+ }finally{
+ delete process.env.CUTOVER_SANDBOX_READ_KEY;
  stage="sandbox evidence report output";
  report.finishedAt=iso(Date.now());
  writeFileSync(path,JSON.stringify(report,null,2)+"\n",{flag:"wx"});
  console.log(JSON.stringify(report,null,2));
  console.log("Evidence report:",path);
  if(report.failure||report.restoration!=="passed")process.exitCode=1;
+ }
 }
 main().catch(()=>{console.error("Sandbox runner failed at: "+stage+"; no private details logged.");process.exitCode=1;});
