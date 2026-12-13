@@ -4,7 +4,8 @@ import {createHash} from "node:crypto";
 import {setTimeout as sleep} from "node:timers/promises";
 import {REHEARSAL_BASE,REHEARSAL_REPO,assertRehearsalPR,rehearsalIntent} from "./cutoverMergeRehearsalGuards.js";
 const api="https://api.github.com/repos/"+REHEARSAL_REPO;
-const need=(ok,msg)=>{if(!ok)throw Error(msg);};
+export class RehearsalOperationError extends Error {}
+const need=(ok,msg)=>{if(!ok)throw new RehearsalOperationError(msg);};
 const sha=v=>typeof v==="string"&&/^[a-f0-9]{40}$/.test(v);
 const jobs=[["ci.yml","build-test-lint"],["annual-metadata-provenance.yml","annual-metadata-provenance"]];
 export function createMergeRehearsalOperations({token,intent,capture,fetchImpl=globalThis.fetch,clock=Date.now,delay=sleep}){
@@ -97,7 +98,14 @@ export function createMergeRehearsalOperations({token,intent,capture,fetchImpl=g
   need(n===number&&expected===head&&((head===initial&&verdict==="failure")||(head!==initial&&verdict==="success")),"Unexpected check request");
   const end=clock()+12*60*1000;
   for(let i=0;i<72&&clock()<end;i++){
-   assertRehearsalPR(await readPR(n),fixed,expected);
+   const p=await readPR(n);
+   // GitHub can briefly expose the preceding PR head after updating a ref.
+   // Only tolerate the known initial head, never an unrelated revision.
+   if(head!==initial&&p.head?.sha===initial){
+    assertRehearsalPR(p,fixed,initial);
+    await delay(10000);continue;
+   }
+   assertRehearsalPR(p,fixed,expected);
    const results=await Promise.all(jobs.map(([f,j])=>check(f,j,expected)));
    if(results.every(Boolean)){
     need(results[0]===verdict&&results[1]==="success","Unexpected completed rehearsal check conclusion");return;
@@ -121,5 +129,20 @@ export function createMergeRehearsalOperations({token,intent,capture,fetchImpl=g
   const [c,d,body]=await Promise.all([get("/git/commits/"+commit),validateDiff(commit,fixed.marker),content(commit)]);
   return {commit:c,diff:d,content:body};
  }
- return {capture,createInvalid,open,readPR,correct,waitChecks,merge,proof};
+ // Adopt only an explicitly pinned, still-open corrected rehearsal.
+ async function adoptCorrected({prNumber,initialHead,correctedHead}){
+  need(!number&&!initial&&!head&&Number.isSafeInteger(prNumber)&&prNumber>0&&sha(initialHead)&&sha(correctedHead)&&initialHead!==correctedHead,"Invalid rehearsal recovery identity");
+  await unchanged();
+  const p=await get("/pulls/"+prNumber);
+  need(assertRehearsalPR(p,fixed,correctedHead)===prNumber,"Recovered PR identity mismatch");
+  const [a,b,r]=await Promise.all([get("/git/commits/"+initialHead),get("/git/commits/"+correctedHead),get(ref())]);
+  need(a.sha===initialHead&&a.parents?.length===1&&a.parents[0].sha===fixed.baseSha&&b.sha===correctedHead&&b.parents?.length===1&&b.parents[0].sha===initialHead&&r.ref==="refs/heads/"+fixed.branch&&r.object?.sha===correctedHead,"Recovered candidate ancestry mismatch");
+  await validateDiff(initialHead,invalid);
+  await validateDiff(correctedHead,fixed.marker);
+  number=prNumber;initial=initialHead;head=correctedHead;
+  const checks=await Promise.all(jobs.map(([f,j])=>check(f,j,initial)));
+  need(checks[0]==="failure"&&checks[1]==="success","Original failed required check evidence unavailable");
+  await unchanged();
+ }
+ return {capture,createInvalid,open,readPR,correct,waitChecks,merge,proof,adoptCorrected};
 }

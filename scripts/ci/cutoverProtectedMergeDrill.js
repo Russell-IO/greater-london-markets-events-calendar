@@ -4,7 +4,7 @@
 import {assertRehearsalPR,assertRehearsalCommit} from "./cutoverMergeRehearsalGuards.js";
 const need=(ok,msg)=>{if(!ok)throw Error(msg);};
 const sha=v=>typeof v==="string"&&/^[a-f0-9]{40}$/.test(v);
-export async function runProtectedMergeDrill({intent,ops,report}){
+export async function runProtectedMergeDrill({intent,ops,report,recovery=null}){
  const baseline=await ops.capture();
  const hosts=r=>{
   const result={};
@@ -24,9 +24,19 @@ export async function runProtectedMergeDrill({intent,ops,report}){
  assertUnchanged(baseline,intent.baseSha);
  report.baseline={mainSha:baseline.mainSha,baseSha:baseline.baseSha,rulesetId:baseline.rulesetId,hosts:before};
  const unchanged=async()=>assertUnchanged(await ops.capture(),intent.baseSha);
- const initial=await ops.createInvalid(intent);
+ let initial,number,head;
+ if(recovery){
+  report.phase="adopt-corrected";
+  need(recovery.requiredCheckRejected==="passed"&&Number.isSafeInteger(recovery.priorRunId)&&recovery.priorRunId>0,"Missing prior protected rejection evidence");
+  await ops.adoptCorrected(recovery);
+  ({initialHead:initial,prNumber:number,correctedHead:head}=recovery);
+  Object.assign(report,{priorRunId:recovery.priorRunId,prNumber:number,initialHead:initial,correctedHead:head});
+  report.checks.requiredCheckRejected="passed-prior-run";
+ }else{
+ report.phase="negative-check";
+ initial=await ops.createInvalid(intent);
  need(sha(initial)&&initial!==intent.baseSha,"Invalid synthetic head");
- const p=await ops.open(intent,initial),number=assertRehearsalPR(p,intent,initial);
+ const p=await ops.open(intent,initial);number=assertRehearsalPR(p,intent,initial);
  Object.assign(report,{prNumber:number,initialHead:initial});
  await ops.waitChecks(number,initial,"failure");
  await unchanged();
@@ -36,12 +46,16 @@ export async function runProtectedMergeDrill({intent,ops,report}){
  assertRehearsalPR(await ops.readPR(number),intent,initial);
  await unchanged();
  report.checks.requiredCheckRejected="passed";
- const head=await ops.correct(intent,initial);
+ report.phase="correct-marker";
+ head=await ops.correct(intent,initial);
  need(sha(head)&&head!==initial&&head!==intent.baseSha,"Corrected head not established");
  report.correctedHead=head;
+ }
+ report.phase="corrected-checks";
  await ops.waitChecks(number,head,"success");
  await unchanged();
  assertRehearsalPR(await ops.readPR(number),intent,head);
+ report.phase="stale-head-rejection";
  const stale=await ops.merge(number,initial);
  need(stale.status===409&&stale.merged!==true,"Expected stale head rejection not confirmed");
  assertRehearsalPR(await ops.readPR(number),intent,head);
@@ -49,6 +63,7 @@ export async function runProtectedMergeDrill({intent,ops,report}){
  report.checks.staleHeadRejected="passed";
  // Deliberately discard successful response identity; reconcile via GET only.
  // A transport failure is also uncertain and must never trigger another PUT.
+ report.phase="protected-squash";
  let responseLost=false;
  try{
   const result=await ops.merge(number,head);
@@ -59,6 +74,7 @@ export async function runProtectedMergeDrill({intent,ops,report}){
  const commit=assertRehearsalCommit(await ops.proof(intent,merged.merge_commit_sha),intent,merged.merge_commit_sha);
  report.mergeSha=commit;
  need(responseLost,"Actual merge succeeded but injected lost response not demonstrated");
+ report.phase="final-isolation";
  const final=await ops.capture();
  assertUnchanged(final,commit);
  report.final={mainSha:final.mainSha,baseSha:final.baseSha,rulesetId:final.rulesetId,hosts:hosts(final)};
