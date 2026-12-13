@@ -29,6 +29,8 @@ const repairPaths=new Set([
  "tests/cutoverMergeRehearsalPreflight.test.js",
  "docs/architecture/annual-cutover-protected-merge-rehearsal.md"
 ]);
+// Reviewed squash commits #825, #827 and #828, in exact order.
+const reviewedRepairs=["56960723f45485f0fb027242ef98490bc7ca52be","6e3eb715d48ade4eca11496521b852ee8d4b0c4e","22a389b4f9313a52e8e449faaf8743407159c667"];
 const sha=v=>typeof v==="string"&&/^[a-f0-9]{40}$/.test(v);
 export function createMergeRehearsalPreflight({token,rulesetId,ownerAttestation=null,fetchImpl=globalThis.fetch}){
  need(typeof token==="string"&&token.length>0&&Number.isSafeInteger(rulesetId)&&rulesetId>0&&rulesetId!==28251953,"Invalid rehearsal preflight configuration");
@@ -87,7 +89,7 @@ export function createMergeRehearsalPreflight({token,rulesetId,ownerAttestation=
   need(sha(seed)&&sha(expectedMain),"Invalid rehearsal seed identity");
   if(seed===expectedMain)return;
   const d=await get("/compare/"+seed+"..."+expectedMain);
-  need(d.status==="ahead"&&d.behind_by===0&&d.merge_base_commit?.sha===seed&&(d.ahead_by===1||(d.ahead_by===2&&d.commits?.[0]?.sha==="56960723f45485f0fb027242ef98490bc7ca52be"))&&d.files?.length>0&&d.files.length<=repairPaths.size&&d.files.every(f=>repairPaths.has(f.filename)&&f.status==="modified"),"Rehearsal seed differs outside reviewed driver repair");
+  need(d.status==="ahead"&&d.behind_by===0&&d.merge_base_commit?.sha===seed&&(d.ahead_by===reviewedRepairs.length+1&&d.commits?.length===d.ahead_by&&reviewedRepairs.every((s,i)=>d.commits[i].sha===s)&&d.commits.every((c,i)=>c.parents?.length===1&&c.parents[0].sha===(i===0?seed:d.commits[i-1].sha))&&d.commits.at(-1).sha===expectedMain)&&d.files?.length>0&&d.files.length<=repairPaths.size&&d.files.every(f=>repairPaths.has(f.filename)&&f.status==="modified"),"Rehearsal seed differs outside reviewed driver repair");
  }
  return {capture,verifySeed};
 }

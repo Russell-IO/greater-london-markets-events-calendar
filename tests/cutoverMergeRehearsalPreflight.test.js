@@ -19,7 +19,13 @@ function fixture(mode="ok",ownerAttestation=null){
   }
   expect(opts.headers.Authorization).toBe("Bearer test");
   if(url.endsWith("/branches/main"))return response({name:"main",protected:true,commit:{sha:mode==="main-moved"&&++mainReads>1?base:main}});
-  if(url.includes("/compare/"))return response({status:"ahead",behind_by:0,merge_base_commit:{sha:base},ahead_by:1,files:[{filename:mode==="unexpected-diff"?"config/calendar.config.js":"scripts/ci/drill-cutover-protected-merge.mjs",status:"modified"}]});
+  if(url.includes("/compare/")){
+   const chain=[...["56960723f45485f0fb027242ef98490bc7ca52be","6e3eb715d48ade4eca11496521b852ee8d4b0c4e","22a389b4f9313a52e8e449faaf8743407159c667"],main];
+   if(mode==="wrong-chain")chain[1]="c".repeat(40);
+   if(mode==="extra-repair")chain.push("d".repeat(40));
+   const commits=chain.map((sha,i)=>({sha,parents:[{sha:mode==="wrong-parent"&&i===2?base:i===0?base:chain[i-1]}]}));
+   return response({status:"ahead",behind_by:0,merge_base_commit:{sha:base},ahead_by:chain.length,commits,files:[{filename:mode==="unexpected-diff"?"config/calendar.config.js":"scripts/ci/drill-cutover-protected-merge.mjs",status:"modified"}]});
+  }
   if(url.includes("/rules/branches/"))return response(rules);
   if(url.endsWith("/rulesets/28251953"))return response(rule(28251953,"~DEFAULT_BRANCH"));
   if(url.endsWith("/rulesets/"+rulesetId))return response(rule(rulesetId,"refs/heads/"+(mode==="wrong-rule"?"main":REHEARSAL_BASE)));
@@ -40,7 +46,7 @@ test("hidden bypass list requires exact independently reviewed revision",async()
 test.each([["revision-drift","revision changed"],["bypass-present","has bypass actors"]])("owner attestation rejects %s",async(mode,message)=>{
  await expect(fixture(mode,attestation).reader.capture(main)).rejects.toThrow(message);
 });
-test("allow only one reviewed driver repair after original protected seed",async()=>{
+test("allow only exact reviewed repair chain plus final driver repair",async()=>{
  await expect(fixture().reader.verifySeed(base,main)).resolves.toBeUndefined();
- await expect(fixture("unexpected-diff").reader.verifySeed(base,main)).rejects.toThrow("outside reviewed driver repair");
+ for(const mode of ["unexpected-diff","wrong-chain","wrong-parent","extra-repair"])await expect(fixture(mode).reader.verifySeed(base,main)).rejects.toThrow("outside reviewed driver repair");
 });
