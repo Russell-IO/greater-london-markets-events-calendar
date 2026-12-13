@@ -35,9 +35,17 @@ export function createTerminalNotifier({store,send,clock=Date.now,readEvidence,p
   const build=async()=>{
    const email={...base};
    if(readEvidence){
-    const lines=await readEvidence(ledger);
-    need(Array.isArray(lines)&&lines.every(x=>typeof x==="string"),"Invalid terminal evidence lines");
-    email.text+="\n"+lines.join("\n");
+    try{
+     const lines=await readEvidence(ledger);
+     need(Array.isArray(lines)&&lines.every(x=>typeof x==="string"),"Invalid terminal evidence lines");
+     const extra="\n"+lines.join("\n");
+     need(email.text.length+extra.length<=20000,"Terminal evidence exceeds email bound");
+     email.text+=extra;
+    }catch{
+     // Evidence enrichment is optional; terminal ledger outcome is not.
+     // Never include raw read errors or claim unavailable evidence passed.
+     email.text+="\nDetailed verification evidence unavailable; review the controller run and ledger before further action.";
+    }
    }
    return email;
   };

@@ -1,5 +1,5 @@
 import {initializationPlan,initializeCutoverState} from "../scripts/ci/cutoverStateInitialization.js";
-import {terminalEvidenceLines} from "../scripts/ci/cutoverTerminalEvidence.js";
+import {terminalEvidenceLines,createTerminalEvidenceReader} from "../scripts/ci/cutoverTerminalEvidence.js";
 import {newLedger,nextLedger} from "../scripts/ci/cutoverLedger.js";
 import {CUTOVER} from "../scripts/ci/cutoverPlan.js";
 const mainSha="a".repeat(40),now=Date.parse(CUTOVER.start)-1000;
@@ -26,4 +26,17 @@ test("terminal evidence links exact recorded baseline, ignoring stale or wrong r
  expect(lines.join("\n")).toContain("Cloudflare unconfirmed");
  expect(lines.join("\n")).toContain("actions/runs/1 (attempt 1, artifact 3)");
  expect(terminalEvidenceLines(l,[])).toContain("Baseline detailed verification: not recorded");
+});
+
+test("terminal evidence reader enforces shared deadline instead of resetting timeout each request",async()=>{
+ let t=0;
+ const calls=[];
+ const read=createTerminalEvidenceReader({token:"test",clock:()=>t,fetchImpl:async(url,opts)=>{
+  calls.push({url,signal:opts.signal});
+  t+=16000;
+  const data=url.includes("/git/ref/")?{ref:"refs/heads/ops/calendar-2027-cutover-state",object:{sha:mainSha}}:[{type:"file",name:"b".repeat(64)+".json",path:"cutover-state/deployment-evidence/"+"b".repeat(64)+".json"}];
+  return {ok:true,json:async()=>data};
+ }});
+ await expect(read()).rejects.toThrow("deadline exhausted");
+ expect(calls).toHaveLength(2);
 });

@@ -38,25 +38,28 @@ export function terminalEvidenceLines(ledger,records){
  }
  return lines;
 }
-export function createTerminalEvidenceReader({token,fetchImpl=globalThis.fetch}){
+export function createTerminalEvidenceReader({token,fetchImpl=globalThis.fetch,clock=Date.now}){
  need(typeof token==="string"&&token.length>0,"Missing evidence read credential");
- async function get(path,optional=false){
-  const r=await fetchImpl(api+path,{method:"GET",redirect:"error",signal:AbortSignal.timeout(15000),headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}});
+ async function get(path,deadline,optional=false){
+  const remaining=deadline-clock();
+  need(remaining>0,"Terminal evidence read deadline exhausted");
+  const r=await fetchImpl(api+path,{method:"GET",redirect:"error",signal:AbortSignal.timeout(Math.min(15000,remaining)),headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}});
   if(optional&&r.status===404)return null;
   need(r.ok&&!r.headers?.get("link")?.includes('rel="next"'),"Evidence read failed or incomplete");
   return r.json();
  }
  return async function read(){
-  const ref=await get("/git/ref/heads/"+STATE_BRANCH);
+  const deadline=clock()+30000;
+  const ref=await get("/git/ref/heads/"+STATE_BRANCH,deadline);
   need(ref.ref==="refs/heads/"+STATE_BRANCH&&sha(ref.object?.sha),"Untrusted state branch");
   const query="?ref="+ref.object.sha;
-  const files=await get("/contents/"+dir+query,true);
+  const files=await get("/contents/"+dir+query,deadline,true);
   if(files===null)return [];
   need(Array.isArray(files)&&files.length<=200,"Unexpected evidence listing");
   const records=[];
   for(const f of files){
    need(f.type==="file"&&/^[a-f0-9]{64}\.json$/.test(f.name)&&f.path===dir+"/"+f.name,"Unexpected evidence file");
-   const file=await get("/contents/"+f.path+query);
+   const file=await get("/contents/"+f.path+query,deadline);
    need(file.type==="file"&&file.path===f.path&&file.sha===f.sha&&file.encoding==="base64"&&typeof file.content==="string","Evidence identity mismatch");
    const bytes=Buffer.from(file.content,"base64"),digest=createHash("sha256").update(bytes).digest("hex");
    need(bytes.length<=16384&&bytes.length===file.size&&digest+".json"===f.name&&createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex")===f.sha,"Evidence integrity mismatch");

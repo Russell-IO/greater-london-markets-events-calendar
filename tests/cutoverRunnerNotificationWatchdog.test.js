@@ -53,3 +53,18 @@ test("watchdog flags missed schedules, failed/cancelled runs, expired activation
  const sent=nextLedger(terminal(),{type:"notification-sent",at,runId:"8"},1);
  expect(assessCutoverWatchdog({...args,ledger:sent})).toEqual({status:"terminal",state:"premerge-failed"});
 });
+
+test.each(["read-error","invalid-lines","oversize"])("terminal email still sends if optional evidence fails: %s",async mode=>{
+ const store=memory(terminal()),emails=[];
+ let reserved;
+ const notify=createTerminalNotifier({store,clock,readEvidence:async()=>{
+  if(mode==="read-error")throw Error("private diagnostic detail");
+  return mode==="invalid-lines"?[123]:["x".repeat(20001)];
+ },prepareEmail:async(key,build)=>{reserved??=await build();expect(reserved.key).toBe(key);return reserved;},send:async email=>{emails.push({...email});return {accepted:emails.length===2,key:email.key};}});
+ await expect(notify({runId:"8"})).resolves.toMatchObject({status:"failed"});
+ await expect(notify({runId:"9"})).resolves.toMatchObject({status:"accepted"});
+ expect(emails[0]).toEqual(emails[1]);
+ expect(emails[0].text).toContain("Detailed verification evidence unavailable");
+ expect(emails[0].text).toContain("GitHub Pages: not confirmed");
+ expect(emails[0].text).not.toContain("private diagnostic detail");
+});
