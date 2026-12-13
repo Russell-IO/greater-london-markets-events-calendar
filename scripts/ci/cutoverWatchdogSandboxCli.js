@@ -12,6 +12,8 @@ const failures=["missed","cancelled","failed","invalid","stalled","notification-
 const scenarios=["observing",...failures,"delivery-unavailable"];
 const need=(ok,msg)=>{if(!ok)throw Error(msg);};
 const iso=t=>new Date(t).toISOString();
+// Fixed stage labels only: never log arbitrary exception messages or child output.
+let stage="local API key input";
 function execute(command,args,env){
  const r=spawnSync(command,args,{env,encoding:"utf8",timeout:180000,windowsHide:true});
  need(!r.error&&r.status===0,"Local command failed; check Wrangler authentication or deployment separately");
@@ -21,10 +23,14 @@ export async function main(){
  const key=process.env.CUTOVER_SANDBOX_READ_KEY;
  delete process.env.CUTOVER_SANDBOX_READ_KEY;
  need(typeof key==="string"&&key.length>0,"Missing local read-only project API key");
+ stage="sandbox configuration validation";
  const cfg=JSON.parse(readFileSync(config,"utf8"));
  need(cfg.name===worker&&cfg.main==="cutoverWatchdogSandboxWorker.js"&&cfg.workers_dev===false&&cfg.preview_urls===false&&JSON.stringify(cfg.triggers?.crons)==='["*/5 * * * *"]'&&Object.keys(cfg).every(k=>["name","main","compatibility_date","compatibility_flags","workers_dev","preview_urls","observability","triggers","vars"].includes(k)),"Unsafe sandbox configuration");
+ stage="Git commit validation";
  const sha=execute("git",["rev-parse","HEAD"],process.env).trim();
- need(/^[a-f0-9]{40}$/.test(sha)&&!execute("git",["status","--porcelain"],process.env).trim(),"Use a clean reviewed checkout");
+ need(/^[a-f0-9]{40}$/.test(sha),"Invalid Git commit");
+ stage="Git working tree cleanliness (run git status --porcelain)";
+ need(!execute("git",["status","--porcelain"],process.env).trim(),"Use a clean reviewed checkout");
  const api=async path=>{
   const r=await fetch("https://healthchecks.io/api/v3/"+path,{method:"GET",redirect:"error",headers:{"X-Api-Key":key},signal:AbortSignal.timeout(15000)});
   need(r.ok,"Healthchecks read-only API unavailable");
@@ -39,14 +45,16 @@ export async function main(){
   const output=process.platform==="win32"?execute("cmd.exe",["/d","/s","/c","npx.cmd "+args.join(" ")],env):execute("npx",args,env);
   need(output.includes(worker),"Sandbox Worker identity not confirmed");
  };
+ stage="sandbox evidence report initialization";
  const report={schemaVersion:1,commit:sha,startedAt:iso(Date.now()),results:[],restoration:"not-attempted",emailReceipt:"not-verified",cpuTime:"not-measured"};
  const path=join(tmpdir(),"calendar-watchdog-sandbox-"+Date.now()+".json");
  try{await runSandbox({read:async()=>parseChecks(await api("checks/")),flips:key=>api("checks/"+encodeURIComponent(key)+"/flips/?seconds=3600"),deploy,report,log:console.log});}
  catch{report.failure="Preflight failed: verify API key, exact check names, period and grace";}
+ stage="sandbox evidence report output";
  report.finishedAt=iso(Date.now());
  writeFileSync(path,JSON.stringify(report,null,2)+"\n",{flag:"wx"});
  console.log(JSON.stringify(report,null,2));
  console.log("Evidence report:",path);
  if(report.failure||report.restoration!=="passed")process.exitCode=1;
 }
-main().catch(()=>{console.error("Sandbox preflight failed; no private details logged.");process.exitCode=1;});
+main().catch(()=>{console.error("Sandbox runner failed at: "+stage+"; no private details logged.");process.exitCode=1;});

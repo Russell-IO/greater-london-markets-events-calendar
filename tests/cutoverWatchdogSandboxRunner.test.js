@@ -20,6 +20,11 @@ test("duplicate suppression only verifies one down transition",()=>{
  const event={timestamp:new Date(1000).toISOString(),up:0};
  expect(assertSingleDown([event],0,2000)).toEqual({downTransitions:1,upTransitions:0});
  expect(()=>assertSingleDown([event,event],0,2000)).toThrow("one Down");
+ expect(assertSingleDown({flips:[event]},0,2000)).toEqual({downTransitions:1,upTransitions:0});
+ expect(()=>assertSingleDown({flips:[event,event]},0,2000)).toThrow("one Down");
+ expect(()=>assertSingleDown({flips:[event,{...event,up:1}]},0,2000)).toThrow("one Down");
+ expect(()=>assertSingleDown({flips:[null]},0,2000)).toThrow("Invalid transition listing");
+ expect(()=>assertSingleDown({},0,2000)).toThrow("Invalid transition listing");
 });
 function simulation({fail=false}={}){
  let now=1000000,mode="observing",ping=now,downAt=0;
@@ -27,7 +32,7 @@ function simulation({fail=false}={}){
  const read=async()=>["a","b"].map((key,i)=>({key,ping,status:mode==="delivery-unavailable"?(now-ping>=600000?"down":"up"):i===1&&mode!=="observing"?"down":"up"}));
  const deploy=async scenario=>{deployed.push(scenario);if(fail&&scenario==="cancelled")throw Error("secret");mode=scenario;downAt=now+1;};
  const wait=async ms=>{now+=ms;if(mode!=="delivery-unavailable")ping=now;};
- return {deployed,report,run:()=>runSandbox({read,deploy,wait,clock:()=>now,flips:async()=>[{timestamp:new Date(downAt).toISOString(),up:0}],report})};
+ return {deployed,report,run:()=>runSandbox({read,deploy,wait,clock:()=>now,flips:async()=>({flips:[{timestamp:new Date(downAt).toISOString(),up:0}]}),report})};
 }
 test("runs all scenarios, injected outage and restoration",async()=>{
  const f=simulation();await f.run();
@@ -37,6 +42,6 @@ test("runs all scenarios, injected outage and restoration",async()=>{
 });
 test("stops on failure, restores healthy scenario, omits raw exception",async()=>{
  const f=simulation({fail:true});await f.run();
- expect(f.report.failure).toBeDefined();expect(f.report.restoration).toBe("passed");
+ expect(f.report.failure).toBeDefined();expect(f.report.failureStage).toBe("cancelled: deployment");expect(f.report.restoration).toBe("passed");
  expect(f.deployed.at(-1)).toBe("observing");expect(JSON.stringify(f.report)).not.toContain("secret");
 });
