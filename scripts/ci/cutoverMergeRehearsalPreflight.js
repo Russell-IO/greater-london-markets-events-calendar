@@ -6,21 +6,40 @@ const hosts={
  pages:"https://sachinkainth.github.io/greater-london-markets-events-calendar/js/build-meta.js",
  cloudflare:"https://greater-london-markets-events-calendar.sachinkainth.workers.dev/js/build-meta.js"
 };
-const need=(ok,msg)=>{if(!ok)throw Error(msg);};
+export class RehearsalPreflightError extends Error {}
+const need=(ok,msg)=>{if(!ok)throw new RehearsalPreflightError(msg);};
+// GitHub omits bypass_actors from read-only credentials. Match the exact
+// owner-inspected ruleset revision, not an assumed empty list.
+function verifyBypass(ruleset,attestation){
+ if(!attestation){
+  need(Array.isArray(ruleset.bypass_actors)&&ruleset.bypass_actors.length===0,"Ruleset bypass evidence unavailable");
+  return "live";
+ }
+ need(attestation.id===ruleset.id&&Number.isFinite(Date.parse(attestation.updatedAt))&&Date.parse(attestation.updatedAt)===Date.parse(ruleset.updated_at),"Owner-verified ruleset revision changed");
+ need(ruleset.bypass_actors===undefined||(Array.isArray(ruleset.bypass_actors)&&ruleset.bypass_actors.length===0),"Ruleset has bypass actors");
+ return ruleset.bypass_actors===undefined?"owner-attested-revision":"live";
+}
+const repairPaths=new Set([
+ "scripts/ci/cutoverMergeRehearsalPreflight.js",
+ "scripts/ci/drill-cutover-protected-merge.mjs",
+ "tests/cutoverMergeRehearsalPreflight.test.js",
+ "docs/architecture/annual-cutover-protected-merge-rehearsal.md"
+]);
 const sha=v=>typeof v==="string"&&/^[a-f0-9]{40}$/.test(v);
-export function createMergeRehearsalPreflight({token,rulesetId,fetchImpl=globalThis.fetch}){
+export function createMergeRehearsalPreflight({token,rulesetId,ownerAttestation=null,fetchImpl=globalThis.fetch}){
  need(typeof token==="string"&&token.length>0&&Number.isSafeInteger(rulesetId)&&rulesetId>0&&rulesetId!==28251953,"Invalid rehearsal preflight configuration");
  async function get(path){
   let res;
   try{res=await fetchImpl(api+path,{method:"GET",redirect:"error",signal:AbortSignal.timeout(15000),headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}});}
-  catch{throw Error("Rehearsal API read failed");}
-  need(res.ok&&!res.headers?.get("link")?.includes('rel="next"'),"Rehearsal API evidence incomplete");
+  catch{throw new RehearsalPreflightError("Rehearsal API read failed");}
+  need(res.ok,"Rehearsal API HTTP "+res.status+" at "+path.split("?")[0]);
+  need(!res.headers?.get("link")?.includes('rel="next"'),"Rehearsal API evidence incomplete");
   return res.json();
  }
  async function hosted(name,expected){
   let res;
   try{res=await fetchImpl(hosts[name]+"?verify="+expected,{method:"GET",redirect:"error",signal:AbortSignal.timeout(15000),headers:{"Cache-Control":"no-cache",Accept:"application/javascript, text/javascript, */*"}});}
-  catch{throw Error("Public rehearsal baseline unavailable");}
+  catch{throw new RehearsalPreflightError("Public rehearsal baseline unavailable");}
   need(res.ok,"Public rehearsal baseline HTTP "+res.status);
   const raw=await res.text();
   need(raw.length<=8192,"Unexpected public build metadata size");
@@ -41,13 +60,30 @@ export function createMergeRehearsalPreflight({token,rulesetId,fetchImpl=globalT
    get("/rulesets/"+rulesetId),get("/rulesets/28251953")
   ]);
   need(main.name==="main"&&main.protected===true&&main.commit?.sha===expectedMain,"Production main changed or unprotected");
-  need(mainRules.id===28251953&&mainRules.enforcement==="active"&&mainRules.source===REHEARSAL_REPO&&mainRules.bypass_actors?.length===0&&mainRules.conditions?.ref_name?.include?.length===1&&mainRules.conditions.ref_name.include[0]==="~DEFAULT_BRANCH","Production ruleset identity changed");
+  need(mainRules.id===28251953&&mainRules.target==="branch"&&mainRules.enforcement==="active"&&mainRules.source===REHEARSAL_REPO&&mainRules.conditions?.ref_name?.include?.length===1&&mainRules.conditions.ref_name.include[0]==="~DEFAULT_BRANCH"&&mainRules.conditions.ref_name.exclude?.length===0,"Production ruleset identity changed");
   need(ruleset.id===rulesetId,"Unexpected rehearsal ruleset ID");
-  const baseSha=assertRehearsalRules({branch,rules,ruleset});
+  const mainBypass=verifyBypass(mainRules,ownerAttestation?.main);
+  try{assertRehearsalRules({branch:{...main,name:REHEARSAL_BASE},rules:mainRules.rules,ruleset:{...mainRules,bypass_actors:[],conditions:{ref_name:{include:["refs/heads/"+REHEARSAL_BASE],exclude:[]}}}});}
+  catch(error){throw new RehearsalPreflightError("Main protection mismatch: "+error.message);}
+  const rehearsalBypass=verifyBypass(ruleset,ownerAttestation?.rehearsal);
+  // The pure guard requires an explicit empty array. It is supplied only
+  // after verifying the matching owner-inspected revision above.
+  let baseSha;
+  try{baseSha=assertRehearsalRules({branch,rules,ruleset:{...ruleset,bypass_actors:[]}});}
+  catch(error){throw new RehearsalPreflightError(error.message);}
+  const bypassEvidence={main:mainBypass,rehearsal:rehearsalBypass};
   const [pages,cloudflare]=await Promise.all([hosted("pages",expectedMain),hosted("cloudflare",expectedMain)]);
   const after=await get("/branches/main");
   need(after.commit?.sha===expectedMain,"Production main changed during baseline capture");
-  return {mainSha:expectedMain,baseSha,rulesetId,hosts:{pages,cloudflare}};
+  return {mainSha:expectedMain,baseSha,rulesetId,hosts:{pages,cloudflare},...(ownerAttestation?{bypassEvidence}:{})};
  }
- return {capture};
+ // A repair to the driver need not change the already protected base.
+ // Restrict to exact original seed plus a narrow reviewed repair diff.
+ async function verifySeed(seed,expectedMain){
+  need(sha(seed)&&sha(expectedMain),"Invalid rehearsal seed identity");
+  if(seed===expectedMain)return;
+  const d=await get("/compare/"+seed+"..."+expectedMain);
+  need(d.status==="ahead"&&d.behind_by===0&&d.merge_base_commit?.sha===seed&&d.ahead_by===1&&d.files?.length>0&&d.files.length<=repairPaths.size&&d.files.every(f=>repairPaths.has(f.filename)&&f.status==="modified"),"Rehearsal seed differs outside reviewed driver repair");
+ }
+ return {capture,verifySeed};
 }
