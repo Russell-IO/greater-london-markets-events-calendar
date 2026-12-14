@@ -3,6 +3,7 @@
 import {createCutoverStore} from "./cutoverStore.js";
 import {createWatchdogRunReader} from "./cutoverWatchdogReader.js";
 import {assessProductionCutoverWatchdog} from "./cutoverWatchdog.js";
+import {createWatchdogIncident,createWatchdogIncidentSender} from "./cutoverWatchdogIncident.js";
 import {createManagedWatchdogTick} from "./cutoverManagedWatchdog.js";
 const repoApi="https://api.github.com/repos/SachinKainth/greater-london-markets-events-calendar/";
 const allowedPaths=new Set(["/repos/SachinKainth/greater-london-markets-events-calendar/contents/cutover-state/2027.json","/repos/SachinKainth/greater-london-markets-events-calendar/actions/workflows/cutover-execution.yml/runs"]);
@@ -21,10 +22,14 @@ export function createManagedWatchdogReaders({token,fetchImpl=globalThis.fetch,c
  return {readLedger:store.read,readRuns:createWatchdogRunReader({token,fetchImpl:githubRead,clock})};
 }
 
-export function createProductionManagedWatchdog({env,fetchImpl=globalThis.fetch,clock=Date.now}){
+export function createProductionManagedWatchdog({env,fetchImpl=globalThis.fetch,clock=Date.now,send}){
  need(env?.CUTOVER_WATCHDOG_EXPECTED==="calendar-2027","Watchdog release expectation not configured");
  const readers=createManagedWatchdogReaders({token:env.CUTOVER_WATCHDOG_READ_TOKEN,fetchImpl,clock});
  // Signal adapter creates its own POST options; no GitHub authorization header
  // or token is copied into the signal transport.
- return createManagedWatchdogTick({...readers,assess:assessProductionCutoverWatchdog,clock,heartbeatUrl:env.CUTOVER_WATCHDOG_HEARTBEAT_URL,healthUrl:env.CUTOVER_WATCHDOG_HEALTH_URL,fetchImpl});
+ const assess=options=>{
+  const decision=assessProductionCutoverWatchdog(options);
+  return {...decision,incident:createWatchdogIncident(decision,options.ledger)};
+ };
+ return createManagedWatchdogTick({...readers,assess,sendIncident:send===undefined?undefined:createWatchdogIncidentSender(send),clock,heartbeatUrl:env.CUTOVER_WATCHDOG_HEARTBEAT_URL,healthUrl:env.CUTOVER_WATCHDOG_HEALTH_URL,fetchImpl});
 }
