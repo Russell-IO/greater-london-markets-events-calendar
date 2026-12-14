@@ -2,7 +2,7 @@ import {InvalidCutoverLedgerError} from "./cutoverStore.js";
 // Managed signal adapter; no deployment or scheduling in this module.
 // Healthchecks transition deduplication is not per-revision durable delivery.
 const need=(ok,msg)=>{if(!ok)throw Error(msg);};
-const reasons=new Set(["not-armed","ledger-unavailable","ledger-invalid","terminal-notification-unconfirmed","workflow-evidence-unavailable","scheduled-run-missed","workflow-cancelled","workflow-failed","activation-window-expired","ledger-stalled","no-ledger-progress"]);
+const reasons=new Set(["not-armed","ledger-unavailable","ledger-invalid","terminal-notification-unconfirmed","workflow-evidence-unavailable","scheduled-run-missed","workflow-cancelled","workflow-failed","activation-window-expired","ledger-stalled","no-ledger-progress","cutover-start-unconfirmed","cutover-completion-overdue"]);
 function checkUrl(value){
  need(typeof value==="string"&&/^https:\/\/hc-ping\.com\/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(value),"Invalid managed check configuration");
  return value;

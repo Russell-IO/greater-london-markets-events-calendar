@@ -2,7 +2,7 @@
 // release writer, repository mutation or arming in this module.
 import {createCutoverStore} from "./cutoverStore.js";
 import {createWatchdogRunReader} from "./cutoverWatchdogReader.js";
-import {assessCutoverWatchdog} from "./cutoverWatchdog.js";
+import {assessProductionCutoverWatchdog} from "./cutoverWatchdog.js";
 import {createManagedWatchdogTick} from "./cutoverManagedWatchdog.js";
 const repoApi="https://api.github.com/repos/SachinKainth/greater-london-markets-events-calendar/";
 const allowedPaths=new Set(["/repos/SachinKainth/greater-london-markets-events-calendar/contents/cutover-state/2027.json","/repos/SachinKainth/greater-london-markets-events-calendar/actions/workflows/cutover-execution.yml/runs"]);
@@ -26,5 +26,5 @@ export function createProductionManagedWatchdog({env,fetchImpl=globalThis.fetch,
  const readers=createManagedWatchdogReaders({token:env.CUTOVER_WATCHDOG_READ_TOKEN,fetchImpl,clock});
  // Signal adapter creates its own POST options; no GitHub authorization header
  // or token is copied into the signal transport.
- return createManagedWatchdogTick({...readers,assess:assessCutoverWatchdog,clock,heartbeatUrl:env.CUTOVER_WATCHDOG_HEARTBEAT_URL,healthUrl:env.CUTOVER_WATCHDOG_HEALTH_URL,fetchImpl});
+ return createManagedWatchdogTick({...readers,assess:assessProductionCutoverWatchdog,clock,heartbeatUrl:env.CUTOVER_WATCHDOG_HEARTBEAT_URL,healthUrl:env.CUTOVER_WATCHDOG_HEALTH_URL,fetchImpl});
 }
