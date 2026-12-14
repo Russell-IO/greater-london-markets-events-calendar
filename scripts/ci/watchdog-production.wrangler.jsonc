@@ -18,6 +18,6 @@
   },
   "vars": {
     "CUTOVER_WATCHDOG_EXPECTED": "calendar-2027",
-    "CUTOVER_WATCHDOG_DELIVERY_MODE": "unapproved"
+    "CUTOVER_WATCHDOG_DELIVERY_MODE": "approved-transition-only"
   }
 }
