@@ -26,7 +26,9 @@ jobs:
           REQUIRE_ADMIN_TOKEN: "true"
           CUTOVER_APP_CLIENT_ID: ${{ vars.CUTOVER_APP_CLIENT_ID }}
           CUTOVER_APP_KEY_PRESENT: ${{ secrets.CUTOVER_APP_PRIVATE_KEY != '' }}
-          CUTOVER_EMAIL_PRESENT: ${{ secrets.CUTOVER_EMAIL_TO != '' }}
+          CUTOVER_EMAIL_PRESENT: ${{ secrets.CUTOVER_RESEND_TOKEN != '' && secrets.CUTOVER_EMAIL_SENDER != '' && secrets.CUTOVER_EMAIL_RECIPIENT != '' }}
+          CUTOVER_APP_ACTOR_ID: ${{ vars.CUTOVER_APP_ACTOR_ID }}
+          CUTOVER_ARMED_PRESENT: ${{ vars.CUTOVER_ARMED != '' }}
         run: node scripts/ci/audit-cutover-readiness.mjs "$RUNNER_TEMP/cutover-readiness.json"
       - uses: actions/upload-artifact@v7
         if: always()

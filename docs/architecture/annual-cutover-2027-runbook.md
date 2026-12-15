@@ -7,7 +7,7 @@ Issue #38. **Do not arm yet.** This document describes the reviewed design, not 
 1. Create a dedicated GitHub App installed only on this repository. Repository permissions: Contents read/write, Pull requests read/write, Actions read/write, Checks read, Metadata read. No administration or ruleset bypass permission. Do not use the ordinary workflow token or an administrator PAT as the release writer.
 2. Set repository variable `CUTOVER_APP_CLIENT_ID`, repository secret `CUTOVER_APP_PRIVATE_KEY`, and variable `CUTOVER_APP_ACTOR_ID` (numeric bot user ID, independently confirm it against a real App-dispatched workflow actor; not the App ID). Run Annual cutover GitHub App preflight on main. Confirm the one-repository installation and protected required checks; conduct isolated write/PR/dispatch drills before arming.
 3. Configure the owner-approved direct Resend sender, scoped sending key and inbox using secrets `CUTOVER_RESEND_TOKEN`, `CUTOVER_EMAIL_SENDER`, `CUTOVER_EMAIL_RECIPIENT`. The existing GitHub state branch stores immutable payloads, first-attempt reservations and acceptance receipts; the adapter reuses the exact provider key/body and blocks automatic sends after 23 hours of unresolved uncertainty. Receipt acceptance is not proof of inbox delivery. Confirm a real synthetic delivery before arming; no address is assumed. Independent watchdog delivery is configured separately.
-4. Configure independent monitoring outside GitHub Actions, with read-only GitHub access and separately scheduled polling. Authenticate the exact execution workflow and state branch; exercise missed-run, cancellation, stalled-ledger, and unavailable-GitHub alerts. Test independent delivery, including outage of the primary transport. External deployment remains outstanding.
+4. Configure independent monitoring outside GitHub Actions, with read-only GitHub access and separately scheduled polling. Authenticate the exact execution workflow and state branch; exercise missed-run, cancellation, stalled-ledger, and unavailable-GitHub alerts. Test independent delivery, including outage of the primary transport. Production watchdog deployment and independent alert rehearsals are recorded in #801; verify the actual initialized ledger and workflow reads under #803 before arming.
 5. Initialize the dedicated state branch only through a separately reviewed owner-approved procedure, with exactly the canonical newLedger() at cutover-state/2027.json. Never reset or reinitialize a branch after an execution attempt. Verify replay integrity and isolated write drills. This workflow deliberately does not initialize state.
 6. Confirm the approved immutable postcode release and 2027 data, actual two-host baseline, successful candidate preview rehearsal, protected merge and rollback rehearsal, and independent email/watchdog evidence. Freeze unrelated main changes during activation and recovery; do not weaken any branch protection.
 
@@ -23,10 +23,10 @@ The state branch holds the replayable ledger, verification request reservations 
 
 ## Final acceptance checklist (not completed)
 
-- [ ] App installed, preflight and isolated write/dispatch/merge permissions proven.
+- [x] App installed, preflight and isolated write/dispatch/merge permissions proven (#798, #799).
 - [ ] State branch initialization separately approved and confirmed.
 - [ ] Exact live runtime read, durable journal recovery, both hosts and preview rehearsals.
-- [ ] Provider idempotency and real inbox delivery proven; independent watchdog deployed and alert tested.
+- [x] Provider idempotency and real inbox delivery proven (#800); independent watchdog deployed and alert tested (#801). Temporary Resend test sender caveat and actual deployed watchdog reads remain #803 readiness gates.
 - [ ] Injected premerge, single host, stale SHA, privacy, rollback, notification, duplicate/missed-run failures documented.
 - [ ] Final protected-main review and explicit owner arming decision.
 
@@ -46,12 +46,12 @@ Do not enter secrets in chat, source files, issues or PR comments. Use the repos
 | CUTOVER_EMAIL_RECIPIENT | Secret | Owner-selected inbox |
 | CUTOVER_ARMED | Variable | **Leave absent** until explicit final approval |
 
-- [ ] Create and install dedicated App on the production repository only; grant the permissions above, with no bypass.
-- [ ] Configure App variables and private key, then run App preflight and the dedicated App rehearsal once the workflow is merged. Verify the artifacts and actor ID.
-- [ ] Choose an isolated protected merge rehearsal target. Review the procedure in annual-cutover-protected-merge-rehearsal.md; do not weaken production protections.
-- [ ] Choose actual email gateway/provider and independent watchdog host. Configure secrets, verify idempotency and real inbox delivery; test watchdog delivery when the primary transport is unavailable.
+- [x] Create and install dedicated App on the production repository only; grant the permissions above, with no bypass.
+- [x] Configure App variables and private key, then run App preflight and the dedicated App rehearsal once the workflow is merged. Verify the artifacts and actor ID.
+- [x] Choose an isolated protected merge rehearsal target. Review the procedure in annual-cutover-protected-merge-rehearsal.md; do not weaken production protections.
+- [x] Choose actual email gateway/provider and independent watchdog host. Configure secrets, verify idempotency and real inbox delivery; test watchdog delivery when the primary transport is unavailable.
 - [ ] Run isolated journal, verification and rollback rehearsals and review every outcome; do not initialize actual state until separately approved.
-- [ ] Run manual state initialization with exact confirmation only after approval. Verify state branch and canonical revision zero.
+- [ ] Run manual state initialization with exact confirmation only after approval. Verify state branch and canonical revision zero, then prove the deployed watchdog actually reads it and the execution workflow before arming.
 - [ ] Repeat live read/verification against final approved main, ensure both hosts and privacy pass, and review all issue #38 acceptance criteria.
 - [ ] Only then set CUTOVER_ARMED to calendar-2027. No arming by CI or during drills.
 
@@ -68,24 +68,24 @@ Terminal notification payloads are reserved on the state branch before sending. 
 
 Official references: [registering an App](https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/registering-a-github-app), [private keys](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/managing-private-keys-for-github-apps), [installation authentication](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/authenticating-as-a-github-app-installation), [user lookup API](https://docs.github.com/en/rest/users/users).
 
-No new production installation, credentials, state branch, or arming variable is created by this documentation change. App preflight and the dedicated rehearsal are the next owner-driven live gates, not the final arming decision.
+No new production installation, credentials, state branch, or arming variable is created by this documentation change. App preflight and the dedicated rehearsal passed under #798; protected merge passed under #799. Repeat only if required by changed configuration or final readiness evidence.
 
 ### Independent watchdog and delivery rehearsal
 
-The independent watchdog entry point is `node scripts/ci/run-independent-cutover-watchdog.mjs` on an **external** Node 24 host, running a reviewed, pinned checkout of the final release code. Do not schedule it through the same GitHub Actions service it monitors. The host must have a separate scheduler, process-failure alerting, and delivery credentials/service that remain usable if the primary email gateway or GitHub is unavailable. A five-minute tick is the proposed cadence; review cost and hosting with the owner. Keep it running through the approved cutover and recovery until the terminal outcome is confirmed, or the owner explicitly resolves the incident.
+The deployed independent watchdog is the separate Cloudflare scheduled Worker `calendar-2027-cutover-watchdog`, using `scripts/ci/watchdog-production.wrangler.jsonc` and the reviewed production entry point. It runs every five minutes, outside GitHub Actions, with no public HTTP endpoint or repository write access. Keep sandbox `calendar-2027-cutover-watchdog-sandbox` and its checks separate. The owner approved Healthchecks.io transition-only delivery in #801 (comment 7697249986); no extra incident gateway or durable receipt store is required for this one-off cutover.
 
-Set environment values in the external host's secret/settings facility:
-
-| Name | Purpose |
+| Cloudflare binding | Purpose |
 | --- | --- |
-| CUTOVER_WATCHDOG_EXPECTED | calendar-2027; independent release expectation, not authority to arm GitHub |
-| CUTOVER_WATCHDOG_READ_TOKEN | Separate, repository-scoped read-only Contents/Actions/Metadata access |
-| CUTOVER_WATCHDOG_EMAIL_ENDPOINT | Independent HTTPS delivery gateway |
-| CUTOVER_WATCHDOG_EMAIL_TOKEN | Independent gateway credential |
-| CUTOVER_WATCHDOG_EMAIL_RECIPIENT | Owner-approved inbox |
+| CUTOVER_WATCHDOG_EXPECTED | calendar-2027; independent expectation, not authority to arm |
+| CUTOVER_WATCHDOG_DELIVERY_MODE | approved-transition-only |
+| CUTOVER_WATCHDOG_READ_TOKEN | Separate repository-scoped read-only Contents/Actions/Metadata credential |
+| CUTOVER_WATCHDOG_HEALTH_URL | Secret UUID-based production health ping URL |
+| CUTOVER_WATCHDOG_HEARTBEAT_URL | Secret distinct UUID-based production heartbeat ping URL |
 
-Never give the watchdog write access or the release App's private key. It reads the ledger and recent authenticated execution runs and sends stable, identical alert messages for each deterministic reason/key. It never dispatches a workflow, opens a PR, initializes state or changes arming. An absent GitHub arming variable can result in no progress rather than an explicit not-armed reason because the watchdog expectation is intentionally independent. Two-hour run lookback bounds pagination; no recent run may produce a missed-run alert even if an earlier run existed. Review the history when investigating an alert. If the gateway is unavailable, the process exits nonzero: the external host must alert through its own failure channel rather than relying on the failed gateway. Validate this before arming.
+Both production checks use a five-minute period and five-minute grace, with owner email notifications. Never give the watchdog write access or the release App key. Never manually ping production checks to manufacture readiness evidence. A successful pre-window tick (`not-due no-alert`) does not prove GitHub reads work. After separately approved state initialization, verify actual deployed ledger and workflow reads, runtime CPU and credential expiry through January 4 under #803. A health signal reports assessment; heartbeat acknowledges completed health delivery. Missing heartbeat or health signal triggers external timeout notification. Continuous DOWN suppresses repeated notifications, including potentially changed reasons while still DOWN; examine ledger, workflow and safe Worker logs. No automatic redispatch or mutation by the watchdog.
+
+Independent watchdog deadlines (UTC): January 1 00:00 expected start, 30-minute start grace, 45-minute ledger progress threshold, January 2 00:00 activation expiry, January 4 00:00 nonterminal completion escalation. These are evaluated on scheduled ticks and do not extend authorization to activate. Keep the monitor running until the terminal outcome is confirmed or the owner resolves the incident. For a missed/failed signal, inspect the production Worker scheduled outcome and allowlisted exception message, then both Healthchecks histories; never log or share tokens or ping URLs. Record a reviewed commit and actual Worker version for any redeployment. The independent delivery path was rehearsed with injected failures; #801 records 18/18 sandbox results, nine DOWN and nine UP emails without duplicates, and successful production scheduled execution. Actual upstream outages were not induced.
 
 For primary email, configure the three direct Resend secrets above, then manually trigger `cutover-email-rehearsal.yml` on main while unarmed. Enter exactly `send-cutover-test-email` only after approving the sender and inbox. The workflow creates a unique orphan branch `ops/cutover-email-drill-<run-id>`, never the real state branch. It deliberately drops a successful provider response, retries the exact request and verifies the same provider message ID, then constructs a fresh transport and journal and proves no third POST is attempted. It retains the synthetic receipt branch for review. A rerun of the same workflow run is refused; after an uncertain outcome, check the provider and inbox before initiating any new run. The owner confirms exactly one email arrived and records the observation without exposing an address. No real delivery is established by unit tests or provider acceptance alone.
 
-Exercise the independent watchdog outside GitHub Actions with synthetic ledger and run evidence before the live schedule: missed run, invalid ledger, cancellation, failed workflow, stalled state, unconfirmed notification, GitHub API outage and secondary delivery outage. Confirm stable alert deduplication and independent receipt. The automated integration tests use fake transports, not live delivery. Record actual provider/host, permissions, test evidence and recovery/escalation steps before approving release.
+The #801 live sandbox rehearsal exercised missed run, invalid ledger, cancellation, failed workflow, stalled state, unconfirmed notification, simulated GitHub outage and injected secondary delivery outage. See #801 comments 7691958668, 7692651255 and 7719628426 for recorded evidence and the accepted transition-only limitation. The temporary primary sender onboarding@resend.dev remains an owner-approved testing-domain caveat under #803/#830; confirm suitability before arming. Do not rerun a live email drill unnecessarily.

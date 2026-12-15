@@ -44,7 +44,7 @@ report.checks.classicProtection={http:protection.http,requiredChecks:contexts(p?
  strict:bool(p?.required_status_checks?.strict),enforceAdmins:bool(p?.enforce_admins?.enabled),
  requiredReviews:p?.required_pull_request_reviews?.required_approving_review_count??null,
  forcePushes:bool(p?.allow_force_pushes?.enabled),deletions:bool(p?.allow_deletions?.enabled)};
-report.checks.configuration={appIdConfigured:Boolean(process.env.CUTOVER_APP_CLIENT_ID),appKeyConfigured:process.env.CUTOVER_APP_KEY_PRESENT==="true",emailConfigured:process.env.CUTOVER_EMAIL_PRESENT==="true"};
+report.checks.configuration={appIdConfigured:Boolean(process.env.CUTOVER_APP_CLIENT_ID),appKeyConfigured:process.env.CUTOVER_APP_KEY_PRESENT==="true",actorIdConfigured:/^[1-9][0-9]*$/.test(process.env.CUTOVER_APP_ACTOR_ID??""),emailConfigured:process.env.CUTOVER_EMAIL_PRESENT==="true",armingVariablePresent:process.env.CUTOVER_ARMED_PRESENT==="true"};
 check("repository-main-unverified",report.checks.repository.defaultBranch);
 check("auto-merge-disabled",report.checks.repository.autoMerge===true);
 check("squash-merge-disabled",report.checks.repository.squashMerge===true);
@@ -66,7 +66,8 @@ report.checks.rulesetProtectionVerified=verifiedRuleset&&verifiedEffective===tru
 check("required-ruleset-protection-unverified",report.checks.rulesetProtectionVerified);
 check("classic-protection-status-unexpected",protection.http===404||protection.http===200);
 check("unexpected-required-review-policy",(report.checks.activeRules.pullRequestReviews??[]).every(r=>r.count===0&&r.codeOwners!==true&&r.lastPushApproval!==true));
-check("automation-app-not-configured",report.checks.configuration.appIdConfigured&&report.checks.configuration.appKeyConfigured);
+check("automation-app-not-configured",report.checks.configuration.appIdConfigured&&report.checks.configuration.appKeyConfigured&&report.checks.configuration.actorIdConfigured);
+check("arming-variable-present-during-readiness-audit",!report.checks.configuration.armingVariablePresent);
 check("notification-not-configured",report.checks.configuration.emailConfigured);
 // Even a completely green inventory is not authorization: review exact check identities,
 // bypass actors, review requirements, credential scope, and real end-to-end drills.
