@@ -11,15 +11,32 @@ export function createProductionWorkerTick({env,fetchImpl=globalThis.fetch,clock
  }):undefined;
  return createProductionManagedWatchdog({env,fetchImpl,clock,send});
 }
+// Only exact, fixed messages from our own validation/transport guards may
+// escape the handler. Never log an arbitrary exception or response body.
+const safeFailureMessages=new Set([
+ "Watchdog delivery mode not approved",
+ "Watchdog release expectation not configured",
+ "Missing watchdog read configuration",
+ "Invalid managed heartbeat check configuration",
+ "Invalid managed health check configuration",
+ "Managed checks must be separate",
+ "Managed heartbeat signal transport uncertain",
+ "Managed health signal transport uncertain",
+ "Managed heartbeat signal not acknowledged",
+ "Managed health signal not acknowledged"
+]);
 export default {
  async scheduled(controller,env){
   if(controller.cron!=="*/5 * * * *")throw Error("Unexpected production watchdog schedule");
   try{
    const result=await createProductionWorkerTick({env})();
    console.log("Production watchdog tick:",result.status,result.reason??result.state??"no-alert");
-  }catch{
+  }catch(error){
    // Avoid leaking provider details, URLs, credentials or response bodies.
-   throw Error("Production watchdog tick failed");
+   const diagnostic=safeFailureMessages.has(error?.message)?": "+error.message:"";
+   // Do not attach an untrusted cause: platform logs may expose its contents.
+   // eslint-disable-next-line preserve-caught-error
+   throw Error("Production watchdog tick failed"+diagnostic);
   }
  }
 };

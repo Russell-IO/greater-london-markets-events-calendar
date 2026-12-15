@@ -3,20 +3,21 @@ import {InvalidCutoverLedgerError} from "./cutoverStore.js";
 // Healthchecks transition deduplication is not per-revision durable delivery.
 const need=(ok,msg)=>{if(!ok)throw Error(msg);};
 const reasons=new Set(["not-armed","ledger-unavailable","ledger-invalid","terminal-notification-unconfirmed","workflow-evidence-unavailable","scheduled-run-missed","workflow-cancelled","workflow-failed","activation-window-expired","ledger-stalled","no-ledger-progress","cutover-start-unconfirmed","cutover-completion-overdue"]);
-function checkUrl(value){
- need(typeof value==="string"&&/^https:\/\/hc-ping\.com\/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(value),"Invalid managed check configuration");
+function checkUrl(value,kind){
+ need(typeof value==="string"&&/^https:\/\/hc-ping\.com\/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(value),"Invalid managed "+kind+" check configuration");
  return value;
 }
 export function createManagedWatchdogTick({readLedger,readRuns,assess,clock=Date.now,heartbeatUrl,healthUrl,fetchImpl=globalThis.fetch,sendIncident}){
  need([readLedger,readRuns,assess,clock,fetchImpl].every(f=>typeof f==="function"),"Invalid managed watchdog readers");
  need(sendIncident===undefined||typeof sendIncident==="function","Invalid incident sender");
- const heartbeat=checkUrl(heartbeatUrl),health=checkUrl(healthUrl);
+ const heartbeat=checkUrl(heartbeatUrl,"heartbeat"),health=checkUrl(healthUrl,"health");
  need(heartbeat!==health,"Managed checks must be separate");
  async function ping(url,failed,body){
+  const kind=url===heartbeat?"heartbeat":"health";
   let response;
   try{response=await fetchImpl(url+(failed?"/fail":""),{method:"POST",redirect:"error",signal:AbortSignal.timeout(10000),headers:{"Content-Type":"text/plain"},body});}
-  catch{throw Error("Managed signal transport uncertain");}
-  need(response.status===200,"Managed signal not acknowledged");
+  catch{throw Error("Managed "+kind+" signal transport uncertain");}
+  need(response.status===200,"Managed "+kind+" signal not acknowledged");
  }
  return async function tick(){
   const [state,runs]=await Promise.allSettled([Promise.resolve().then(readLedger),Promise.resolve().then(readRuns)]);

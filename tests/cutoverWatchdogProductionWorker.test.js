@@ -46,3 +46,32 @@ test("scheduled handler rejects other schedules and sanitizes startup failure",a
  await expect(worker.scheduled({cron:"*/5 * * * *"},env)).rejects.toThrow("Production watchdog tick failed");
  expect(worker.fetch).toBeUndefined();
 });
+
+test.each([
+ ["CUTOVER_WATCHDOG_READ_TOKEN","","Missing watchdog read configuration"],
+ ["CUTOVER_WATCHDOG_HEARTBEAT_URL","secret-invalid-heartbeat","Invalid managed heartbeat check configuration"],
+ ["CUTOVER_WATCHDOG_HEALTH_URL","secret-invalid-health","Invalid managed health check configuration"],
+ ["CUTOVER_WATCHDOG_HEALTH_URL",heartbeat,"Managed checks must be separate"]
+])("scheduled configuration diagnostics identify %s without leaking its value",async(binding,value,reason)=>{
+ const e={...env,CUTOVER_WATCHDOG_DELIVERY_MODE:"approved-transition-only",[binding]:value};
+ const originalFetch=globalThis.fetch;
+ const f=fixture();
+ try{
+  globalThis.fetch=f.fetchImpl;
+  await expect(worker.scheduled({cron:"*/5 * * * *"},e)).rejects.toThrow("Production watchdog tick failed: "+reason);
+  expect(f.calls).toHaveLength(0);
+ }finally{
+  if(originalFetch===undefined)delete globalThis.fetch;
+  else globalThis.fetch=originalFetch;
+ }
+});
+test("scheduled handler identifies rejected health and heartbeat signals without logging response bodies",async()=>{
+ const old=globalThis.fetch;
+ try{
+  for(const endpoint of [health,heartbeat]){
+   const f=fixture();
+   globalThis.fetch=async(url,opts)=>url===endpoint?{status:503,ok:false}:f.fetchImpl(url,opts);
+   await expect(worker.scheduled({cron:"*/5 * * * *"},{...env,CUTOVER_WATCHDOG_DELIVERY_MODE:"approved-transition-only"})).rejects.toThrow("Production watchdog tick failed: Managed "+(endpoint===health?"health":"heartbeat")+" signal not acknowledged");
+  }
+ }finally{globalThis.fetch=old;}
+});
