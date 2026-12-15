@@ -75,3 +75,31 @@ test("scheduled handler identifies rejected health and heartbeat signals without
   }
  }finally{globalThis.fetch=old;}
 });
+
+test.each([
+ [true,true,"ledger-canonical-revision-zero","execution-workflow-read-verified"],
+ [false,true,"ledger-unverified","execution-workflow-read-verified"],
+ [true,false,"ledger-canonical-revision-zero","execution-workflow-read-unverified"],
+ [false,false,"ledger-unverified","execution-workflow-read-unverified"]
+])("pre-window read evidence reflects actual validated reads: %s %s",async(ledgerOk,runsOk,ledgerExpected,runsExpected)=>{
+ const f=fixture(),evidence=[];
+ const fetchImpl=async(url,options)=>{
+  if((!ledgerOk&&url.includes("/contents/"))||(!runsOk&&url.includes("/actions/workflows/")))
+   return {status:403,ok:false,json:async()=>({secret:"do-not-log"})};
+  return f.fetchImpl(url,options);
+ };
+ const tick=createProductionWorkerTick({env:{...env,CUTOVER_WATCHDOG_DELIVERY_MODE:"approved-transition-only"},fetchImpl,clock:()=>Date.parse("2026-12-15T00:00:00Z"),onReadEvidence:value=>evidence.push(value)});
+ await expect(tick()).resolves.toEqual({status:"not-due"});
+ expect(evidence.sort()).toEqual([ledgerExpected,runsExpected].sort());
+ expect(f.calls.filter(x=>x.options.method==="POST").map(x=>x.url)).toEqual([health,heartbeat]);
+});
+test("scheduled handler logs only fixed read outcomes, not raw ledger or credentials",async()=>{
+ const f=fixture(),old=globalThis.fetch,log=jest.spyOn(console,"log").mockImplementation(()=>{});
+ try{
+  globalThis.fetch=f.fetchImpl;
+  await worker.scheduled({cron:"*/5 * * * *"},{...env,CUTOVER_WATCHDOG_DELIVERY_MODE:"approved-transition-only"});
+  expect(log.mock.calls).toContainEqual(["Production watchdog read:","ledger-canonical-revision-zero"]);
+  expect(log.mock.calls).toContainEqual(["Production watchdog read:","execution-workflow-read-verified"]);
+  expect(JSON.stringify(log.mock.calls)).not.toMatch(/test-github|hc-ping|baselineSha|workflow_runs/);
+ }finally{globalThis.fetch=old;log.mockRestore();}
+});

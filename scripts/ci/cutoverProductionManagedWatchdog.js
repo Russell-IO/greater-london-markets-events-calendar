@@ -22,14 +22,22 @@ export function createManagedWatchdogReaders({token,fetchImpl=globalThis.fetch,c
  return {readLedger:store.read,readRuns:createWatchdogRunReader({token,fetchImpl:githubRead,clock})};
 }
 
-export function createProductionManagedWatchdog({env,fetchImpl=globalThis.fetch,clock=Date.now,send}){
+export function createProductionManagedWatchdog({env,fetchImpl=globalThis.fetch,clock=Date.now,send,onReadEvidence=()=>{}}){
  need(env?.CUTOVER_WATCHDOG_EXPECTED==="calendar-2027","Watchdog release expectation not configured");
  const readers=createManagedWatchdogReaders({token:env.CUTOVER_WATCHDOG_READ_TOKEN,fetchImpl,clock});
+ // Emit only fixed read outcomes, after validation; never emit raw data or errors.
+ const readWithEvidence=async(read,success,failure)=>{
+  let value;
+  try{value=await read();}catch(error){onReadEvidence(failure);throw error;}
+  onReadEvidence(success(value));return value;
+ };
+ const readLedger=()=>readWithEvidence(readers.readLedger,value=>value.ledger.revision===0&&value.ledger.state==="planned"?"ledger-canonical-revision-zero":"ledger-validated","ledger-unverified");
+ const readRuns=()=>readWithEvidence(readers.readRuns,()=>"execution-workflow-read-verified","execution-workflow-read-unverified");
  // Signal adapter creates its own POST options; no GitHub authorization header
  // or token is copied into the signal transport.
  const assess=options=>{
   const decision=assessProductionCutoverWatchdog(options);
   return {...decision,incident:createWatchdogIncident(decision,options.ledger)};
  };
- return createManagedWatchdogTick({...readers,assess,sendIncident:send===undefined?undefined:createWatchdogIncidentSender(send),clock,heartbeatUrl:env.CUTOVER_WATCHDOG_HEARTBEAT_URL,healthUrl:env.CUTOVER_WATCHDOG_HEALTH_URL,fetchImpl});
+ return createManagedWatchdogTick({readLedger,readRuns,assess,sendIncident:send===undefined?undefined:createWatchdogIncidentSender(send),clock,heartbeatUrl:env.CUTOVER_WATCHDOG_HEARTBEAT_URL,healthUrl:env.CUTOVER_WATCHDOG_HEALTH_URL,fetchImpl});
 }
