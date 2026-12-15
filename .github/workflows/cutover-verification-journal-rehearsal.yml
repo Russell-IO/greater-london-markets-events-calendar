@@ -1,0 +1,40 @@
+name: Annual cutover durable verification journal rehearsal
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: annual-calendar-2027-cutover-writer
+  cancel-in-progress: false
+jobs:
+  drill:
+    if: github.repository == 'SachinKainth/greater-london-markets-events-calendar' && github.ref == 'refs/heads/main' && vars.CUTOVER_ARMED == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - uses: actions/create-github-app-token@v3
+        id: app
+        with:
+          client-id: ${{ vars.CUTOVER_APP_CLIENT_ID }}
+          private-key: ${{ secrets.CUTOVER_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-actions: write
+      - name: Exercise isolated journal and exact read-only privacy verification
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          CUTOVER_APP_ACTOR_ID: ${{ vars.CUTOVER_APP_ACTOR_ID }}
+          CUTOVER_ARMED: ${{ vars.CUTOVER_ARMED }}
+        run: node scripts/ci/drill-cutover-verification-journal.mjs "$RUNNER_TEMP/cutover-verification-journal.json"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: cutover-verification-journal
+          path: ${{ runner.temp }}/cutover-verification-journal.json
+          if-no-files-found: error
+          retention-days: 30

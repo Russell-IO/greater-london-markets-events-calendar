@@ -29,9 +29,10 @@ function validate(record,requestId){
  need(verificationRequest(request).requestId===requestId&&request.requestId===requestId,"Persisted verification identity mismatch");
  return record;
 }
-export function createVerificationJournal({token,fetchImpl=globalThis.fetch,delay=sleep}){
+export function createVerificationJournal({token,fetchImpl=globalThis.fetch,delay=sleep,drillBranch=null}){
  need(typeof token==="string"&&token.length>0,"Missing verification journal credential");
- const branch=STATE_BRANCH;
+ need(drillBranch===null||/^ops\/cutover-verification-drill-[1-9][0-9]*-[1-9][0-9]*$/.test(drillBranch),"Invalid isolated verification drill branch");
+ const branch=drillBranch??STATE_BRANCH;
  let queue=Promise.resolve();
  function serialize(fn){const result=queue.then(fn);queue=result.catch(()=>{});return result;}
  function path(id){need(hex(id,64),"Invalid verification journal ID");return "cutover-state/verification/"+id+".json";}

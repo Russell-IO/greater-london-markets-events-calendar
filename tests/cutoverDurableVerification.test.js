@@ -68,3 +68,14 @@ test("uncertain reservation never triggers another dispatch",async()=>{
  await expect(f.make()("production",workflowSha,null,1000)).rejects.toThrow("dispatch uncertain");
  expect(f.calls).toEqual(["recover","recover"]);
 });
+
+test("verification journal accepts only a uniquely named isolated drill branch",async()=>{
+ const calls=[];
+ const journal=createVerificationJournal({token:"test",drillBranch:"ops/cutover-verification-drill-123-1",fetchImpl:async(url,opts)=>{
+  calls.push({url,method:opts.method});return {ok:false,status:404};
+ }});
+ expect(await journal.read(id)).toBeNull();
+ expect(new URL(calls[0].url).searchParams.get("ref")).toBe("ops/cutover-verification-drill-123-1");
+ for(const drillBranch of ["main","ops/calendar-2027-cutover-state","ops/cutover-verification-drill-0-1","ops/cutover-verification-drill-123-1/extra"])
+  expect(()=>createVerificationJournal({token:"test",drillBranch})).toThrow("Invalid isolated");
+});
