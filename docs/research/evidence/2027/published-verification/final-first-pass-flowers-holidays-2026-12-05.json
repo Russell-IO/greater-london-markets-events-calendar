@@ -145,6 +145,45 @@
       "outcome": "retrieved-page-text",
       "locator": "8–30",
       "facts": "Current notice states last trading 20 December and reopening Saturday 9 January 2027; ordinary Saturday 10:30–17:00 and Sunday 11:00–16:00. Festive Fridays are separately described. No December 2027 exceptions."
+    },
+    {
+      "id": "published:2026-12-16:859:seven-sisters-visit-current",
+      "sourceId": "source:https://sevensisters.market/visit-us/",
+      "url": "https://sevensisters.market/visit-us/",
+      "publisher": "Seven Sisters Market",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "28–42, 121–138, 182–184",
+      "facts": "Official visitor page gives Mon–Sat 09:00–20:00 and Sunday/bank holidays 10:00–16:00; individual trader times can vary. No dated Christmas/New Year exceptions. Distinguishes connected indoor and outdoor areas."
+    },
+    {
+      "id": "published:2026-12-16:859:seven-sisters-home-current",
+      "sourceId": "source:https://sevensisters.market/",
+      "url": "https://sevensisters.market/",
+      "publisher": "Seven Sisters Market",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "44–51, 79–100",
+      "facts": "Home page visit panel gives Mon–Sat 08:00–20:00; footer gives 09:00–20:00 and Sunday/bank holidays 10:00–16:00. Internal ordinary hours discrepancy; no dated closure evidence."
+    },
+    {
+      "id": "published:2026-12-16:859:seven-sisters-whats-on-current",
+      "sourceId": "source:https://sevensisters.market/whats-on/",
+      "url": "https://sevensisters.market/whats-on/",
+      "publisher": "Seven Sisters Market",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "28–36",
+      "facts": "What's On page describes community and seasonal events and invites visitors to check back. Retrieved text does not identify any selected 2027 closure dates."
     }
   ],
   "checks": [
@@ -443,9 +482,34 @@
       "status": "not-established",
       "observationIds": [
         "published:2026-12-05:final-flowers-holidays:seven",
-        "published:2026-12-05:final-flowers-holidays:bank-holidays"
+        "published:2026-12-05:final-flowers-holidays:bank-holidays",
+        "published:2026-12-16:859:seven-sisters-visit-current",
+        "published:2026-12-16:859:seven-sisters-home-current",
+        "published:2026-12-16:859:seven-sisters-whats-on-current"
       ],
-      "rationale": "General Sunday/bank-holiday hours are published but no specific closure notice for these dates. The generic timetable does not establish Christmas/New Year exclusions; verify with operator closer to date."
+      "rationale": "General Sunday/bank-holiday hours are published but no specific closure notice for these dates. The generic timetable does not establish Christmas/New Year exclusions; verify with operator closer to date. Visit page retains Sunday/bank-holiday opening pattern; home panel and footer conflict on normal weekday start time. Neither What's On nor visitor pages confirm selected closures. General bank-holiday wording is contrary contextual evidence to selected New Year and substitute holidays but not confirmation of actual festive trading. Preserve all selected exclusions pending deliberate correction; separate ordinary-hours discrepancy from festive claims.",
+      "reviewHistory": [
+        {
+          "reviewedOn": "2026-12-05",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25",
+              "2027-12-26",
+              "2027-12-27",
+              "2027-12-28"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:final-flowers-holidays:seven",
+            "published:2026-12-05:final-flowers-holidays:bank-holidays"
+          ],
+          "rationale": "General Sunday/bank-holiday hours are published but no specific closure notice for these dates. The generic timetable does not establish Christmas/New Year exclusions; verify with operator closer to date."
+        }
+      ],
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Prioritise specific New Year 2027 opening confirmation, then Christmas 2027 and substitute holidays; clarify weekday hours separately."
     }
   ]
 }

@@ -496,6 +496,45 @@
       "outcome": "retrieved-page-text",
       "locator": "62–83",
       "facts": "Third-party sequence lists every December 2027 weekend including 25 December 11:00–16:00 and 26 December 10:30–16:00. Postcode TW8 1EP differs from operator. Apparent recurring pattern conflicts with selected exclusions but does not prove individual festive editions."
+    },
+    {
+      "id": "published:2026-12-16:859:ruislip-operator-current",
+      "sourceId": "source:https://duckpondmarket.com/ruislip",
+      "url": "https://duckpondmarket.com/ruislip",
+      "publisher": "Duck Pond Market",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "89–145",
+      "facts": "Organiser states first and third Sundays monthly 10:00–15:00; separate December evening markets. Dated cards on retrieved page are 18, 19 and 20 December, with no January 2027 cards. No blanket January suspension stated."
+    },
+    {
+      "id": "published:2026-12-16:859:ruislip-mrktmap-january",
+      "sourceId": "source:https://mrktmap.uk/market/duck-pond-ruislip",
+      "url": "https://mrktmap.uk/market/duck-pond-ruislip",
+      "publisher": "MRKT MAP",
+      "role": "secondary-visitor-guide",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "42–92, 141–161",
+      "facts": "Directory lists 17 January 2027, 10:00–15:00, and regular third-Sunday dates throughout 2027; invites organiser to claim listing. Recurrence listing is not necessarily independently confirmed; contrary evidence to full January hold."
+    },
+    {
+      "id": "published:2026-12-16:859:ruislip-aft-current",
+      "sourceId": "source:https://artisanfoodtrail.co.uk/events/locations/the-great-barn/",
+      "url": "https://artisanfoodtrail.co.uk/events/locations/the-great-barn/",
+      "publisher": "The Artisan Food Trail",
+      "role": "secondary-visitor-guide",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "62–86",
+      "facts": "Lists 17 January 2027 at Great Barn 10:00–15:00 and every third Sunday through December 2027. No 3 January listing. Recurring third-Sunday list is not direct organiser confirmation."
     }
   ],
   "checks": [
@@ -951,9 +990,12 @@
         "published:2026-12-06:weekend-scope:ruislip-2024",
         "published:2026-12-06:weekend-scope:ruislip-2026",
         "published:2026-12-06:weekend-scope:ruislip-council",
-        "published:2026-12-06:weekend-scope:ruislip-current"
+        "published:2026-12-06:weekend-scope:ruislip-current",
+        "published:2026-12-16:859:ruislip-operator-current",
+        "published:2026-12-16:859:ruislip-mrktmap-january",
+        "published:2026-12-16:859:ruislip-aft-current"
       ],
-      "rationale": "Operator says first/third Sundays each month but no explicit January 2027 closure or exclusion policy. January suppression needs evidence; general wording does not establish a January exception. Secondary January 17 listing is a contrary lead to the current January exclusion; operator repeats monthly pattern but does not confirm dated 2027 editions. Keep unresolved and seek operator's January programme. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-01-01, 2027-12-25, 2027-12-26; these cannot suppress a normal occurrence. Operative exclusion remains unestablished. The organiser archives specifically list third-Sunday January editions in 2024 and 2026; organiser and council standing monthly wording has no blanket January closure. This is material contrary evidence against the current January suppression, but exact January 2027 programme is not established. Retain the existing month hold pending a deliberate publication correction, not as verified policy.",
+      "rationale": "Operator says first/third Sundays each month but no explicit January 2027 closure or exclusion policy. January suppression needs evidence; general wording does not establish a January exception. Secondary January 17 listing is a contrary lead to the current January exclusion; operator repeats monthly pattern but does not confirm dated 2027 editions. Keep unresolved and seek operator's January programme. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-01-01, 2027-12-25, 2027-12-26; these cannot suppress a normal occurrence. Operative exclusion remains unestablished. The organiser archives specifically list third-Sunday January editions in 2024 and 2026; organiser and council standing monthly wording has no blanket January closure. This is material contrary evidence against the current January suppression, but exact January 2027 programme is not established. Retain the existing month hold pending a deliberate publication correction, not as verified policy. Official current page still states first and third Sundays every month with no January exception. Two directories list 17 January 2027, but their repeating third-Sunday patterns cannot confirm actual edition; prior organiser archives establish January operation historically. Material evidence against blanket month suppression. Seek focused correction review before January, not silent promotion.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -992,10 +1034,29 @@
             "published:2026-12-06:hackney-public-holiday:ruislip-trail"
           ],
           "rationale": "Operator says first/third Sundays each month but no explicit January 2027 closure or exclusion policy. January suppression needs evidence; general wording does not establish a January exception. Secondary January 17 listing is a contrary lead to the current January exclusion; operator repeats monthly pattern but does not confirm dated 2027 editions. Keep unresolved and seek operator's January programme."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "months": [
+              1
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:duckpond-local-twelve:ruislip",
+            "published:2026-12-06:hackney-public-holiday:ruislip-operator",
+            "published:2026-12-06:hackney-public-holiday:ruislip-trail",
+            "published:2026-12-06:weekend-scope:ruislip-2024",
+            "published:2026-12-06:weekend-scope:ruislip-2026",
+            "published:2026-12-06:weekend-scope:ruislip-council",
+            "published:2026-12-06:weekend-scope:ruislip-current"
+          ],
+          "rationale": "Operator says first/third Sundays each month but no explicit January 2027 closure or exclusion policy. January suppression needs evidence; general wording does not establish a January exception. Secondary January 17 listing is a contrary lead to the current January exclusion; operator repeats monthly pattern but does not confirm dated 2027 editions. Keep unresolved and seek operator's January programme. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-01-01, 2027-12-25, 2027-12-26; these cannot suppress a normal occurrence. Operative exclusion remains unestablished. The organiser archives specifically list third-Sunday January editions in 2024 and 2026; organiser and council standing monthly wording has no blanket January closure. This is material contrary evidence against the current January suppression, but exact January 2027 programme is not established. Retain the existing month hold pending a deliberate publication correction, not as verified policy."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Obtain organiser January 2027 booking programme; prioritize third Sunday 17 January and distinguish the first Sunday holiday period."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Prioritise organiser confirmation or explicitly justified usual-pattern correction for 17 January; distinguish 3 January festive period."
     },
     {
       "productionId": "ruislipDuckPondMarket",

@@ -470,6 +470,32 @@
       "outcome": "retrieved-page-text",
       "locator": "35–55",
       "facts": "Council listing identifies market and operator contact, but no holiday timetable."
+    },
+    {
+      "id": "published:2026-12-16:859:romford-market-current",
+      "sourceId": "source:https://www.havering.gov.uk/business-havering/romford-market-1",
+      "url": "https://www.havering.gov.uk/business-havering/romford-market-1",
+      "publisher": "Havering Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "41–73, 134–145",
+      "facts": "Council lists Wednesday/Friday 09:00–16:30 and Saturday 09:00–17:00. Describes a Christmas programme and links events/social channels; no selected 2027 closure dates stated."
+    },
+    {
+      "id": "published:2026-12-16:859:romford-service-holidays",
+      "sourceId": "source:https://www.havering.gov.uk/council-democracy/bank-holiday-opening-times-service-changes",
+      "url": "https://www.havering.gov.uk/council-democracy/bank-holiday-opening-times-service-changes",
+      "publisher": "Havering Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "41–58",
+      "facts": "General council contact is closed on 25, 28 and 29 December 2026 and 1 January 2027. Events section directs visitors to individual organisers. General contact closure does not establish Romford Market closure."
     }
   ],
   "checks": [
@@ -1026,9 +1052,11 @@
       "observationIds": [
         "published:2026-12-05:outer-borough-ten:romford",
         "published:2026-12-05:outer-borough-ten:romford-detail",
-        "published:2026-12-06:market-specific-late:romford"
+        "published:2026-12-06:market-specific-late:romford",
+        "published:2026-12-16:859:romford-market-current",
+        "published:2026-12-16:859:romford-service-holidays"
       ],
-      "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Council town-centre guide mentions extra pre-Christmas trading only. Removed only non-operative dates (outside the normal rule's weekdays or bounds): 2027-12-26. Remaining dates are not promoted.",
+      "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Council town-centre guide mentions extra pre-Christmas trading only. Removed only non-operative dates (outside the normal rule's weekdays or bounds): 2027-12-26. Remaining dates are not promoted. Council's market listing supports usual schedule. General council contact closure on New Year's Day 2027 is not market closure evidence; council specifically directs event enquiries to organisers. Christmas 2027 remains outside the published service period.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1045,9 +1073,26 @@
             "published:2026-12-05:outer-borough-ten:romford-detail"
           ],
           "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:outer-borough-ten:romford",
+            "published:2026-12-05:outer-borough-ten:romford-detail",
+            "published:2026-12-06:market-specific-late:romford"
+          ],
+          "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Council town-centre guide mentions extra pre-Christmas trading only. Removed only non-operative dates (outside the normal rule's weekdays or bounds): 2027-12-26. Remaining dates are not promoted."
         }
       ],
-      "reviewedOn": "2026-12-06"
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Check market-specific New Year 2027 and Christmas 2027 announcements."
     },
     {
       "productionId": "romfordMarket",

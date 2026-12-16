@@ -236,6 +236,19 @@
       "outcome": "retrieved-page-text",
       "locator": "4–9, 20–27, 32–37",
       "facts": "Seasonal programme advertises Christmas markets on 5 and 12 December, consistent with Saturdays in 2026; not a 2027 festive timetable."
+    },
+    {
+      "id": "published:2026-12-16:859:rye-lane-operator-current",
+      "sourceId": "source:https://www.ryelanemarket.com/visit",
+      "url": "https://www.ryelanemarket.com/visit",
+      "publisher": "Rye Lane Market",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "0–26, 31–40",
+      "facts": "Indoor market at 48 Rye Lane, ordinary seven-day schedule, Mon–Sat 09:30–20:00 and Sun 11:00–17:00. No specific festive closure stated; market office contact listed."
     }
   ],
   "checks": [
@@ -438,9 +451,29 @@
       "scopeBasis": "standing-pattern-not-confirmed-dates",
       "status": "not-established",
       "observationIds": [
-        "published:2026-12-05:six-local:ryeLaneIndoorMarket"
+        "published:2026-12-05:six-local:ryeLaneIndoorMarket",
+        "published:2026-12-16:859:rye-lane-operator-current"
       ],
-      "rationale": "Exact 2027 holiday exclusion list not established."
+      "rationale": "Exact 2027 holiday exclusion list not established. Current operator confirms usual daily opening, not selected 2027 festive closures. Market office contact route identified.",
+      "reviewHistory": [
+        {
+          "reviewedOn": "2026-12-05",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25",
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:six-local:ryeLaneIndoorMarket"
+          ],
+          "rationale": "Exact 2027 holiday exclusion list not established."
+        }
+      ],
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek operator's dated festive announcement or applicable standing policy."
     },
     {
       "productionId": "ryeLaneIndoorMarket",

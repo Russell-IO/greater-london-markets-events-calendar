@@ -232,6 +232,19 @@
       "outcome": "retrieved-page-text",
       "locator": "21–32",
       "facts": "Ordinary Friday and Saturday trading 08:00–18:00. Temporary licence applications accepted; improvement works described. No applicable dates for New Year, Good Friday or Christmas 2027."
+    },
+    {
+      "id": "published:2026-12-16:859:rupert-westminster-current",
+      "sourceId": "source:https://www.westminster.gov.uk/licensing/markets-and-street-trading/markets-westminster/rupert-street-w1",
+      "url": "https://www.westminster.gov.uk/licensing/markets-and-street-trading/markets-westminster/rupert-street-w1",
+      "publisher": "Westminster City Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "21–42",
+      "facts": "Council page last updated 4 September 2026 describes ordinary Mon–Sat 15:00–22:00 and themed trading days subject to trader interest. No exact holiday exception stated. Casual registration not currently accepted; separate application link is present."
     }
   ],
   "checks": [
@@ -750,9 +763,10 @@
         "published:2026-12-06:trial-and-westminster:westminster-casual",
         "published:2026-12-06:venue-scope:westminster-compliance",
         "published:2026-12-06:venue-scope:westminster-standard-alt",
-        "published:2026-12-06:venue-scope:westminster-casual-alt"
+        "published:2026-12-06:venue-scope:westminster-casual-alt",
+        "published:2026-12-16:859:rupert-westminster-current"
       ],
-      "rationale": "Inspected page does not establish all listed 2027 exceptions. Nonmatching weekdays are redundant; applicable closure dates need source support or a separate explicit editorial policy. Newly located October 2026 committee agenda identifies revised 2027 conditions; final standard/casual appendices could not be retrieved and the agenda itself does not establish blanket festive closures. Removed only dates that cannot match the published ordinary weekdays. Remaining dates are outstanding. Public compliance page still points to 2017 conditions, and the alternate committee hostname for final 2027 documents failed. Do not apply superseded or unreadable conditions as a blanket 2027 closure policy.",
+      "rationale": "Inspected page does not establish all listed 2027 exceptions. Nonmatching weekdays are redundant; applicable closure dates need source support or a separate explicit editorial policy. Newly located October 2026 committee agenda identifies revised 2027 conditions; final standard/casual appendices could not be retrieved and the agenda itself does not establish blanket festive closures. Removed only dates that cannot match the published ordinary weekdays. Remaining dates are outstanding. Public compliance page still points to 2017 conditions, and the alternate committee hostname for final 2027 documents failed. Do not apply superseded or unreadable conditions as a blanket 2027 closure policy. Current council market-specific page confirms ordinary pattern only; it does not establish selected holiday closures. Earlier inaccessible revised licensing conditions remain unverified, not treated as evidence.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -785,10 +799,30 @@
             "published:2026-12-06:trial-and-westminster:westminster-casual"
           ],
           "rationale": "Inspected page does not establish all listed 2027 exceptions. Nonmatching weekdays are redundant; applicable closure dates need source support or a separate explicit editorial policy. Newly located October 2026 committee agenda identifies revised 2027 conditions; final standard/casual appendices could not be retrieved and the agenda itself does not establish blanket festive closures. Removed only dates that cannot match the published ordinary weekdays. Remaining dates are outstanding."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:west-seven:rupertStreetMarket",
+            "published:2026-12-06:trial-and-westminster:westminster-agenda",
+            "published:2026-12-06:trial-and-westminster:westminster-conditions",
+            "published:2026-12-06:trial-and-westminster:westminster-casual",
+            "published:2026-12-06:venue-scope:westminster-compliance",
+            "published:2026-12-06:venue-scope:westminster-standard-alt",
+            "published:2026-12-06:venue-scope:westminster-casual-alt"
+          ],
+          "rationale": "Inspected page does not establish all listed 2027 exceptions. Nonmatching weekdays are redundant; applicable closure dates need source support or a separate explicit editorial policy. Newly located October 2026 committee agenda identifies revised 2027 conditions; final standard/casual appendices could not be retrieved and the agenda itself does not establish blanket festive closures. Removed only dates that cannot match the published ordinary weekdays. Remaining dates are outstanding. Public compliance page still points to 2017 conditions, and the alternate committee hostname for final 2027 documents failed. Do not apply superseded or unreadable conditions as a blanket 2027 closure policy."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Review final 2027 conditions and market-specific operation plans once directly accessible."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Check market-specific festive timetable or directly retrievable applicable final policy."
     },
     {
       "productionId": "rupertStreetMarket",
