@@ -379,6 +379,19 @@
       "outcome": "retrieved-page-text",
       "locator": "6–34",
       "facts": "Seller page confirms ordinary Saturdays and Sundays and offers bookings and walk-in pitches. No specific December 2027 closure notice in retrieved text."
+    },
+    {
+      "id": "published:2026-12-16:859:st-augustines-current",
+      "sourceId": "source:https://www.londoncarboot.com/shopping/st-augustines-school/",
+      "url": "https://www.londoncarboot.com/shopping/st-augustines-school/",
+      "publisher": "The London Car Boot Co",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "6–25, 31–43",
+      "facts": "Ordinary Saturday indoor/outdoor car boot, early access 07:30 and standard access 10:30–14:00. Notices do not identify Christmas Day 2027 closure."
     }
   ],
   "checks": [
@@ -603,9 +616,10 @@
       "scopeBasis": "standing-pattern-not-confirmed-dates",
       "status": "not-established",
       "observationIds": [
-        "published:2026-12-05:carboots-lambeth:stAugustinesCarBoot"
+        "published:2026-12-05:carboots-lambeth:stAugustinesCarBoot",
+        "published:2026-12-16:859:st-augustines-current"
       ],
-      "rationale": "Exact 2027 exclusion list is not established. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-26; no new closure evidence, retained dates remain unestablished.",
+      "rationale": "Exact 2027 exclusion list is not established. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-26; no new closure evidence, retained dates remain unestablished. Operator's current notices establish ordinary Saturdays only; no Christmas Day 2027 notice.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -621,10 +635,23 @@
             "published:2026-12-05:carboots-lambeth:stAugustinesCarBoot"
           ],
           "rationale": "Exact 2027 exclusion list is not established."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:carboots-lambeth:stAugustinesCarBoot"
+          ],
+          "rationale": "Exact 2027 exclusion list is not established. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-26; no new closure evidence, retained dates remain unestablished."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Review organiser's standing exception policy or 2027 festive announcement."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek dated festive schedule or explicit standing exception."
     },
     {
       "productionId": "stAugustinesCarBoot",

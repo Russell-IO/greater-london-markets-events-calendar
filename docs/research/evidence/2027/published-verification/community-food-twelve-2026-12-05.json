@@ -392,6 +392,45 @@
       "outcome": "retrieved-page-text",
       "locator": "28–34,45–48",
       "facts": "Ordinary Saturday 10:00–15:00 at St Mark's churchyard; no 25 December 2027 exception."
+    },
+    {
+      "id": "published:2026-12-16:859:stepney-operator-current",
+      "sourceId": "source:https://www.weareccfm.com/our-markets/stepney/",
+      "url": "https://www.weareccfm.com/our-markets/stepney/",
+      "publisher": "City and Country Farmers Markets",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "28–39, 48–51",
+      "facts": "Ordinary Saturday market 10:00–15:00 at Stepney City Farm. No Christmas Day 2027 closure stated."
+    },
+    {
+      "id": "published:2026-12-16:859:stepney-venue-year-round",
+      "sourceId": "source:https://stepneycityfarm.org/stepney-farmers-market/",
+      "url": "https://stepneycityfarm.org/stepney-farmers-market/",
+      "publisher": "Stepney City Farm",
+      "role": "primary-venue",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": "2024-05-06",
+      "outcome": "retrieved-page-text",
+      "locator": "24–31",
+      "facts": "Dated 6 May 2024 venue article describes Saturday markets throughout the year, 10:00–15:00. Not a specific festive edition confirmation."
+    },
+    {
+      "id": "published:2026-12-16:859:stepney-festive-2026",
+      "sourceId": "source:https://stepneycityfarm.org/christmas-market-2026/",
+      "url": "https://stepneycityfarm.org/christmas-market-2026/",
+      "publisher": "Stepney City Farm",
+      "role": "primary-venue",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": "2026-11-04",
+      "outcome": "retrieved-page-text",
+      "locator": "24–32",
+      "facts": "4 November 2026 article announces separate Christmas market on Saturday 5 December 2026. Does not establish ordinary market closure on 25 December 2027."
     }
   ],
   "checks": [
@@ -1553,9 +1592,12 @@
         "published:2026-12-06:policy-sweep:stepney",
         "published:2026-12-06:policy-sweep:horniman",
         "published:2026-12-06:venue-scope:stepney-faq",
-        "published:2026-12-06:venue-scope:stepney-operator"
+        "published:2026-12-06:venue-scope:stepney-operator",
+        "published:2026-12-16:859:stepney-operator-current",
+        "published:2026-12-16:859:stepney-venue-year-round",
+        "published:2026-12-16:859:stepney-festive-2026"
       ],
-      "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Current market/venue pages do not establish the operative 2027 festive exceptions. Structural reconciliation only, using existing retrieved ordinary recurrence evidence; no new holiday source or status promotion. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-26, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed. Venue FAQ and market operator distinguish general opening from market trading; neither establishes 25 December 2027 closure.",
+      "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Current market/venue pages do not establish the operative 2027 festive exceptions. Structural reconciliation only, using existing retrieved ordinary recurrence evidence; no new holiday source or status promotion. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-26, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed. Venue FAQ and market operator distinguish general opening from market trading; neither establishes 25 December 2027 closure. Venue year-round wording and ordinary Saturday operator pattern do not establish a specific Christmas Day 2027 opening or closure. Separate 5 Dec 2026 festive market does not settle the selected date.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1607,10 +1649,29 @@
             "published:2026-12-06:policy-sweep:horniman"
           ],
           "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Current market/venue pages do not establish the operative 2027 festive exceptions. Structural reconciliation only, using existing retrieved ordinary recurrence evidence; no new holiday source or status promotion. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-26, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:community-food-twelve:stepney",
+            "published:2026-12-06:policy-sweep:alexandra",
+            "published:2026-12-06:policy-sweep:herne",
+            "published:2026-12-06:policy-sweep:stepney",
+            "published:2026-12-06:policy-sweep:horniman",
+            "published:2026-12-06:venue-scope:stepney-faq",
+            "published:2026-12-06:venue-scope:stepney-operator"
+          ],
+          "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Current market/venue pages do not establish the operative 2027 festive exceptions. Structural reconciliation only, using existing retrieved ordinary recurrence evidence; no new holiday source or status promotion. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-26, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed. Venue FAQ and market operator distinguish general opening from market trading; neither establishes 25 December 2027 closure."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Check Christmas 2027 market/farm announcement."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek venue/operator Christmas 2027 trading announcement."
     },
     {
       "productionId": "stepneyCityFarmFarmersMarket",

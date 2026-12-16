@@ -496,6 +496,32 @@
       "outcome": "retrieved-page-text",
       "locator": "41–58",
       "facts": "General council contact is closed on 25, 28 and 29 December 2026 and 1 January 2027. Events section directs visitors to individual organisers. General contact closure does not establish Romford Market closure."
+    },
+    {
+      "id": "published:2026-12-16:859:south-harrow-access-full",
+      "sourceId": "source:https://www.accessable.co.uk/london-borough-of-harrow/harrow-council/access-guides/south-harrow-market",
+      "url": "https://www.accessable.co.uk/london-borough-of-harrow/harrow-council/access-guides/south-harrow-market",
+      "publisher": "AccessAble / London Borough of Harrow accessibility guide",
+      "role": "venue-accessibility-guide",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "53–59, 84–105, 173–189",
+      "facts": "Full page successfully retrieved after earlier failures. South Harrow Market, Northolt Road HA2 0EU, 60 indoor units; complete weekly hours Monday through Saturday 07:30–19:30, Sunday closed. Identifies front Northolt Road entrance. No festive exception or guide update date stated."
+    },
+    {
+      "id": "published:2026-12-16:859:south-harrow-trade-current",
+      "sourceId": "source:https://www.nmtf.co.uk/market-near-me/south-harrow-indoor-market",
+      "url": "https://www.nmtf.co.uk/market-near-me/south-harrow-indoor-market",
+      "publisher": "National Market Traders Federation",
+      "role": "trade-association",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "10–30",
+      "facts": "General indoor retail, Monday–Saturday, operator New South Harrow Indoor Markets. Corroborates weekday pattern; no daily times or festive exceptions."
     }
   ],
   "checks": [
@@ -1234,9 +1260,11 @@
         "published:2026-12-06:harrow-visitor-scope:tourism",
         "published:2026-12-06:harrow-visitor-scope:register",
         "published:2026-12-06:harrow-visitor-scope:trade",
-        "published:2026-12-06:harrow-visitor-scope:access"
+        "published:2026-12-06:harrow-visitor-scope:access",
+        "published:2026-12-16:859:south-harrow-access-full",
+        "published:2026-12-16:859:south-harrow-trade-current"
       ],
-      "rationale": "Trade-association directory establishes indoor general retail and a Monday–Saturday standing schedule; no individual 2027 dates are claimed. Registered office matches current postcode but visitor postcode differs in tourism listing. Exact access guide and operator site remain inaccessible. Freshly retrieved tourism and trade pages still do not establish exact daily hours or festive exceptions; AccessAble direct retrieval again failed. Structural reconciliation against supported ordinary weekdays removes only 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished.",
+      "rationale": "Trade-association directory establishes indoor general retail and a Monday–Saturday standing schedule; no individual 2027 dates are claimed. Registered office matches current postcode but visitor postcode differs in tourism listing. Exact access guide and operator site remain inaccessible. Freshly retrieved tourism and trade pages still do not establish exact daily hours or festive exceptions; AccessAble direct retrieval again failed. Structural reconciliation against supported ordinary weekdays removes only 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished. Full access guide now readable but contains ordinary weekly hours only; no exact holiday exclusions.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1294,10 +1322,32 @@
             "published:2026-12-06:harrow-visitor-scope:access"
           ],
           "rationale": "Trade-association directory establishes indoor general retail and a Monday–Saturday standing schedule; no individual 2027 dates are claimed. Registered office matches current postcode but visitor postcode differs in tourism listing. Exact access guide and operator site remain inaccessible. Freshly retrieved tourism and trade pages still do not establish exact daily hours or festive exceptions; AccessAble direct retrieval again failed."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:outer-borough-ten:harrow-failed",
+            "published:2026-12-06:evening-operator:harrow-nmtf",
+            "published:2026-12-06:evening-operator:harrow-register",
+            "published:2026-12-06:evening-operator:harrow-access",
+            "published:2026-12-06:evening-operator:harrow-operator",
+            "published:2026-12-06:harrow-visitor-scope:tourism",
+            "published:2026-12-06:harrow-visitor-scope:register",
+            "published:2026-12-06:harrow-visitor-scope:trade",
+            "published:2026-12-06:harrow-visitor-scope:access"
+          ],
+          "rationale": "Trade-association directory establishes indoor general retail and a Monday–Saturday standing schedule; no individual 2027 dates are claimed. Registered office matches current postcode but visitor postcode differs in tourism listing. Exact access guide and operator site remain inaccessible. Freshly retrieved tourism and trade pages still do not establish exact daily hours or festive exceptions; AccessAble direct retrieval again failed. Structural reconciliation against supported ordinary weekdays removes only 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Review authoritative 2027 festive trading notice or explicit standing exception policy when available."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek operator's dated holiday notice."
     },
     {
       "productionId": "southHarrowIndoorMarket",
@@ -1305,23 +1355,12 @@
       "field": "hours",
       "value": "07:30–19:30",
       "scopeBasis": "standing-pattern-not-confirmed-dates",
-      "status": "not-established",
+      "status": "supported",
       "observationIds": [
-        "published:2026-12-05:outer-borough-ten:harrow-failed",
-        "published:2026-12-06:local-recheck:southHarrowIndoorMarket:tourism",
-        "published:2026-12-06:local-recheck:southHarrowIndoorMarket:access-attempt",
-        "published:2026-12-06:evening-operator:harrow-nmtf",
-        "published:2026-12-06:evening-operator:harrow-register",
-        "published:2026-12-06:evening-operator:harrow-access",
-        "published:2026-12-06:evening-operator:harrow-operator",
-        "published:2026-12-06:harrow-visitor-scope:tourism",
-        "published:2026-12-06:harrow-visitor-scope:register",
-        "published:2026-12-06:harrow-visitor-scope:trade",
-        "published:2026-12-06:harrow-visitor-scope:access",
-        "published:2026-12-06:late-material:harrow",
-        "published:2026-12-06:trader-policy-reconciliation:harrow-access-failure"
+        "published:2026-12-16:859:south-harrow-access-full",
+        "published:2026-12-16:859:south-harrow-trade-current"
       ],
-      "rationale": "Trade-association directory establishes indoor general retail and a Monday–Saturday standing schedule; no individual 2027 dates are claimed. Registered office matches current postcode but visitor postcode differs in tourism listing. Exact access guide and operator site remain inaccessible. Freshly retrieved tourism and trade pages still do not establish exact daily hours or festive exceptions; AccessAble direct retrieval again failed. Direct accessibility guide still inaccessible. Direct recheck failed; no new reliable full weekly hours established.",
+      "rationale": "Full directly retrieved AccessAble guide explicitly lists 07:30–19:30 on each Monday through Saturday; trade association corroborates six-day pattern. Supports ordinary hours only, not holiday openings or individual dated editions. Earlier inaccessible retrievals retained in history.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1396,10 +1435,31 @@
             "published:2026-12-06:late-material:harrow"
           ],
           "rationale": "Trade-association directory establishes indoor general retail and a Monday–Saturday standing schedule; no individual 2027 dates are claimed. Registered office matches current postcode but visitor postcode differs in tourism listing. Exact access guide and operator site remain inaccessible. Freshly retrieved tourism and trade pages still do not establish exact daily hours or festive exceptions; AccessAble direct retrieval again failed. Direct accessibility guide still inaccessible."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": "07:30–19:30",
+          "observationIds": [
+            "published:2026-12-05:outer-borough-ten:harrow-failed",
+            "published:2026-12-06:local-recheck:southHarrowIndoorMarket:tourism",
+            "published:2026-12-06:local-recheck:southHarrowIndoorMarket:access-attempt",
+            "published:2026-12-06:evening-operator:harrow-nmtf",
+            "published:2026-12-06:evening-operator:harrow-register",
+            "published:2026-12-06:evening-operator:harrow-access",
+            "published:2026-12-06:evening-operator:harrow-operator",
+            "published:2026-12-06:harrow-visitor-scope:tourism",
+            "published:2026-12-06:harrow-visitor-scope:register",
+            "published:2026-12-06:harrow-visitor-scope:trade",
+            "published:2026-12-06:harrow-visitor-scope:access",
+            "published:2026-12-06:late-material:harrow",
+            "published:2026-12-06:trader-policy-reconciliation:harrow-access-failure"
+          ],
+          "rationale": "Trade-association directory establishes indoor general retail and a Monday–Saturday standing schedule; no individual 2027 dates are claimed. Registered office matches current postcode but visitor postcode differs in tourism listing. Exact access guide and operator site remain inaccessible. Freshly retrieved tourism and trade pages still do not establish exact daily hours or festive exceptions; AccessAble direct retrieval again failed. Direct accessibility guide still inaccessible. Direct recheck failed; no new reliable full weekly hours established."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Seek accessible full guide or operator confirmation of each trading day's hours."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Recheck if guide/operator hours change; guide does not state update date."
     },
     {
       "productionId": "southHarrowIndoorMarket",

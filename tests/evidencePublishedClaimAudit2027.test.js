@@ -95,3 +95,15 @@ test("Vinyl Friday explicit edition is supported and the superseded exclusion is
  const withoutEdition={...calendarData,individualEvents:calendarData.individualEvents.filter(e=>e.eventId!==id||e.date!=="2027-01-01")};
  expect(()=>auditPublishedClaims(publishedClaimInventory(withoutEdition),batches)).toThrow("Operative exclusion cannot be retired");
 });
+
+test("South Harrow ordinary hours and St James's selected bank-holiday closure have directly retrieved evidence",()=>{
+ const harrow=report.rows.find(r=>r.productionId==="southHarrowIndoorMarket"&&r.field==="hours");
+ expect(harrow.value).toBe("07:30–19:30");
+ expect(harrow.status).toBe("supported");
+ expect(harrow.verification.reviewHistory.some(h=>h.status==="not-established")).toBe(true);
+ expect(report.rows.find(r=>r.productionId==="southHarrowIndoorMarket"&&r.field==="exclusions").status).toBe("not-established");
+ const stJames=report.rows.find(r=>r.productionId==="stJamesStreetFoodMarket"&&r.field==="exclusions");
+ expect(stJames.value).toEqual({dates:["2027-01-01"]});
+ expect(stJames.status).toBe("supported");
+ expect(stJames.verification.reviewHistory.some(h=>h.status==="not-established")).toBe(true);
+});

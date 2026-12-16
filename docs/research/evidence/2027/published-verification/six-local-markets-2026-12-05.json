@@ -249,6 +249,45 @@
       "outcome": "retrieved-page-text",
       "locator": "0–26, 31–40",
       "facts": "Indoor market at 48 Rye Lane, ordinary seven-day schedule, Mon–Sat 09:30–20:00 and Sun 11:00–17:00. No specific festive closure stated; market office contact listed."
+    },
+    {
+      "id": "published:2026-12-16:859:st-james-street-food-policy",
+      "sourceId": "source:https://www.sjp.org.uk/visit-us/",
+      "url": "https://www.sjp.org.uk/visit-us/",
+      "publisher": "St James's Church Piccadilly",
+      "role": "primary-venue",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "168–218",
+      "facts": "Church building festive visitor hours differ from market policy. StreetFoodish Market section explicitly states Monday–Friday 11:00–15:00, closed on bank holidays. This is an unqualified standing market policy, not an individual 2027 dated announcement."
+    },
+    {
+      "id": "published:2026-12-16:859:st-james-market-current",
+      "sourceId": "source:https://www.sjp.org.uk/whats-on/street-food-market/",
+      "url": "https://www.sjp.org.uk/whats-on/street-food-market/",
+      "publisher": "St James's Church Piccadilly",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "153–173",
+      "facts": "Market page confirms weekday 11:00–15:00 courtyard food market in collaboration with StreetFoodish."
+    },
+    {
+      "id": "published:2026-12-16:859:st-james-bank-holidays-2027",
+      "sourceId": "source:https://www.gov.uk/bank-holidays",
+      "url": "https://www.gov.uk/bank-holidays",
+      "publisher": "UK Government",
+      "role": "official-government-calendar",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "69–79",
+      "facts": "England and Wales 2027 listed bank holidays: 1 January, 26 March, 29 March, 3 May, 31 May, 30 August, 27 December, 28 December. All weekdays; establishes dates, not market policy independently."
     }
   ],
   "checks": [
@@ -330,11 +369,13 @@
         ]
       },
       "scopeBasis": "standing-pattern-not-confirmed-dates",
-      "status": "not-established",
+      "status": "supported",
       "observationIds": [
-        "published:2026-12-05:six-local:stJamesStreetFoodMarket"
+        "published:2026-12-16:859:st-james-street-food-policy",
+        "published:2026-12-16:859:st-james-market-current",
+        "published:2026-12-16:859:st-james-bank-holidays-2027"
       ],
-      "rationale": "Exact 2027 holiday exclusion list not established. Structural reconciliation against supported ordinary weekdays removes only 2027-12-25, 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished.",
+      "rationale": "Venue's market-specific standing closure on bank holidays and government calendar support the selected 1 January 2027 exclusion. Distinguish church building's festive opening hours. Seven additional bank holidays fall on usual weekdays and are absent from selected exclusions; track separate correction, do not assert that selected list is exhaustive.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -350,10 +391,23 @@
             "published:2026-12-05:six-local:stJamesStreetFoodMarket"
           ],
           "rationale": "Exact 2027 holiday exclusion list not established."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:six-local:stJamesStreetFoodMarket"
+          ],
+          "rationale": "Exact 2027 holiday exclusion list not established. Structural reconciliation against supported ordinary weekdays removes only 2027-12-25, 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Review authoritative 2027 festive trading notice or explicit standing exception policy when available."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Correct remaining bank-holiday dates in reviewed PR, monitor changes to standing market policy."
     },
     {
       "productionId": "stJamesStreetFoodMarket",

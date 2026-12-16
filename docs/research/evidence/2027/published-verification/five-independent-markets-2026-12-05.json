@@ -288,6 +288,19 @@
       "outcome": "retrieved-page-text",
       "locator": "16–32, 69–84, 195–199",
       "facts": "Trader's recurring weekly listing through April 2030 includes 25 December 2027, 26 December 2026 and 2 January 2027, with hours 10:00–15:00 differing from market operator. Generic recurrence is contrary contextual evidence but not a confirmed festive edition."
+    },
+    {
+      "id": "published:2026-12-16:859:shepherds-bush-faq-current",
+      "sourceId": "source:https://shepherdsbushmarket.org/visiting/",
+      "url": "https://shepherdsbushmarket.org/visiting/",
+      "publisher": "Shepherd's Bush Market",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "150–162",
+      "facts": "Ordinary Monday–Saturday 09:00–18:00; market generally closes on bank holidays, with exceptions announced on social channels. Qualified general policy does not confirm every selected date; 25 December 2027 is a Saturday and not the listed substitute bank holiday."
     }
   ],
   "checks": [
@@ -779,9 +792,10 @@
       "observationIds": [
         "published:2026-12-05:five-independent:shepherdsBushMarket",
         "published:2026-12-06:market-specific-late:sb-visit",
-        "published:2026-12-06:market-specific-late:sb-festive"
+        "published:2026-12-06:market-specific-late:sb-festive",
+        "published:2026-12-16:859:shepherds-bush-faq-current"
       ],
-      "rationale": "Operator states general bank-holiday closure with possible exceptions, not the exact 2027 exclusion list; weekend non-bank-holiday dates also require evidence. Standing bank-holiday default corroborated, but historical article's year/weekday conflict and possible exceptions leave actual Christmas Saturday 2027 unresolved. Removed only non-operative dates (outside the normal rule's weekdays or bounds): 2027-12-26. Remaining dates are not promoted.",
+      "rationale": "Operator states general bank-holiday closure with possible exceptions, not the exact 2027 exclusion list; weekend non-bank-holiday dates also require evidence. Standing bank-holiday default corroborated, but historical article's year/weekday conflict and possible exceptions leave actual Christmas Saturday 2027 unresolved. Removed only non-operative dates (outside the normal rule's weekdays or bounds): 2027-12-26. Remaining dates are not promoted. Qualified general bank-holiday closure has exceptions and does not establish full exact selected list (including Christmas Saturday). No promotion.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -804,9 +818,33 @@
             "published:2026-12-05:five-independent:shepherdsBushMarket"
           ],
           "rationale": "Operator states general bank-holiday closure with possible exceptions, not the exact 2027 exclusion list; weekend non-bank-holiday dates also require evidence."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-03-26",
+              "2027-03-29",
+              "2027-05-03",
+              "2027-05-31",
+              "2027-08-30",
+              "2027-12-25",
+              "2027-12-27",
+              "2027-12-28"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:five-independent:shepherdsBushMarket",
+            "published:2026-12-06:market-specific-late:sb-visit",
+            "published:2026-12-06:market-specific-late:sb-festive"
+          ],
+          "rationale": "Operator states general bank-holiday closure with possible exceptions, not the exact 2027 exclusion list; weekend non-bank-holiday dates also require evidence. Standing bank-holiday default corroborated, but historical article's year/weekday conflict and possible exceptions leave actual Christmas Saturday 2027 unresolved. Removed only non-operative dates (outside the normal rule's weekdays or bounds): 2027-12-26. Remaining dates are not promoted."
         }
       ],
-      "reviewedOn": "2026-12-06"
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Check market-specific exceptions and festive timetable."
     },
     {
       "productionId": "shepherdsBushMarket",

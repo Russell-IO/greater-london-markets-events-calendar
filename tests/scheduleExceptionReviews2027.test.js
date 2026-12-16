@@ -114,7 +114,7 @@ test.each([["hamParadeMarket",1],["kewVillageMarket",1],["royalArsenalProducersM
  expect(calendarData.holidayReviewEventIds).not.toContain(id);
 });
 
-test.each([["bromleyCharterMarket",["2027-01-01","2027-12-25"]],["hounslowWestMarketCarBoot",["2027-12-25","2027-12-26"]],["newAddingtonMarket",["2027-01-01"]],["southHarrowIndoorMarket",["2027-01-01","2027-12-25"]],["stJamesStreetFoodMarket",["2027-01-01"]],["hampsteadSaturdayIndoorMarket",["2027-12-25"]],["islingtonSquareSaturdayMarket",["2027-12-25"]],["rathboneMarket",["2027-01-01","2027-12-25"]],["elephantPassageLatinAmericanMarket",["2027-12-25"]],["fulhamFarmersMarket",["2027-12-25"]],["camberwellGreenMarket",["2027-12-25"]],["catfordMarket",["2027-01-01","2027-12-25"]],["deptfordMarket",["2027-01-01","2027-12-25"]],["westernInternationalSundayMarket",["2027-12-26"]]])("%s retains only operative unresolved holiday dates after outer/local scope review",(id,dates)=>{
+test.each([["bromleyCharterMarket",["2027-01-01","2027-12-25"]],["hounslowWestMarketCarBoot",["2027-12-25","2027-12-26"]],["newAddingtonMarket",["2027-01-01"]],["southHarrowIndoorMarket",["2027-01-01","2027-12-25"]],["hampsteadSaturdayIndoorMarket",["2027-12-25"]],["islingtonSquareSaturdayMarket",["2027-12-25"]],["rathboneMarket",["2027-01-01","2027-12-25"]],["elephantPassageLatinAmericanMarket",["2027-12-25"]],["fulhamFarmersMarket",["2027-12-25"]],["camberwellGreenMarket",["2027-12-25"]],["catfordMarket",["2027-01-01","2027-12-25"]],["deptfordMarket",["2027-01-01","2027-12-25"]],["westernInternationalSundayMarket",["2027-12-26"]]])("%s retains only operative unresolved holiday dates after outer/local scope review",(id,dates)=>{
  const rule=calendarData.normalSchedules.find(r=>r.eventId===id);
  expect(rule.exclude.dates).toEqual(dates);
  expect(calendarData.holidayReviewEventIds).toContain(id);
@@ -176,4 +176,11 @@ test("official Green market New Year closures do not change the separate street 
   expect(getEventsForDate(date(day),calendarData).some(e=>e.name===green)).toBe(false);
   expect(getScheduleExceptionReviews(date(day),calendarData).some(e=>e.name===green)).toBe(true);
  }
+});
+
+test("St James's existing New Year closure follows its explicit bank-holiday policy",()=>{
+ const id="stJamesStreetFoodMarket";
+ expect(calendarData.normalSchedules.find(r=>r.eventId===id).exclude.dates).toEqual(["2027-01-01"]);
+ expect(calendarData.holidayReviewEventIds).not.toContain(id);
+ expect(getNormalScheduleEvents(date("2027-01-01"),calendarData).some(e=>e.name==="St James's Street Food Market")).toBe(false);
 });
