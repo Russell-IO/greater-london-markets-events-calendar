@@ -1,0 +1,1663 @@
+{
+  "schemaVersion": 1,
+  "year": 2027,
+  "snapshotCommit": "efc3d92beae0d3bbdbb53eb26662c12c4c698d9c",
+  "generatedFrom": {
+    "workflowRun": 49691579724,
+    "job": 153066367679,
+    "checkpoint": "PUBLISHED_VERIFICATION_CHECKPOINT / SLOT"
+  },
+  "purpose": "Exact outstanding live published-claim keys; not a claim that historical source gaps are missing fresh retrievals.",
+  "summary": {
+    "totalClaims": 2211,
+    "supported": 1755,
+    "editorialClassification": 331,
+    "outstanding": 125,
+    "affectedIdentities": 122,
+    "observations": 765
+  },
+  "partition": [
+    {
+      "partition": 1,
+      "productionIds": [
+        "actonGeneralMarket",
+        "alexandraPalaceFarmersMarket",
+        "alfiesAntiques",
+        "archwayMarket",
+        "barkingMarket",
+        "barnesFarmers",
+        "beckenhamPlaceFarmers",
+        "beresfordSquareMarket",
+        "berwickStreetMarket",
+        "bethnalGreenMarket",
+        "boroughMarket",
+        "bostonManorFarmers",
+        "brentfordProjectMarket",
+        "brickLaneStreetMarket",
+        "brixtonVillageMarketRow",
+        "broadwayMarket",
+        "brockleyMarket",
+        "bromleyCharterMarket",
+        "brookGreenFarmers",
+        "camberwellGreenMarket",
+        "camdenPassageMarket",
+        "canopyMarket",
+        "capitalCarbootSunday",
+        "catfordMarket",
+        "chaltonStreetMarket"
+      ]
+    },
+    {
+      "partition": 2,
+      "productionIds": [
+        "chapelMarket",
+        "chatsworthRoadMarket",
+        "chrispStreetMarket",
+        "churchStreetMarket",
+        "collectFair",
+        "columbiaRoadFlowerMarket",
+        "coventGardenAppleMarket",
+        "coventGardenEastColonnadeMarket",
+        "crystalPalaceFoodMarket",
+        "dealPorterSquareMarket",
+        "deptfordMarket",
+        "earlhamStreetMarket",
+        "elephantPassageLatinAmericanMarket",
+        "enfieldMarket",
+        "exmouthMarket",
+        "foodSt",
+        "fulhamFarmersMarket",
+        "goodgePlaceMarket",
+        "hampsteadCommunityMarket",
+        "hampsteadSaturdayIndoorMarket",
+        "herneHillMarket",
+        "hornimanMarket",
+        "hounslowWestMarketCarBoot",
+        "invernessStreetMarket",
+        "islingtonSquareSaturdayMarket"
+      ]
+    },
+    {
+      "partition": 3,
+      "productionIds": [
+        "jubileeMarket",
+        "kellandRoadMarket",
+        "leatherLaneMarket",
+        "lewishamMarket",
+        "lfmBalham",
+        "lfmEaling",
+        "lfmNottingHill",
+        "lfmParliamentHill",
+        "lfmPimlicoRoad",
+        "lfmSouthKensington",
+        "lfmTwickenham",
+        "lfmWestHampstead",
+        "lfmWimbledon",
+        "lloydParkMarket",
+        "localMakers",
+        "lowerMarshMarket",
+        "maidaHillMarket",
+        "maltbyStreetMarket",
+        "nagsHeadIndoorMarket",
+        "netilMarket",
+        "newAddingtonMarket",
+        "northEndRoadMarket",
+        "oldSpitalfieldsDailyMarket",
+        "oldSpitalfieldsVinylMarket",
+        "ovalFarmersMarket"
+      ]
+    },
+    {
+      "partition": 4,
+      "productionIds": [
+        "petticoatLaneMarket",
+        "petticoatLaneStreetFood",
+        "pilgrimsWayMarket",
+        "plenderStreetMarket",
+        "portobelloGreenMarket",
+        "primroseHillFoodMarket",
+        "princessMayCarBoot",
+        "queensMarket",
+        "queensSquareMarket",
+        "queensSundayMarket",
+        "rathboneMarket",
+        "richmondDuckPondMarket",
+        "ridleyRoadSundayCollective",
+        "romanRoadMarket",
+        "romanRoadSquareMarket",
+        "romfordMarket",
+        "ruislipDuckPondMarket",
+        "rupertStreetMarket",
+        "ryeLaneIndoorMarket",
+        "sevenSistersMarket",
+        "shepherdsBushMarket",
+        "southHarrowIndoorMarket",
+        "stAugustinesCarBoot",
+        "stJamesStreetFoodMarket",
+        "stepneyCityFarmFarmersMarket"
+      ]
+    },
+    {
+      "partition": 5,
+      "productionIds": [
+        "stratfordIndoorMarket",
+        "stratfordOutdoorMarket",
+        "stroudGreenMarket",
+        "struttonGroundMarket",
+        "surreyStreetMarket",
+        "swissCottageMarket",
+        "tachbrookStreetMarket",
+        "telegraphHillMarket",
+        "theGroveMarket",
+        "tufnellParkMarket",
+        "vennStreetMarket",
+        "victoriaParkMarket",
+        "walthamstowMarket",
+        "walthamstowSaturdaySocial",
+        "walthamstowSundaySocialMarket",
+        "wansteadMarket",
+        "watneyMarket",
+        "westernInternationalSundayMarket",
+        "whitechapelMarket",
+        "whitecrossStreetMarket",
+        "woodStreetIndoorMarket",
+        "woodgrangeMarket"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "productionId": "actonGeneralMarket",
+      "scope": "normal",
+      "field": "bounds",
+      "value": {
+        "from": "2027-01-27",
+        "until": "2027-12-18"
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "alexandraPalaceFarmersMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-26"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "alfiesAntiques",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "archwayMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "barkingMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-03-26",
+          "2027-03-29",
+          "2027-05-03",
+          "2027-05-31",
+          "2027-08-30",
+          "2027-12-25",
+          "2027-12-27",
+          "2027-12-28"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "barnesFarmers",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "beckenhamPlaceFarmers",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-26"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "beresfordSquareMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25",
+          "2027-12-26"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "berwickStreetMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "bethnalGreenMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "boroughMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25",
+          "2027-12-26"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "bostonManorFarmers",
+      "scope": "explicit",
+      "field": "visitorLink",
+      "value": "https://www.goodapples.london/markets",
+      "status": "not-established",
+      "dates": [
+        "2027-03-06",
+        "2027-04-03",
+        "2027-05-01",
+        "2027-06-05",
+        "2027-07-03"
+      ]
+    },
+    {
+      "productionId": "brentfordProjectMarket",
+      "scope": "explicit",
+      "field": "visitorLink",
+      "value": "https://www.goodapples.london/markets",
+      "status": "not-established",
+      "dates": [
+        "2027-02-27",
+        "2027-03-13",
+        "2027-03-27",
+        "2027-04-10",
+        "2027-04-24",
+        "2027-05-08",
+        "2027-05-22",
+        "2027-06-12",
+        "2027-06-26",
+        "2027-07-10",
+        "2027-07-24"
+      ]
+    },
+    {
+      "productionId": "brickLaneStreetMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-26"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "brixtonVillageMarketRow",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-03-26",
+          "2027-03-29",
+          "2027-05-03",
+          "2027-05-31",
+          "2027-08-30",
+          "2027-12-25",
+          "2027-12-26",
+          "2027-12-27",
+          "2027-12-28"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "broadwayMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-25",
+          "2027-12-26"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "brockleyMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "bromleyCharterMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "brookGreenFarmers",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "camberwellGreenMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "camdenPassageMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "canopyMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25",
+          "2027-12-26"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "capitalCarbootSunday",
+      "scope": "normal",
+      "field": "bounds",
+      "value": {
+        "from": "2027-02-01",
+        "until": "2027-11-30"
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "catfordMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "chaltonStreetMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-03-26"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "chapelMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25",
+          "2027-12-26"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "chatsworthRoadMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-26"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "chrispStreetMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "churchStreetMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "collectFair",
+      "scope": "explicit",
+      "field": "hours",
+      "value": "11:00–17:00",
+      "status": "not-established",
+      "dates": [
+        "2027-02-28"
+      ]
+    },
+    {
+      "productionId": "collectFair",
+      "scope": "explicit",
+      "field": "hours",
+      "value": "11:00–18:00",
+      "status": "not-established",
+      "dates": [
+        "2027-02-27"
+      ]
+    },
+    {
+      "productionId": "collectFair",
+      "scope": "explicit",
+      "field": "hours",
+      "value": "11:00–20:00",
+      "status": "not-established",
+      "dates": [
+        "2027-02-26"
+      ]
+    },
+    {
+      "productionId": "columbiaRoadFlowerMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-26"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "coventGardenAppleMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25",
+          "2027-12-26"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "coventGardenEastColonnadeMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25",
+          "2027-12-26"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "crystalPalaceFoodMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "dealPorterSquareMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25",
+          "2027-12-26"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "deptfordMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "earlhamStreetMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "elephantPassageLatinAmericanMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "enfieldMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "exmouthMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "foodSt",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-26"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "fulhamFarmersMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "goodgePlaceMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "hampsteadCommunityMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25",
+          "2027-12-26"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "hampsteadSaturdayIndoorMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "herneHillMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-26"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "hornimanMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-26"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "hounslowWestMarketCarBoot",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-25",
+          "2027-12-26"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "invernessStreetMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25",
+          "2027-12-26"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "islingtonSquareSaturdayMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "jubileeMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25",
+          "2027-12-26"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "kellandRoadMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "leatherLaneMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "lewishamMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25",
+          "2027-12-26"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "lfmBalham",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "lfmEaling",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "lfmNottingHill",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "lfmParliamentHill",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "lfmPimlicoRoad",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "lfmSouthKensington",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "lfmTwickenham",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "lfmWestHampstead",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "lfmWimbledon",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "lloydParkMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-25",
+          "2027-12-26"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "localMakers",
+      "scope": "explicit",
+      "field": "visitorLink",
+      "value": "https://localmakers.uk/markets",
+      "status": "not-established",
+      "dates": [
+        "2027-02-06",
+        "2027-02-07",
+        "2027-04-03",
+        "2027-05-01",
+        "2027-06-05",
+        "2027-07-03",
+        "2027-08-07",
+        "2027-09-04",
+        "2027-11-20",
+        "2027-11-21",
+        "2027-11-27"
+      ]
+    },
+    {
+      "productionId": "lowerMarshMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "maidaHillMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-03-26",
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "maltbyStreetMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-25",
+          "2027-12-26"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "nagsHeadIndoorMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25",
+          "2027-12-26"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "netilMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25",
+          "2027-12-26"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "newAddingtonMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "northEndRoadMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "oldSpitalfieldsDailyMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25",
+          "2027-12-26"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "oldSpitalfieldsVinylMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "ovalFarmersMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "petticoatLaneMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-26"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "petticoatLaneStreetFood",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "pilgrimsWayMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25",
+          "2027-12-26"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "plenderStreetMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "portobelloGreenMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25",
+          "2027-12-26"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "primroseHillFoodMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "princessMayCarBoot",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-25",
+          "2027-12-26"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "queensMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "queensSquareMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25",
+          "2027-12-26"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "queensSundayMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-26"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "rathboneMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "richmondDuckPondMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-25",
+          "2027-12-26"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "ridleyRoadSundayCollective",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-26"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "romanRoadMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "romanRoadSquareMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "romfordMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "ruislipDuckPondMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "months": [
+          1
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "rupertStreetMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "ryeLaneIndoorMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25",
+          "2027-12-26"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "sevenSistersMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25",
+          "2027-12-26",
+          "2027-12-27",
+          "2027-12-28"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "shepherdsBushMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-03-26",
+          "2027-03-29",
+          "2027-05-03",
+          "2027-05-31",
+          "2027-08-30",
+          "2027-12-25",
+          "2027-12-27",
+          "2027-12-28"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "southHarrowIndoorMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "southHarrowIndoorMarket",
+      "scope": "normal",
+      "field": "hours",
+      "value": "07:30–19:30",
+      "status": "not-established"
+    },
+    {
+      "productionId": "stAugustinesCarBoot",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "stepneyCityFarmFarmersMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "stJamesStreetFoodMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "stratfordIndoorMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25",
+          "2027-12-26"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "stratfordOutdoorMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25",
+          "2027-12-26"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "stroudGreenMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-26"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "struttonGroundMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "surreyStreetMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25",
+          "2027-12-26"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "swissCottageMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "tachbrookStreetMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "telegraphHillMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "theGroveMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "tufnellParkMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "vennStreetMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "victoriaParkMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-26"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "walthamstowMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "walthamstowSaturdaySocial",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "walthamstowSundaySocialMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-26"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "wansteadMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "months": [
+          9
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "watneyMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "westernInternationalSundayMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-26"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "whitechapelMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "whitecrossStreetMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "woodgrangeMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    },
+    {
+      "productionId": "woodStreetIndoorMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-01",
+          "2027-12-25"
+        ]
+      },
+      "status": "not-established"
+    }
+  ]
+}
