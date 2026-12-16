@@ -171,6 +171,32 @@
       "outcome": "retrieved-page-text",
       "locator": "425–505",
       "facts": "Recurring event listing explicitly includes Saturday 25 December 2027 and 1 January 2028 at 09:55–15:55, alongside successive Saturdays with identical times. This conflicts with the selected Christmas exclusion; listing pattern may be generated from recurrence, not individual festive confirmation."
+    },
+    {
+      "id": "published:2026-12-16:859:rathbone-operator-current",
+      "sourceId": "source:https://tudormarkets.com/markets/rathbone/",
+      "url": "https://tudormarkets.com/markets/rathbone/",
+      "publisher": "Tudor Markets",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "9–18, 42–44",
+      "facts": "Operator describes usual Tuesday, Thursday, Friday and Saturday trading 09:00–17:00. No New Year or Christmas 2027 closure specified."
+    },
+    {
+      "id": "published:2026-12-16:859:rathbone-council-current",
+      "sourceId": "source:https://www.newham.gov.uk/community-parks-leisure/newham-markets/9",
+      "url": "https://www.newham.gov.uk/community-parks-leisure/newham-markets/9",
+      "publisher": "Newham Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "95–99",
+      "facts": "Council identifies Rathbone as privately operated by Tudor Markets and directs readers to operator website. No holiday timetable for this market."
     }
   ],
   "checks": [
@@ -273,9 +299,11 @@
       "status": "not-established",
       "observationIds": [
         "published:2026-12-05:mixed:rathbone-council",
-        "published:2026-12-05:mixed:rathbone-operator"
+        "published:2026-12-05:mixed:rathbone-operator",
+        "published:2026-12-16:859:rathbone-operator-current",
+        "published:2026-12-16:859:rathbone-council-current"
       ],
-      "rationale": "Exact holiday exclusions not established. Structural reconciliation against supported ordinary weekdays removes only 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished.",
+      "rationale": "Exact holiday exclusions not established. Structural reconciliation against supported ordinary weekdays removes only 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished. Council defers to private operator, whose current listing confirms ordinary schedule only. Both selected holiday dates remain unestablished.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -292,10 +320,25 @@
             "published:2026-12-05:mixed:rathbone-operator"
           ],
           "rationale": "Exact holiday exclusions not established."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:mixed:rathbone-council",
+            "published:2026-12-05:mixed:rathbone-operator"
+          ],
+          "rationale": "Exact holiday exclusions not established. Structural reconciliation against supported ordinary weekdays removes only 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Review authoritative 2027 festive trading notice or explicit standing exception policy when available."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek Tudor Markets dated New Year and Christmas 2027 notice."
     },
     {
       "productionId": "calthorpeFleaMarket",

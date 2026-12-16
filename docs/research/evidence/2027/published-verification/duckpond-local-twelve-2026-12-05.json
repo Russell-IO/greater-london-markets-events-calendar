@@ -457,6 +457,45 @@
       "outcome": "retrieved-page-text",
       "locator": "0–8",
       "facts": "Operator's brief homepage advertises Saturdays 10:00–16:00, without Sunday or 2027 festive information. This is a recurrence scope discrepancy with council's weekend listing, not proof of Sunday cessation."
+    },
+    {
+      "id": "published:2026-12-16:859:richmond-duckpond-current",
+      "sourceId": "source:https://duckpondmarket.com/richmond",
+      "url": "https://duckpondmarket.com/richmond",
+      "publisher": "Duck Pond Market",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "89–140",
+      "facts": "Ordinary weekend market at Heron Square TW9 1EP. Currently displayed dated events are 19 and 20 December 2026, 10:30–16:00; no dated December 2027 confirmation. Absence from current event list does not prove future closure."
+    },
+    {
+      "id": "published:2026-12-16:859:richmond-visitor-season",
+      "sourceId": "source:https://www.visitrichmond.co.uk/events/duck-pond-market-p1598451",
+      "url": "https://www.visitrichmond.co.uk/events/duck-pond-market-p1598451",
+      "publisher": "VisitRichmond",
+      "role": "secondary-visitor-guide",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "207–226",
+      "facts": "Published opening season 31 January–20 December 2026, ordinary Saturday 11:00–16:00 and Sunday 10:30–16:00; seasonal hours also described. Does not establish 2027 Christmas/Boxing Day exceptions."
+    },
+    {
+      "id": "published:2026-12-16:859:richmond-aft-december-2027",
+      "sourceId": "source:https://artisanfoodtrail.co.uk/events/locations/duck-pond-market-richmond/?pno=6",
+      "url": "https://artisanfoodtrail.co.uk/events/locations/duck-pond-market-richmond/?pno=6",
+      "publisher": "The Artisan Food Trail",
+      "role": "secondary-visitor-guide",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "62–83",
+      "facts": "Third-party sequence lists every December 2027 weekend including 25 December 11:00–16:00 and 26 December 10:30–16:00. Postcode TW8 1EP differs from operator. Apparent recurring pattern conflicts with selected exclusions but does not prove individual festive editions."
     }
   ],
   "checks": [
@@ -732,9 +771,12 @@
       "status": "not-established",
       "observationIds": [
         "published:2026-12-05:duckpond-local-twelve:richmond",
-        "published:2026-12-05:duckpond-local-twelve:aft"
+        "published:2026-12-05:duckpond-local-twelve:aft",
+        "published:2026-12-16:859:richmond-duckpond-current",
+        "published:2026-12-16:859:richmond-visitor-season",
+        "published:2026-12-16:859:richmond-aft-december-2027"
       ],
-      "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-01-01; these cannot suppress a normal occurrence. Operative exclusion remains unestablished.",
+      "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-01-01; these cannot suppress a normal occurrence. Operative exclusion remains unestablished. Current official dated list ends 20 December 2026; VisitRichmond season is 2026 only. Third-party weekly calendar includes both selected 2027 festive dates, but no organiser confirmation and postcode/hour discrepancy. Contrary contextual evidence, not confirmation of opening or closure.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -751,10 +793,25 @@
             "published:2026-12-05:duckpond-local-twelve:aft"
           ],
           "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-25",
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:duckpond-local-twelve:richmond",
+            "published:2026-12-05:duckpond-local-twelve:aft"
+          ],
+          "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-01-01; these cannot suppress a normal occurrence. Operative exclusion remains unestablished."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Review authoritative 2027 festive notice or standing exception policy."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek organiser's dated 2027 festive timetable; reconcile conflicting third-party listing."
     },
     {
       "productionId": "richmondDuckPondMarket",

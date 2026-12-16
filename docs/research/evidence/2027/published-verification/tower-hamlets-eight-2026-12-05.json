@@ -132,6 +132,19 @@
       "outcome": "retrieved-page-text",
       "locator": "25–38, 41–47",
       "facts": "Proposed changes to street-market designations include Petticoat Lane weekday set-up and Sunday trading-end times. Notice identifies proposal, not adoption, and no festive dates. Feedback date display is internally inconsistent."
+    },
+    {
+      "id": "published:2026-12-16:859:roman-road-council-current",
+      "sourceId": "source:https://www.towerhamlets.gov.uk/lgnl/business/markets/markets_in_tower_hamlets.aspx",
+      "url": "https://www.towerhamlets.gov.uk/lgnl/business/markets/markets_in_tower_hamlets.aspx",
+      "publisher": "Tower Hamlets Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "183–225",
+      "facts": "Distinct markets: Roman Road E3 trades Tue/Thu/Sat 08:00–18:00; Roman Road Square E2 0RN trades Mon–Sat 08:00–18:00. Neither section specifies selected festive dates."
     }
   ],
   "checks": [
@@ -1060,9 +1073,10 @@
       "observationIds": [
         "published:2026-12-05:tower-eight",
         "published:2026-12-06:policy-sweep:th-directory",
-        "published:2026-12-06:policy-sweep:th-conditions"
+        "published:2026-12-06:policy-sweep:th-conditions",
+        "published:2026-12-16:859:roman-road-council-current"
       ],
-      "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-01-01, 2027-12-26. No new closure evidence or promotion; remaining operative dates require review.",
+      "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-01-01, 2027-12-26. No new closure evidence or promotion; remaining operative dates require review. Current council listing confirms distinct Tue/Thu/Sat pattern, not Christmas Day 2027 closure.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1095,10 +1109,25 @@
             "published:2026-12-06:policy-sweep:th-conditions"
           ],
           "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:tower-eight",
+            "published:2026-12-06:policy-sweep:th-directory",
+            "published:2026-12-06:policy-sweep:th-conditions"
+          ],
+          "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-01-01, 2027-12-26. No new closure evidence or promotion; remaining operative dates require review."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Check market-specific 2027 festive schedule or explicitly applicable standing holiday policy."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek council market-specific 2027 festive schedule."
     },
     {
       "productionId": "romanRoadMarket",
@@ -1193,9 +1222,10 @@
       "observationIds": [
         "published:2026-12-05:tower-eight",
         "published:2026-12-06:policy-sweep:th-directory",
-        "published:2026-12-06:policy-sweep:th-conditions"
+        "published:2026-12-06:policy-sweep:th-conditions",
+        "published:2026-12-16:859:roman-road-council-current"
       ],
-      "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-26. No new closure evidence or promotion; remaining operative dates require review.",
+      "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-26. No new closure evidence or promotion; remaining operative dates require review. Separate Globe Town Mon–Sat market has no selected holiday exceptions stated. Do not transfer ordinary Roman Road Market schedule or holiday assumptions.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1228,10 +1258,26 @@
             "published:2026-12-06:policy-sweep:th-conditions"
           ],
           "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:tower-eight",
+            "published:2026-12-06:policy-sweep:th-directory",
+            "published:2026-12-06:policy-sweep:th-conditions"
+          ],
+          "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-26. No new closure evidence or promotion; remaining operative dates require review."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Check market-specific 2027 festive schedule or explicitly applicable standing holiday policy."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek explicit Roman Road Square New Year and Christmas 2027 schedule."
     },
     {
       "productionId": "romanRoadSquareMarket",

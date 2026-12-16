@@ -301,6 +301,32 @@
       "outcome": "retrieved-page-text",
       "locator": "63–84",
       "facts": "Christmas/New Year 2026/27 service overview has 13 sections but none for markets. Does not confirm any market closure on 1 January 2027."
+    },
+    {
+      "id": "published:2026-12-16:859:ridley-sunday-announcement-current",
+      "sourceId": "source:https://news.hackney.gov.uk/news/ridley-road-market-now-opens-on-sundays",
+      "url": "https://news.hackney.gov.uk/news/ridley-road-market-now-opens-on-sundays",
+      "publisher": "Hackney Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "11–22",
+      "facts": "Council announcement describes Sunday Collective launch on 8 March and ordinary Sunday operation 10:00–16:00, distinct rotating traders. No Boxing Day 2027 exception stated."
+    },
+    {
+      "id": "published:2026-12-16:859:ridley-weekday-holiday-policy",
+      "sourceId": "source:https://www.hackney.gov.uk/business-and-licensing/markets-and-street-trading/ridley-road-market",
+      "url": "https://www.hackney.gov.uk/business-and-licensing/markets-and-street-trading/ridley-road-market",
+      "publisher": "Hackney Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "38–44",
+      "facts": "Market page states Monday–Saturday 09:30–16:00, closed on public/bank holidays except Good Friday. Page does not incorporate newer Sunday Collective; cannot establish its Boxing Day 2027 closure by transferring weekday policy."
     }
   ],
   "checks": [
@@ -528,9 +554,11 @@
       "scopeBasis": "standing-pattern-not-confirmed-dates",
       "status": "not-established",
       "observationIds": [
-        "published:2026-12-05:seven-local:ridleyRoadSundayCollective"
+        "published:2026-12-05:seven-local:ridleyRoadSundayCollective",
+        "published:2026-12-16:859:ridley-sunday-announcement-current",
+        "published:2026-12-16:859:ridley-weekday-holiday-policy"
       ],
-      "rationale": "Exact 2027 closure list not established by this page. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-01-01, 2027-12-25. No new closure evidence or promotion; remaining operative dates require review.",
+      "rationale": "Exact 2027 closure list not established by this page. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-01-01, 2027-12-25. No new closure evidence or promotion; remaining operative dates require review. Sunday launch notice confirms ordinary Sunday pattern. Council bank-holiday policy page describes only Mon–Sat, and does not establish application to separate Sunday Collective or actual 26 December 2027.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -546,9 +574,23 @@
             "published:2026-12-05:seven-local:ridleyRoadSundayCollective"
           ],
           "rationale": "Exact 2027 closure list not established by this page."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:seven-local:ridleyRoadSundayCollective"
+          ],
+          "rationale": "Exact 2027 closure list not established by this page. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-01-01, 2027-12-25. No new closure evidence or promotion; remaining operative dates require review."
         }
       ],
-      "reviewedOn": "2026-12-06"
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek Sunday Collective-specific holiday notice or explicit policy coverage."
     },
     {
       "productionId": "ridleyRoadSundayCollective",
