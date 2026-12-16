@@ -93,6 +93,58 @@
       "outcome": "retrieved-page-text",
       "locator": "26–40",
       "facts": "Council markets team manages the market; public visitor schedule Monday–Saturday."
+    },
+    {
+      "id": "published:2026-12-16:856:barnes-operator",
+      "sourceId": "source:https://barnesfarmersmarket.co.uk/about-us/",
+      "url": "https://barnesfarmersmarket.co.uk/about-us/",
+      "publisher": "Barnes Farmers Market",
+      "role": "primary-operator",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "2–11",
+      "facts": "Operator describes Saturday 08:30–14:00 at Essex House Surgery, in all weather; does not state specific Christmas Day 2027 exception."
+    },
+    {
+      "id": "published:2026-12-16:856:barnes-trader-index",
+      "sourceId": "source:https://wildco.co.uk/collection-points/venue/barnes-farmers-market/",
+      "url": "https://wildco.co.uk/collection-points/venue/barnes-farmers-market/",
+      "publisher": "Wild Country Organic Food",
+      "role": "secondary-trader",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "indexed-page-extract",
+      "locator": "Search index result, venue collection dates",
+      "facts": "Indexed trader collection calendar includes 25 December 2027 10:00–14:00; may be generated recurrence and not organiser confirmation. Direct URL inaccessible."
+    },
+    {
+      "id": "published:2026-12-16:856:barnes-trader-attempt",
+      "sourceId": "source:https://wildco.co.uk/collection-points/venue/barnes-farmers-market/",
+      "url": "https://wildco.co.uk/collection-points/venue/barnes-farmers-market/",
+      "publisher": "Wild Country Organic Food",
+      "role": "secondary-trader",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "page-inaccessible-via-retrieval-tool",
+      "locator": "Direct page open: tool reported URL inaccessible",
+      "facts": "No readable direct content; index alone cannot establish actual Christmas Day trading."
+    },
+    {
+      "id": "published:2026-12-16:856:barnes-directory",
+      "sourceId": "source:https://artisanfoodtrail.co.uk/events/locations/barnes-farmers-market/?pno=4",
+      "url": "https://artisanfoodtrail.co.uk/events/locations/barnes-farmers-market/?pno=4",
+      "publisher": "The Artisan Food Trail",
+      "role": "secondary-directory",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "62–77",
+      "facts": "Direct page lists next market 19 December 2026; no readable Christmas Day 2027 listing in returned page, despite indexed future date lead."
     }
   ],
   "checks": [
@@ -185,9 +237,13 @@
       "scopeBasis": "standing-pattern-not-confirmed-dates",
       "status": "not-established",
       "observationIds": [
-        "published:2026-12-05:four-patterns:barnesFarmers"
+        "published:2026-12-05:four-patterns:barnesFarmers",
+        "published:2026-12-16:856:barnes-operator",
+        "published:2026-12-16:856:barnes-trader-index",
+        "published:2026-12-16:856:barnes-trader-attempt",
+        "published:2026-12-16:856:barnes-directory"
       ],
-      "rationale": "Inspected ordinary schedule does not establish exact 2027 holiday exclusions; nonmatching weekdays should be reviewed separately. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-01-01, 2027-12-26; these cannot suppress a normal occurrence. Operative exclusion remains unestablished.",
+      "rationale": "Ordinary Saturday operator schedule does not establish Christmas Day closure. A trader index suggests 25 December 2027 trading but direct retrieval failed; directory direct content does not establish that date either. Preserve contradictory lead without promotion to verified opening or closure.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -203,10 +259,23 @@
             "published:2026-12-05:four-patterns:barnesFarmers"
           ],
           "rationale": "Inspected ordinary schedule does not establish exact 2027 holiday exclusions; nonmatching weekdays should be reviewed separately."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:four-patterns:barnesFarmers"
+          ],
+          "rationale": "Inspected ordinary schedule does not establish exact 2027 holiday exclusions; nonmatching weekdays should be reviewed separately. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-01-01, 2027-12-26; these cannot suppress a normal occurrence. Operative exclusion remains unestablished."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Review authoritative 2027 festive notice or standing exception policy."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Obtain organiser's specific 25 December 2027 holiday decision or applicable standing festive policy."
     },
     {
       "productionId": "brookGreenFarmers",

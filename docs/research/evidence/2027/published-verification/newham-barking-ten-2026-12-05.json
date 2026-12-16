@@ -158,6 +158,32 @@
       "outcome": "retrieved-page-text",
       "locator": "PDF p.6 visually inspected; policy text searched for holiday",
       "facts": "Lists designated markets, including Queen's and Stratford indoor/outdoor, and licence principles. No holiday-specific standing closure found."
+    },
+    {
+      "id": "published:2026-12-16:856:barking-council-attempt",
+      "sourceId": "source:https://www.lbbd.gov.uk/leisure-parks-history-and-culture/barking-market",
+      "url": "https://www.lbbd.gov.uk/leisure-parks-history-and-culture/barking-market",
+      "publisher": "London Borough of Barking and Dagenham",
+      "role": "local-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "page-inaccessible-via-retrieval-tool",
+      "locator": "Direct page open: tool reported URL inaccessible",
+      "facts": "No readable page content; HTTP status and reason not established."
+    },
+    {
+      "id": "published:2026-12-16:856:barking-redbridge",
+      "sourceId": "source:https://www.redbridge.gov.uk/discover/directory/barking-market/",
+      "url": "https://www.redbridge.gov.uk/discover/directory/barking-market/",
+      "publisher": "London Borough of Redbridge",
+      "role": "local-authority-directory",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "13–29",
+      "facts": "Directory describes East Street market ordinary Monday–Saturday 09:00–17:00 and gives Barking and Dagenham contact. Does not establish any of the nine 2027 exclusions."
     }
   ],
   "checks": [
@@ -196,9 +222,11 @@
       "observationIds": [
         "published:2026-12-05:newham-barking-ten:redbridge",
         "published:2026-12-05:newham-barking-ten:nmtf",
-        "published:2026-12-06:market-specific-late:barking-redbridge"
+        "published:2026-12-06:market-specific-late:barking-redbridge",
+        "published:2026-12-16:856:barking-council-attempt",
+        "published:2026-12-16:856:barking-redbridge"
       ],
-      "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Secondary official directory's ordinary weekday scope differs and does not establish closure; no promotion or recurrence change. Removed only non-operative dates (outside the normal rule's weekdays or bounds): 2027-12-26. Remaining dates are not promoted.",
+      "rationale": "Hosting council page remains inaccessible to retrieval tool; neighbouring council directory gives ordinary trading only. Neither establishes the nine retained holiday exclusions. No closure inference from statutory holiday dates.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -222,9 +250,33 @@
             "published:2026-12-05:newham-barking-ten:nmtf"
           ],
           "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-03-26",
+              "2027-03-29",
+              "2027-05-03",
+              "2027-05-31",
+              "2027-08-30",
+              "2027-12-25",
+              "2027-12-27",
+              "2027-12-28"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:newham-barking-ten:redbridge",
+            "published:2026-12-05:newham-barking-ten:nmtf",
+            "published:2026-12-06:market-specific-late:barking-redbridge"
+          ],
+          "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Secondary official directory's ordinary weekday scope differs and does not establish closure; no promotion or recurrence change. Removed only non-operative dates (outside the normal rule's weekdays or bounds): 2027-12-26. Remaining dates are not promoted."
         }
       ],
-      "reviewedOn": "2026-12-06"
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek market-specific 2027 holiday notice or direct hosting council confirmation; use ordinary browser if primary page remains inaccessible."
     },
     {
       "productionId": "barkingMarket",

@@ -275,6 +275,45 @@
       "outcome": "retrieved-page-text",
       "locator": "28–39",
       "facts": "Market every Saturday 10:00–15:00, no festive exception stated."
+    },
+    {
+      "id": "published:2026-12-16:856:ally-pally-operator",
+      "sourceId": "source:https://www.weareccfm.com/our-markets/alexandra-palace/",
+      "url": "https://www.weareccfm.com/our-markets/alexandra-palace/",
+      "publisher": "CCFM",
+      "role": "primary-operator",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "29–36,61–80,92–112",
+      "facts": "Ordinary Sunday market 10:00–15:00 at park or school; dated venue lists end 20 December 2026. Neither an explicit 2027 Boxing Day closure nor a standing holiday exception is stated."
+    },
+    {
+      "id": "published:2026-12-16:856:beckenham-operator",
+      "sourceId": "source:https://foodmarketcompany.com/beckenham-place-park",
+      "url": "https://foodmarketcompany.com/beckenham-place-park",
+      "publisher": "The Food Market Company",
+      "role": "primary-operator",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "4–18",
+      "facts": "Operator gives ordinary Sunday hours 10:00–15:00 at Beckenham Hill Road; no explicit festive exception."
+    },
+    {
+      "id": "published:2026-12-16:856:beckenham-venue-festive-2023",
+      "sourceId": "source:https://www.beckenhamplacepark.com/news/operating-hours-during-the-festive-season",
+      "url": "https://www.beckenhamplacepark.com/news/operating-hours-during-the-festive-season",
+      "publisher": "Beckenham Place Park / Lewisham Council",
+      "role": "primary-venue",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": "2023-12-05",
+      "outcome": "retrieved-page-text",
+      "locator": "10,18–39,78",
+      "facts": "Notice dated 5 December 2023 concerns that festive period; Food & Farmers Market described as Sunday 10:00–15:00 with reduced January stalls. Christmas/Boxing Day closures in other sections relate to cafe and mansion, not this market. Not 2027 closure evidence."
     }
   ],
   "checks": [
@@ -307,9 +346,10 @@
         "published:2026-12-06:policy-sweep:herne",
         "published:2026-12-06:policy-sweep:stepney",
         "published:2026-12-06:policy-sweep:horniman",
-        "published:2026-12-06:venue-scope:ally-dates"
+        "published:2026-12-06:venue-scope:ally-dates",
+        "published:2026-12-16:856:ally-pally-operator"
       ],
-      "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Current market/venue pages do not establish the operative 2027 festive exceptions. Structural reconciliation only, using existing retrieved ordinary recurrence evidence; no new holiday source or status promotion. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-25, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed. Current operator dated venue list ends 20 December 2026; no standing 2027 Boxing Day policy established.",
+      "rationale": "Current operator dated schedule still ends 20 December 2026. Its ordinary Sunday pattern and omission of later dates do not establish the specific 26 December 2027 closure.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -361,10 +401,28 @@
             "published:2026-12-06:policy-sweep:horniman"
           ],
           "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Current market/venue pages do not establish the operative 2027 festive exceptions. Structural reconciliation only, using existing retrieved ordinary recurrence evidence; no new holiday source or status promotion. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-25, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:community-food-twelve:allypally",
+            "published:2026-12-06:policy-sweep:alexandra",
+            "published:2026-12-06:policy-sweep:herne",
+            "published:2026-12-06:policy-sweep:stepney",
+            "published:2026-12-06:policy-sweep:horniman",
+            "published:2026-12-06:venue-scope:ally-dates"
+          ],
+          "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Current market/venue pages do not establish the operative 2027 festive exceptions. Structural reconciliation only, using existing retrieved ordinary recurrence evidence; no new holiday source or status promotion. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-25, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed. Current operator dated venue list ends 20 December 2026; no standing 2027 Boxing Day policy established."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Check operator dated 2027 venue/holiday schedule."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Check operator's dated 2027 December venue and festive timetable when announced."
     },
     {
       "productionId": "alexandraPalaceFarmersMarket",
@@ -456,9 +514,11 @@
       "status": "not-established",
       "observationIds": [
         "published:2026-12-05:community-food-twelve:lewisham",
-        "published:2026-12-05:community-food-twelve:beckenham"
+        "published:2026-12-05:community-food-twelve:beckenham",
+        "published:2026-12-16:856:beckenham-operator",
+        "published:2026-12-16:856:beckenham-venue-festive-2023"
       ],
-      "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Structural reconciliation only, using existing retrieved ordinary recurrence evidence; no new holiday source or status promotion. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-25, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed.",
+      "rationale": "Operator confirms ordinary Sunday schedule only. Historical venue notice applies to Christmas/New Year 2023 and distinguishes individual businesses from the farmers market. It cannot establish 26 December 2027 closure.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -475,9 +535,24 @@
             "published:2026-12-05:community-food-twelve:beckenham"
           ],
           "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:community-food-twelve:lewisham",
+            "published:2026-12-05:community-food-twelve:beckenham"
+          ],
+          "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Structural reconciliation only, using existing retrieved ordinary recurrence evidence; no new holiday source or status promotion. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-25, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed."
         }
       ],
-      "reviewedOn": "2026-12-06"
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek 2027 festive announcement specific to the Sunday Food & Farmers Market from operator or venue."
     },
     {
       "productionId": "beckenhamPlaceFarmers",

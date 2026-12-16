@@ -158,6 +158,32 @@
       "outcome": "retrieved-page-text",
       "locator": "69–79, 102",
       "facts": "England and Wales 2027 statutory holiday table includes 1 January, 29 March, 3 and 31 May, 30 August, 27 and 28 December; Good Friday is 26 March. Substitute dates are distinct from actual Christmas Day."
+    },
+    {
+      "id": "published:2026-12-16:856:archway-council",
+      "sourceId": "source:https://www.islington.gov.uk/business/markets",
+      "url": "https://www.islington.gov.uk/business/markets",
+      "publisher": "Islington Council",
+      "role": "local-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "43–53",
+      "facts": "Ordinary Saturday trading 10:00–17:00 at Navigator Square; market website linked. No specific festive closure in Archway section."
+    },
+    {
+      "id": "published:2026-12-16:856:archway-operator",
+      "sourceId": "source:https://www.archwaymarket.org/",
+      "url": "https://www.archwaymarket.org/",
+      "publisher": "Archway Market",
+      "role": "primary-operator",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "41–82",
+      "facts": "Trader descriptions refer to current Saturday and weekly Saturday trading; no explicit 2027 Christmas Day closure established in inspected material."
     }
   ],
   "checks": [
@@ -185,9 +211,11 @@
       "scopeBasis": "standing-pattern-not-confirmed-dates",
       "status": "not-established",
       "observationIds": [
-        "published:2026-12-05:islington-eight"
+        "published:2026-12-05:islington-eight",
+        "published:2026-12-16:856:archway-council",
+        "published:2026-12-16:856:archway-operator"
       ],
-      "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-26; no new closure evidence, retained dates remain unestablished.",
+      "rationale": "Council and operator ordinary schedule descriptions do not establish the operative Christmas Day 2027 exclusion. Do not infer closure or opening from weekday recurrence.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -203,10 +231,23 @@
             "published:2026-12-05:islington-eight"
           ],
           "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:islington-eight"
+          ],
+          "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-26; no new closure evidence, retained dates remain unestablished."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Review organiser's standing exception policy or 2027 festive announcement."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Review operator's dated Christmas 2027 schedule or explicitly applicable standing exception."
     },
     {
       "productionId": "archwayMarket",
