@@ -224,6 +224,19 @@
       "outcome": "retrieved-page-text",
       "locator": "7–27",
       "facts": "Directory describes 42 trading spaces and ordinary seven-day operation; no 2027 festive closure dates."
+    },
+    {
+      "id": "published:2026-12-16:858:leather-council",
+      "sourceId": "source:https://www.camden.gov.uk/en-GB/web/guest/markets-in-camden",
+      "url": "https://www.camden.gov.uk/en-GB/web/guest/markets-in-camden",
+      "publisher": "Camden Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "220–238,303–318",
+      "facts": "Leather Lane ordinary weekday trading, typically active 10:00–16:00; permitted hours 07:00–19:00, weather-dependent. Christmas/New Year exception appears under Queen's Crescent only."
     }
   ],
   "checks": [
@@ -891,9 +904,10 @@
       "status": "not-established",
       "observationIds": [
         "published:2026-12-05:camden-seven",
-        "published:2026-12-06:policy-sweep:camden-licence"
+        "published:2026-12-06:policy-sweep:camden-licence",
+        "published:2026-12-16:858:leather-council"
       ],
-      "rationale": "Inspected page does not establish all listed 2027 exceptions. Nonmatching weekdays are redundant; applicable closure dates need source support or a separate explicit editorial policy. Council licence conditions reviewed; no applicable blanket festive closure found. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-25, 2027-12-26. No new closure evidence or promotion; remaining operative dates require review.",
+      "rationale": "Inspected page does not establish all listed 2027 exceptions. Nonmatching weekdays are redundant; applicable closure dates need source support or a separate explicit editorial policy. Council licence conditions reviewed; no applicable blanket festive closure found. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-25, 2027-12-26. No new closure evidence or promotion; remaining operative dates require review. Different market's festive exception cannot establish Leather Lane's New Year's Day closure.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -925,10 +939,24 @@
             "published:2026-12-06:policy-sweep:camden-licence"
           ],
           "rationale": "Inspected page does not establish all listed 2027 exceptions. Nonmatching weekdays are redundant; applicable closure dates need source support or a separate explicit editorial policy. Council licence conditions reviewed; no applicable blanket festive closure found."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:camden-seven",
+            "published:2026-12-06:policy-sweep:camden-licence"
+          ],
+          "rationale": "Inspected page does not establish all listed 2027 exceptions. Nonmatching weekdays are redundant; applicable closure dates need source support or a separate explicit editorial policy. Council licence conditions reviewed; no applicable blanket festive closure found. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-25, 2027-12-26. No new closure evidence or promotion; remaining operative dates require review."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Check market-specific 2027 festive schedule or explicitly applicable standing holiday policy."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek Leather Lane-specific 2027 festive notice or applicable standing policy."
     },
     {
       "productionId": "leatherLaneMarket",

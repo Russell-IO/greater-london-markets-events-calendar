@@ -132,6 +132,19 @@
       "outcome": "retrieved-page-text",
       "locator": "64–76, 149–161",
       "facts": "Ordinary Wednesday, Friday and Saturday operation 09:00–17:30; no holiday-specific exception in Deptford section."
+    },
+    {
+      "id": "published:2026-12-16:858:lewisham-council",
+      "sourceId": "source:https://lewisham.gov.uk/inmyarea/markets/deptford-markets",
+      "url": "https://lewisham.gov.uk/inmyarea/markets/deptford-markets",
+      "publisher": "Lewisham Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": "2026-11-04",
+      "outcome": "retrieved-page-text",
+      "locator": "87–109,149–161",
+      "facts": "Council lists ordinary Mon–Sat 09:00–18:00 and Sunday 10:00–16:00 at Lewisham Shopping Centre frontage; no exact holiday closure list. Historical six-day description does not override separate Sunday schedule."
     }
   ],
   "checks": [
@@ -776,9 +789,29 @@
       "scopeBasis": "standing-pattern-not-confirmed-dates",
       "status": "not-established",
       "observationIds": [
-        "published:2026-12-05:greenwich-lewisham-nine:lewisham"
+        "published:2026-12-05:greenwich-lewisham-nine:lewisham",
+        "published:2026-12-16:858:lewisham-council"
       ],
-      "rationale": "No complete 2027 closure policy establishes exact listed exclusions; active dates need confirmation and redundant dates can be removed later."
+      "rationale": "No complete 2027 closure policy establishes exact listed exclusions; active dates need confirmation and redundant dates can be removed later. None of the three 2027 holiday exclusions established by ordinary visitor schedule.",
+      "reviewHistory": [
+        {
+          "reviewedOn": "2026-12-05",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25",
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:greenwich-lewisham-nine:lewisham"
+          ],
+          "rationale": "No complete 2027 closure policy establishes exact listed exclusions; active dates need confirmation and redundant dates can be removed later."
+        }
+      ],
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek market-specific festive schedule or applicable standing conditions."
     },
     {
       "productionId": "lewishamMarket",

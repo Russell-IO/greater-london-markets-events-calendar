@@ -132,6 +132,19 @@
       "outcome": "retrieved-page-text",
       "locator": "6–21",
       "facts": "Wanstead first Sunday monthly 10:00–16:00, South Woodford third Sunday; no 2027 dated exception in ordinary rule."
+    },
+    {
+      "id": "published:2026-12-16:858:kelland-council",
+      "sourceId": "source:https://www.newham.gov.uk/community-parks-leisure/newham-markets/9",
+      "url": "https://www.newham.gov.uk/community-parks-leisure/newham-markets/9",
+      "publisher": "Newham Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "78–86",
+      "facts": "Council states ordinary trading Tuesday, Thursday, Friday and Saturday 09:00–18:00. No date-specific holiday exceptions in Kelland Road section."
     }
   ],
   "checks": [
@@ -327,9 +340,10 @@
       "scopeBasis": "standing-pattern-not-confirmed-dates",
       "status": "not-established",
       "observationIds": [
-        "published:2026-12-05:seven-east:kellandRoadMarket"
+        "published:2026-12-05:seven-east:kellandRoadMarket",
+        "published:2026-12-16:858:kelland-council"
       ],
-      "rationale": "Exact 2027 holiday exclusion list not established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-26. No new closure evidence or promotion; remaining operative dates require review.",
+      "rationale": "Exact 2027 holiday exclusion list not established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-26. No new closure evidence or promotion; remaining operative dates require review. Both 2027 holiday exclusions remain unestablished.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -345,9 +359,24 @@
             "published:2026-12-05:seven-east:kellandRoadMarket"
           ],
           "rationale": "Exact 2027 holiday exclusion list not established."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:seven-east:kellandRoadMarket"
+          ],
+          "rationale": "Exact 2027 holiday exclusion list not established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-26. No new closure evidence or promotion; remaining operative dates require review."
         }
       ],
-      "reviewedOn": "2026-12-06"
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek Newham's market-specific 2027 festive notice or explicitly applicable standing conditions."
     },
     {
       "productionId": "woodgrangeMarket",
