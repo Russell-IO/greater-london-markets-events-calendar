@@ -184,6 +184,45 @@
       "outcome": "retrieved-page-text",
       "locator": "13–29",
       "facts": "Directory describes East Street market ordinary Monday–Saturday 09:00–17:00 and gives Barking and Dagenham contact. Does not establish any of the nine 2027 exclusions."
+    },
+    {
+      "id": "published:2026-12-16:859:queens-general-current",
+      "sourceId": "source:https://www.newham.gov.uk/community-parks-leisure/newham-markets/3",
+      "url": "https://www.newham.gov.uk/community-parks-leisure/newham-markets/3",
+      "publisher": "Newham Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "78–103",
+      "facts": "General covered market normally Tuesday, Thursday, Friday and Saturday 09:00–18:00, Green Street E13 9BA. No exact festive timetable in market listing."
+    },
+    {
+      "id": "published:2026-12-16:859:queens-festive-overview-current",
+      "sourceId": "source:https://www.newham.gov.uk/council/changes-to-council-services-during-christmas-and-new-year-2026-27",
+      "url": "https://www.newham.gov.uk/council/changes-to-council-services-during-christmas-and-new-year-2026-27",
+      "publisher": "Newham Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "63–84",
+      "facts": "Christmas/New Year 2026/27 service overview has 13 sections but none for markets. Does not confirm any market closure on 1 January 2027."
+    },
+    {
+      "id": "published:2026-12-16:859:queens-sunday-current",
+      "sourceId": "source:https://www.newham.gov.uk/community-parks-leisure/newham-markets/4",
+      "url": "https://www.newham.gov.uk/community-parks-leisure/newham-markets/4",
+      "publisher": "Newham Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "78–102, 115–141",
+      "facts": "Separate Sunday casual-trader market at same address, 10:00–16:00. No specific Boxing Day 2027 exception stated."
     }
   ],
   "checks": [
@@ -402,9 +441,11 @@
       "observationIds": [
         "published:2026-12-05:newham-barking-ten:queens",
         "published:2026-12-06:trader-policy-reconciliation:newham-2025-festive",
-        "published:2026-12-06:trader-policy-reconciliation:newham-policy"
+        "published:2026-12-06:trader-policy-reconciliation:newham-policy",
+        "published:2026-12-16:859:queens-general-current",
+        "published:2026-12-16:859:queens-festive-overview-current"
       ],
-      "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-12-26; these cannot suppress a normal occurrence. Operative exclusion remains unestablished. Historical council schedule distinguishes Queen's general trading and Sunday casual trading; does not establish 2027 festive closures. Council market policy is not a holiday timetable.",
+      "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-12-26; these cannot suppress a normal occurrence. Operative exclusion remains unestablished. Historical council schedule distinguishes Queen's general trading and Sunday casual trading; does not establish 2027 festive closures. Council market policy is not a holiday timetable. Current market listing and 2026/27 service overview do not establish 1 January or 25 December 2027 closure. Existing historical 2025/26 market timetable remains context only.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -434,10 +475,26 @@
             "published:2026-12-05:newham-barking-ten:queens"
           ],
           "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-12-26; these cannot suppress a normal occurrence. Operative exclusion remains unestablished."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:newham-barking-ten:queens",
+            "published:2026-12-06:trader-policy-reconciliation:newham-2025-festive",
+            "published:2026-12-06:trader-policy-reconciliation:newham-policy"
+          ],
+          "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-12-26; these cannot suppress a normal occurrence. Operative exclusion remains unestablished. Historical council schedule distinguishes Queen's general trading and Sunday casual trading; does not establish 2027 festive closures. Council market policy is not a holiday timetable."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Check council Christmas 2026/27 and 2027/28 market-specific schedules; distinguish Sunday casual trading."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek dated market-specific 2026/27 and 2027/28 festive timetables."
     },
     {
       "productionId": "queensMarket",
@@ -532,9 +589,11 @@
       "observationIds": [
         "published:2026-12-05:newham-barking-ten:sunday",
         "published:2026-12-06:trader-policy-reconciliation:newham-2025-festive",
-        "published:2026-12-06:trader-policy-reconciliation:newham-policy"
+        "published:2026-12-06:trader-policy-reconciliation:newham-policy",
+        "published:2026-12-16:859:queens-sunday-current",
+        "published:2026-12-16:859:queens-festive-overview-current"
       ],
-      "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-01-01, 2027-12-25; these cannot suppress a normal occurrence. Operative exclusion remains unestablished. Historical council schedule distinguishes Queen's general trading and Sunday casual trading; does not establish 2027 festive closures. Council market policy is not a holiday timetable.",
+      "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-01-01, 2027-12-25; these cannot suppress a normal occurrence. Operative exclusion remains unestablished. Historical council schedule distinguishes Queen's general trading and Sunday casual trading; does not establish 2027 festive closures. Council market policy is not a holiday timetable. Council distinguishes Sunday casual trading from general market. Prior 2025/26 Christmas timetable and current service overview cannot establish 26 December 2027 closure.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -563,10 +622,25 @@
             "published:2026-12-05:newham-barking-ten:sunday"
           ],
           "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-01-01, 2027-12-25; these cannot suppress a normal occurrence. Operative exclusion remains unestablished."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:newham-barking-ten:sunday",
+            "published:2026-12-06:trader-policy-reconciliation:newham-2025-festive",
+            "published:2026-12-06:trader-policy-reconciliation:newham-policy"
+          ],
+          "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-01-01, 2027-12-25; these cannot suppress a normal occurrence. Operative exclusion remains unestablished. Historical council schedule distinguishes Queen's general trading and Sunday casual trading; does not establish 2027 festive closures. Council market policy is not a holiday timetable."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Check council Christmas 2026/27 and 2027/28 market-specific schedules; distinguish Sunday casual trading."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek explicit Sunday casual market Boxing Day 2027 decision."
     },
     {
       "productionId": "queensSundayMarket",

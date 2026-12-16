@@ -262,6 +262,45 @@
       "outcome": "retrieved-page-text",
       "locator": "18–28",
       "facts": "Operator page advertises a Sunday 24 January market at Chiswick High Road, 11:00–16:00; no full 2027 festive schedule or 26 December closure stated."
+    },
+    {
+      "id": "published:2026-12-16:859:queens-square-current",
+      "sourceId": "source:https://www.newham.gov.uk/community-parks-leisure/newham-markets/5",
+      "url": "https://www.newham.gov.uk/community-parks-leisure/newham-markets/5",
+      "publisher": "Newham Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "83–102",
+      "facts": "Separate open-air market next to Queen's Market. Tuesday–Saturday 09:00–18:00 and Sunday 10:00–16:00. No specific holiday exceptions stated."
+    },
+    {
+      "id": "published:2026-12-16:859:queens-square-historical-festive",
+      "sourceId": "source:https://www.newham.gov.uk/council/revised-dates-times-services-christmas-new-year-202526/10",
+      "url": "https://www.newham.gov.uk/council/revised-dates-times-services-christmas-new-year-202526/10",
+      "publisher": "Newham Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "85–99, 114–150",
+      "facts": "2025/26 historical table lists Queens Square closed on 25 and 26 December 2025 and 1 January 2026. Sunday cells are blank for Queens Square; do not equate them with an affirmative closure. Does not establish 2027 dates."
+    },
+    {
+      "id": "published:2026-12-16:859:queens-square-festive-overview-current",
+      "sourceId": "source:https://www.newham.gov.uk/council/changes-to-council-services-during-christmas-and-new-year-2026-27",
+      "url": "https://www.newham.gov.uk/council/changes-to-council-services-during-christmas-and-new-year-2026-27",
+      "publisher": "Newham Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "63–84",
+      "facts": "Christmas/New Year 2026/27 service overview has 13 sections but none for markets. Does not confirm any market closure on 1 January 2027."
     }
   ],
   "checks": [
@@ -348,9 +387,31 @@
       "scopeBasis": "standing-pattern-not-confirmed-dates",
       "status": "not-established",
       "observationIds": [
-        "published:2026-12-05:seven-local:queensSquareMarket"
+        "published:2026-12-05:seven-local:queensSquareMarket",
+        "published:2026-12-16:859:queens-square-current",
+        "published:2026-12-16:859:queens-square-historical-festive",
+        "published:2026-12-16:859:queens-square-festive-overview-current"
       ],
-      "rationale": "Exact 2027 closure list not established by this page."
+      "rationale": "Exact 2027 closure list not established by this page. Council confirms separate six-day open-air market. 2025/26 closure table is historical only; its blank Sunday cells do not prove closure. Current 2026/27 service overview omits a markets section. All selected 2027 dates remain uncertain.",
+      "reviewHistory": [
+        {
+          "reviewedOn": "2026-12-05",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25",
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:seven-local:queensSquareMarket"
+          ],
+          "rationale": "Exact 2027 closure list not established by this page."
+        }
+      ],
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek dated Queens Square-specific 2026/27 and 2027/28 holiday schedules, including Sunday operation."
     },
     {
       "productionId": "queensSquareMarket",

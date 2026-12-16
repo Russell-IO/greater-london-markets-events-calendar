@@ -353,6 +353,32 @@
       "outcome": "retrieved-page-text",
       "locator": "112–124, 151–159",
       "facts": "Explicit 16–17 December 2026 festive activities confirm current seasonal context, but do not explicitly date the separate closure notice."
+    },
+    {
+      "id": "published:2026-12-16:859:princess-may-shopper",
+      "sourceId": "source:https://www.londoncarboot.com/shopping/princess-may-school/",
+      "url": "https://www.londoncarboot.com/shopping/princess-may-school/",
+      "publisher": "The London Car Boot Co",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "6–20, 27–35",
+      "facts": "Ordinary Saturday and Sunday operation at Princess May School; early entry 07:30, regular entry 09:00–14:00. No festive closure exception stated."
+    },
+    {
+      "id": "published:2026-12-16:859:princess-may-seller",
+      "sourceId": "source:https://www.londoncarboot.com/venues/princess-may-school/",
+      "url": "https://www.londoncarboot.com/venues/princess-may-school/",
+      "publisher": "The London Car Boot Co",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "6–34",
+      "facts": "Seller page confirms ordinary Saturdays and Sundays and offers bookings and walk-in pitches. No specific December 2027 closure notice in retrieved text."
     }
   ],
   "checks": [
@@ -434,9 +460,11 @@
       "scopeBasis": "standing-pattern-not-confirmed-dates",
       "status": "not-established",
       "observationIds": [
-        "published:2026-12-05:carboots-lambeth:princessMayCarBoot"
+        "published:2026-12-05:carboots-lambeth:princessMayCarBoot",
+        "published:2026-12-16:859:princess-may-shopper",
+        "published:2026-12-16:859:princess-may-seller"
       ],
-      "rationale": "Exact 2027 exclusion list is not established. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01; no new closure evidence, retained dates remain unestablished.",
+      "rationale": "Exact 2027 exclusion list is not established. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01; no new closure evidence, retained dates remain unestablished. Current shopper and seller pages corroborate ordinary weekend operation, not 25–26 December 2027 closure. Both are same operator, not independent confirmations.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -452,10 +480,24 @@
             "published:2026-12-05:carboots-lambeth:princessMayCarBoot"
           ],
           "rationale": "Exact 2027 exclusion list is not established."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-25",
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:carboots-lambeth:princessMayCarBoot"
+          ],
+          "rationale": "Exact 2027 exclusion list is not established. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01; no new closure evidence, retained dates remain unestablished."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Review organiser's standing exception policy or 2027 festive announcement."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek organiser's dated 2027 festive closure announcement or applicable standing policy."
     },
     {
       "productionId": "princessMayCarBoot",
