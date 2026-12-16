@@ -11,3 +11,7 @@ Historical schedule evidence recovered from pinned original audits, not fresh so
 - Remaining historical review: reconcile other schedule rows, the other festive dates, link audit and redirect outcomes, excluded/held candidates, old source records and remaining unknowns against existing metadata. The 2027 archive and shared metadata evidence must be consulted before adding records. Missing precise links or dates remain unknown; no indiscriminate re-research.
 
 This is not the completion of #724 or a claim of full 2026 evidence coverage.
+
+## Second bounded migration — 16 December 2026
+
+`audit-standing-schedule-2026.json` preserves six recurring event identities, 8 exact source records, 9 historical observations, 14 claims and 14 decisions. The 27 November review table provides day precision for standing rules; two Flower Market entries rely on the undated schedule decision/summary, so their individual consultation dates are explicitly unknown. Standing policies do not establish all individual dates. Existing #31 shared geography/admission records are not copied. The FoodSt profile's exact recurrence source URL is not established by this section; leave it for the remaining historical review rather than attribute the rule to the organiser by inference. The Christmas Duck Pond edition remains separate from the regular rule. Source identities may recur across batches; the observation IDs represent separate documented claims or review contexts, not independent confirmations.

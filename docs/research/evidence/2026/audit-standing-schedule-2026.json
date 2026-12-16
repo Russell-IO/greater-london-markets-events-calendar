@@ -1,0 +1,965 @@
+{
+  "schemaVersion": 1,
+  "year": 2026,
+  "migratedOn": "2026-12-16",
+  "purpose": "Historical standing schedule policies and date-specific Flower Market exception. No new consultation, no inferred individual confirmation, no admission/geography duplication.",
+  "archive": {
+    "path": "docs/event-audit-2026-2027.md",
+    "commit": "fd8a6f89eec48c0c9fc3500d82a91cc414f6ebc3",
+    "blobSha": "aa07f872228caff0fcb7e797ae620a298c168bd1"
+  },
+  "sources": [
+    {
+      "id": "source:https://chiswickflowermarket.com/calendar/",
+      "url": "https://chiswickflowermarket.com/calendar/",
+      "publisher": "Chiswick Flower Market",
+      "type": "organiser",
+      "authority": "primary-event"
+    },
+    {
+      "id": "source:https://chiswickflowermarket.com/",
+      "url": "https://chiswickflowermarket.com/",
+      "publisher": "Chiswick Flower Market",
+      "type": "organiser",
+      "authority": "primary-event"
+    },
+    {
+      "id": "source:https://duckpondmarket.com/chiswick",
+      "url": "https://duckpondmarket.com/chiswick",
+      "publisher": "Duck Pond Market",
+      "type": "organiser",
+      "authority": "primary-event"
+    },
+    {
+      "id": "source:https://chiswickcarbootsale.com/home",
+      "url": "https://chiswickcarbootsale.com/home",
+      "publisher": "Chiswick Car Boot Sale",
+      "type": "organiser",
+      "authority": "primary-event"
+    },
+    {
+      "id": "source:https://chiswickcalendar.co.uk/this-is-chiswick/places/chiswick-antiques-vintage-market/",
+      "url": "https://chiswickcalendar.co.uk/this-is-chiswick/places/chiswick-antiques-vintage-market/",
+      "publisher": "Chiswick Calendar",
+      "type": "local-calendar",
+      "authority": "secondary"
+    },
+    {
+      "id": "source:https://www.chiswickcheesemarket.uk/visit-us/",
+      "url": "https://www.chiswickcheesemarket.uk/visit-us/",
+      "publisher": "Chiswick Cheese Market",
+      "type": "organiser",
+      "authority": "primary-event"
+    },
+    {
+      "id": "source:https://thefoodmarketchiswick.com/",
+      "url": "https://thefoodmarketchiswick.com/",
+      "publisher": "The Food Market",
+      "type": "organiser",
+      "authority": "primary-event"
+    },
+    {
+      "id": "source:https://www.surveymonkey.com/r/FoodMarketChiswick",
+      "url": "https://www.surveymonkey.com/r/FoodMarketChiswick",
+      "publisher": "The Food Market (trader application)",
+      "type": "organiser-form",
+      "authority": "primary-event"
+    }
+  ],
+  "observations": [
+    {
+      "id": "observation:2026:flower-standing",
+      "eventId": "flowers",
+      "sourceId": "source:https://chiswickflowermarket.com/calendar/",
+      "consultation": {
+        "value": "2026-11-27",
+        "precision": "day",
+        "basis": "dated readiness review table"
+      },
+      "recordedOutcome": "historical-reported-retrieval",
+      "facts": {
+        "recurrence": "First Sunday except January",
+        "seasonalHoursReported": true
+      },
+      "evidenceRef": {
+        "lineStart": 70,
+        "lineEnd": 70
+      },
+      "sourceLocator": {
+        "lineStart": 140,
+        "lineEnd": 140
+      }
+    },
+    {
+      "id": "observation:2026:flower-seasonal",
+      "eventId": "flowers",
+      "sourceId": "source:https://chiswickflowermarket.com/calendar/",
+      "consultation": {
+        "value": null,
+        "precision": "unknown",
+        "basis": "exact consultation date not recorded in schedule decision"
+      },
+      "recordedOutcome": "historical-reported-retrieval",
+      "facts": {
+        "summer": "May–September 09:00–16:00",
+        "winter": "October–April 09:30–15:30"
+      },
+      "evidenceRef": {
+        "lineStart": 52,
+        "lineEnd": 52
+      },
+      "sourceLocator": {
+        "lineStart": 140,
+        "lineEnd": 140
+      }
+    },
+    {
+      "id": "observation:2026:flower-christmas",
+      "eventId": "flowers",
+      "sourceId": "source:https://chiswickflowermarket.com/",
+      "consultation": {
+        "value": null,
+        "precision": "unknown",
+        "basis": "exact consultation date not recorded in schedule decision"
+      },
+      "recordedOutcome": "historical-reported-retrieval",
+      "facts": {
+        "date": "2026-12-06",
+        "hours": {
+          "opens": "09:00",
+          "closes": "15:30"
+        }
+      },
+      "evidenceRef": {
+        "lineStart": 41,
+        "lineEnd": 41
+      },
+      "sourceLocator": {
+        "lineStart": 143,
+        "lineEnd": 143
+      }
+    },
+    {
+      "id": "observation:2026:duck-normal",
+      "eventId": "duckPond",
+      "sourceId": "source:https://duckpondmarket.com/chiswick",
+      "consultation": {
+        "value": "2026-11-27",
+        "precision": "day",
+        "basis": "dated readiness review table"
+      },
+      "recordedOutcome": "historical-reported-retrieval",
+      "facts": {
+        "recurrence": "First Sunday monthly",
+        "hours": {
+          "opens": "10:00",
+          "closes": "16:00"
+        }
+      },
+      "evidenceRef": {
+        "lineStart": 71,
+        "lineEnd": 71
+      },
+      "sourceLocator": {
+        "lineStart": 144,
+        "lineEnd": 144
+      }
+    },
+    {
+      "id": "observation:2026:carboot-standing",
+      "eventId": "carBoot",
+      "sourceId": "source:https://chiswickcarbootsale.com/home",
+      "consultation": {
+        "value": "2026-11-27",
+        "precision": "day",
+        "basis": "dated readiness review table"
+      },
+      "recordedOutcome": "historical-reported-retrieval",
+      "facts": {
+        "recurrence": "First Sunday monthly",
+        "januarySale": false
+      },
+      "evidenceRef": {
+        "lineStart": 72,
+        "lineEnd": 72
+      },
+      "sourceLocator": {
+        "lineStart": 148,
+        "lineEnd": 148
+      }
+    },
+    {
+      "id": "observation:2026:antiques-standing",
+      "eventId": "antiques",
+      "sourceId": "source:https://chiswickcalendar.co.uk/this-is-chiswick/places/chiswick-antiques-vintage-market/",
+      "consultation": {
+        "value": "2026-11-27",
+        "precision": "day",
+        "basis": "dated readiness review table"
+      },
+      "recordedOutcome": "historical-reported-retrieval",
+      "facts": {
+        "recurrence": "Second Sunday monthly",
+        "independentDatedAnnouncements": false
+      },
+      "evidenceRef": {
+        "lineStart": 73,
+        "lineEnd": 73
+      },
+      "sourceLocator": {
+        "lineStart": 145,
+        "lineEnd": 145
+      }
+    },
+    {
+      "id": "observation:2026:cheese-standing",
+      "eventId": "cheese",
+      "sourceId": "source:https://www.chiswickcheesemarket.uk/visit-us/",
+      "consultation": {
+        "value": "2026-11-27",
+        "precision": "day",
+        "basis": "dated readiness review table"
+      },
+      "recordedOutcome": "historical-reported-retrieval",
+      "facts": {
+        "recurrence": "Third Sunday monthly",
+        "hours": {
+          "opens": "09:30",
+          "closes": "15:00"
+        },
+        "explicitDateListYear": 2026
+      },
+      "evidenceRef": {
+        "lineStart": 74,
+        "lineEnd": 74
+      },
+      "sourceLocator": {
+        "lineStart": 149,
+        "lineEnd": 149
+      }
+    },
+    {
+      "id": "observation:2026:foodmarket-standing",
+      "eventId": "foodMarket",
+      "sourceId": "source:https://thefoodmarketchiswick.com/",
+      "consultation": {
+        "value": "2026-11-27",
+        "precision": "day",
+        "basis": "dated readiness review table"
+      },
+      "recordedOutcome": "historical-reported-retrieval",
+      "facts": {
+        "recurrence": "Every Sunday",
+        "hours": {
+          "opens": "10:00",
+          "closes": "14:00"
+        }
+      },
+      "evidenceRef": {
+        "lineStart": 76,
+        "lineEnd": 76
+      },
+      "sourceLocator": {
+        "lineStart": 150,
+        "lineEnd": 150
+      }
+    },
+    {
+      "id": "observation:2026:foodmarket-exclusions",
+      "eventId": "foodMarket",
+      "sourceId": "source:https://www.surveymonkey.com/r/FoodMarketChiswick",
+      "consultation": {
+        "value": "2026-11-27",
+        "precision": "day",
+        "basis": "dated readiness review table"
+      },
+      "recordedOutcome": "historical-reported-retrieval",
+      "facts": {
+        "annualClosurePolicy": [
+          "Easter Sunday",
+          "Sunday after Christmas"
+        ],
+        "dates2026": [
+          "2026-04-05",
+          "2026-12-27"
+        ]
+      },
+      "evidenceRef": {
+        "lineStart": 76,
+        "lineEnd": 76
+      },
+      "sourceLocator": {
+        "lineStart": 151,
+        "lineEnd": 151
+      },
+      "additionalEvidenceRef": {
+        "lineStart": 59,
+        "lineEnd": 59
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim:2026:flower-standing:recurrence",
+      "eventId": "flowers",
+      "scope": {
+        "year": 2026,
+        "kind": "normal-series"
+      },
+      "field": "recurrence",
+      "normalizedValue": {
+        "frequency": "monthly",
+        "sunday": 1
+      },
+      "relation": "supports",
+      "observationIds": [
+        "observation:2026:flower-standing"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    },
+    {
+      "id": "claim:2026:flower-standing:exceptions",
+      "eventId": "flowers",
+      "scope": {
+        "year": 2026,
+        "kind": "normal-series"
+      },
+      "field": "exceptions",
+      "normalizedValue": {
+        "months": [
+          1
+        ]
+      },
+      "relation": "supports",
+      "observationIds": [
+        "observation:2026:flower-standing"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    },
+    {
+      "id": "claim:2026:flower-seasonal:hours",
+      "eventId": "flowers",
+      "scope": {
+        "year": 2026,
+        "kind": "normal-series"
+      },
+      "field": "hours",
+      "normalizedValue": {
+        "seasonal": [
+          {
+            "months": [
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "opens": "09:00",
+            "closes": "16:00"
+          },
+          {
+            "months": [
+              10,
+              11,
+              12,
+              1,
+              2,
+              3,
+              4
+            ],
+            "opens": "09:30",
+            "closes": "15:30"
+          }
+        ]
+      },
+      "relation": "supports",
+      "observationIds": [
+        "observation:2026:flower-seasonal"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    },
+    {
+      "id": "claim:2026:flower-christmas:hours",
+      "eventId": "flowers",
+      "scope": {
+        "year": 2026,
+        "kind": "date",
+        "date": "2026-12-06"
+      },
+      "field": "hours",
+      "normalizedValue": {
+        "opens": "09:00",
+        "closes": "15:30"
+      },
+      "relation": "supports",
+      "observationIds": [
+        "observation:2026:flower-christmas"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    },
+    {
+      "id": "claim:2026:duck-normal:recurrence",
+      "eventId": "duckPond",
+      "scope": {
+        "year": 2026,
+        "kind": "normal-series"
+      },
+      "field": "recurrence",
+      "normalizedValue": {
+        "frequency": "monthly",
+        "sunday": 1
+      },
+      "relation": "supports",
+      "observationIds": [
+        "observation:2026:duck-normal"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    },
+    {
+      "id": "claim:2026:duck-normal:hours",
+      "eventId": "duckPond",
+      "scope": {
+        "year": 2026,
+        "kind": "normal-series"
+      },
+      "field": "hours",
+      "normalizedValue": {
+        "opens": "10:00",
+        "closes": "16:00"
+      },
+      "relation": "supports",
+      "observationIds": [
+        "observation:2026:duck-normal"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    },
+    {
+      "id": "claim:2026:carboot-standing:recurrence",
+      "eventId": "carBoot",
+      "scope": {
+        "year": 2026,
+        "kind": "normal-series"
+      },
+      "field": "recurrence",
+      "normalizedValue": {
+        "frequency": "monthly",
+        "sunday": 1
+      },
+      "relation": "supports",
+      "observationIds": [
+        "observation:2026:carboot-standing"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    },
+    {
+      "id": "claim:2026:carboot-standing:exceptions",
+      "eventId": "carBoot",
+      "scope": {
+        "year": 2026,
+        "kind": "normal-series"
+      },
+      "field": "exceptions",
+      "normalizedValue": {
+        "months": [
+          1
+        ]
+      },
+      "relation": "supports",
+      "observationIds": [
+        "observation:2026:carboot-standing"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    },
+    {
+      "id": "claim:2026:antiques-standing:recurrence",
+      "eventId": "antiques",
+      "scope": {
+        "year": 2026,
+        "kind": "normal-series"
+      },
+      "field": "recurrence",
+      "normalizedValue": {
+        "frequency": "monthly",
+        "sunday": 2
+      },
+      "relation": "supports",
+      "observationIds": [
+        "observation:2026:antiques-standing"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    },
+    {
+      "id": "claim:2026:cheese-standing:recurrence",
+      "eventId": "cheese",
+      "scope": {
+        "year": 2026,
+        "kind": "normal-series"
+      },
+      "field": "recurrence",
+      "normalizedValue": {
+        "frequency": "monthly",
+        "sunday": 3
+      },
+      "relation": "supports",
+      "observationIds": [
+        "observation:2026:cheese-standing"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    },
+    {
+      "id": "claim:2026:cheese-standing:hours",
+      "eventId": "cheese",
+      "scope": {
+        "year": 2026,
+        "kind": "normal-series"
+      },
+      "field": "hours",
+      "normalizedValue": {
+        "opens": "09:30",
+        "closes": "15:00"
+      },
+      "relation": "supports",
+      "observationIds": [
+        "observation:2026:cheese-standing"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    },
+    {
+      "id": "claim:2026:foodmarket-standing:recurrence",
+      "eventId": "foodMarket",
+      "scope": {
+        "year": 2026,
+        "kind": "normal-series"
+      },
+      "field": "recurrence",
+      "normalizedValue": {
+        "frequency": "weekly",
+        "weekday": 0
+      },
+      "relation": "supports",
+      "observationIds": [
+        "observation:2026:foodmarket-standing"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    },
+    {
+      "id": "claim:2026:foodmarket-standing:hours",
+      "eventId": "foodMarket",
+      "scope": {
+        "year": 2026,
+        "kind": "normal-series"
+      },
+      "field": "hours",
+      "normalizedValue": {
+        "opens": "10:00",
+        "closes": "14:00"
+      },
+      "relation": "supports",
+      "observationIds": [
+        "observation:2026:foodmarket-standing"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    },
+    {
+      "id": "claim:2026:foodmarket-exclusions:exceptions",
+      "eventId": "foodMarket",
+      "scope": {
+        "year": 2026,
+        "kind": "normal-series"
+      },
+      "field": "exceptions",
+      "normalizedValue": {
+        "dates": [
+          "2026-04-05",
+          "2026-12-27"
+        ]
+      },
+      "relation": "supports",
+      "observationIds": [
+        "observation:2026:foodmarket-exclusions"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "decision:2026:flower-standing:recurrence",
+      "eventId": "flowers",
+      "scope": {
+        "year": 2026,
+        "kind": "normal-series"
+      },
+      "field": "recurrence",
+      "selectedValue": {
+        "frequency": "monthly",
+        "sunday": 1
+      },
+      "status": "selected",
+      "claimIds": [
+        "claim:2026:flower-standing:recurrence"
+      ],
+      "rationale": "Reconstruct original standing-policy or date-specific editorial decision; no fresh confirmation of individual occurrences.",
+      "decisionDate": null,
+      "verificationState": "historical-reconciliation-not-fresh",
+      "evidenceRef": {
+        "lineStart": 70,
+        "lineEnd": 70
+      },
+      "nextReview": null
+    },
+    {
+      "id": "decision:2026:flower-standing:exceptions",
+      "eventId": "flowers",
+      "scope": {
+        "year": 2026,
+        "kind": "normal-series"
+      },
+      "field": "exceptions",
+      "selectedValue": {
+        "months": [
+          1
+        ]
+      },
+      "status": "selected",
+      "claimIds": [
+        "claim:2026:flower-standing:exceptions"
+      ],
+      "rationale": "Reconstruct original standing-policy or date-specific editorial decision; no fresh confirmation of individual occurrences.",
+      "decisionDate": null,
+      "verificationState": "historical-reconciliation-not-fresh",
+      "evidenceRef": {
+        "lineStart": 70,
+        "lineEnd": 70
+      },
+      "nextReview": null
+    },
+    {
+      "id": "decision:2026:flower-seasonal:hours",
+      "eventId": "flowers",
+      "scope": {
+        "year": 2026,
+        "kind": "normal-series"
+      },
+      "field": "hours",
+      "selectedValue": {
+        "seasonal": [
+          {
+            "months": [
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "opens": "09:00",
+            "closes": "16:00"
+          },
+          {
+            "months": [
+              10,
+              11,
+              12,
+              1,
+              2,
+              3,
+              4
+            ],
+            "opens": "09:30",
+            "closes": "15:30"
+          }
+        ]
+      },
+      "status": "selected",
+      "claimIds": [
+        "claim:2026:flower-seasonal:hours"
+      ],
+      "rationale": "Reconstruct original standing-policy or date-specific editorial decision; no fresh confirmation of individual occurrences.",
+      "decisionDate": null,
+      "verificationState": "historical-reconciliation-not-fresh",
+      "evidenceRef": {
+        "lineStart": 52,
+        "lineEnd": 52
+      },
+      "nextReview": null
+    },
+    {
+      "id": "decision:2026:flower-christmas:hours",
+      "eventId": "flowers",
+      "scope": {
+        "year": 2026,
+        "kind": "date",
+        "date": "2026-12-06"
+      },
+      "field": "hours",
+      "selectedValue": {
+        "opens": "09:00",
+        "closes": "15:30"
+      },
+      "status": "selected",
+      "claimIds": [
+        "claim:2026:flower-christmas:hours"
+      ],
+      "rationale": "Reconstruct original standing-policy or date-specific editorial decision; no fresh confirmation of individual occurrences.",
+      "decisionDate": null,
+      "verificationState": "historical-reconciliation-not-fresh",
+      "evidenceRef": {
+        "lineStart": 41,
+        "lineEnd": 41
+      },
+      "nextReview": null
+    },
+    {
+      "id": "decision:2026:duck-normal:recurrence",
+      "eventId": "duckPond",
+      "scope": {
+        "year": 2026,
+        "kind": "normal-series"
+      },
+      "field": "recurrence",
+      "selectedValue": {
+        "frequency": "monthly",
+        "sunday": 1
+      },
+      "status": "selected",
+      "claimIds": [
+        "claim:2026:duck-normal:recurrence"
+      ],
+      "rationale": "Reconstruct original standing-policy or date-specific editorial decision; no fresh confirmation of individual occurrences.",
+      "decisionDate": null,
+      "verificationState": "historical-reconciliation-not-fresh",
+      "evidenceRef": {
+        "lineStart": 71,
+        "lineEnd": 71
+      },
+      "nextReview": null
+    },
+    {
+      "id": "decision:2026:duck-normal:hours",
+      "eventId": "duckPond",
+      "scope": {
+        "year": 2026,
+        "kind": "normal-series"
+      },
+      "field": "hours",
+      "selectedValue": {
+        "opens": "10:00",
+        "closes": "16:00"
+      },
+      "status": "selected",
+      "claimIds": [
+        "claim:2026:duck-normal:hours"
+      ],
+      "rationale": "Reconstruct original standing-policy or date-specific editorial decision; no fresh confirmation of individual occurrences.",
+      "decisionDate": null,
+      "verificationState": "historical-reconciliation-not-fresh",
+      "evidenceRef": {
+        "lineStart": 71,
+        "lineEnd": 71
+      },
+      "nextReview": null
+    },
+    {
+      "id": "decision:2026:carboot-standing:recurrence",
+      "eventId": "carBoot",
+      "scope": {
+        "year": 2026,
+        "kind": "normal-series"
+      },
+      "field": "recurrence",
+      "selectedValue": {
+        "frequency": "monthly",
+        "sunday": 1
+      },
+      "status": "selected",
+      "claimIds": [
+        "claim:2026:carboot-standing:recurrence"
+      ],
+      "rationale": "Reconstruct original standing-policy or date-specific editorial decision; no fresh confirmation of individual occurrences.",
+      "decisionDate": null,
+      "verificationState": "historical-reconciliation-not-fresh",
+      "evidenceRef": {
+        "lineStart": 72,
+        "lineEnd": 72
+      },
+      "nextReview": null
+    },
+    {
+      "id": "decision:2026:carboot-standing:exceptions",
+      "eventId": "carBoot",
+      "scope": {
+        "year": 2026,
+        "kind": "normal-series"
+      },
+      "field": "exceptions",
+      "selectedValue": {
+        "months": [
+          1
+        ]
+      },
+      "status": "selected",
+      "claimIds": [
+        "claim:2026:carboot-standing:exceptions"
+      ],
+      "rationale": "Reconstruct original standing-policy or date-specific editorial decision; no fresh confirmation of individual occurrences.",
+      "decisionDate": null,
+      "verificationState": "historical-reconciliation-not-fresh",
+      "evidenceRef": {
+        "lineStart": 72,
+        "lineEnd": 72
+      },
+      "nextReview": null
+    },
+    {
+      "id": "decision:2026:antiques-standing:recurrence",
+      "eventId": "antiques",
+      "scope": {
+        "year": 2026,
+        "kind": "normal-series"
+      },
+      "field": "recurrence",
+      "selectedValue": {
+        "frequency": "monthly",
+        "sunday": 2
+      },
+      "status": "selected",
+      "claimIds": [
+        "claim:2026:antiques-standing:recurrence"
+      ],
+      "rationale": "Reconstruct original standing-policy or date-specific editorial decision; no fresh confirmation of individual occurrences.",
+      "decisionDate": null,
+      "verificationState": "historical-reconciliation-not-fresh",
+      "evidenceRef": {
+        "lineStart": 73,
+        "lineEnd": 73
+      },
+      "nextReview": null
+    },
+    {
+      "id": "decision:2026:cheese-standing:recurrence",
+      "eventId": "cheese",
+      "scope": {
+        "year": 2026,
+        "kind": "normal-series"
+      },
+      "field": "recurrence",
+      "selectedValue": {
+        "frequency": "monthly",
+        "sunday": 3
+      },
+      "status": "selected",
+      "claimIds": [
+        "claim:2026:cheese-standing:recurrence"
+      ],
+      "rationale": "Reconstruct original standing-policy or date-specific editorial decision; no fresh confirmation of individual occurrences.",
+      "decisionDate": null,
+      "verificationState": "historical-reconciliation-not-fresh",
+      "evidenceRef": {
+        "lineStart": 74,
+        "lineEnd": 74
+      },
+      "nextReview": null
+    },
+    {
+      "id": "decision:2026:cheese-standing:hours",
+      "eventId": "cheese",
+      "scope": {
+        "year": 2026,
+        "kind": "normal-series"
+      },
+      "field": "hours",
+      "selectedValue": {
+        "opens": "09:30",
+        "closes": "15:00"
+      },
+      "status": "selected",
+      "claimIds": [
+        "claim:2026:cheese-standing:hours"
+      ],
+      "rationale": "Reconstruct original standing-policy or date-specific editorial decision; no fresh confirmation of individual occurrences.",
+      "decisionDate": null,
+      "verificationState": "historical-reconciliation-not-fresh",
+      "evidenceRef": {
+        "lineStart": 74,
+        "lineEnd": 74
+      },
+      "nextReview": null
+    },
+    {
+      "id": "decision:2026:foodmarket-standing:recurrence",
+      "eventId": "foodMarket",
+      "scope": {
+        "year": 2026,
+        "kind": "normal-series"
+      },
+      "field": "recurrence",
+      "selectedValue": {
+        "frequency": "weekly",
+        "weekday": 0
+      },
+      "status": "selected",
+      "claimIds": [
+        "claim:2026:foodmarket-standing:recurrence"
+      ],
+      "rationale": "Reconstruct original standing-policy or date-specific editorial decision; no fresh confirmation of individual occurrences.",
+      "decisionDate": null,
+      "verificationState": "historical-reconciliation-not-fresh",
+      "evidenceRef": {
+        "lineStart": 76,
+        "lineEnd": 76
+      },
+      "nextReview": null
+    },
+    {
+      "id": "decision:2026:foodmarket-standing:hours",
+      "eventId": "foodMarket",
+      "scope": {
+        "year": 2026,
+        "kind": "normal-series"
+      },
+      "field": "hours",
+      "selectedValue": {
+        "opens": "10:00",
+        "closes": "14:00"
+      },
+      "status": "selected",
+      "claimIds": [
+        "claim:2026:foodmarket-standing:hours"
+      ],
+      "rationale": "Reconstruct original standing-policy or date-specific editorial decision; no fresh confirmation of individual occurrences.",
+      "decisionDate": null,
+      "verificationState": "historical-reconciliation-not-fresh",
+      "evidenceRef": {
+        "lineStart": 76,
+        "lineEnd": 76
+      },
+      "nextReview": null
+    },
+    {
+      "id": "decision:2026:foodmarket-exclusions:exceptions",
+      "eventId": "foodMarket",
+      "scope": {
+        "year": 2026,
+        "kind": "normal-series"
+      },
+      "field": "exceptions",
+      "selectedValue": {
+        "dates": [
+          "2026-04-05",
+          "2026-12-27"
+        ]
+      },
+      "status": "selected",
+      "claimIds": [
+        "claim:2026:foodmarket-exclusions:exceptions"
+      ],
+      "rationale": "Reconstruct original standing-policy or date-specific editorial decision; no fresh confirmation of individual occurrences.",
+      "decisionDate": null,
+      "verificationState": "historical-reconciliation-not-fresh",
+      "evidenceRef": {
+        "lineStart": 76,
+        "lineEnd": 76
+      },
+      "nextReview": null
+    }
+  ]
+}
