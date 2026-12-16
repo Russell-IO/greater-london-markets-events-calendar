@@ -607,7 +607,12 @@ describe("2027 provenance database frozen inventory and migration",()=>{
       return {...e,overrides:{...e.overrides,admission:record.admission}};
     });
     expect(seen181.size).toBe(2);
-    expect([...closeout181Corrected,...newlyAnnouncedCarBoot].sort(byKey)).toEqual([...calendarData.individualEvents].sort(byKey));
+    const vinylEvidence=json("docs/research/evidence/2027/published-verification/spitalfields-canopy-eleven-2026-12-05.json");
+    const vinylDate=vinylEvidence.checks.find(c=>c.productionId==="oldSpitalfieldsVinylMarket"&&c.scope==="explicit"&&c.field==="dates");
+    expect(vinylDate.status).toBe("supported");
+    expect(vinylDate.value).toEqual(["2027-01-01"]);
+    const announcedVinyl=vinylDate.value.map(date=>({date,eventId:vinylDate.productionId}));
+    expect([...closeout181Corrected,...newlyAnnouncedCarBoot,...announcedVinyl].sort(byKey)).toEqual([...calendarData.individualEvents].sort(byKey));
     const byId=(a,b)=>a.eventId.localeCompare(b.eventId);
     // Preserve the frozen migration inventory; apply only explicitly evidenced live corrections.
     const frozenRules=db.inventory.production.flatMap(p=>p.normalRule?[p.normalRule]:[]);
@@ -738,7 +743,7 @@ describe("2027 provenance database frozen inventory and migration",()=>{
       return {...rule,exclude:{...rule.exclude,dates:change.after}};
     });
     const retirementPath="docs/research/evidence/2027/published-verification/non-operative-exclusions-2026-12-06.json";
-    const retirements=json(retirementPath).retirements;
+    const retirements=[...json(retirementPath).retirements,...vinylEvidence.retirements];
     const byRetiredId=new Map(retirements.map(r=>[r.productionId,r]));
     expect(byRetiredId.size).toBe(retirements.length);
     const correctedRules=expectedRules.map(rule=>{

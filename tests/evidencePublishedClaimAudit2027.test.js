@@ -5,7 +5,7 @@ import {getEventsForDate} from "../js/core/eventEngine.js";
 const inventory=publishedClaimInventory(),batches=readPublishedChecks(process.cwd()),report=auditPublishedClaims(inventory,batches);
 test("live rendered values and dates are enumerated, not inferred from the frozen archive",()=>{
  expect(inventory.identities).toBe(328);
- expect(inventory.renderedOccurrences.explicit).toBe(626);
+ expect(inventory.renderedOccurrences.explicit).toBe(627);
  expect(inventory.renderedOccurrences.legacy).toBe(0);
  const all=Array.from({length:365},(_,i)=>new Date(2027,0,i+1,12)).reduce((n,d)=>n+getEventsForDate(d,calendarData).length,0);
  expect(Object.values(inventory.renderedOccurrences).reduce((a,b)=>a+b,0)).toBe(all);
@@ -50,8 +50,8 @@ test.each([false,true])("reject stale values, wrong date scope, duplicate review
 test("retired exclusion reviews retain original evidence and do not alter the 2027 occurrence count",()=>{
  const batch=batches.find(b=>b.retirements?.length);
  expect(batch.retirements).toHaveLength(15);
- expect(report.retiredExclusions).toHaveLength(batch.retirements.length);
- expect(report.summary.retiredExclusionClaims).toBe(batch.retirements.length);
+ expect(report.retiredExclusions).toHaveLength(batch.retirements.length+1);
+ expect(report.summary.retiredExclusionClaims).toBe(batch.retirements.length+1);
  expect(report.retiredExclusions.every(r=>r.verification.status==="not-established"&&r.verification.observationIds.length>0)).toBe(true);
  expect(inventory.renderedOccurrences.normal).toBe(24377);
  const impact=holidayExclusionImpact();
@@ -80,4 +80,18 @@ test("published evidence metadata rejects impossible dates, malformed URLs and m
  expect(()=>auditPublishedClaims(inventory,mutate(b=>{b.flatMap(x=>x.observations)[0].consultedOn="2026-02-30";}))).toThrow("consultation date");
  expect(()=>auditPublishedClaims(inventory,mutate(b=>{const o=b.flatMap(x=>x.observations)[0];o.url="https://";o.sourceId="source:"+o.url;}))).toThrow("URL");
  expect(()=>auditPublishedClaims(inventory,mutate(b=>{b.flatMap(x=>x.checks).find(c=>c.reviewHistory?.length).reviewHistory[0].observationIds=["missing"]; }))).toThrow("historical review");
+});
+
+test("Vinyl Friday explicit edition is supported and the superseded exclusion is retained historically",()=>{
+ const id="oldSpitalfieldsVinylMarket";
+ const rows=report.rows.filter(r=>r.productionId===id&&r.scope==="explicit");
+ expect(rows.map(r=>r.field).sort()).toEqual(["category","dates","name","venue","visitorLink"]);
+ expect(rows.every(r=>r.status===(r.field==="category"?"editorial-classification":"supported"))).toBe(true);
+ expect(rows.find(r=>r.field==="dates").value).toEqual(["2027-01-01"]);
+ const retired=report.retiredExclusions.find(r=>r.productionId===id);
+ expect(retired.value).toEqual({dates:["2027-01-01"]});
+ expect(retired.verification.status).toBe("not-established");
+ expect(retired.verification.reviewHistory.length).toBeGreaterThan(0);
+ const withoutEdition={...calendarData,individualEvents:calendarData.individualEvents.filter(e=>e.eventId!==id||e.date!=="2027-01-01")};
+ expect(()=>auditPublishedClaims(publishedClaimInventory(withoutEdition),batches)).toThrow("Operative exclusion cannot be retired");
 });

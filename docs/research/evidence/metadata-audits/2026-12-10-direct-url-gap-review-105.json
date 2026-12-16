@@ -170,7 +170,11 @@
         {
           "path": "data/2027/calendar.json",
           "pointer": "/individualEvents/44/overrides/admission",
-          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3"
+          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3",
+          "occurrence": {
+            "eventId": "judysEastLondon",
+            "date": "2027-01-17"
+          }
         },
         {
           "path": "docs/research/evidence/metadata/2026-12-10-admission-55.json",
@@ -283,57 +287,101 @@
         {
           "path": "data/2027/calendar.json",
           "pointer": "/individualEvents/99/overrides/geography/borough/source",
-          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3"
+          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3",
+          "occurrence": {
+            "eventId": "localMakers",
+            "date": "2027-02-06"
+          }
         },
         {
           "path": "data/2027/calendar.json",
           "pointer": "/individualEvents/110/overrides/geography/borough/source",
-          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3"
+          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3",
+          "occurrence": {
+            "eventId": "localMakers",
+            "date": "2027-02-07"
+          }
         },
         {
           "path": "data/2027/calendar.json",
           "pointer": "/individualEvents/271/overrides/geography/borough/source",
-          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3"
+          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3",
+          "occurrence": {
+            "eventId": "localMakers",
+            "date": "2027-04-03"
+          }
         },
         {
           "path": "data/2027/calendar.json",
           "pointer": "/individualEvents/321/overrides/geography/borough/source",
-          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3"
+          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3",
+          "occurrence": {
+            "eventId": "localMakers",
+            "date": "2027-05-01"
+          }
         },
         {
           "path": "data/2027/calendar.json",
           "pointer": "/individualEvents/412/overrides/geography/borough/source",
-          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3"
+          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3",
+          "occurrence": {
+            "eventId": "localMakers",
+            "date": "2027-06-05"
+          }
         },
         {
           "path": "data/2027/calendar.json",
           "pointer": "/individualEvents/456/overrides/geography/borough/source",
-          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3"
+          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3",
+          "occurrence": {
+            "eventId": "localMakers",
+            "date": "2027-07-03"
+          }
         },
         {
           "path": "data/2027/calendar.json",
           "pointer": "/individualEvents/475/overrides/geography/borough/source",
-          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3"
+          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3",
+          "occurrence": {
+            "eventId": "localMakers",
+            "date": "2027-08-07"
+          }
         },
         {
           "path": "data/2027/calendar.json",
           "pointer": "/individualEvents/498/overrides/geography/borough/source",
-          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3"
+          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3",
+          "occurrence": {
+            "eventId": "localMakers",
+            "date": "2027-09-04"
+          }
         },
         {
           "path": "data/2027/calendar.json",
           "pointer": "/individualEvents/598/overrides/geography/borough/source",
-          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3"
+          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3",
+          "occurrence": {
+            "eventId": "localMakers",
+            "date": "2027-11-20"
+          }
         },
         {
           "path": "data/2027/calendar.json",
           "pointer": "/individualEvents/601/overrides/geography/borough/source",
-          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3"
+          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3",
+          "occurrence": {
+            "eventId": "localMakers",
+            "date": "2027-11-21"
+          }
         },
         {
           "path": "data/2027/calendar.json",
           "pointer": "/individualEvents/605/overrides/geography/borough/source",
-          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3"
+          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3",
+          "occurrence": {
+            "eventId": "localMakers",
+            "date": "2027-11-27"
+          }
         }
       ],
       "note": "Derived from pinned dated occurrence sources; not a separate consultation or guarantee of future roster completeness."
@@ -352,77 +400,137 @@
         {
           "path": "data/2027/calendar.json",
           "pointer": "/individualEvents/199/overrides/geography/borough/source",
-          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3"
+          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3",
+          "occurrence": {
+            "eventId": "affordableArtFair",
+            "date": "2027-03-03"
+          }
         },
         {
           "path": "data/2027/calendar.json",
           "pointer": "/individualEvents/201/overrides/geography/borough/source",
-          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3"
+          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3",
+          "occurrence": {
+            "eventId": "affordableArtFair",
+            "date": "2027-03-04"
+          }
         },
         {
           "path": "data/2027/calendar.json",
           "pointer": "/individualEvents/205/overrides/geography/borough/source",
-          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3"
+          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3",
+          "occurrence": {
+            "eventId": "affordableArtFair",
+            "date": "2027-03-05"
+          }
         },
         {
           "path": "data/2027/calendar.json",
           "pointer": "/individualEvents/211/overrides/geography/borough/source",
-          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3"
+          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3",
+          "occurrence": {
+            "eventId": "affordableArtFair",
+            "date": "2027-03-06"
+          }
         },
         {
           "path": "data/2027/calendar.json",
           "pointer": "/individualEvents/219/overrides/geography/borough/source",
-          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3"
+          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3",
+          "occurrence": {
+            "eventId": "affordableArtFair",
+            "date": "2027-03-07"
+          }
         },
         {
           "path": "data/2027/calendar.json",
           "pointer": "/individualEvents/331/overrides/geography/borough/source",
-          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3"
+          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3",
+          "occurrence": {
+            "eventId": "affordableArtFair",
+            "date": "2027-05-05"
+          }
         },
         {
           "path": "data/2027/calendar.json",
           "pointer": "/individualEvents/332/overrides/geography/borough/source",
-          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3"
+          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3",
+          "occurrence": {
+            "eventId": "affordableArtFair",
+            "date": "2027-05-06"
+          }
         },
         {
           "path": "data/2027/calendar.json",
           "pointer": "/individualEvents/335/overrides/geography/borough/source",
-          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3"
+          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3",
+          "occurrence": {
+            "eventId": "affordableArtFair",
+            "date": "2027-05-07"
+          }
         },
         {
           "path": "data/2027/calendar.json",
           "pointer": "/individualEvents/339/overrides/geography/borough/source",
-          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3"
+          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3",
+          "occurrence": {
+            "eventId": "affordableArtFair",
+            "date": "2027-05-08"
+          }
         },
         {
           "path": "data/2027/calendar.json",
           "pointer": "/individualEvents/346/overrides/geography/borough/source",
-          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3"
+          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3",
+          "occurrence": {
+            "eventId": "affordableArtFair",
+            "date": "2027-05-09"
+          }
         },
         {
           "path": "data/2027/calendar.json",
           "pointer": "/individualEvents/549/overrides/geography/borough/source",
-          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3"
+          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3",
+          "occurrence": {
+            "eventId": "affordableArtFair",
+            "date": "2027-10-13"
+          }
         },
         {
           "path": "data/2027/calendar.json",
           "pointer": "/individualEvents/550/overrides/geography/borough/source",
-          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3"
+          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3",
+          "occurrence": {
+            "eventId": "affordableArtFair",
+            "date": "2027-10-14"
+          }
         },
         {
           "path": "data/2027/calendar.json",
           "pointer": "/individualEvents/551/overrides/geography/borough/source",
-          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3"
+          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3",
+          "occurrence": {
+            "eventId": "affordableArtFair",
+            "date": "2027-10-15"
+          }
         },
         {
           "path": "data/2027/calendar.json",
           "pointer": "/individualEvents/552/overrides/geography/borough/source",
-          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3"
+          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3",
+          "occurrence": {
+            "eventId": "affordableArtFair",
+            "date": "2027-10-16"
+          }
         },
         {
           "path": "data/2027/calendar.json",
           "pointer": "/individualEvents/555/overrides/geography/borough/source",
-          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3"
+          "commit": "a540ed51493504a5dbdc044b3c746d2e9c4c82a3",
+          "occurrence": {
+            "eventId": "affordableArtFair",
+            "date": "2027-10-17"
+          }
         }
       ],
       "note": "Derived from pinned dated occurrence sources; not a separate consultation or guarantee of future roster completeness."

@@ -24,6 +24,7 @@ const expectedDatesByEventId = {
   imagineSouthbankFamilyTrail: ["2027-02-13","2027-02-14","2027-02-15","2027-02-16","2027-02-17","2027-02-18","2027-02-19"],
   londonBookshopCrawlSwap: ["2027-02-13"],
   maltbyStreetMarket: ["2027-01-09"],
+  oldSpitalfieldsVinylMarket: ["2027-01-01"],
   spitalfieldsArtsMarket: ["2027-03-05","2027-03-06","2027-03-07","2027-04-02","2027-04-03","2027-04-04","2027-05-07","2027-05-08","2027-05-09","2027-06-04","2027-06-05","2027-06-06","2027-07-02","2027-07-03","2027-07-04","2027-08-06","2027-08-07","2027-08-08","2027-09-03","2027-09-04","2027-09-05","2027-10-01","2027-10-02","2027-10-03","2027-11-05","2027-11-06","2027-11-07","2027-12-03","2027-12-04","2027-12-05"],
   guildhallPancakeRaces: ["2027-02-09"],
   newGamePlus: ["2027-04-16","2027-04-17"],
@@ -222,7 +223,7 @@ describe("Greater London 2027 individually announced events", () => {
       .map(event => `${event.date}|${event.eventId}`)
       .sort();
 
-    expect(calendarData.individualEvents).toHaveLength(626);
+    expect(calendarData.individualEvents).toHaveLength(627);
     expect(actualPairs).toEqual(expectedPairs);
   });
 

@@ -1,7 +1,7 @@
 import {readFileSync} from "node:fs";
 import {calendarData} from "../js/data/2027/calendar.js";
 import {calendarData as calendar2026} from "../js/data/2026/calendar.js";
-import {getEventsForDate,getScheduleExceptionReviews} from "../js/core/eventEngine.js";
+import {getEventsForDate,getNormalScheduleEvents,getScheduleExceptionReviews} from "../js/core/eventEngine.js";
 import {buildCalendar} from "../js/core/calendar.js";
 import {publishedClaimInventory,readPublishedChecks,auditPublishedClaims} from "../scripts/evidence/publishedClaimAudit.js";
 
@@ -126,7 +126,7 @@ test.each([["hoxtonStreetMarket",["2027-12-25"],true],["ridleyRoadMarket",["2027
  expect(calendarData.holidayReviewEventIds.includes(id)).toBe(!supported);
 });
 
-test.each([["lloydParkMarket",["2027-12-25","2027-12-26"]],["richmondDuckPondMarket",["2027-12-25","2027-12-26"]],["vennStreetMarket",["2027-12-25"]],["victoriaParkMarket",["2027-12-26"]],["broadwayMarket",["2027-12-25","2027-12-26"]],["primroseHillFoodMarket",["2027-12-25"]],["barnesFarmers",["2027-12-25"]],["brookGreenFarmers",["2027-12-25"]],["queensMarket",["2027-01-01","2027-12-25"]],["queensSundayMarket",["2027-12-26"]],["oldSpitalfieldsVinylMarket",["2027-01-01"]]])("%s retains only operative unresolved holiday dates",(id,dates)=>{
+test.each([["lloydParkMarket",["2027-12-25","2027-12-26"]],["richmondDuckPondMarket",["2027-12-25","2027-12-26"]],["vennStreetMarket",["2027-12-25"]],["victoriaParkMarket",["2027-12-26"]],["broadwayMarket",["2027-12-25","2027-12-26"]],["primroseHillFoodMarket",["2027-12-25"]],["barnesFarmers",["2027-12-25"]],["brookGreenFarmers",["2027-12-25"]],["queensMarket",["2027-01-01","2027-12-25"]],["queensSundayMarket",["2027-12-26"]]])("%s retains only operative unresolved holiday dates",(id,dates)=>{
  const rule=calendarData.normalSchedules.find(r=>r.eventId===id);
  expect(rule.exclude.dates).toEqual(dates);
  expect(calendarData.holidayReviewEventIds).toContain(id);
@@ -141,4 +141,19 @@ test("Wanstead keeps unresolved September festival hold but removes three non-op
  const rule=calendarData.normalSchedules.find(r=>r.eventId==="wansteadMarket");
  expect(rule.exclude).toEqual({months:[9]});
  expect(calendarData.holidayReviewEventIds).toContain(rule.eventId);
+});
+
+test("announced New Year Vinyl Friday is explicit, unique and has no invented festive hours",()=>{
+ const id="oldSpitalfieldsVinylMarket",name="Old Spitalfields Vinyl Market";
+ const newYear=date("2027-01-01");
+ const matches=getEventsForDate(newYear,calendarData).filter(e=>e.name===name);
+ expect(matches).toHaveLength(1);
+ expect(matches[0]).not.toHaveProperty("time");
+ expect(matches[0].link).toBe("https://oldspitalfieldsmarket.com/events/vinyl-market");
+ expect(getNormalScheduleEvents(newYear,calendarData).some(e=>e.name===name)).toBe(false);
+ expect(getScheduleExceptionReviews(newYear,calendarData).some(e=>e.name===name)).toBe(false);
+ expect(calendarData.holidayReviewEventIds).not.toContain(id);
+ expect(calendarData.normalSchedules.find(r=>r.eventId===id).exclude).toBeUndefined();
+ expect(getNormalScheduleEvents(date("2027-01-15"),calendarData).find(e=>e.name===name).time).toBe("10:00–17:00");
+ expect(getEventsForDate(newYear,calendarData).some(e=>e.name==="Old Spitalfields Daily Market")).toBe(false);
 });
