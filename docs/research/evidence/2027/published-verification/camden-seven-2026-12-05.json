@@ -185,6 +185,19 @@
       "outcome": "retrieved-page-text",
       "locator": "99–118",
       "facts": "Ordinary Monday–Saturday operation, permitted 07:00–19:00, typically active 10:00–19:00; weather-dependent trader hours. No specific festive exception."
+    },
+    {
+      "id": "published:2026-12-16:857:goodge-council",
+      "sourceId": "source:https://www.camden.gov.uk/markets-in-camden",
+      "url": "https://www.camden.gov.uk/markets-in-camden",
+      "publisher": "Camden Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "138–157, 303–318",
+      "facts": "Goodge Place operates Monday–Friday, mostly 10:00–15:00. Christmas and New Year exceptions appear under Queen's Crescent, a different market; cannot transfer them to Goodge Place."
     }
   ],
   "checks": [
@@ -567,9 +580,10 @@
       "status": "not-established",
       "observationIds": [
         "published:2026-12-05:camden-seven",
-        "published:2026-12-06:policy-sweep:camden-licence"
+        "published:2026-12-06:policy-sweep:camden-licence",
+        "published:2026-12-16:857:goodge-council"
       ],
-      "rationale": "Inspected page does not establish all listed 2027 exceptions. Nonmatching weekdays are redundant; applicable closure dates need source support or a separate explicit editorial policy. Council licence conditions reviewed; no applicable blanket festive closure found. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-25, 2027-12-26. No new closure evidence or promotion; remaining operative dates require review.",
+      "rationale": "Inspected page does not establish all listed 2027 exceptions. Nonmatching weekdays are redundant; applicable closure dates need source support or a separate explicit editorial policy. Council licence conditions reviewed; no applicable blanket festive closure found. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-25, 2027-12-26. No new closure evidence or promotion; remaining operative dates require review. Camden explicitly states exceptions for Queen's Crescent, not Goodge Place. New Year's Day 2027 closure remains unconfirmed.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -601,10 +615,24 @@
             "published:2026-12-06:policy-sweep:camden-licence"
           ],
           "rationale": "Inspected page does not establish all listed 2027 exceptions. Nonmatching weekdays are redundant; applicable closure dates need source support or a separate explicit editorial policy. Council licence conditions reviewed; no applicable blanket festive closure found."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:camden-seven",
+            "published:2026-12-06:policy-sweep:camden-licence"
+          ],
+          "rationale": "Inspected page does not establish all listed 2027 exceptions. Nonmatching weekdays are redundant; applicable closure dates need source support or a separate explicit editorial policy. Council licence conditions reviewed; no applicable blanket festive closure found. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-25, 2027-12-26. No new closure evidence or promotion; remaining operative dates require review."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Check market-specific 2027 festive schedule or explicitly applicable standing holiday policy."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek Goodge Place-specific festive notice or applicable standing policy."
     },
     {
       "productionId": "goodgePlaceMarket",

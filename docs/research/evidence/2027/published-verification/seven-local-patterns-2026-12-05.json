@@ -249,6 +249,19 @@
       "outcome": "retrieved-page-text",
       "locator": "69–79",
       "facts": "England and Wales 2027 Good Friday 26 March, Easter Monday 29 March, so Easter Sunday 28 March; Christmas 25 December Saturday, following Sunday 26 December (distinct from substitute bank holidays)."
+    },
+    {
+      "id": "published:2026-12-16:857:foodst-operator",
+      "sourceId": "source:https://www.foodst.co.uk/about-our-markets",
+      "url": "https://www.foodst.co.uk/about-our-markets",
+      "publisher": "Food St Market",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "18–28",
+      "facts": "Operator page advertises a Sunday 24 January market at Chiswick High Road, 11:00–16:00; no full 2027 festive schedule or 26 December closure stated."
     }
   ],
   "checks": [
@@ -865,9 +878,27 @@
       "scopeBasis": "standing-pattern-not-confirmed-dates",
       "status": "not-established",
       "observationIds": [
-        "published:2026-12-05:seven-local:foodSt"
+        "published:2026-12-05:seven-local:foodSt",
+        "published:2026-12-16:857:foodst-operator"
       ],
-      "rationale": "Exact 2027 closure list not established by this page."
+      "rationale": "Exact 2027 closure list not established by this page. Operator's current dated January event does not establish the selected Boxing Day 2027 exclusion; no inference from another Chiswick market's closures.",
+      "reviewHistory": [
+        {
+          "reviewedOn": "2026-12-05",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:seven-local:foodSt"
+          ],
+          "rationale": "Exact 2027 closure list not established by this page."
+        }
+      ],
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Review edition-specific December 2027 operator timetable or applicable licence schedule."
     },
     {
       "productionId": "foodSt",

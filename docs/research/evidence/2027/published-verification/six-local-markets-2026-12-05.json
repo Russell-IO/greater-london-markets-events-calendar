@@ -184,6 +184,32 @@
       "outcome": "retrieved-page-text",
       "locator": "20–27",
       "facts": "Venue festive programme lists 5 and 12 December Saturday Christmas markets with Urban Food Fest; no 2027 Christmas Day closure policy."
+    },
+    {
+      "id": "published:2026-12-16:857:hampstead-outdoor",
+      "sourceId": "source:https://www.hampsteadcommunitycentre.co.uk/hampstead-community-market",
+      "url": "https://www.hampsteadcommunitycentre.co.uk/hampstead-community-market",
+      "publisher": "Hampstead Community Centre",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "25–101",
+      "facts": "Daily outdoor community market with differing ordinary trading days/hours per stall. No exact 2027 holiday closure set stated."
+    },
+    {
+      "id": "published:2026-12-16:857:hampstead-indoor",
+      "sourceId": "source:https://www.hampsteadcommunitycentre.co.uk/saturday-market",
+      "url": "https://www.hampsteadcommunitycentre.co.uk/saturday-market",
+      "publisher": "Hampstead Community Centre",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "26–44, 51–55",
+      "facts": "Ordinary indoor market every Saturday 10:00–17:00 at 78 Hampstead High Street. No Christmas Day 2027 exception stated."
     }
   ],
   "checks": [
@@ -491,9 +517,10 @@
       "status": "not-established",
       "observationIds": [
         "published:2026-12-05:six-local:hampsteadSaturdayIndoorMarket",
-        "published:2026-12-06:outer-local-operative:hampstead-indoor"
+        "published:2026-12-06:outer-local-operative:hampstead-indoor",
+        "published:2026-12-16:857:hampstead-indoor"
       ],
-      "rationale": "Exact 2027 holiday exclusion list not established. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished. Newly retrieved operator/council material does not establish the retained festive dates.",
+      "rationale": "Exact 2027 holiday exclusion list not established. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished. Newly retrieved operator/council material does not establish the retained festive dates. Separate indoor market operates Saturdays ordinarily; Christmas Day 2027 closure not established.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -509,10 +536,24 @@
             "published:2026-12-05:six-local:hampsteadSaturdayIndoorMarket"
           ],
           "rationale": "Exact 2027 holiday exclusion list not established."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:six-local:hampsteadSaturdayIndoorMarket",
+            "published:2026-12-06:outer-local-operative:hampstead-indoor"
+          ],
+          "rationale": "Exact 2027 holiday exclusion list not established. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished. Newly retrieved operator/council material does not establish the retained festive dates."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Review authoritative 2027 festive trading notice or explicit standing exception policy when available."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek indoor market-specific 2027 festive notice."
     },
     {
       "productionId": "hampsteadSaturdayIndoorMarket",
@@ -610,9 +651,29 @@
       "scopeBasis": "standing-pattern-not-confirmed-dates",
       "status": "not-established",
       "observationIds": [
-        "published:2026-12-05:six-local:hampsteadCommunityMarket"
+        "published:2026-12-05:six-local:hampsteadCommunityMarket",
+        "published:2026-12-16:857:hampstead-outdoor"
       ],
-      "rationale": "Exact 2027 holiday exclusion list not established."
+      "rationale": "Exact 2027 holiday exclusion list not established. Daily outdoor market has trader-specific schedules; none of the three exact 2027 holiday dates is established.",
+      "reviewHistory": [
+        {
+          "reviewedOn": "2026-12-05",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25",
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:six-local:hampsteadCommunityMarket"
+          ],
+          "rationale": "Exact 2027 holiday exclusion list not established."
+        }
+      ],
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek outdoor market-specific 2027 festive notice, distinguishing stall and centre opening."
     },
     {
       "productionId": "islingtonSquareSaturdayMarket",
