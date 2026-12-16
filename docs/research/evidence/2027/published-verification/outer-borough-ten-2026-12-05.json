@@ -392,6 +392,32 @@
       "outcome": "page-inaccessible-via-retrieval-tool",
       "locator": "Direct open failed",
       "facts": "Search index exposes Monday hours but exact full page cannot be retrieved. Do not treat snippet as complete hours evidence."
+    },
+    {
+      "id": "published:2026-12-16:856:bromley-market",
+      "sourceId": "source:https://www.bromley.gov.uk/markets/bromley-charter-market",
+      "url": "https://www.bromley.gov.uk/markets/bromley-charter-market",
+      "publisher": "London Borough of Bromley",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "32–40",
+      "facts": "Ordinary Thursday–Saturday 09:00–17:00; festive daily trading 10–24 December 2026 only."
+    },
+    {
+      "id": "published:2026-12-16:856:bromley-test-trading",
+      "sourceId": "source:https://www.bromley.gov.uk/markets/test-trading-market-stall-scheme/2",
+      "url": "https://www.bromley.gov.uk/markets/test-trading-market-stall-scheme/2",
+      "publisher": "London Borough of Bromley",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "31–37,94–108,120–135",
+      "facts": "Test-trading programme has December 2026 dates and new-year trial pitches beginning February 2027; limited scheme is not an entire-market schedule. Ordinary Thu–Sat year-round wording. No explicit closure on 1 January or 25 December 2027."
     }
   ],
   "checks": [
@@ -422,9 +448,11 @@
       "observationIds": [
         "published:2026-12-05:outer-borough-ten:bromley",
         "published:2026-12-06:outer-local-operative:bromley-trader",
-        "published:2026-12-06:outer-local-operative:bromley-festive"
+        "published:2026-12-06:outer-local-operative:bromley-festive",
+        "published:2026-12-16:856:bromley-market",
+        "published:2026-12-16:856:bromley-test-trading"
       ],
-      "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Structural reconciliation against supported ordinary weekdays removes only 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished. Newly retrieved operator/council material does not establish the retained festive dates.",
+      "rationale": "Current council notice specifies festive trading for 2026. February 2027 start of test-trading offers is specific to that scheme, not proof of whole-market January closure. Neither establishes the two 2027 exclusions.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -440,10 +468,26 @@
             "published:2026-12-05:outer-borough-ten:bromley"
           ],
           "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:outer-borough-ten:bromley",
+            "published:2026-12-06:outer-local-operative:bromley-trader",
+            "published:2026-12-06:outer-local-operative:bromley-festive"
+          ],
+          "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Structural reconciliation against supported ordinary weekdays removes only 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished. Newly retrieved operator/council material does not establish the retained festive dates."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Review authoritative 2027 festive trading notice or explicit standing exception policy when available."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek council's specific 1 January 2027 operating decision and December 2027 festive announcement or applicable standing policy."
     },
     {
       "productionId": "bromleyCharterMarket",

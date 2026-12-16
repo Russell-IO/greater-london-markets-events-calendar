@@ -197,6 +197,19 @@
       "outcome": "retrieved-page-text",
       "locator": "98–113",
       "facts": "Same operator's Christmas programme confirms Friday 1 January 2027 closure and 25–27 December 2026 closures; not independent confirmation or December 2027 schedule."
+    },
+    {
+      "id": "published:2026-12-16:856:broadway-council",
+      "sourceId": "source:https://www.hackney.gov.uk/business-and-licensing/markets-and-street-trading/broadway-market",
+      "url": "https://www.hackney.gov.uk/business-and-licensing/markets-and-street-trading/broadway-market",
+      "publisher": "Hackney Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "52–55,63–80",
+      "facts": "Ordinary Saturday 09:00–17:00, Sunday 10:00–17:00; council booking/contact guidance, no explicit festive exceptions."
     }
   ],
   "checks": [
@@ -517,9 +530,10 @@
       "scopeBasis": "standing-pattern-not-confirmed-dates",
       "status": "not-established",
       "observationIds": [
-        "published:2026-12-05:borough-broadway-six:broadway"
+        "published:2026-12-05:borough-broadway-six:broadway",
+        "published:2026-12-16:856:broadway-council"
       ],
-      "rationale": "No year-specific holiday exception in council page; active-date exclusions require independent support. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-01-01; these cannot suppress a normal occurrence. Operative exclusion remains unestablished.",
+      "rationale": "Council's ordinary weekend schedule does not establish 25 or 26 December 2027 closures.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -535,10 +549,24 @@
             "published:2026-12-05:borough-broadway-six:broadway"
           ],
           "rationale": "No year-specific holiday exception in council page; active-date exclusions require independent support."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-25",
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:borough-broadway-six:broadway"
+          ],
+          "rationale": "No year-specific holiday exception in council page; active-date exclusions require independent support. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-01-01; these cannot suppress a normal occurrence. Operative exclusion remains unestablished."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Review authoritative 2027 festive notice or standing exception policy."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Check market-specific festive trading schedule or explicit applicable holiday policy closer to December 2027."
     },
     {
       "productionId": "broadwayMarket",

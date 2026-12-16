@@ -314,6 +314,19 @@
       "outcome": "retrieved-page-text",
       "locator": "10,18–39,78",
       "facts": "Notice dated 5 December 2023 concerns that festive period; Food & Farmers Market described as Sunday 10:00–15:00 with reduced January stalls. Christmas/Boxing Day closures in other sections relate to cafe and mansion, not this market. Not 2027 closure evidence."
+    },
+    {
+      "id": "published:2026-12-16:856:brockley-operator",
+      "sourceId": "source:https://www.brockleymarket.com/",
+      "url": "https://www.brockleymarket.com/",
+      "publisher": "Brockley Market",
+      "role": "primary-operator",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "3–14,35–132; About/Visiting links return same page",
+      "facts": "Readable extraction is predominantly navigation, image links and newsletter form; no readable specific Christmas Day 2027 trading notice. About and Visiting link retrieval returned same page."
     }
   ],
   "checks": [
@@ -646,9 +659,10 @@
       "scopeBasis": "standing-pattern-not-confirmed-dates",
       "status": "not-established",
       "observationIds": [
-        "published:2026-12-05:community-food-twelve:lewisham"
+        "published:2026-12-05:community-food-twelve:lewisham",
+        "published:2026-12-16:856:brockley-operator"
       ],
-      "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Structural reconciliation only, using existing retrieved ordinary recurrence evidence; no new holiday source or status promotion. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-26, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed.",
+      "rationale": "Direct operator retrieval exposes predominantly images and navigation rather than a dated holiday timetable. Prior ordinary schedule does not establish 25 December 2027 closure; no inference from missing text.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -664,9 +678,23 @@
             "published:2026-12-05:community-food-twelve:lewisham"
           ],
           "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:community-food-twelve:lewisham"
+          ],
+          "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Structural reconciliation only, using existing retrieved ordinary recurrence evidence; no new holiday source or status promotion. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-26, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed."
         }
       ],
-      "reviewedOn": "2026-12-06"
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Check accessible operator festive announcement or obtain ordinary-browser/direct organiser confirmation of Christmas Day 2027."
     },
     {
       "productionId": "brockleyMarket",

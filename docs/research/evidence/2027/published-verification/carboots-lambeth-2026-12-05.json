@@ -301,6 +301,32 @@
       "outcome": "retrieved-page-text",
       "locator": "15–21, 94–107",
       "facts": "Sunday trading described as year-round except Easter, Christmas, New Year and late-August bank holiday; visitors advised to check availability. No exact February–November season."
+    },
+    {
+      "id": "published:2026-12-16:856:brixton-visit",
+      "sourceId": "source:https://brixtonvillage.com/visit/",
+      "url": "https://brixtonvillage.com/visit/",
+      "publisher": "Brixton Village",
+      "role": "primary-operator",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "49–56",
+      "facts": "Ordinary seven-day market hours; individual shops and restaurants may differ. No holiday closure set."
+    },
+    {
+      "id": "published:2026-12-16:856:brixton-festive",
+      "sourceId": "source:https://brixtonvillage.com/gift-brixton/",
+      "url": "https://brixtonvillage.com/gift-brixton/",
+      "publisher": "Brixton Village",
+      "role": "primary-operator",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "253–289",
+      "facts": "Christmas 2026 programme includes trading 27–30 December and a New Year's Eve event across both markets. Does not establish the ten 2027 exclusions."
     }
   ],
   "checks": [
@@ -984,9 +1010,11 @@
       "observationIds": [
         "published:2026-12-05:carboots-lambeth:brixtonVillageMarketRow",
         "published:2026-12-06:market-specific-late:brixton-visit",
-        "published:2026-12-06:market-specific-late:brixton-festive"
+        "published:2026-12-06:market-specific-late:brixton-festive",
+        "published:2026-12-16:856:brixton-visit",
+        "published:2026-12-16:856:brixton-festive"
       ],
-      "rationale": "Exact 2027 exclusion list is not established. Ordinary and 2026 festive sources do not support withholding all 2027 bank holidays; review with operator before changing public exception scope.",
+      "rationale": "Ordinary seven-day operator timetable and the 2026 Christmas programme do not establish the ten exact 2027 exclusions. Preserve the distinction between individual shops and whole-market operation.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1009,9 +1037,34 @@
             "published:2026-12-05:carboots-lambeth:brixtonVillageMarketRow"
           ],
           "rationale": "Exact 2027 exclusion list is not established."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-03-26",
+              "2027-03-29",
+              "2027-05-03",
+              "2027-05-31",
+              "2027-08-30",
+              "2027-12-25",
+              "2027-12-26",
+              "2027-12-27",
+              "2027-12-28"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:carboots-lambeth:brixtonVillageMarketRow",
+            "published:2026-12-06:market-specific-late:brixton-visit",
+            "published:2026-12-06:market-specific-late:brixton-festive"
+          ],
+          "rationale": "Exact 2027 exclusion list is not established. Ordinary and 2026 festive sources do not support withholding all 2027 bank holidays; review with operator before changing public exception scope."
         }
       ],
-      "reviewedOn": "2026-12-06"
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek explicit 2027 whole-market holiday policy or dated festive notice; review unsupported exclusions with operator before a publication change."
     },
     {
       "productionId": "brixtonVillageMarketRow",

@@ -145,6 +145,19 @@
       "outcome": "retrieved-page-text",
       "locator": "62–77",
       "facts": "Direct page lists next market 19 December 2026; no readable Christmas Day 2027 listing in returned page, despite indexed future date lead."
+    },
+    {
+      "id": "published:2026-12-16:856:brook-green-operator",
+      "sourceId": "source:https://www.brookgreenmarket.co.uk/",
+      "url": "https://www.brookgreenmarket.co.uk/",
+      "publisher": "Brook Green Market",
+      "role": "primary-operator",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "15–27",
+      "facts": "Operator advertises regular Saturday 09:30–15:00 farmers market. No specific Christmas Day 2027 exception in readable homepage."
     }
   ],
   "checks": [
@@ -365,9 +378,10 @@
       "scopeBasis": "standing-pattern-not-confirmed-dates",
       "status": "not-established",
       "observationIds": [
-        "published:2026-12-05:four-patterns:brookGreenFarmers"
+        "published:2026-12-05:four-patterns:brookGreenFarmers",
+        "published:2026-12-16:856:brook-green-operator"
       ],
-      "rationale": "Inspected ordinary schedule does not establish exact 2027 holiday exclusions; nonmatching weekdays should be reviewed separately. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-01-01, 2027-12-26; these cannot suppress a normal occurrence. Operative exclusion remains unestablished.",
+      "rationale": "Operator's ordinary Saturday schedule does not establish Christmas Day 2027 closure.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -383,10 +397,23 @@
             "published:2026-12-05:four-patterns:brookGreenFarmers"
           ],
           "rationale": "Inspected ordinary schedule does not establish exact 2027 holiday exclusions; nonmatching weekdays should be reviewed separately."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:four-patterns:brookGreenFarmers"
+          ],
+          "rationale": "Inspected ordinary schedule does not establish exact 2027 holiday exclusions; nonmatching weekdays should be reviewed separately. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-01-01, 2027-12-26; these cannot suppress a normal occurrence. Operative exclusion remains unestablished."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Review authoritative 2027 festive notice or standing exception policy."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Check operator's December 2027 festive announcement or explicitly applicable standing holiday policy."
     },
     {
       "productionId": "bermondseyAntiqueMarket",
