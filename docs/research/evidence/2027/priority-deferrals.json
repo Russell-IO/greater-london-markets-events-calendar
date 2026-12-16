@@ -1,0 +1,32 @@
+[
+  {
+    "claimKey": "[\"alfiesAntiques\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-16",
+    "revisitOn": "2026-12-23",
+    "reason": "Existing recorded review requires new authoritative holiday evidence; defer repeat research for seven days."
+  },
+  {
+    "claimKey": "[\"barkingMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-03-26\",\"2027-03-29\",\"2027-05-03\",\"2027-05-31\",\"2027-08-30\",\"2027-12-25\",\"2027-12-27\",\"2027-12-28\"]}]",
+    "reviewedOn": "2026-12-16",
+    "revisitOn": "2026-12-23",
+    "reason": "Existing recorded review requires new authoritative holiday evidence; defer repeat research for seven days."
+  },
+  {
+    "claimKey": "[\"beresfordSquareMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\",\"2027-12-26\"]}]",
+    "reviewedOn": "2026-12-16",
+    "revisitOn": "2026-12-23",
+    "reason": "Existing recorded review requires new authoritative holiday evidence; defer repeat research for seven days."
+  },
+  {
+    "claimKey": "[\"berwickStreetMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-16",
+    "revisitOn": "2026-12-23",
+    "reason": "Existing recorded review requires new authoritative holiday evidence; defer repeat research for seven days."
+  },
+  {
+    "claimKey": "[\"bethnalGreenMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-16",
+    "revisitOn": "2026-12-23",
+    "reason": "Existing recorded review requires new authoritative holiday evidence; defer repeat research for seven days."
+  }
+]
