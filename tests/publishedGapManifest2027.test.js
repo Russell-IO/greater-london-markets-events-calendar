@@ -13,7 +13,16 @@ test("published worklist snapshot covers every outstanding live claim exactly on
  const keys=manifest.rows.map(key);
  expect(new Set(keys).size).toBe(keys.length);
  expect(manifest.rows).toHaveLength(125);
- expect(report.outstanding.every(r=>keys.includes(r.claimKey))).toBe(true);
+ // #890: an evidenced date correction changes an exact key without resolving its December gap.
+ // Keep the frozen manifest intact, and allow only this explicit, historically linked successor.
+ const predecessor=key({productionId:"portobelloGreenMarket",scope:"normal",field:"exclusions",value:{dates:["2027-01-01","2027-12-25","2027-12-26"]}});
+ const successor=key({productionId:"portobelloGreenMarket",scope:"normal",field:"exclusions",value:{dates:["2027-01-01","2027-01-02","2027-01-03","2027-12-25","2027-12-26"]}});
+ expect(keys).toContain(predecessor);
+ expect(live.has(predecessor)).toBe(false);
+ const revised=live.get(successor);
+ expect(revised.status).toBe("not-established");
+ expect(revised.verification.reviewHistory.some(h=>h.status==="not-established"&&key({...revised,value:h.value})===predecessor)).toBe(true);
+ expect(report.outstanding.every(r=>keys.includes(r.claimKey)||r.claimKey===successor)).toBe(true);
  for(const row of manifest.rows){
   const current=live.get(key(row));
   if(current&&row.scope==="explicit")expect(current.dates).toEqual(row.dates);

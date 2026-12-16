@@ -58,7 +58,7 @@ const expected = {
   "hampsteadCommunityMarket": 362,
   "netilMarket": 362,
   "rupertStreetMarket": 311,
-  "portobelloGreenMarket": 154,
+  "portobelloGreenMarket": 152,
   "romfordMarket": 155,
   "alexandraPalaceFarmersMarket": 51,
   "westernInternationalSundayMarket": 51,

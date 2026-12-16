@@ -157,3 +157,23 @@ test("announced New Year Vinyl Friday is explicit, unique and has no invented fe
  expect(getNormalScheduleEvents(date("2027-01-15"),calendarData).find(e=>e.name===name).time).toBe("10:00–17:00");
  expect(getEventsForDate(newYear,calendarData).some(e=>e.name==="Old Spitalfields Daily Market")).toBe(false);
 });
+
+test("official Green market New Year closures do not change the separate street market",()=>{
+ const id="portobelloGreenMarket",green="Portobello Green Market",street="Portobello Road Market — full street market";
+ const rule=calendarData.normalSchedules.find(r=>r.eventId===id);
+ expect(rule.exclude.dates).toEqual(["2027-01-01","2027-01-02","2027-01-03","2027-12-25","2027-12-26"]);
+ expect(calendarData.holidayReviewEventIds).toContain(id); // December remains unresolved.
+ for(const day of ["2027-01-01","2027-01-02","2027-01-03"]){
+  expect(getEventsForDate(date(day),calendarData).some(e=>e.name===green)).toBe(false);
+ }
+ expect(getEventsForDate(date("2027-01-02"),calendarData).some(e=>e.name===street)).toBe(true);
+ expect(getEventsForDate(date("2027-01-01"),calendarData).some(e=>e.name===street)).toBe(false);
+ expect(getEventsForDate(date("2027-01-03"),calendarData).some(e=>e.name===street)).toBe(false);
+ for(const day of ["2027-01-08","2027-01-09","2027-01-10"]){
+  expect(getEventsForDate(date(day),calendarData).find(e=>e.name===green).time).toBe("09:00–17:00");
+ }
+ for(const day of ["2027-12-25","2027-12-26"]){
+  expect(getEventsForDate(date(day),calendarData).some(e=>e.name===green)).toBe(false);
+  expect(getScheduleExceptionReviews(date(day),calendarData).some(e=>e.name===green)).toBe(true);
+ }
+});

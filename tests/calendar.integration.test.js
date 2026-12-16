@@ -41,7 +41,7 @@ describe("Calendar integration", () => {
     expect(dayRows.every(day => day.querySelector(".event, .normal-schedules, .schedule-exception-reviews"))).toBe(true);
     expect(document.querySelectorAll(".event")).toHaveLength(627);
     const groups = [...document.querySelectorAll(".normal-schedules")];
-    expect(groups.reduce((sum, group) => sum + Number(group.dataset.count), 0)).toBe(24377);
+    expect(groups.reduce((sum, group) => sum + Number(group.dataset.count), 0)).toBe(24375);
     expect(groups.every(group => !group.open)).toBe(true);
 
     const eventLabels = Array.from(document.querySelectorAll(".event"))

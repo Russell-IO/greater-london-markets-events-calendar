@@ -82,6 +82,6 @@ test.each([2026,2027])("real %i index equals existing resolver and contains uniq
  expect(new Set(index.occurrences.map(o=>o.id)).size).toBe(expected);
  if(year===2027){
   expect(index.occurrences.filter(o=>o.kind==="explicit")).toHaveLength(627);
-  expect(index.occurrences.filter(o=>o.kind==="normal")).toHaveLength(24377);
+  expect(index.occurrences.filter(o=>o.kind==="normal")).toHaveLength(24375);
  }
 });

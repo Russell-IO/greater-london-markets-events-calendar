@@ -210,6 +210,58 @@
       "outcome": "retrieved-page-text",
       "locator": "16–33, 60–76",
       "facts": "Guide distinguishes covered weekend vintage market from arcade shops; advertises closure Christmas Eve through Sunday 3 January and differing usual hours from operator. Same publisher as festive guide, not independent corroboration."
+    },
+    {
+      "id": "published:2026-12-16:890:authority",
+      "sourceId": "source:https://www.visitportobello.com/about",
+      "url": "https://www.visitportobello.com/about",
+      "publisher": "Visit Portobello",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "78–97",
+      "facts": "Official site co-managed by Royal Borough of Kensington and Chelsea and Westway Trust; Trust manages land under the Westway, including the canopy market and arcade."
+    },
+    {
+      "id": "published:2026-12-16:890:westway-partnership",
+      "sourceId": "source:https://www.westway.org/whats-on/latest-news/visit-portobello-hits-10k-followers/",
+      "url": "https://www.westway.org/whats-on/latest-news/visit-portobello-hits-10k-followers/",
+      "publisher": "Westway Trust",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": "2021-06-11",
+      "outcome": "retrieved-page-text",
+      "locator": "75–88",
+      "facts": "Trust confirms Visit Portobello partnership with council Street Trading Office and PGMC, and launch of visitportobello.com in 2019."
+    },
+    {
+      "id": "published:2026-12-16:890:festive-authority",
+      "sourceId": "source:https://www.visitportobello.com/visit/bank-holiday-hours",
+      "url": "https://www.visitportobello.com/visit/bank-holiday-hours",
+      "publisher": "Visit Portobello (RBKC and Westway Trust)",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "18, 42–124",
+      "facts": "2026–27 dated schedule: Portobello Green and Acklam Kitchen closed 1, 2 and 3 January 2027. Street market closed 1 and 3 January but open 2 January. December dates refer to 2026 only. This is official market-authority evidence, not merely a secondary visitor guide."
+    },
+    {
+      "id": "published:2026-12-16:890:green-scope",
+      "sourceId": "source:https://www.visitportobello.com/market/portobello-green",
+      "url": "https://www.visitportobello.com/market/portobello-green",
+      "publisher": "Visit Portobello (RBKC and Westway Trust)",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "16–31, 60–69",
+      "facts": "Distinguishes covered vintage market from independently operating arcade shops. Covered market closed from Christmas Eve through Sunday 3 January; normal hours differ from separate operator website and are not being changed in this correction."
     }
   ],
   "checks": [
@@ -800,6 +852,8 @@
       "value": {
         "dates": [
           "2027-01-01",
+          "2027-01-02",
+          "2027-01-03",
           "2027-12-25",
           "2027-12-26"
         ]
@@ -810,9 +864,13 @@
         "published:2026-12-05:five-independent:portobelloGreenMarket",
         "published:2026-12-16:859:portobello-green-operator",
         "published:2026-12-16:859:portobello-festive-guide",
-        "published:2026-12-16:859:portobello-green-guide"
+        "published:2026-12-16:859:portobello-green-guide",
+        "published:2026-12-16:890:authority",
+        "published:2026-12-16:890:westway-partnership",
+        "published:2026-12-16:890:festive-authority",
+        "published:2026-12-16:890:green-scope"
       ],
-      "rationale": "Ordinary pattern does not establish exact 2027 holiday exclusions. Dated secondary visitor guide specifically indicates 1–3 January 2027 closures; selected exclusion includes Jan 1 but not Jan 2–3. Operator's page does not specify festive exceptions; both December 2027 dates remain unsupported. Flag potential missing Jan 2–3 and hours discrepancy for separate reviewed correction, not silent extrapolation.",
+      "rationale": "Official market-authority timetable confirms all three 1–3 January 2027 closures for the covered Green market, with the main street market open 2 January. New direct authority evidence supersedes earlier secondary-guide classification; preserve earlier observation and exact old value in reviewHistory. The two December 2027 dates remain unconfirmed: cited festive schedule covers December 2026 only. Aggregate exclusion claim remains not-established, not fully verified. Ordinary hours unchanged pending separate clarification.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -828,10 +886,28 @@
             "published:2026-12-05:five-independent:portobelloGreenMarket"
           ],
           "rationale": "Ordinary pattern does not establish exact 2027 holiday exclusions."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25",
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:five-independent:portobelloGreenMarket",
+            "published:2026-12-16:859:portobello-green-operator",
+            "published:2026-12-16:859:portobello-festive-guide",
+            "published:2026-12-16:859:portobello-green-guide"
+          ],
+          "rationale": "Ordinary pattern does not establish exact 2027 holiday exclusions. Dated secondary visitor guide specifically indicates 1–3 January 2027 closures; selected exclusion includes Jan 1 but not Jan 2–3. Operator's page does not specify festive exceptions; both December 2027 dates remain unsupported. Flag potential missing Jan 2–3 and hours discrepancy for separate reviewed correction, not silent extrapolation."
         }
       ],
       "reviewedOn": "2026-12-16",
-      "nextReviewTrigger": "Confirm 1–3 January 2027 with operator, review additional omissions before cutover and seek December 2027 festive notice."
+      "nextReviewTrigger": "Seek the 2027/28 festive schedule for the December 2027 exclusions; reconcile ordinary hours separately if necessary."
     },
     {
       "productionId": "portobelloGreenMarket",
