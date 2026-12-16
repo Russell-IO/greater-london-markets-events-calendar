@@ -132,6 +132,19 @@
       "outcome": "page-inaccessible-via-retrieval-tool",
       "locator": "Direct open returned inaccessible",
       "facts": "Search lead identifies July 2026 adoption of revised 2026–30 policy; full agenda could not be retrieved; no final policy content inferred."
+    },
+    {
+      "id": "published:2026-12-16:858:netil-operator-current",
+      "sourceId": "source:https://eatworkart.com/netil-market",
+      "url": "https://eatworkart.com/netil-market",
+      "publisher": "Eat Work Art",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "26–39",
+      "facts": "Site ordinarily opens Monday, Tuesday and Sunday 09:00–18:00 and Wednesday through Saturday 09:00–22:00. Individual trader hours vary. No 2027 holiday exception stated."
     }
   ],
   "checks": [
@@ -330,9 +343,29 @@
       "scopeBasis": "standing-pattern-not-confirmed-dates",
       "status": "not-established",
       "observationIds": [
-        "published:2026-12-05:five-independent:netilMarket"
+        "published:2026-12-05:five-independent:netilMarket",
+        "published:2026-12-16:858:netil-operator-current"
       ],
-      "rationale": "Ordinary pattern does not establish exact 2027 holiday exclusions."
+      "rationale": "Ordinary pattern does not establish exact 2027 holiday exclusions. Ordinary site hours and individual trader variability do not establish the three selected market-wide closures.",
+      "reviewHistory": [
+        {
+          "reviewedOn": "2026-12-05",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25",
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:five-independent:netilMarket"
+          ],
+          "rationale": "Ordinary pattern does not establish exact 2027 holiday exclusions."
+        }
+      ],
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek operator's dated festive notice or market-wide standing exception policy."
     },
     {
       "productionId": "netilMarket",

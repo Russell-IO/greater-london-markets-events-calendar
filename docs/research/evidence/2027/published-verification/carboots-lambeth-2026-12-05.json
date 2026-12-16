@@ -327,6 +327,32 @@
       "outcome": "retrieved-page-text",
       "locator": "253–289",
       "facts": "Christmas 2026 programme includes trading 27–30 December and a New Year's Eve event across both markets. Does not establish the ten 2027 exclusions."
+    },
+    {
+      "id": "published:2026-12-16:858:lower-marsh-visit-current",
+      "sourceId": "source:https://www.lowermarshmarket.com/visit",
+      "url": "https://www.lowermarshmarket.com/visit",
+      "publisher": "Lower Marsh Market",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "19–27, footer",
+      "facts": "Ordinary weekdays 11:00–15:00. Main notice now says festive closure begins 24 December with reopening 4 January; footer says 25 December. Neither prints year."
+    },
+    {
+      "id": "published:2026-12-16:858:lower-marsh-bid-festive",
+      "sourceId": "source:https://wearewaterloo.co.uk/events/festive-celebrations-at-lower-marsh-market/",
+      "url": "https://wearewaterloo.co.uk/events/festive-celebrations-at-lower-marsh-market/",
+      "publisher": "WeAreWaterloo",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "112–124, 151–159",
+      "facts": "Explicit 16–17 December 2026 festive activities confirm current seasonal context, but do not explicitly date the separate closure notice."
     }
   ],
   "checks": [
@@ -1204,9 +1230,11 @@
       "scopeBasis": "standing-pattern-not-confirmed-dates",
       "status": "not-established",
       "observationIds": [
-        "published:2026-12-05:carboots-lambeth:lowerMarshMarket"
+        "published:2026-12-05:carboots-lambeth:lowerMarshMarket",
+        "published:2026-12-16:858:lower-marsh-visit-current",
+        "published:2026-12-16:858:lower-marsh-bid-festive"
       ],
-      "rationale": "Festive closure notice lacks year; exact exclusion list not established and may omit dates. Structural reconciliation against supported ordinary weekdays removes only 2027-12-25, 2027-12-26; no new closure evidence, retained dates remain unestablished.",
+      "rationale": "Festive closure notice lacks year; exact exclusion list not established and may omit dates. Structural reconciliation against supported ordinary weekdays removes only 2027-12-25, 2027-12-26; no new closure evidence, retained dates remain unestablished. Updated undated notice has inconsistent closure start dates (24 vs 25 December) but same January 4 reopening. Strong contextual lead for 1 January 2027 closure, without explicit year on closure notice. Preserve conservative status rather than silently treating it as an exact dated confirmation.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1222,10 +1250,23 @@
             "published:2026-12-05:carboots-lambeth:lowerMarshMarket"
           ],
           "rationale": "Festive closure notice lacks year; exact exclusion list not established and may omit dates."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:carboots-lambeth:lowerMarshMarket"
+          ],
+          "rationale": "Festive closure notice lacks year; exact exclusion list not established and may omit dates. Structural reconciliation against supported ordinary weekdays removes only 2027-12-25, 2027-12-26; no new closure evidence, retained dates remain unestablished."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Review organiser's standing exception policy or 2027 festive announcement."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Confirm year of current closure notice with operator; do not confuse December 2027 with 2026."
     },
     {
       "productionId": "lowerMarshMarket",

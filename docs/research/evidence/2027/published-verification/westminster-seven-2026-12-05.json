@@ -219,6 +219,19 @@
       "outcome": "retrieved-page-text",
       "locator": "20–32",
       "facts": "Ordinary market hours Monday–Saturday 08:00–18:00. Page last updated 26 October 2026; no specific 2027 New Year or Christmas closure."
+    },
+    {
+      "id": "published:2026-12-16:858:maida-hill-current",
+      "sourceId": "source:https://www.westminster.gov.uk/markets-and-street-trading/markets-westminster/maida-hill-w9",
+      "url": "https://www.westminster.gov.uk/markets-and-street-trading/markets-westminster/maida-hill-w9",
+      "publisher": "Westminster City Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "21–32",
+      "facts": "Ordinary Friday and Saturday trading 08:00–18:00. Temporary licence applications accepted; improvement works described. No applicable dates for New Year, Good Friday or Christmas 2027."
     }
   ],
   "checks": [
@@ -576,9 +589,10 @@
         "published:2026-12-06:trial-and-westminster:westminster-casual",
         "published:2026-12-06:venue-scope:westminster-compliance",
         "published:2026-12-06:venue-scope:westminster-standard-alt",
-        "published:2026-12-06:venue-scope:westminster-casual-alt"
+        "published:2026-12-06:venue-scope:westminster-casual-alt",
+        "published:2026-12-16:858:maida-hill-current"
       ],
-      "rationale": "Inspected page does not establish all listed 2027 exceptions. Nonmatching weekdays are redundant; applicable closure dates need source support or a separate explicit editorial policy. Newly located October 2026 committee agenda identifies revised 2027 conditions; final standard/casual appendices could not be retrieved and the agenda itself does not establish blanket festive closures. Public compliance page still points to 2017 conditions, and the alternate committee hostname for final 2027 documents failed. Do not apply superseded or unreadable conditions as a blanket 2027 closure policy.",
+      "rationale": "Inspected page does not establish all listed 2027 exceptions. Nonmatching weekdays are redundant; applicable closure dates need source support or a separate explicit editorial policy. Newly located October 2026 committee agenda identifies revised 2027 conditions; final standard/casual appendices could not be retrieved and the agenda itself does not establish blanket festive closures. Public compliance page still points to 2017 conditions, and the alternate committee hostname for final 2027 documents failed. Do not apply superseded or unreadable conditions as a blanket 2027 closure policy. No exact 2027 holiday policy in current market page; previous inaccessible revised conditions retained.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -612,10 +626,31 @@
             "published:2026-12-06:trial-and-westminster:westminster-casual"
           ],
           "rationale": "Inspected page does not establish all listed 2027 exceptions. Nonmatching weekdays are redundant; applicable closure dates need source support or a separate explicit editorial policy. Newly located October 2026 committee agenda identifies revised 2027 conditions; final standard/casual appendices could not be retrieved and the agenda itself does not establish blanket festive closures."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-03-26",
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:west-seven:maidaHillMarket",
+            "published:2026-12-06:trial-and-westminster:westminster-agenda",
+            "published:2026-12-06:trial-and-westminster:westminster-conditions",
+            "published:2026-12-06:trial-and-westminster:westminster-casual",
+            "published:2026-12-06:venue-scope:westminster-compliance",
+            "published:2026-12-06:venue-scope:westminster-standard-alt",
+            "published:2026-12-06:venue-scope:westminster-casual-alt"
+          ],
+          "rationale": "Inspected page does not establish all listed 2027 exceptions. Nonmatching weekdays are redundant; applicable closure dates need source support or a separate explicit editorial policy. Newly located October 2026 committee agenda identifies revised 2027 conditions; final standard/casual appendices could not be retrieved and the agenda itself does not establish blanket festive closures. Public compliance page still points to 2017 conditions, and the alternate committee hostname for final 2027 documents failed. Do not apply superseded or unreadable conditions as a blanket 2027 closure policy."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Review final 2027 conditions and market-specific operation plans once directly accessible."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek final applicable licence conditions or market-specific notice for all three dates."
     },
     {
       "productionId": "maidaHillMarket",
