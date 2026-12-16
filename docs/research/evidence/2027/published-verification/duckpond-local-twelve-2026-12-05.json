@@ -535,6 +535,58 @@
       "outcome": "retrieved-page-text",
       "locator": "62–86",
       "facts": "Lists 17 January 2027 at Great Barn 10:00–15:00 and every third Sunday through December 2027. No 3 January listing. Recurring third-Sunday list is not direct organiser confirmation."
+    },
+    {
+      "id": "published:2026-12-16:860:venn-festive-news",
+      "sourceId": "source:https://www.vennstreetmarket.co.uk/events-and-projects/",
+      "url": "https://www.vennstreetmarket.co.uk/events-and-projects/",
+      "publisher": "Venn Street Market",
+      "role": "primary-operator",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "5–11",
+      "facts": "Christmas 2026 announcement of brass band appearance at the market on 19 December; no Christmas 2027 closure policy."
+    },
+    {
+      "id": "published:2026-12-16:860:venn-bid-2026",
+      "sourceId": "source:https://www.thisisclapham.co.uk/events/venn-street-market-4/",
+      "url": "https://www.thisisclapham.co.uk/events/venn-street-market-4/",
+      "publisher": "This is Clapham BID",
+      "role": "BID",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": "2026-01-07",
+      "outcome": "retrieved-page-text",
+      "locator": "17–31, 45",
+      "facts": "2026 market listing runs 10 January to 19 December with ordinary Saturday hours 10:00–15:00; dated listing concerns 2026 only."
+    },
+    {
+      "id": "published:2026-12-16:860:venn-roster-dec-jan",
+      "sourceId": "source:https://www.vennstreetmarket.co.uk/street-food/",
+      "url": "https://www.vennstreetmarket.co.uk/street-food/",
+      "publisher": "Venn Street Market",
+      "role": "primary-operator",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "5–17",
+      "facts": "Weekly Saturday food market; selected traders list December 5, 12, 19 and January 9, 23, 30 without explicit years. Individual trader roster is not a complete market timetable or 2027 festive policy."
+    },
+    {
+      "id": "published:2026-12-16:860:victoria-operator-current",
+      "sourceId": "source:https://victoriaparkmarket.com/",
+      "url": "https://victoriaparkmarket.com/",
+      "publisher": "Victoria Park Market",
+      "role": "primary-operator",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "2–12",
+      "facts": "Ordinary Sunday food market 10:00–16:00 on Nightwalk between Bonner and Gore gates. No exact 26 December 2027 closure stated."
     }
   ],
   "checks": [
@@ -1155,9 +1207,12 @@
         "published:2026-12-05:duckpond-local-twelve:bid",
         "published:2026-12-06:weekend-scope:venn-terms",
         "published:2026-12-06:weekend-scope:venn-traders",
-        "published:2026-12-06:trader-policy-reconciliation:venn-2026-terms"
+        "published:2026-12-06:trader-policy-reconciliation:venn-2026-terms",
+        "published:2026-12-16:860:venn-festive-news",
+        "published:2026-12-16:860:venn-bid-2026",
+        "published:2026-12-16:860:venn-roster-dec-jan"
       ],
-      "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-01-01, 2027-12-26; these cannot suppress a normal occurrence. Operative exclusion remains unestablished. Trader terms and roster do not establish a 2027 Christmas Day closure; trader terms also reveal a seasonal summer closing-time discrepancy requiring separate hours review. Newer 2026 agreement resolves the standing-hours conflict separately; does not establish Christmas Day closure.",
+      "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-01-01, 2027-12-26; these cannot suppress a normal occurrence. Operative exclusion remains unestablished. Trader terms and roster do not establish a 2027 Christmas Day closure; trader terms also reveal a seasonal summer closing-time discrepancy requiring separate hours review. Newer 2026 agreement resolves the standing-hours conflict separately; does not establish Christmas Day closure. Operator Christmas 2026 event and BID 2026 dated series end at 19 December; trader roster provides additional contextual dates only. No extrapolation to 25 December 2027.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1190,10 +1245,27 @@
             "published:2026-12-06:weekend-scope:venn-traders"
           ],
           "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-01-01, 2027-12-26; these cannot suppress a normal occurrence. Operative exclusion remains unestablished. Trader terms and roster do not establish a 2027 Christmas Day closure; trader terms also reveal a seasonal summer closing-time discrepancy requiring separate hours review."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:duckpond-local-twelve:venn",
+            "published:2026-12-05:duckpond-local-twelve:bid",
+            "published:2026-12-06:weekend-scope:venn-terms",
+            "published:2026-12-06:weekend-scope:venn-traders",
+            "published:2026-12-06:trader-policy-reconciliation:venn-2026-terms"
+          ],
+          "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-01-01, 2027-12-26; these cannot suppress a normal occurrence. Operative exclusion remains unestablished. Trader terms and roster do not establish a 2027 Christmas Day closure; trader terms also reveal a seasonal summer closing-time discrepancy requiring separate hours review. Newer 2026 agreement resolves the standing-hours conflict separately; does not establish Christmas Day closure."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Review 2027 festive timetable; ordinary hours conflict reconciled in hours check."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Review operator's 2027 festive trading programme or standing closure policy."
     },
     {
       "productionId": "vennStreetMarket",
@@ -1320,9 +1392,10 @@
       "scopeBasis": "standing-pattern-not-confirmed-dates",
       "status": "not-established",
       "observationIds": [
-        "published:2026-12-05:duckpond-local-twelve:victoria"
+        "published:2026-12-05:duckpond-local-twelve:victoria",
+        "published:2026-12-16:860:victoria-operator-current"
       ],
-      "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-01-01, 2027-12-25; these cannot suppress a normal occurrence. Operative exclusion remains unestablished.",
+      "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-01-01, 2027-12-25; these cannot suppress a normal occurrence. Operative exclusion remains unestablished. Current official homepage confirms Sunday trading without a market-specific festive exception; no status promotion.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1338,10 +1411,23 @@
             "published:2026-12-05:duckpond-local-twelve:victoria"
           ],
           "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:duckpond-local-twelve:victoria"
+          ],
+          "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-01-01, 2027-12-25; these cannot suppress a normal occurrence. Operative exclusion remains unestablished."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Review authoritative 2027 festive notice or standing exception policy."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Check operator's December 2027 notices or explicit standing exception."
     },
     {
       "productionId": "victoriaParkMarket",

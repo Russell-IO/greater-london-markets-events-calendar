@@ -34,9 +34,7 @@ test("historical failed retrievals remain visible without changing support statu
  const source=handoff.sources.find(s=>s.url==="https://www.lbbd.gov.uk/leisure-parks-history-and-culture/barking-market");
  expect(source.claimKeys).toContain(barking.claimKey);
  expect(source.observations.some(o=>o.outcome==="page-inaccessible-via-retrieval-tool")).toBe(true);
- const noTrigger=handoff.claims.find(c=>c.nextReviewTrigger===null);
- expect(noTrigger).toBeDefined();
- expect(handoff.summary.claimsWithoutRecordedTrigger).toBeGreaterThan(0);
+ expect(handoff.summary.claimsWithoutRecordedTrigger).toBe(handoff.claims.filter(c=>c.nextReviewTrigger===null).length);
 });
 
 test("Venn Street keeps supported hours with newer trader terms and historical conflict evidence",()=>{
@@ -47,4 +45,15 @@ test("Venn Street keeps supported hours with newer trader terms and historical c
  expect(c.nextReviewTrigger).toBeTruthy();
  const s=handoff.sources.find(s=>s.url==="https://www.vennstreetmarket.co.uk/wp-content/uploads/2026/01/Terms-Conditions-2026.pdf");
  expect(s.claimKeys).toContain(c.claimKey);
+});
+
+test("missing review triggers are reported without requiring live data to remain incomplete",()=>{
+ const row=report.rows.find(r=>r.claimKey===report.outstanding[0].claimKey);
+ const fixture={...row,verification:{...row.verification,nextReviewTrigger:null}};
+ const result=publishedMonitoringHandoff(inventory,{rows:[fixture]},batches);
+ expect(result.claims).toHaveLength(1);
+ expect(result.claims[0].nextReviewTrigger).toBeNull();
+ expect(result.summary.claimsWithoutRecordedTrigger).toBe(1);
+ const complete=publishedMonitoringHandoff(inventory,{rows:[{...fixture,verification:{...fixture.verification,nextReviewTrigger:"Review organiser announcement"}}]},batches);
+ expect(complete.summary.claimsWithoutRecordedTrigger).toBe(0);
 });

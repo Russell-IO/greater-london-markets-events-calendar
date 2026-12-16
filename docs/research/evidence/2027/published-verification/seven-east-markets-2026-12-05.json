@@ -262,6 +262,45 @@
       "outcome": "retrieved-page-text",
       "locator": "69–88",
       "facts": "Guide explicitly labels 2027 dates projections and September possible move. No confirmed September 2027 date; erroneous Easter Sunday label for 4 April 2027 cautions against relying on derived dates."
+    },
+    {
+      "id": "published:2026-12-16:860:woodgrange-council-final",
+      "sourceId": "source:https://www.newham.gov.uk/community-parks-leisure/newham-markets/9",
+      "url": "https://www.newham.gov.uk/community-parks-leisure/newham-markets/9",
+      "publisher": "Newham Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "87–93",
+      "facts": "Ordinary Saturday trading 10:00–16:00. No holiday exception given."
+    },
+    {
+      "id": "published:2026-12-16:860:woodgrange-ward-report",
+      "sourceId": "source:https://forestgatenorth.com/2026/10/07/ward-report/",
+      "url": "https://forestgatenorth.com/2026/10/07/ward-report/",
+      "publisher": "Rachel Tripp, Forest Gate North councillor",
+      "role": "local-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": "2026-10-07",
+      "outcome": "retrieved-page-text",
+      "locator": "49–54",
+      "facts": "Councillor describes volunteer-run market relaunched September 2026 and Saturday 10:00–15:00, one hour earlier closing than council directory. No Christmas closure policy stated."
+    },
+    {
+      "id": "published:2026-12-16:860:woodgrange-festive-event",
+      "sourceId": "source:https://www.newham.gov.uk/community-parks-leisure/celebrate-christmas-neighbourhood/2",
+      "url": "https://www.newham.gov.uk/community-parks-leisure/celebrate-christmas-neighbourhood/2",
+      "publisher": "Newham Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "137–146",
+      "facts": "Council confirms regular Saturday market alongside lights switch-on on 5 December 2026. Switch-on 15:45–17:00 is a separate event; no Christmas 2027 trading decision."
     }
   ],
   "checks": [
@@ -605,9 +644,12 @@
       "scopeBasis": "standing-pattern-not-confirmed-dates",
       "status": "not-established",
       "observationIds": [
-        "published:2026-12-05:seven-east:woodgrangeMarket"
+        "published:2026-12-05:seven-east:woodgrangeMarket",
+        "published:2026-12-16:860:woodgrange-council-final",
+        "published:2026-12-16:860:woodgrange-ward-report",
+        "published:2026-12-16:860:woodgrange-festive-event"
       ],
-      "rationale": "Exact 2027 holiday exclusion list not established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-01-01, 2027-12-26. No new closure evidence or promotion; remaining operative dates require review.",
+      "rationale": "Exact 2027 holiday exclusion list not established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-01-01, 2027-12-26. No new closure evidence or promotion; remaining operative dates require review. Current council listing, dated councillor relaunch report and 5 December 2026 festive event establish ordinary Saturday trading, not Christmas Day 2027 closure. Closing time differs between directory and councillor; separate ordinary-hours review needed.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -623,9 +665,23 @@
             "published:2026-12-05:seven-east:woodgrangeMarket"
           ],
           "rationale": "Exact 2027 holiday exclusion list not established."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:seven-east:woodgrangeMarket"
+          ],
+          "rationale": "Exact 2027 holiday exclusion list not established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-01-01, 2027-12-26. No new closure evidence or promotion; remaining operative dates require review."
         }
       ],
-      "reviewedOn": "2026-12-06"
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek current organiser December 2027 schedule or standing exception; reconcile 15:00 versus 16:00 separately."
     },
     {
       "productionId": "theGroveMarket",

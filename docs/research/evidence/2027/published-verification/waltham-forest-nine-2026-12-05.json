@@ -171,6 +171,58 @@
       "outcome": "retrieved-page-text",
       "locator": "21–49",
       "facts": "Tuesday–Saturday normal trading; holiday notice closes Fri 1 January 2027, alongside December dates whose weekdays identify 2026. No 2027 December notice."
+    },
+    {
+      "id": "published:2026-12-16:860:walthamstow-council-current",
+      "sourceId": "source:https://www.walthamforest.gov.uk/libraries-arts-parks-and-leisure/local-markets/walthamstow-market",
+      "url": "https://www.walthamforest.gov.uk/libraries-arts-parks-and-leisure/local-markets/walthamstow-market",
+      "publisher": "Waltham Forest Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "13–33",
+      "facts": "Page last updated 17 November 2026; ordinary Tuesday–Friday 08:00–17:00, Saturday 08:00–17:30, Monday and Sunday closed. No festive date exceptions stated."
+    },
+    {
+      "id": "published:2026-12-16:860:walthamstow-social-current",
+      "sourceId": "source:https://walthamstowsundaysocial.com/",
+      "url": "https://walthamstowsundaysocial.com/",
+      "publisher": "Walthamstow Sunday Social",
+      "role": "primary-operator",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "238–271",
+      "facts": "Sunday Social High Street every Sunday 10:00–16:00; Saturday Social Town Square every Saturday 11:00–17:00. No Christmas text found in retrieved page; no dated 2027 festive exceptions."
+    },
+    {
+      "id": "published:2026-12-16:860:walthamstow-sunday-council-current",
+      "sourceId": "source:https://www.walthamforest.gov.uk/libraries-arts-parks-and-leisure/local-markets/walthamstow-sunday-social-market",
+      "url": "https://www.walthamforest.gov.uk/libraries-arts-parks-and-leisure/local-markets/walthamstow-sunday-social-market",
+      "publisher": "Waltham Forest Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "13–30",
+      "facts": "Page last updated 25 September 2026; ordinary Sunday 10:00–16:00 on High Street. Links to operator; no Boxing Day 2027 exception stated."
+    },
+    {
+      "id": "published:2026-12-16:860:wood-street-operator-final",
+      "sourceId": "source:https://woodstreetindoormarket.co.uk/visit.html",
+      "url": "https://woodstreetindoormarket.co.uk/visit.html",
+      "publisher": "Wood Street Indoor Market",
+      "role": "primary-operator",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "21–50",
+      "facts": "Ordinary Tue–Sat 10:00–17:30. Special closure table explicitly lists Thu 24 Dec, Fri 25 Dec, Sat 26 Dec, Thu 31 Dec and Fri 1 Jan. Weekdays identify the 2026/27 festive period; 1 January 2027 closure is confirmed, 25 December 2027 is not. Individual shop hours vary."
     }
   ],
   "checks": [
@@ -308,9 +360,10 @@
       "observationIds": [
         "published:2026-12-05:waltham-forest-nine:street",
         "published:2026-12-06:policy-sweep:wf-link",
-        "published:2026-12-06:policy-sweep:wf-conditions"
+        "published:2026-12-06:policy-sweep:wf-conditions",
+        "published:2026-12-16:860:walthamstow-council-current"
       ],
-      "rationale": "No complete 2027 closure policy establishes exact listed exclusions; active dates need confirmation and redundant dates can be removed later. Current linked licence conditions lack an exact blanket closure rule; applicability to independently operated markets not assumed. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-26. No new closure evidence or promotion; remaining operative dates require review.",
+      "rationale": "No complete 2027 closure policy establishes exact listed exclusions; active dates need confirmation and redundant dates can be removed later. Current linked licence conditions lack an exact blanket closure rule; applicability to independently operated markets not assumed. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-26. No new closure evidence or promotion; remaining operative dates require review. Current council market page confirms ordinary hours but not the New Year's Day or Christmas Day 2027 exceptions.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -343,10 +396,26 @@
             "published:2026-12-06:policy-sweep:wf-conditions"
           ],
           "rationale": "No complete 2027 closure policy establishes exact listed exclusions; active dates need confirmation and redundant dates can be removed later. Current linked licence conditions lack an exact blanket closure rule; applicability to independently operated markets not assumed."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:waltham-forest-nine:street",
+            "published:2026-12-06:policy-sweep:wf-link",
+            "published:2026-12-06:policy-sweep:wf-conditions"
+          ],
+          "rationale": "No complete 2027 closure policy establishes exact listed exclusions; active dates need confirmation and redundant dates can be removed later. Current linked licence conditions lack an exact blanket closure rule; applicability to independently operated markets not assumed. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-26. No new closure evidence or promotion; remaining operative dates require review."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Check market-specific 2027 festive schedule or explicitly applicable standing holiday policy."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Obtain council market-specific holiday timetable; prioritise 1 January 2027 before cutover."
     },
     {
       "productionId": "walthamstowMarket",
@@ -458,9 +527,10 @@
         "published:2026-12-05:waltham-forest-nine:trader",
         "published:2026-12-05:waltham-forest-nine:sat-trader",
         "published:2026-12-06:policy-sweep:wf-link",
-        "published:2026-12-06:policy-sweep:wf-conditions"
+        "published:2026-12-06:policy-sweep:wf-conditions",
+        "published:2026-12-16:860:walthamstow-social-current"
       ],
-      "rationale": "No complete 2027 closure policy establishes exact listed exclusions; active dates need confirmation and redundant dates can be removed later. Current linked licence conditions lack an exact blanket closure rule; applicability to independently operated markets not assumed. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-01-01, 2027-12-26. No new closure evidence or promotion; remaining operative dates require review.",
+      "rationale": "No complete 2027 closure policy establishes exact listed exclusions; active dates need confirmation and redundant dates can be removed later. Current linked licence conditions lack an exact blanket closure rule; applicability to independently operated markets not assumed. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-01-01, 2027-12-26. No new closure evidence or promotion; remaining operative dates require review. Current operator visitor schedule confirms ordinary Saturday 11:00–17:00, no 25 December 2027 exception. Existing trader-hours discrepancy remains separate.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -497,10 +567,27 @@
             "published:2026-12-06:policy-sweep:wf-conditions"
           ],
           "rationale": "No complete 2027 closure policy establishes exact listed exclusions; active dates need confirmation and redundant dates can be removed later. Current linked licence conditions lack an exact blanket closure rule; applicability to independently operated markets not assumed."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:waltham-forest-nine:social",
+            "published:2026-12-05:waltham-forest-nine:trader",
+            "published:2026-12-05:waltham-forest-nine:sat-trader",
+            "published:2026-12-06:policy-sweep:wf-link",
+            "published:2026-12-06:policy-sweep:wf-conditions"
+          ],
+          "rationale": "No complete 2027 closure policy establishes exact listed exclusions; active dates need confirmation and redundant dates can be removed later. Current linked licence conditions lack an exact blanket closure rule; applicability to independently operated markets not assumed. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-01-01, 2027-12-26. No new closure evidence or promotion; remaining operative dates require review."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Check market-specific 2027 festive schedule or explicitly applicable standing holiday policy."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Review operator's December 2027 schedule or explicit standing exception."
     },
     {
       "productionId": "walthamstowSaturdaySocial",
@@ -618,9 +705,11 @@
       "observationIds": [
         "published:2026-12-05:waltham-forest-nine:sunday",
         "published:2026-12-06:policy-sweep:wf-link",
-        "published:2026-12-06:policy-sweep:wf-conditions"
+        "published:2026-12-06:policy-sweep:wf-conditions",
+        "published:2026-12-16:860:walthamstow-social-current",
+        "published:2026-12-16:860:walthamstow-sunday-council-current"
       ],
-      "rationale": "No complete 2027 closure policy establishes exact listed exclusions; active dates need confirmation and redundant dates can be removed later. Current linked licence conditions lack an exact blanket closure rule; applicability to independently operated markets not assumed. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-01-01, 2027-12-25. No new closure evidence or promotion; remaining operative dates require review.",
+      "rationale": "No complete 2027 closure policy establishes exact listed exclusions; active dates need confirmation and redundant dates can be removed later. Current linked licence conditions lack an exact blanket closure rule; applicability to independently operated markets not assumed. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-01-01, 2027-12-25. No new closure evidence or promotion; remaining operative dates require review. Current operator and council corroborate Sunday 10:00–16:00 but neither establishes 26 December 2027 closure.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -653,10 +742,25 @@
             "published:2026-12-06:policy-sweep:wf-conditions"
           ],
           "rationale": "No complete 2027 closure policy establishes exact listed exclusions; active dates need confirmation and redundant dates can be removed later. Current linked licence conditions lack an exact blanket closure rule; applicability to independently operated markets not assumed."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:waltham-forest-nine:sunday",
+            "published:2026-12-06:policy-sweep:wf-link",
+            "published:2026-12-06:policy-sweep:wf-conditions"
+          ],
+          "rationale": "No complete 2027 closure policy establishes exact listed exclusions; active dates need confirmation and redundant dates can be removed later. Current linked licence conditions lack an exact blanket closure rule; applicability to independently operated markets not assumed. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-01-01, 2027-12-25. No new closure evidence or promotion; remaining operative dates require review."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Check market-specific 2027 festive schedule or explicitly applicable standing holiday policy."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Review operator's December 2027 schedule or explicit standing exception."
     },
     {
       "productionId": "walthamstowSundaySocialMarket",
@@ -750,9 +854,10 @@
         "published:2026-12-05:waltham-forest-nine:wood",
         "published:2026-12-06:policy-sweep:wf-link",
         "published:2026-12-06:policy-sweep:wf-conditions",
-        "published:2026-12-06:market-specific-late:woodstreet"
+        "published:2026-12-06:market-specific-late:woodstreet",
+        "published:2026-12-16:860:wood-street-operator-final"
       ],
-      "rationale": "Weekday-labelled holiday notice establishes Jan 1 2027 closure but Dec 25/26 refer to 2026, not 2027. Later December closures unconfirmed. Current linked licence conditions lack an exact blanket closure rule; applicability to independently operated markets not assumed. Fresh operator text confirms the January closure, not the later Christmas date. Removed only non-operative dates (outside the normal rule's weekdays or bounds): 2027-12-26. Remaining dates are not promoted.",
+      "rationale": "Weekday-labelled holiday notice establishes Jan 1 2027 closure but Dec 25/26 refer to 2026, not 2027. Later December closures unconfirmed. Current linked licence conditions lack an exact blanket closure rule; applicability to independently operated markets not assumed. Fresh operator text confirms the January closure, not the later Christmas date. Removed only non-operative dates (outside the normal rule's weekdays or bounds): 2027-12-26. Remaining dates are not promoted. Operator's directly retrieved dated-by-weekday festive table confirms 1 January 2027, not 25 December 2027. Aggregate exact exclusion remains unestablished.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -785,10 +890,27 @@
             "published:2026-12-06:policy-sweep:wf-conditions"
           ],
           "rationale": "Weekday-labelled holiday notice establishes Jan 1 2027 closure but Dec 25/26 refer to 2026, not 2027. Later December closures unconfirmed. Current linked licence conditions lack an exact blanket closure rule; applicability to independently operated markets not assumed."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:waltham-forest-nine:wood",
+            "published:2026-12-06:policy-sweep:wf-link",
+            "published:2026-12-06:policy-sweep:wf-conditions",
+            "published:2026-12-06:market-specific-late:woodstreet"
+          ],
+          "rationale": "Weekday-labelled holiday notice establishes Jan 1 2027 closure but Dec 25/26 refer to 2026, not 2027. Later December closures unconfirmed. Current linked licence conditions lack an exact blanket closure rule; applicability to independently operated markets not assumed. Fresh operator text confirms the January closure, not the later Christmas date. Removed only non-operative dates (outside the normal rule's weekdays or bounds): 2027-12-26. Remaining dates are not promoted."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Check market-specific 2027 festive schedule or explicitly applicable standing holiday policy."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Retain confirmed 1 January; seek December 2027 operator timetable or applicable explicit standing policy."
     },
     {
       "productionId": "woodStreetIndoorMarket",
