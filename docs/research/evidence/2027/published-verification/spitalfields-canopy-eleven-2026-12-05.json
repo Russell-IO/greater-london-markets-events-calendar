@@ -158,6 +158,19 @@
       "outcome": "retrieved-page-text",
       "locator": "38–76,161–171",
       "facts": "Normal Friday–Sunday full market; 2026 Christmas Under the Canopy 20 November–23 December with different schedule; no 2027 festive closure list."
+    },
+    {
+      "id": "published:2026-12-16:856:canopy-christmas",
+      "sourceId": "source:https://canopymarket.co.uk/christmas/",
+      "url": "https://canopymarket.co.uk/christmas/",
+      "publisher": "Canopy Market",
+      "role": "primary-operator",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "1257–1276,1283–1299",
+      "facts": "Dedicated festive market runs 20 November to 23 December 2026, separate from Granary Square Winter Market. No exact 2027 exclusions established."
     }
   ],
   "checks": [
@@ -188,9 +201,10 @@
       "status": "not-established",
       "observationIds": [
         "published:2026-12-05:spitalfields-canopy-eleven:canopy",
-        "published:2026-12-06:market-specific-late:canopy"
+        "published:2026-12-06:market-specific-late:canopy",
+        "published:2026-12-16:856:canopy-christmas"
       ],
-      "rationale": "Inspected sources do not establish all listed 2027 closure dates. Seasonal 2026 programme cannot establish 2027 holiday exceptions.",
+      "rationale": "Operator's dated festive programme explicitly covers November–December 2026, not the current 2027 rule. No support for the aggregate 1 January, 25 December and 26 December 2027 closure set.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -206,9 +220,26 @@
             "published:2026-12-05:spitalfields-canopy-eleven:canopy"
           ],
           "rationale": "Inspected sources do not establish all listed 2027 closure dates."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25",
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:spitalfields-canopy-eleven:canopy",
+            "published:2026-12-06:market-specific-late:canopy"
+          ],
+          "rationale": "Inspected sources do not establish all listed 2027 closure dates. Seasonal 2026 programme cannot establish 2027 holiday exceptions."
         }
       ],
-      "reviewedOn": "2026-12-06"
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek 2027 New Year operating decision and dated December 2027 schedule; do not conflate separate King's Cross festive markets."
     },
     {
       "productionId": "canopyMarket",

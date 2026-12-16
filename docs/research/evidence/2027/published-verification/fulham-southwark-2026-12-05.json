@@ -93,6 +93,33 @@
       "outcome": "retrieved-page-text",
       "locator": "PDF printed p.18 clause 36 (visually inspected)",
       "facts": "Permanent trader standard licence conditions prohibit trading on Christmas Day, Boxing Day and New Year's Day unless all parties previously agree. Document concerns licensed trading, not proof of all visitor-facing operations or current specific market applicability."
+    },
+    {
+      "id": "published:2026-12-16:856:camberwell-council",
+      "sourceId": "source:https://www.southwark.gov.uk/business-and-licences/markets-and-street-trading/private-and-community-run-markets/camberwell",
+      "url": "https://www.southwark.gov.uk/business-and-licences/markets-and-street-trading/private-and-community-run-markets/camberwell",
+      "publisher": "Southwark Council",
+      "role": "local-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "26–55",
+      "facts": "Council's private/community market directory lists Saturday 10:00–15:00 and links independent market operator; page updated 9 October 2024. No festive exception stated.",
+      "sourceLastUpdated": "2024-10-09"
+    },
+    {
+      "id": "published:2026-12-16:856:camberwell-operator",
+      "sourceId": "source:https://www.urban-farmers-market.co.uk/",
+      "url": "https://www.urban-farmers-market.co.uk/",
+      "publisher": "Urban Farmers' Market",
+      "role": "primary-operator",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "6–14,165–169",
+      "facts": "Camberwell Green operator gives ordinary Saturday 10:00–15:00. No explicit Christmas Day 2027 exception established."
     }
   ],
   "checks": [
@@ -565,9 +592,11 @@
       "observationIds": [
         "published:2026-12-05:fulham-southwark:camberwellGreenMarket",
         "published:2026-12-06:standing-holiday:southwark-fulham-southwark",
-        "published:2026-12-06:trader-policy-reconciliation:southwark-licence"
+        "published:2026-12-06:trader-policy-reconciliation:southwark-licence",
+        "published:2026-12-16:856:camberwell-council",
+        "published:2026-12-16:856:camberwell-operator"
       ],
-      "rationale": "Ordinary opening pattern does not establish exact holiday exclusions for 2027. June 2026 licensed-location schedule lists Canada Water and Camberwell Green Mon–Sat, but exact visitor-facing market scope needs checking (Deal Porter public directory advertises daily trading; Camberwell Green may be independently operated). Do not automatically apply the street-trader licence condition to all market activity. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished. Archived licence clause 36 provides a conditional standing restriction but scope and current applicability to these two exact market identities are not established; no promotion.",
+      "rationale": "Council explicitly links the independent market operator; both describe ordinary Saturday trading. Neither establishes Christmas Day 2027 closure, and the archived street-trader licence conditions cannot automatically be applied to this privately operated market.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -613,10 +642,25 @@
             "published:2026-12-06:standing-holiday:southwark-fulham-southwark"
           ],
           "rationale": "Ordinary opening pattern does not establish exact holiday exclusions for 2027. June 2026 licensed-location schedule lists Canada Water and Camberwell Green Mon–Sat, but exact visitor-facing market scope needs checking (Deal Porter public directory advertises daily trading; Camberwell Green may be independently operated). Do not automatically apply the street-trader licence condition to all market activity. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:fulham-southwark:camberwellGreenMarket",
+            "published:2026-12-06:standing-holiday:southwark-fulham-southwark",
+            "published:2026-12-06:trader-policy-reconciliation:southwark-licence"
+          ],
+          "rationale": "Ordinary opening pattern does not establish exact holiday exclusions for 2027. June 2026 licensed-location schedule lists Canada Water and Camberwell Green Mon–Sat, but exact visitor-facing market scope needs checking (Deal Porter public directory advertises daily trading; Camberwell Green may be independently operated). Do not automatically apply the street-trader licence condition to all market activity. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished. Archived licence clause 36 provides a conditional standing restriction but scope and current applicability to these two exact market identities are not established; no promotion."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Confirm current market-specific licence/operator terms and any agreed festive exceptions."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek operator's dated Christmas 2027 notice or explicit applicable standing holiday policy."
     },
     {
       "productionId": "camberwellGreenMarket",

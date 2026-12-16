@@ -146,6 +146,32 @@
       "outcome": "retrieved-page-text",
       "locator": "7–15,48–51,70–72",
       "facts": "Directory text says Wednesday–Friday, mostly active Friday; retrieved version last updated 24 October 2025, predating trial."
+    },
+    {
+      "id": "published:2026-12-16:856:chalton-market-news",
+      "sourceId": "source:https://www.camden.gov.uk/market-news",
+      "url": "https://www.camden.gov.uk/market-news",
+      "publisher": "Camden Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "93–102",
+      "facts": "Council announces weekday expansion effective 19 October 2026, 10:00–16:00. No New Year or Good Friday 2027 exceptions stated."
+    },
+    {
+      "id": "published:2026-12-16:856:chalton-market-directory",
+      "sourceId": "source:https://www.camden.gov.uk/markets-in-camden",
+      "url": "https://www.camden.gov.uk/markets-in-camden",
+      "publisher": "Camden Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "63–78",
+      "facts": "Directory calls Monday–Friday expansion a trial from 19 October 2026, retaining older Wednesday–Friday wording. No specific 1 January or 26 March 2027 holiday exception. The explicit Christmas/New Year policy at lines 312–318 concerns Queen's Crescent only."
     }
   ],
   "checks": [
@@ -175,9 +201,11 @@
       "status": "not-established",
       "observationIds": [
         "published:2026-12-05:camden-seven",
-        "published:2026-12-06:policy-sweep:camden-licence"
+        "published:2026-12-06:policy-sweep:camden-licence",
+        "published:2026-12-16:856:chalton-market-news",
+        "published:2026-12-16:856:chalton-market-directory"
       ],
-      "rationale": "Inspected page does not establish all listed 2027 exceptions. Nonmatching weekdays are redundant; applicable closure dates need source support or a separate explicit editorial policy. Council licence conditions reviewed; no applicable blanket festive closure found.",
+      "rationale": "Council's current expansion announcement and directory clarify trial scope of weekday trading, not New Year's Day or Good Friday closure. Queen's Crescent's distinct holiday policy cannot transfer to Chalton Street. Record trial scope as follow-up lead without changing recurrence in this exclusion review.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -192,10 +220,25 @@
             "published:2026-12-05:camden-seven"
           ],
           "rationale": "Inspected page does not establish all listed 2027 exceptions. Nonmatching weekdays are redundant; applicable closure dates need source support or a separate explicit editorial policy."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-03-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:camden-seven",
+            "published:2026-12-06:policy-sweep:camden-licence"
+          ],
+          "rationale": "Inspected page does not establish all listed 2027 exceptions. Nonmatching weekdays are redundant; applicable closure dates need source support or a separate explicit editorial policy. Council licence conditions reviewed; no applicable blanket festive closure found."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Check market-specific 2027 festive schedule or explicitly applicable standing holiday policy."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Check council's specific 2027 holiday trading decisions and trial continuation; review recurrence separately if trial ends or changes."
     },
     {
       "productionId": "chaltonStreetMarket",
