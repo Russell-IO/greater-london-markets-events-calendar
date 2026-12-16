@@ -431,6 +431,19 @@
       "outcome": "retrieved-page-text",
       "locator": "24–32",
       "facts": "4 November 2026 article announces separate Christmas market on Saturday 5 December 2026. Does not establish ordinary market closure on 25 December 2027."
+    },
+    {
+      "id": "published:2026-12-16:860:telegraph-operator",
+      "sourceId": "source:https://www.weareccfm.com/our-markets/telegraph-hill/",
+      "url": "https://www.weareccfm.com/our-markets/telegraph-hill/",
+      "publisher": "City and Country Farmers' Markets",
+      "role": "primary-operator",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "28–39, 48–52",
+      "facts": "Weekly Saturday 10:00–15:00 in Telegraph Hill lower park; no Christmas Day 2027 closure notice or explicit standing exception."
     }
   ],
   "checks": [
@@ -1763,9 +1776,10 @@
       "status": "not-established",
       "observationIds": [
         "published:2026-12-05:community-food-twelve:lewisham",
-        "published:2026-12-05:community-food-twelve:telegraph"
+        "published:2026-12-05:community-food-twelve:telegraph",
+        "published:2026-12-16:860:telegraph-operator"
       ],
-      "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Structural reconciliation only, using existing retrieved ordinary recurrence evidence; no new holiday source or status promotion. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-26, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed.",
+      "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Structural reconciliation only, using existing retrieved ordinary recurrence evidence; no new holiday source or status promotion. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-26, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed. Organiser confirms weekly Saturdays but no specific Christmas Day closure or standing exception.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1782,9 +1796,24 @@
             "published:2026-12-05:community-food-twelve:telegraph"
           ],
           "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:community-food-twelve:lewisham",
+            "published:2026-12-05:community-food-twelve:telegraph"
+          ],
+          "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Structural reconciliation only, using existing retrieved ordinary recurrence evidence; no new holiday source or status promotion. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-26, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed."
         }
       ],
-      "reviewedOn": "2026-12-06"
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Check organiser's December 2027 programme or explicit festive policy."
     },
     {
       "productionId": "telegraphHillMarket",

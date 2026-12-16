@@ -327,6 +327,45 @@
       "outcome": "retrieved-page-text",
       "locator": "0–35, 103–145",
       "facts": "Organiser's current notice lists Sunday 20 December with Christmas traders, weekly Sunday 10:00–14:30 at Stroud Green School. No 26 December 2027 closure or standing holiday exception stated."
+    },
+    {
+      "id": "published:2026-12-16:860:tufnell-ofn-policy",
+      "sourceId": "source:https://openfoodnetwork.org.uk/groups/tufnell-park-market",
+      "url": "https://openfoodnetwork.org.uk/groups/tufnell-park-market",
+      "publisher": "Tufnell Park Market profile on Open Food Network",
+      "role": "primary-operator",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "42–52, 154–174",
+      "facts": "First-person market profile identifies Yerbury School, weekly Saturdays 10:00–14:30 and expressly states closures for Easter, Christmas and the August bank holiday. Links to its own website, copyright 2026. Standing policy, not individual dated announcements."
+    },
+    {
+      "id": "published:2026-12-16:860:tufnell-operator-current",
+      "sourceId": "source:https://tufnellparkmarket.com/",
+      "url": "https://tufnellparkmarket.com/",
+      "publisher": "Tufnell Park Market",
+      "role": "primary-operator",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "0–6, 39–60",
+      "facts": "Official site header gives Saturdays 10:00–14:00, identifies December 5 Christmas Fair 10:00–14:00 and mentions a trader returning December 19. No individual 2027 holiday notice; ordinary hours differ from OFN profile."
+    },
+    {
+      "id": "published:2026-12-16:860:tufnell-council-life",
+      "sourceId": "source:https://islingtonlife.london/things-to-do/tuffnell-park-market/",
+      "url": "https://islingtonlife.london/things-to-do/tuffnell-park-market/",
+      "publisher": "Islington Council / Islington Life",
+      "role": "local-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "9–26",
+      "facts": "Ordinary Saturdays 10:00–14:30 at Yerbury Primary School. Links to organiser website; no holiday exceptions. Contrasts with current operator header."
     }
   ],
   "checks": [
@@ -1148,11 +1187,14 @@
         ]
       },
       "scopeBasis": "standing-pattern-not-confirmed-dates",
-      "status": "not-established",
+      "status": "supported",
       "observationIds": [
-        "published:2026-12-05:islington-eight"
+        "published:2026-12-05:islington-eight",
+        "published:2026-12-16:860:tufnell-ofn-policy",
+        "published:2026-12-16:860:tufnell-operator-current",
+        "published:2026-12-16:860:tufnell-council-life"
       ],
-      "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-26; no new closure evidence, retained dates remain unestablished.",
+      "rationale": "The market's first-person Open Food Network profile explicitly identifies Christmas as a standing closure; 25 December 2027 is Christmas Day and a Saturday, so the selected date is supported under the stated policy. This is not an individually announced 2027 closure. Other holiday periods require a separate exact-date review; ordinary hours conflict between own site and profile/council.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1168,10 +1210,23 @@
             "published:2026-12-05:islington-eight"
           ],
           "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:islington-eight"
+          ],
+          "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-26; no new closure evidence, retained dates remain unestablished."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Review organiser's standing exception policy or 2027 festive announcement."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Review Easter and August weekend scope and confirm current ordinary closing time in separate correction; recheck if market policy changes."
     },
     {
       "productionId": "tufnellParkMarket",

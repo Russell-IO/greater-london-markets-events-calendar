@@ -184,6 +184,45 @@
       "outcome": "retrieved-page-text",
       "locator": "63–84",
       "facts": "Current 2026/27 service-change overview has 13 sections and no markets timetable among them; no market-specific confirmation of 1 January 2027."
+    },
+    {
+      "id": "published:2026-12-16:860:grove-council",
+      "sourceId": "source:https://www.newham.gov.uk/community-parks-leisure/newham-markets/8",
+      "url": "https://www.newham.gov.uk/community-parks-leisure/newham-markets/8",
+      "publisher": "Newham Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "78–105",
+      "facts": "The Grove at Broadway, Stratford E15 1NG; ordinary Tuesday–Saturday 09:00–18:00. No explicit holiday policy in this section."
+    },
+    {
+      "id": "published:2026-12-16:860:grove-historical-festive",
+      "sourceId": "source:https://www.newham.gov.uk/council/revised-dates-times-services-christmas-new-year-202526/10",
+      "url": "https://www.newham.gov.uk/council/revised-dates-times-services-christmas-new-year-202526/10",
+      "publisher": "Newham Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "114–150",
+      "facts": "2025/26 table reports Grove closed Christmas Day 2025 and New Year's Day 2026; Boxing Day 2025 reduced trading 10:00–16:00. Historical year only."
+    },
+    {
+      "id": "published:2026-12-16:860:grove-current-festive-overview",
+      "sourceId": "source:https://www.newham.gov.uk/council/changes-to-council-services-during-christmas-and-new-year-2026-27",
+      "url": "https://www.newham.gov.uk/council/changes-to-council-services-during-christmas-and-new-year-2026-27",
+      "publisher": "Newham Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "63–84",
+      "facts": "2026/27 council service overview currently has thirteen sections; no market timetable listed. No conclusion on New Year's Day 2027 market trading."
     }
   ],
   "checks": [
@@ -642,9 +681,12 @@
       "scopeBasis": "standing-pattern-not-confirmed-dates",
       "status": "not-established",
       "observationIds": [
-        "published:2026-12-05:seven-east:theGroveMarket"
+        "published:2026-12-05:seven-east:theGroveMarket",
+        "published:2026-12-16:860:grove-council",
+        "published:2026-12-16:860:grove-historical-festive",
+        "published:2026-12-16:860:grove-current-festive-overview"
       ],
-      "rationale": "Exact 2027 holiday exclusion list not established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-26. No new closure evidence or promotion; remaining operative dates require review.",
+      "rationale": "Exact 2027 holiday exclusion list not established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-26. No new closure evidence or promotion; remaining operative dates require review. Historical council table identifies Christmas 2025 and New Year 2026 closures and Boxing Day trading, but latest council overview lacks market table. No promotion for 2027.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -660,9 +702,24 @@
             "published:2026-12-05:seven-east:theGroveMarket"
           ],
           "rationale": "Exact 2027 holiday exclusion list not established."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:seven-east:theGroveMarket"
+          ],
+          "rationale": "Exact 2027 holiday exclusion list not established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-26. No new closure evidence or promotion; remaining operative dates require review."
         }
       ],
-      "reviewedOn": "2026-12-06"
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek current market-specific New Year 2027 and Christmas 2027 timetable."
     },
     {
       "productionId": "westGreenMarket",

@@ -250,6 +250,19 @@
       "outcome": "retrieved-page-text",
       "locator": "258–273, 303–318",
       "facts": "Plender Street ordinarily Monday–Saturday, mostly active 10:00–16:00 and weather-dependent. Explicit Christmas/New Year exception is in separate Queen's Crescent section; cannot transfer it to Plender Street."
+    },
+    {
+      "id": "published:2026-12-16:860:swiss-cottage-council",
+      "sourceId": "source:https://www.camden.gov.uk/markets-in-camden",
+      "url": "https://www.camden.gov.uk/markets-in-camden",
+      "publisher": "Camden Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "348–375",
+      "facts": "General Swiss Cottage street market trades Tuesday to Saturday, ordinarily active 10:00–17:00. The separate Wednesday farmers market is operated by London Farmers' Markets. No explicit festive exclusion for the general market in this section."
     }
   ],
   "checks": [
@@ -1317,9 +1330,10 @@
       "status": "not-established",
       "observationIds": [
         "published:2026-12-05:camden-seven",
-        "published:2026-12-06:policy-sweep:camden-licence"
+        "published:2026-12-06:policy-sweep:camden-licence",
+        "published:2026-12-16:860:swiss-cottage-council"
       ],
-      "rationale": "Inspected page does not establish all listed 2027 exceptions. Nonmatching weekdays are redundant; applicable closure dates need source support or a separate explicit editorial policy. Council licence conditions reviewed; no applicable blanket festive closure found. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-26. No new closure evidence or promotion; remaining operative dates require review.",
+      "rationale": "Inspected page does not establish all listed 2027 exceptions. Nonmatching weekdays are redundant; applicable closure dates need source support or a separate explicit editorial policy. Council licence conditions reviewed; no applicable blanket festive closure found. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-26. No new closure evidence or promotion; remaining operative dates require review. Current council page distinguishes general street market from the Wednesday farmers market; no applicable specific festive closures stated.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1351,10 +1365,25 @@
             "published:2026-12-06:policy-sweep:camden-licence"
           ],
           "rationale": "Inspected page does not establish all listed 2027 exceptions. Nonmatching weekdays are redundant; applicable closure dates need source support or a separate explicit editorial policy. Council licence conditions reviewed; no applicable blanket festive closure found."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:camden-seven",
+            "published:2026-12-06:policy-sweep:camden-licence"
+          ],
+          "rationale": "Inspected page does not establish all listed 2027 exceptions. Nonmatching weekdays are redundant; applicable closure dates need source support or a separate explicit editorial policy. Council licence conditions reviewed; no applicable blanket festive closure found. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-26. No new closure evidence or promotion; remaining operative dates require review."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Check market-specific 2027 festive schedule or explicitly applicable standing holiday policy."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek general street-market festive notice, not Wednesday farmers-market dates."
     },
     {
       "productionId": "swissCottageMarket",

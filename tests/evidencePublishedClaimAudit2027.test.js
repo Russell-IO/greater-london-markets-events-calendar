@@ -108,3 +108,10 @@ test("South Harrow ordinary hours and St James's selected bank-holiday closure h
  expect(stJames.status).toBe("supported");
  expect(stJames.verification.reviewHistory.some(h=>h.status==="not-established")).toBe(true);
 });
+
+test("Tufnell Park Christmas Day exclusion is supported by market's standing policy",()=>{
+ const row=report.rows.find(r=>r.productionId==="tufnellParkMarket"&&r.field==="exclusions");
+ expect(row.value).toEqual({dates:["2027-12-25"]});
+ expect(row.status).toBe("supported");
+ expect(row.verification.reviewHistory.some(h=>h.status==="not-established")).toBe(true);
+});

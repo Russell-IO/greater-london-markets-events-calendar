@@ -258,6 +258,19 @@
       "outcome": "retrieved-page-text",
       "locator": "18–31",
       "facts": "Council page last updated 3 February 2026 lists weekday hours 08:00–18:00; no explicit New Year's Day or blanket bank-holiday rule."
+    },
+    {
+      "id": "published:2026-12-16:860:tachbrook-council",
+      "sourceId": "source:https://www.westminster.gov.uk/markets-and-street-trading/markets-westminster/tachbrook-street-market-sw1",
+      "url": "https://www.westminster.gov.uk/markets-and-street-trading/markets-westminster/tachbrook-street-market-sw1",
+      "publisher": "Westminster City Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "21–31",
+      "facts": "Ordinary Monday to Saturday 08:00–18:00; last updated 7 October 2025. No market-specific festive closure policy."
     }
   ],
   "checks": [
@@ -1094,9 +1107,10 @@
         "published:2026-12-06:trial-and-westminster:westminster-casual",
         "published:2026-12-06:venue-scope:westminster-compliance",
         "published:2026-12-06:venue-scope:westminster-standard-alt",
-        "published:2026-12-06:venue-scope:westminster-casual-alt"
+        "published:2026-12-06:venue-scope:westminster-casual-alt",
+        "published:2026-12-16:860:tachbrook-council"
       ],
-      "rationale": "Inspected page does not establish all listed 2027 exceptions. Nonmatching weekdays are redundant; applicable closure dates need source support or a separate explicit editorial policy. Newly located October 2026 committee agenda identifies revised 2027 conditions; final standard/casual appendices could not be retrieved and the agenda itself does not establish blanket festive closures. Removed only dates that cannot match the published ordinary weekdays. Remaining dates are outstanding. Public compliance page still points to 2017 conditions, and the alternate committee hostname for final 2027 documents failed. Do not apply superseded or unreadable conditions as a blanket 2027 closure policy.",
+      "rationale": "Inspected page does not establish all listed 2027 exceptions. Nonmatching weekdays are redundant; applicable closure dates need source support or a separate explicit editorial policy. Newly located October 2026 committee agenda identifies revised 2027 conditions; final standard/casual appendices could not be retrieved and the agenda itself does not establish blanket festive closures. Removed only dates that cannot match the published ordinary weekdays. Remaining dates are outstanding. Public compliance page still points to 2017 conditions, and the alternate committee hostname for final 2027 documents failed. Do not apply superseded or unreadable conditions as a blanket 2027 closure policy. Current market page confirms ordinary Monday–Saturday only; no market-specific holiday exceptions.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1129,10 +1143,30 @@
             "published:2026-12-06:trial-and-westminster:westminster-casual"
           ],
           "rationale": "Inspected page does not establish all listed 2027 exceptions. Nonmatching weekdays are redundant; applicable closure dates need source support or a separate explicit editorial policy. Newly located October 2026 committee agenda identifies revised 2027 conditions; final standard/casual appendices could not be retrieved and the agenda itself does not establish blanket festive closures. Removed only dates that cannot match the published ordinary weekdays. Remaining dates are outstanding."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:west-seven:tachbrookStreetMarket",
+            "published:2026-12-06:trial-and-westminster:westminster-agenda",
+            "published:2026-12-06:trial-and-westminster:westminster-conditions",
+            "published:2026-12-06:trial-and-westminster:westminster-casual",
+            "published:2026-12-06:venue-scope:westminster-compliance",
+            "published:2026-12-06:venue-scope:westminster-standard-alt",
+            "published:2026-12-06:venue-scope:westminster-casual-alt"
+          ],
+          "rationale": "Inspected page does not establish all listed 2027 exceptions. Nonmatching weekdays are redundant; applicable closure dates need source support or a separate explicit editorial policy. Newly located October 2026 committee agenda identifies revised 2027 conditions; final standard/casual appendices could not be retrieved and the agenda itself does not establish blanket festive closures. Removed only dates that cannot match the published ordinary weekdays. Remaining dates are outstanding. Public compliance page still points to 2017 conditions, and the alternate committee hostname for final 2027 documents failed. Do not apply superseded or unreadable conditions as a blanket 2027 closure policy."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Review final 2027 conditions and market-specific operation plans once directly accessible."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek final 2027 conditions or direct market-specific holiday notice."
     },
     {
       "productionId": "tachbrookStreetMarket",
