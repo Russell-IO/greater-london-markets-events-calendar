@@ -1,0 +1,542 @@
+{
+  "schemaVersion": 1,
+  "year": 2026,
+  "migratedOn": "2026-12-16",
+  "purpose": "Reconcile remaining festive dates, regular identity exception, and FoodSt historical standing rule. Reuse existing observations rather than creating duplicate source records. Also recover the two remaining standing-hours summaries with explicitly unknown source/date.",
+  "archive": {
+    "path": "docs/event-audit-2026-2027.md",
+    "commit": "fd8a6f89eec48c0c9fc3500d82a91cc414f6ebc3",
+    "blobSha": "aa07f872228caff0fcb7e797ae620a298c168bd1"
+  },
+  "relatedObservationBatch": "docs/research/evidence/2026/audit-recheck-2026-11-28.json",
+  "sources": [],
+  "observations": [
+    {
+      "id": "observation:2026:duck-festive-summary",
+      "eventId": "duckPondChristmas",
+      "sourceId": null,
+      "consultation": {
+        "value": null,
+        "precision": "unknown",
+        "basis": "historical audit summary, individual consultation date not preserved"
+      },
+      "recordedOutcome": "historical-reported-summary",
+      "facts": {
+        "dates": [
+          "2026-12-05",
+          "2026-12-06",
+          "2026-12-19",
+          "2026-12-20",
+          "2026-12-21",
+          "2026-12-22",
+          "2026-12-23",
+          "2026-12-24"
+        ],
+        "reportedIndividualListingsHours": {
+          "opens": "10:00",
+          "closes": "15:00"
+        },
+        "venue": "Chiswick House & Gardens"
+      },
+      "evidenceRef": {
+        "lineStart": 43,
+        "lineEnd": 54
+      },
+      "sourceGap": "Exact weekday listing URLs not retained; do not reconstruct from URL pattern."
+    },
+    {
+      "id": "observation:2026:duck-identity-summary",
+      "eventId": "duckPond",
+      "sourceId": null,
+      "consultation": {
+        "value": null,
+        "precision": "unknown",
+        "basis": "historical audit summary, individual consultation date not preserved"
+      },
+      "recordedOutcome": "historical-reported-summary",
+      "facts": {
+        "regularOccurrenceReplacedByFestiveDate": "2026-12-06",
+        "retainedRegularDate": "2026-11-01"
+      },
+      "evidenceRef": {
+        "lineStart": 43,
+        "lineEnd": 54
+      },
+      "sourceGap": "Editorial identity decision, not an independently retrieved source."
+    },
+    {
+      "id": "observation:2026:foodst-standing-summary",
+      "eventId": "foodSt",
+      "sourceId": null,
+      "consultation": {
+        "value": null,
+        "precision": "unknown",
+        "basis": "historical audit summary, individual consultation date not preserved"
+      },
+      "recordedOutcome": "historical-reported-summary",
+      "facts": {
+        "recurrence": "Fourth Sunday monthly",
+        "hours": {
+          "opens": "11:00",
+          "closes": "16:00"
+        },
+        "authority": "reported secondary Chiswick Calendar profile"
+      },
+      "evidenceRef": {
+        "lineStart": 58,
+        "lineEnd": 75
+      },
+      "sourceGap": "Exact consulted secondary profile URL not retained; official stable destination is not substituted."
+    },
+    {
+      "id": "observation:2026:carboot-historical-hours",
+      "eventId": "carBoot",
+      "sourceId": null,
+      "consultation": {
+        "value": null,
+        "precision": "unknown",
+        "basis": "historical audit summary, individual consultation date not preserved"
+      },
+      "recordedOutcome": "historical-reported-summary",
+      "facts": {
+        "hours": {
+          "opens": "06:30",
+          "closes": "12:30"
+        }
+      },
+      "evidenceRef": {
+        "lineStart": 55,
+        "lineEnd": 55
+      },
+      "sourceGap": "Schedule summary records hours but does not identify the exact consulted hours source; organiser URL is a lead, not a separate consultation."
+    },
+    {
+      "id": "observation:2026:antiques-historical-hours",
+      "eventId": "antiques",
+      "sourceId": null,
+      "consultation": {
+        "value": null,
+        "precision": "unknown",
+        "basis": "historical audit summary, individual consultation date not preserved"
+      },
+      "recordedOutcome": "historical-reported-summary",
+      "facts": {
+        "hours": {
+          "opens": "09:00",
+          "closes": "15:00"
+        }
+      },
+      "evidenceRef": {
+        "lineStart": 56,
+        "lineEnd": 56
+      },
+      "sourceGap": "Schedule summary records hours but does not establish the exact source of those hours; stable secondary profile is a recurrence reference."
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim:2026:duck-festive-dates",
+      "eventId": "duckPondChristmas",
+      "scope": {
+        "year": 2026,
+        "kind": "date-set",
+        "dates": [
+          "2026-12-05",
+          "2026-12-06",
+          "2026-12-19",
+          "2026-12-20",
+          "2026-12-21",
+          "2026-12-22",
+          "2026-12-23",
+          "2026-12-24"
+        ]
+      },
+      "field": "dates",
+      "normalizedValue": [
+        "2026-12-05",
+        "2026-12-06",
+        "2026-12-19",
+        "2026-12-20",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "relation": "supports",
+      "observationIds": [
+        "observation:2026:duck-poster",
+        "observation:2026:duck-festive-summary"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    },
+    {
+      "id": "claim:2026:duck-weekday-hours-poster",
+      "eventId": "duckPondChristmas",
+      "scope": {
+        "year": 2026,
+        "kind": "date-set",
+        "dates": [
+          "2026-12-21",
+          "2026-12-22",
+          "2026-12-23",
+          "2026-12-24"
+        ]
+      },
+      "field": "hours",
+      "normalizedValue": {
+        "opens": "10:00",
+        "closes": "15:00"
+      },
+      "relation": "supports",
+      "observationIds": [
+        "observation:2026:duck-poster",
+        "observation:2026:duck-festive-summary"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    },
+    {
+      "id": "claim:2026:duck-weekday-hours-venue",
+      "eventId": "duckPondChristmas",
+      "scope": {
+        "year": 2026,
+        "kind": "date-set",
+        "dates": [
+          "2026-12-21",
+          "2026-12-22",
+          "2026-12-23",
+          "2026-12-24"
+        ]
+      },
+      "field": "hours",
+      "normalizedValue": {
+        "opens": "10:00",
+        "closes": "16:00"
+      },
+      "relation": "contradicts",
+      "observationIds": [
+        "observation:2026:duck-venue"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    },
+    {
+      "id": "claim:2026:duck-weekday-booking-qualification",
+      "eventId": "duckPondChristmas",
+      "scope": {
+        "year": 2026,
+        "kind": "date-set",
+        "dates": [
+          "2026-12-21",
+          "2026-12-22",
+          "2026-12-23",
+          "2026-12-24"
+        ]
+      },
+      "field": "hours",
+      "normalizedValue": {
+        "bookingHours": {
+          "opens": "10:00",
+          "closes": "15:00"
+        },
+        "publicVisitorWindowEstablished": false
+      },
+      "relation": "qualifies",
+      "observationIds": [
+        "observation:2026:duck-booking"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    },
+    {
+      "id": "claim:2026:duck-december-identity",
+      "eventId": "duckPond",
+      "scope": {
+        "year": 2026,
+        "kind": "normal-series"
+      },
+      "field": "exceptions",
+      "normalizedValue": {
+        "dates": [
+          "2026-12-06"
+        ]
+      },
+      "relation": "supports",
+      "observationIds": [
+        "observation:2026:duck-identity-summary"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    },
+    {
+      "id": "claim:2026:foodst-historical-recurrence",
+      "eventId": "foodSt",
+      "scope": {
+        "year": 2026,
+        "kind": "normal-series"
+      },
+      "field": "recurrence",
+      "normalizedValue": {
+        "frequency": "monthly",
+        "sunday": 4
+      },
+      "relation": "supports",
+      "observationIds": [
+        "observation:2026:foodst-standing-summary"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    },
+    {
+      "id": "claim:2026:foodst-historical-hours",
+      "eventId": "foodSt",
+      "scope": {
+        "year": 2026,
+        "kind": "normal-series"
+      },
+      "field": "hours",
+      "normalizedValue": {
+        "opens": "11:00",
+        "closes": "16:00"
+      },
+      "relation": "supports",
+      "observationIds": [
+        "observation:2026:foodst-standing-summary"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    },
+    {
+      "id": "claim:2026:carboot-historical-hours",
+      "eventId": "carBoot",
+      "scope": {
+        "year": 2026,
+        "kind": "normal-series"
+      },
+      "field": "hours",
+      "normalizedValue": {
+        "opens": "06:30",
+        "closes": "12:30"
+      },
+      "relation": "supports",
+      "observationIds": [
+        "observation:2026:carboot-historical-hours"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    },
+    {
+      "id": "claim:2026:antiques-historical-hours",
+      "eventId": "antiques",
+      "scope": {
+        "year": 2026,
+        "kind": "normal-series"
+      },
+      "field": "hours",
+      "normalizedValue": {
+        "opens": "09:00",
+        "closes": "15:00"
+      },
+      "relation": "supports",
+      "observationIds": [
+        "observation:2026:antiques-historical-hours"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "decision:2026:duck-festive-dates",
+      "eventId": "duckPondChristmas",
+      "scope": {
+        "year": 2026,
+        "kind": "date-set",
+        "dates": [
+          "2026-12-05",
+          "2026-12-06",
+          "2026-12-19",
+          "2026-12-20",
+          "2026-12-21",
+          "2026-12-22",
+          "2026-12-23",
+          "2026-12-24"
+        ]
+      },
+      "field": "dates",
+      "selectedValue": [
+        "2026-12-05",
+        "2026-12-06",
+        "2026-12-19",
+        "2026-12-20",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "status": "selected",
+      "claimIds": [
+        "claim:2026:duck-festive-dates"
+      ],
+      "rationale": "Original audit records eight festive dates; separate regular-market exclusion prevents duplicate on 6 December.",
+      "decisionDate": null,
+      "verificationState": "historical-reconciliation-not-fresh",
+      "evidenceRef": {
+        "lineStart": 43,
+        "lineEnd": 54
+      },
+      "nextReview": null
+    },
+    {
+      "id": "decision:2026:duck-weekday-hours",
+      "eventId": "duckPondChristmas",
+      "scope": {
+        "year": 2026,
+        "kind": "date-set",
+        "dates": [
+          "2026-12-21",
+          "2026-12-22",
+          "2026-12-23",
+          "2026-12-24"
+        ]
+      },
+      "field": "hours",
+      "selectedValue": {
+        "opens": "10:00",
+        "closes": "15:00"
+      },
+      "status": "selected",
+      "claimIds": [
+        "claim:2026:duck-weekday-hours-poster",
+        "claim:2026:duck-weekday-hours-venue",
+        "claim:2026:duck-weekday-booking-qualification"
+      ],
+      "rationale": "Retain historical 10:00–15:00 from reported organiser listings and poster weekday hours. Venue listing does not distinguish weekdays; booking window is ambiguous.",
+      "decisionDate": null,
+      "verificationState": "historical-reconciliation-not-fresh",
+      "evidenceRef": {
+        "lineStart": 255,
+        "lineEnd": 265
+      },
+      "nextReview": "Retain uncertainty unless original public-hours clarification is recovered."
+    },
+    {
+      "id": "decision:2026:duck-december-identity",
+      "eventId": "duckPond",
+      "scope": {
+        "year": 2026,
+        "kind": "normal-series"
+      },
+      "field": "exceptions",
+      "selectedValue": {
+        "dates": [
+          "2026-12-06"
+        ]
+      },
+      "status": "selected",
+      "claimIds": [
+        "claim:2026:duck-december-identity"
+      ],
+      "rationale": "The 6 December monthly occurrence is represented as the Christmas edition, not an extra event. November 1 remains regular.",
+      "decisionDate": null,
+      "verificationState": "historical-reconciliation-not-fresh",
+      "evidenceRef": {
+        "lineStart": 43,
+        "lineEnd": 54
+      },
+      "nextReview": null
+    },
+    {
+      "id": "decision:2026:foodst-historical-recurrence",
+      "eventId": "foodSt",
+      "scope": {
+        "year": 2026,
+        "kind": "normal-series"
+      },
+      "field": "recurrence",
+      "selectedValue": {
+        "frequency": "monthly",
+        "sunday": 4
+      },
+      "status": "selected",
+      "claimIds": [
+        "claim:2026:foodst-historical-recurrence"
+      ],
+      "rationale": "Historical schedule summary attributed to secondary calendar; exact underlying source URL and date remain unknown. No independent date confirmation.",
+      "decisionDate": null,
+      "verificationState": "historical-reconciliation-not-fresh",
+      "evidenceRef": {
+        "lineStart": 58,
+        "lineEnd": 75
+      },
+      "nextReview": "Recover original profile evidence if available."
+    },
+    {
+      "id": "decision:2026:foodst-historical-hours",
+      "eventId": "foodSt",
+      "scope": {
+        "year": 2026,
+        "kind": "normal-series"
+      },
+      "field": "hours",
+      "selectedValue": {
+        "opens": "11:00",
+        "closes": "16:00"
+      },
+      "status": "selected",
+      "claimIds": [
+        "claim:2026:foodst-historical-hours"
+      ],
+      "rationale": "Historical schedule summary attributed to secondary calendar; exact underlying source URL and date remain unknown. No independent date confirmation.",
+      "decisionDate": null,
+      "verificationState": "historical-reconciliation-not-fresh",
+      "evidenceRef": {
+        "lineStart": 58,
+        "lineEnd": 75
+      },
+      "nextReview": "Recover original profile evidence if available."
+    },
+    {
+      "id": "decision:2026:carboot-historical-hours",
+      "eventId": "carBoot",
+      "scope": {
+        "year": 2026,
+        "kind": "normal-series"
+      },
+      "field": "hours",
+      "selectedValue": {
+        "opens": "06:30",
+        "closes": "12:30"
+      },
+      "status": "selected",
+      "claimIds": [
+        "claim:2026:carboot-historical-hours"
+      ],
+      "rationale": "Original audit's hours summary reconstructed; exact source and consultation date remain unknown.",
+      "decisionDate": null,
+      "verificationState": "historical-reconciliation-not-fresh",
+      "evidenceRef": {
+        "lineStart": 55,
+        "lineEnd": 55
+      },
+      "nextReview": "Recover precise historical hours evidence if available."
+    },
+    {
+      "id": "decision:2026:antiques-historical-hours",
+      "eventId": "antiques",
+      "scope": {
+        "year": 2026,
+        "kind": "normal-series"
+      },
+      "field": "hours",
+      "selectedValue": {
+        "opens": "09:00",
+        "closes": "15:00"
+      },
+      "status": "selected",
+      "claimIds": [
+        "claim:2026:antiques-historical-hours"
+      ],
+      "rationale": "Original audit's hours summary reconstructed; exact source and consultation date remain unknown.",
+      "decisionDate": null,
+      "verificationState": "historical-reconciliation-not-fresh",
+      "evidenceRef": {
+        "lineStart": 56,
+        "lineEnd": 56
+      },
+      "nextReview": "Recover precise historical hours evidence if available."
+    }
+  ]
+}
