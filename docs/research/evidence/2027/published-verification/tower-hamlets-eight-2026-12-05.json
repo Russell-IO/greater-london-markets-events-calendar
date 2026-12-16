@@ -54,6 +54,19 @@
       "outcome": "retrieved-page-text",
       "locator": "61–71 (Brick Lane), 248–259 (Bethnal Green)",
       "facts": "Council lists ordinary Sunday 10:00–15:00 for Brick Lane street market and Monday–Saturday 08:00–18:00 for Bethnal Green Road market. Neither section states the relevant 2027 festive closures."
+    },
+    {
+      "id": "published:2026-12-16:857:chrisp-council",
+      "sourceId": "source:https://www.towerhamlets.gov.uk/lgnl/business/markets/markets_in_tower_hamlets.aspx",
+      "url": "https://www.towerhamlets.gov.uk/lgnl/business/markets/markets_in_tower_hamlets.aspx",
+      "publisher": "Tower Hamlets Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "161–182",
+      "facts": "Chrisp Street market trades ordinarily Monday–Saturday 08:00–18:00; no market-specific 2027 New Year or Christmas closure stated."
     }
   ],
   "checks": [
@@ -383,9 +396,10 @@
       "observationIds": [
         "published:2026-12-05:tower-eight",
         "published:2026-12-06:policy-sweep:th-directory",
-        "published:2026-12-06:policy-sweep:th-conditions"
+        "published:2026-12-06:policy-sweep:th-conditions",
+        "published:2026-12-16:857:chrisp-council"
       ],
-      "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-26. No new closure evidence or promotion; remaining operative dates require review.",
+      "rationale": "Council market listing supports ordinary weekdays but does not establish the two operative 2027 closures.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -418,10 +432,26 @@
             "published:2026-12-06:policy-sweep:th-conditions"
           ],
           "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:tower-eight",
+            "published:2026-12-06:policy-sweep:th-directory",
+            "published:2026-12-06:policy-sweep:th-conditions"
+          ],
+          "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-26. No new closure evidence or promotion; remaining operative dates require review."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Check market-specific 2027 festive schedule or explicitly applicable standing holiday policy."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Check 2027 festive trading notice or directly applicable market conditions."
     },
     {
       "productionId": "chrispStreetMarket",

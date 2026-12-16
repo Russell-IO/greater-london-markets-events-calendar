@@ -314,6 +314,32 @@
       "outcome": "retrieved-page-text",
       "locator": "19–57",
       "facts": "Public dates 26–28 February, previews 24–25 February; opening hours explicitly not listed."
+    },
+    {
+      "id": "published:2026-12-16:857:collect-venue-tickets",
+      "sourceId": "source:https://www.somersethouse.org.uk/whats-on/collect-2027",
+      "url": "https://www.somersethouse.org.uk/whats-on/collect-2027",
+      "publisher": "Somerset House",
+      "role": "primary-venue",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "63–65, 98–107, 112–115",
+      "facts": "Edition-specific public ticket timetable: 26 February 2027 11:00–20:00; 27 February 11:00–18:00; 28 February 11:00–17:00. Last admission one hour before close; 24–25 February previews separate. General admission sales began 9 December 2026."
+    },
+    {
+      "id": "published:2026-12-16:857:collect-organiser-attempt",
+      "sourceId": "source:https://www.craftscouncil.org.uk/collect-fair/book-tickets",
+      "url": "https://www.craftscouncil.org.uk/collect-fair/book-tickets",
+      "publisher": "Crafts Council",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "page-inaccessible-via-retrieval-tool",
+      "locator": "Direct open from indexed result",
+      "facts": "Direct organiser page inaccessible; indexed timetable is not treated as retrieved evidence."
     }
   ],
   "checks": [
@@ -1098,28 +1124,11 @@
       "dates": [
         "2027-02-26"
       ],
-      "status": "not-established",
+      "status": "supported",
       "observationIds": [
-        "published:2026-12-05:collect-kew-highgate:collect-ticket",
-        "published:2026-12-05:collect-kew-highgate:collect-secondary",
-        "published:2026-12-06:access-recheck:ticket-attempt",
-        "published:2026-12-06:collect-recheck-2:archup",
-        "published:2026-12-06:collect-recheck-2:bare",
-        "published:2026-12-06:collect-recheck-2:no-www",
-        "published:2026-12-06:collect-recheck-2:slash",
-        "published:2026-12-06:evening-material:collect-ticket",
-        "published:2026-12-06:evening-material:collect-venue",
-        "published:2026-12-06:evening-material:collect-news",
-        "published:2026-12-06:late-material:collect-venue",
-        "published:2026-12-06:late-material:collect-exhibitor",
-        "published:2026-12-06:late-material:collect-booking",
-        "published:2026-12-06:late-material:collect-brochure",
-        "published:2026-12-06:late-material:collect-secondary",
-        "published:2026-12-06:market-specific-late:collect-gallery",
-        "published:2026-12-06:operative-scope:collect-ceramics",
-        "published:2026-12-06:hackney-public-holiday:collect-design"
+        "published:2026-12-16:857:collect-venue-tickets"
       ],
-      "rationale": "Three direct organiser URL variants failed. Retrieved secondary listing repeats exact 2027 public hours and links ticket page but declares AI-assisted checking, and may derive from the same inaccessible page. Do not promote exact hours or URL solely on this evidence. Venue's freshly retrieved 2027 programme confirms public fair dates and ticket release month but does not establish exact hours or ticket URL. Organiser ticket and artist-news pages remain inaccessible. Fresh venue and exhibitor portal corroborate edition dates but not daily opening times; brochure also inaccessible. Secondary hours remain a lead, not sufficient for promotion. New participating-gallery listing gives preview timing and total fair envelope only, not exact public opening hours. Newly retrieved specialist ceramics listing gives a 10:00 Friday start, unlike 11:00 currently displayed, and 17:00 Sunday end; does not give complete daily hours. Seek official 2027 ticket timetable before promoting. New secondary design listing explicitly leaves hours unspecified; no promotion.",
+      "rationale": "Edition-specific Somerset House public ticket timetable confirms the exact hours. Previous conflicting and failed retrievals remain in review history; only the retrieved confirming venue source supports this status.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1252,10 +1261,51 @@
             "published:2026-12-06:operative-scope:collect-ceramics"
           ],
           "rationale": "Three direct organiser URL variants failed. Retrieved secondary listing repeats exact 2027 public hours and links ticket page but declares AI-assisted checking, and may derive from the same inaccessible page. Do not promote exact hours or URL solely on this evidence. Venue's freshly retrieved 2027 programme confirms public fair dates and ticket release month but does not establish exact hours or ticket URL. Organiser ticket and artist-news pages remain inaccessible. Fresh venue and exhibitor portal corroborate edition dates but not daily opening times; brochure also inaccessible. Secondary hours remain a lead, not sufficient for promotion. New participating-gallery listing gives preview timing and total fair envelope only, not exact public opening hours. Newly retrieved specialist ceramics listing gives a 10:00 Friday start, unlike 11:00 currently displayed, and 17:00 Sunday end; does not give complete daily hours. Seek official 2027 ticket timetable before promoting."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": "11:00–20:00",
+          "dates": [
+            "2027-02-26"
+          ],
+          "observationIds": [
+            "published:2026-12-05:collect-kew-highgate:collect-ticket",
+            "published:2026-12-05:collect-kew-highgate:collect-secondary",
+            "published:2026-12-06:access-recheck:ticket-attempt",
+            "published:2026-12-06:collect-recheck-2:archup",
+            "published:2026-12-06:collect-recheck-2:bare",
+            "published:2026-12-06:collect-recheck-2:no-www",
+            "published:2026-12-06:collect-recheck-2:slash",
+            "published:2026-12-06:evening-material:collect-ticket",
+            "published:2026-12-06:evening-material:collect-venue",
+            "published:2026-12-06:evening-material:collect-news",
+            "published:2026-12-06:late-material:collect-venue",
+            "published:2026-12-06:late-material:collect-exhibitor",
+            "published:2026-12-06:late-material:collect-booking",
+            "published:2026-12-06:late-material:collect-brochure",
+            "published:2026-12-06:late-material:collect-secondary",
+            "published:2026-12-06:market-specific-late:collect-gallery",
+            "published:2026-12-06:operative-scope:collect-ceramics",
+            "published:2026-12-06:hackney-public-holiday:collect-design"
+          ],
+          "rationale": "Three direct organiser URL variants failed. Retrieved secondary listing repeats exact 2027 public hours and links ticket page but declares AI-assisted checking, and may derive from the same inaccessible page. Do not promote exact hours or URL solely on this evidence. Venue's freshly retrieved 2027 programme confirms public fair dates and ticket release month but does not establish exact hours or ticket URL. Organiser ticket and artist-news pages remain inaccessible. Fresh venue and exhibitor portal corroborate edition dates but not daily opening times; brochure also inaccessible. Secondary hours remain a lead, not sufficient for promotion. New participating-gallery listing gives preview timing and total fair envelope only, not exact public opening hours. Newly retrieved specialist ceramics listing gives a 10:00 Friday start, unlike 11:00 currently displayed, and 17:00 Sunday end; does not give complete daily hours. Seek official 2027 ticket timetable before promoting. New secondary design listing explicitly leaves hours unspecified; no promotion."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": "11:00–20:00",
+          "dates": [
+            "2027-02-26"
+          ],
+          "observationIds": [
+            "published:2026-12-16:857:collect-organiser-attempt"
+          ],
+          "rationale": "Direct organiser booking page unavailable; this retrieval alone does not establish public hours. Retained as non-confirming evidence."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Check edition-specific booking or venue listing when tickets go live."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Recheck if Somerset House updates the 2027 public timetable."
     },
     {
       "productionId": "collectFair",
@@ -1265,28 +1315,11 @@
       "dates": [
         "2027-02-27"
       ],
-      "status": "not-established",
+      "status": "supported",
       "observationIds": [
-        "published:2026-12-05:collect-kew-highgate:collect-ticket",
-        "published:2026-12-05:collect-kew-highgate:collect-secondary",
-        "published:2026-12-06:access-recheck:ticket-attempt",
-        "published:2026-12-06:collect-recheck-2:archup",
-        "published:2026-12-06:collect-recheck-2:bare",
-        "published:2026-12-06:collect-recheck-2:no-www",
-        "published:2026-12-06:collect-recheck-2:slash",
-        "published:2026-12-06:evening-material:collect-ticket",
-        "published:2026-12-06:evening-material:collect-venue",
-        "published:2026-12-06:evening-material:collect-news",
-        "published:2026-12-06:late-material:collect-venue",
-        "published:2026-12-06:late-material:collect-exhibitor",
-        "published:2026-12-06:late-material:collect-booking",
-        "published:2026-12-06:late-material:collect-brochure",
-        "published:2026-12-06:late-material:collect-secondary",
-        "published:2026-12-06:market-specific-late:collect-gallery",
-        "published:2026-12-06:operative-scope:collect-ceramics",
-        "published:2026-12-06:hackney-public-holiday:collect-design"
+        "published:2026-12-16:857:collect-venue-tickets"
       ],
-      "rationale": "Three direct organiser URL variants failed. Retrieved secondary listing repeats exact 2027 public hours and links ticket page but declares AI-assisted checking, and may derive from the same inaccessible page. Do not promote exact hours or URL solely on this evidence. Venue's freshly retrieved 2027 programme confirms public fair dates and ticket release month but does not establish exact hours or ticket URL. Organiser ticket and artist-news pages remain inaccessible. Fresh venue and exhibitor portal corroborate edition dates but not daily opening times; brochure also inaccessible. Secondary hours remain a lead, not sufficient for promotion. New participating-gallery listing gives preview timing and total fair envelope only, not exact public opening hours. Newly retrieved specialist ceramics listing gives a 10:00 Friday start, unlike 11:00 currently displayed, and 17:00 Sunday end; does not give complete daily hours. Seek official 2027 ticket timetable before promoting. New secondary design listing explicitly leaves hours unspecified; no promotion.",
+      "rationale": "Edition-specific Somerset House public ticket timetable confirms the exact hours. Previous conflicting and failed retrievals remain in review history; only the retrieved confirming venue source supports this status.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1419,10 +1452,51 @@
             "published:2026-12-06:operative-scope:collect-ceramics"
           ],
           "rationale": "Three direct organiser URL variants failed. Retrieved secondary listing repeats exact 2027 public hours and links ticket page but declares AI-assisted checking, and may derive from the same inaccessible page. Do not promote exact hours or URL solely on this evidence. Venue's freshly retrieved 2027 programme confirms public fair dates and ticket release month but does not establish exact hours or ticket URL. Organiser ticket and artist-news pages remain inaccessible. Fresh venue and exhibitor portal corroborate edition dates but not daily opening times; brochure also inaccessible. Secondary hours remain a lead, not sufficient for promotion. New participating-gallery listing gives preview timing and total fair envelope only, not exact public opening hours. Newly retrieved specialist ceramics listing gives a 10:00 Friday start, unlike 11:00 currently displayed, and 17:00 Sunday end; does not give complete daily hours. Seek official 2027 ticket timetable before promoting."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": "11:00–18:00",
+          "dates": [
+            "2027-02-27"
+          ],
+          "observationIds": [
+            "published:2026-12-05:collect-kew-highgate:collect-ticket",
+            "published:2026-12-05:collect-kew-highgate:collect-secondary",
+            "published:2026-12-06:access-recheck:ticket-attempt",
+            "published:2026-12-06:collect-recheck-2:archup",
+            "published:2026-12-06:collect-recheck-2:bare",
+            "published:2026-12-06:collect-recheck-2:no-www",
+            "published:2026-12-06:collect-recheck-2:slash",
+            "published:2026-12-06:evening-material:collect-ticket",
+            "published:2026-12-06:evening-material:collect-venue",
+            "published:2026-12-06:evening-material:collect-news",
+            "published:2026-12-06:late-material:collect-venue",
+            "published:2026-12-06:late-material:collect-exhibitor",
+            "published:2026-12-06:late-material:collect-booking",
+            "published:2026-12-06:late-material:collect-brochure",
+            "published:2026-12-06:late-material:collect-secondary",
+            "published:2026-12-06:market-specific-late:collect-gallery",
+            "published:2026-12-06:operative-scope:collect-ceramics",
+            "published:2026-12-06:hackney-public-holiday:collect-design"
+          ],
+          "rationale": "Three direct organiser URL variants failed. Retrieved secondary listing repeats exact 2027 public hours and links ticket page but declares AI-assisted checking, and may derive from the same inaccessible page. Do not promote exact hours or URL solely on this evidence. Venue's freshly retrieved 2027 programme confirms public fair dates and ticket release month but does not establish exact hours or ticket URL. Organiser ticket and artist-news pages remain inaccessible. Fresh venue and exhibitor portal corroborate edition dates but not daily opening times; brochure also inaccessible. Secondary hours remain a lead, not sufficient for promotion. New participating-gallery listing gives preview timing and total fair envelope only, not exact public opening hours. Newly retrieved specialist ceramics listing gives a 10:00 Friday start, unlike 11:00 currently displayed, and 17:00 Sunday end; does not give complete daily hours. Seek official 2027 ticket timetable before promoting. New secondary design listing explicitly leaves hours unspecified; no promotion."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": "11:00–18:00",
+          "dates": [
+            "2027-02-27"
+          ],
+          "observationIds": [
+            "published:2026-12-16:857:collect-organiser-attempt"
+          ],
+          "rationale": "Direct organiser booking page unavailable; this retrieval alone does not establish public hours. Retained as non-confirming evidence."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Check edition-specific booking or venue listing when tickets go live."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Recheck if Somerset House updates the 2027 public timetable."
     },
     {
       "productionId": "collectFair",
@@ -1432,28 +1506,11 @@
       "dates": [
         "2027-02-28"
       ],
-      "status": "not-established",
+      "status": "supported",
       "observationIds": [
-        "published:2026-12-05:collect-kew-highgate:collect-ticket",
-        "published:2026-12-05:collect-kew-highgate:collect-secondary",
-        "published:2026-12-06:access-recheck:ticket-attempt",
-        "published:2026-12-06:collect-recheck-2:archup",
-        "published:2026-12-06:collect-recheck-2:bare",
-        "published:2026-12-06:collect-recheck-2:no-www",
-        "published:2026-12-06:collect-recheck-2:slash",
-        "published:2026-12-06:evening-material:collect-ticket",
-        "published:2026-12-06:evening-material:collect-venue",
-        "published:2026-12-06:evening-material:collect-news",
-        "published:2026-12-06:late-material:collect-venue",
-        "published:2026-12-06:late-material:collect-exhibitor",
-        "published:2026-12-06:late-material:collect-booking",
-        "published:2026-12-06:late-material:collect-brochure",
-        "published:2026-12-06:late-material:collect-secondary",
-        "published:2026-12-06:market-specific-late:collect-gallery",
-        "published:2026-12-06:operative-scope:collect-ceramics",
-        "published:2026-12-06:hackney-public-holiday:collect-design"
+        "published:2026-12-16:857:collect-venue-tickets"
       ],
-      "rationale": "Three direct organiser URL variants failed. Retrieved secondary listing repeats exact 2027 public hours and links ticket page but declares AI-assisted checking, and may derive from the same inaccessible page. Do not promote exact hours or URL solely on this evidence. Venue's freshly retrieved 2027 programme confirms public fair dates and ticket release month but does not establish exact hours or ticket URL. Organiser ticket and artist-news pages remain inaccessible. Fresh venue and exhibitor portal corroborate edition dates but not daily opening times; brochure also inaccessible. Secondary hours remain a lead, not sufficient for promotion. New participating-gallery listing gives preview timing and total fair envelope only, not exact public opening hours. Newly retrieved specialist ceramics listing gives a 10:00 Friday start, unlike 11:00 currently displayed, and 17:00 Sunday end; does not give complete daily hours. Seek official 2027 ticket timetable before promoting. New secondary design listing explicitly leaves hours unspecified; no promotion.",
+      "rationale": "Edition-specific Somerset House public ticket timetable confirms the exact hours. Previous conflicting and failed retrievals remain in review history; only the retrieved confirming venue source supports this status.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1586,10 +1643,51 @@
             "published:2026-12-06:operative-scope:collect-ceramics"
           ],
           "rationale": "Three direct organiser URL variants failed. Retrieved secondary listing repeats exact 2027 public hours and links ticket page but declares AI-assisted checking, and may derive from the same inaccessible page. Do not promote exact hours or URL solely on this evidence. Venue's freshly retrieved 2027 programme confirms public fair dates and ticket release month but does not establish exact hours or ticket URL. Organiser ticket and artist-news pages remain inaccessible. Fresh venue and exhibitor portal corroborate edition dates but not daily opening times; brochure also inaccessible. Secondary hours remain a lead, not sufficient for promotion. New participating-gallery listing gives preview timing and total fair envelope only, not exact public opening hours. Newly retrieved specialist ceramics listing gives a 10:00 Friday start, unlike 11:00 currently displayed, and 17:00 Sunday end; does not give complete daily hours. Seek official 2027 ticket timetable before promoting."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": "11:00–17:00",
+          "dates": [
+            "2027-02-28"
+          ],
+          "observationIds": [
+            "published:2026-12-05:collect-kew-highgate:collect-ticket",
+            "published:2026-12-05:collect-kew-highgate:collect-secondary",
+            "published:2026-12-06:access-recheck:ticket-attempt",
+            "published:2026-12-06:collect-recheck-2:archup",
+            "published:2026-12-06:collect-recheck-2:bare",
+            "published:2026-12-06:collect-recheck-2:no-www",
+            "published:2026-12-06:collect-recheck-2:slash",
+            "published:2026-12-06:evening-material:collect-ticket",
+            "published:2026-12-06:evening-material:collect-venue",
+            "published:2026-12-06:evening-material:collect-news",
+            "published:2026-12-06:late-material:collect-venue",
+            "published:2026-12-06:late-material:collect-exhibitor",
+            "published:2026-12-06:late-material:collect-booking",
+            "published:2026-12-06:late-material:collect-brochure",
+            "published:2026-12-06:late-material:collect-secondary",
+            "published:2026-12-06:market-specific-late:collect-gallery",
+            "published:2026-12-06:operative-scope:collect-ceramics",
+            "published:2026-12-06:hackney-public-holiday:collect-design"
+          ],
+          "rationale": "Three direct organiser URL variants failed. Retrieved secondary listing repeats exact 2027 public hours and links ticket page but declares AI-assisted checking, and may derive from the same inaccessible page. Do not promote exact hours or URL solely on this evidence. Venue's freshly retrieved 2027 programme confirms public fair dates and ticket release month but does not establish exact hours or ticket URL. Organiser ticket and artist-news pages remain inaccessible. Fresh venue and exhibitor portal corroborate edition dates but not daily opening times; brochure also inaccessible. Secondary hours remain a lead, not sufficient for promotion. New participating-gallery listing gives preview timing and total fair envelope only, not exact public opening hours. Newly retrieved specialist ceramics listing gives a 10:00 Friday start, unlike 11:00 currently displayed, and 17:00 Sunday end; does not give complete daily hours. Seek official 2027 ticket timetable before promoting. New secondary design listing explicitly leaves hours unspecified; no promotion."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": "11:00–17:00",
+          "dates": [
+            "2027-02-28"
+          ],
+          "observationIds": [
+            "published:2026-12-16:857:collect-organiser-attempt"
+          ],
+          "rationale": "Direct organiser booking page unavailable; this retrieval alone does not establish public hours. Retained as non-confirming evidence."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Check edition-specific booking or venue listing when tickets go live."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Recheck if Somerset House updates the 2027 public timetable."
     }
   ]
 }

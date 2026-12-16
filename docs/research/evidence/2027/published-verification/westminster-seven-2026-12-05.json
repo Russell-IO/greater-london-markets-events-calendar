@@ -206,6 +206,19 @@
       "locator": "23–34",
       "facts": "Page updated 20 November 2026 describes temporary stall relocation from 23 November and ordinary Monday–Saturday 08:00–18:00. Statement that market remains open as usual concerns temporary layout, not festive dates.",
       "sourceLastUpdated": "2026-11-20"
+    },
+    {
+      "id": "published:2026-12-16:857:church-council",
+      "sourceId": "source:https://www.westminster.gov.uk/licensing/markets-and-street-trading/markets-westminster/church-street-nw8",
+      "url": "https://www.westminster.gov.uk/licensing/markets-and-street-trading/markets-westminster/church-street-nw8",
+      "publisher": "Westminster City Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "20–32",
+      "facts": "Ordinary market hours Monday–Saturday 08:00–18:00. Page last updated 26 October 2026; no specific 2027 New Year or Christmas closure."
     }
   ],
   "checks": [
@@ -401,9 +414,10 @@
         "published:2026-12-06:trial-and-westminster:westminster-casual",
         "published:2026-12-06:venue-scope:westminster-compliance",
         "published:2026-12-06:venue-scope:westminster-standard-alt",
-        "published:2026-12-06:venue-scope:westminster-casual-alt"
+        "published:2026-12-06:venue-scope:westminster-casual-alt",
+        "published:2026-12-16:857:church-council"
       ],
-      "rationale": "Inspected page does not establish all listed 2027 exceptions. Nonmatching weekdays are redundant; applicable closure dates need source support or a separate explicit editorial policy. Newly located October 2026 committee agenda identifies revised 2027 conditions; final standard/casual appendices could not be retrieved and the agenda itself does not establish blanket festive closures. Removed only dates that cannot match the published ordinary weekdays. Remaining dates are outstanding. Public compliance page still points to 2017 conditions, and the alternate committee hostname for final 2027 documents failed. Do not apply superseded or unreadable conditions as a blanket 2027 closure policy.",
+      "rationale": "Current market page supports ordinary schedule but does not establish either 2027 holiday closure.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -436,10 +450,30 @@
             "published:2026-12-06:trial-and-westminster:westminster-casual"
           ],
           "rationale": "Inspected page does not establish all listed 2027 exceptions. Nonmatching weekdays are redundant; applicable closure dates need source support or a separate explicit editorial policy. Newly located October 2026 committee agenda identifies revised 2027 conditions; final standard/casual appendices could not be retrieved and the agenda itself does not establish blanket festive closures. Removed only dates that cannot match the published ordinary weekdays. Remaining dates are outstanding."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:west-seven:churchStreetMarket",
+            "published:2026-12-06:trial-and-westminster:westminster-agenda",
+            "published:2026-12-06:trial-and-westminster:westminster-conditions",
+            "published:2026-12-06:trial-and-westminster:westminster-casual",
+            "published:2026-12-06:venue-scope:westminster-compliance",
+            "published:2026-12-06:venue-scope:westminster-standard-alt",
+            "published:2026-12-06:venue-scope:westminster-casual-alt"
+          ],
+          "rationale": "Inspected page does not establish all listed 2027 exceptions. Nonmatching weekdays are redundant; applicable closure dates need source support or a separate explicit editorial policy. Newly located October 2026 committee agenda identifies revised 2027 conditions; final standard/casual appendices could not be retrieved and the agenda itself does not establish blanket festive closures. Removed only dates that cannot match the published ordinary weekdays. Remaining dates are outstanding. Public compliance page still points to 2017 conditions, and the alternate committee hostname for final 2027 documents failed. Do not apply superseded or unreadable conditions as a blanket 2027 closure policy."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Review final 2027 conditions and market-specific operation plans once directly accessible."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Review final 2027 conditions or Church Street-specific festive trading notice."
     },
     {
       "productionId": "churchStreetMarket",

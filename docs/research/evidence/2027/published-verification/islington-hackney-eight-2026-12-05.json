@@ -236,6 +236,58 @@
       "outcome": "retrieved-page-text",
       "locator": "0–24; follow-up find Christmas inaccessible",
       "facts": "Alternate hostname returned readable navigation including three market areas; festive text not obtained. Follow-up find returned inaccessible. Do not certify indexed festive wording as directly retrieved."
+    },
+    {
+      "id": "published:2026-12-16:857:chapel-council",
+      "sourceId": "source:https://www.islington.gov.uk/business/markets/market-information-for-customers",
+      "url": "https://www.islington.gov.uk/business/markets/market-information-for-customers",
+      "publisher": "Islington Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "50–68",
+      "facts": "Ordinary hours Tuesday–Saturday 09:00–18:00, Sunday 08:30–16:00; no holiday closure stated for the three selected 2027 dates."
+    },
+    {
+      "id": "published:2026-12-16:857:chatsworth-council",
+      "sourceId": "source:https://www.hackney.gov.uk/business-and-licensing/markets-and-street-trading/chatsworth-road-market",
+      "url": "https://www.hackney.gov.uk/business-and-licensing/markets-and-street-trading/chatsworth-road-market",
+      "publisher": "Hackney Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "35–69",
+      "facts": "Market normally Sunday 10:00–17:00; no 2027 Boxing Day closure stated."
+    },
+    {
+      "id": "published:2026-12-16:857:chatsworth-nmtf-index",
+      "sourceId": "source:https://www.nmtf.co.uk/market-near-me/chatsworth-road-market",
+      "url": "https://www.nmtf.co.uk/market-near-me/chatsworth-road-market",
+      "publisher": "National Market Traders Federation",
+      "role": "secondary-listing",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "indexed-page-extract",
+      "locator": "Search result extract",
+      "facts": "Index indicates a standing closure on Easter Sunday and Sundays following Christmas and New Year; direct page was not readable, and applicability to Boxing Day 2027 has not been established."
+    },
+    {
+      "id": "published:2026-12-16:857:chatsworth-nmtf-attempt",
+      "sourceId": "source:https://www.nmtf.co.uk/market-near-me/chatsworth-road-market",
+      "url": "https://www.nmtf.co.uk/market-near-me/chatsworth-road-market",
+      "publisher": "National Market Traders Federation",
+      "role": "secondary-listing",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "page-inaccessible-via-retrieval-tool",
+      "locator": "Direct retrieval line 0",
+      "facts": "Only challenge/interstitial returned; no market schedule retrieved."
     }
   ],
   "checks": [
@@ -520,9 +572,29 @@
       "scopeBasis": "standing-pattern-not-confirmed-dates",
       "status": "not-established",
       "observationIds": [
-        "published:2026-12-05:islington-eight"
+        "published:2026-12-05:islington-eight",
+        "published:2026-12-16:857:chapel-council"
       ],
-      "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone."
+      "rationale": "Current council schedule supports ordinary weekdays only. None of the three operative 2027 exclusions is established.",
+      "reviewHistory": [
+        {
+          "reviewedOn": "2026-12-05",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25",
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:islington-eight"
+          ],
+          "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone."
+        }
+      ],
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Check Islington market-specific 2027 festive notice or explicit standing closure policy."
     },
     {
       "productionId": "chapelMarket",
@@ -1229,9 +1301,12 @@
       "scopeBasis": "standing-pattern-not-confirmed-dates",
       "status": "not-established",
       "observationIds": [
-        "published:2026-12-05:hackney-eight:chatsworthRoadMarket"
+        "published:2026-12-05:hackney-eight:chatsworthRoadMarket",
+        "published:2026-12-16:857:chatsworth-council",
+        "published:2026-12-16:857:chatsworth-nmtf-index",
+        "published:2026-12-16:857:chatsworth-nmtf-attempt"
       ],
-      "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-25; no new closure evidence, retained dates remain unestablished.",
+      "rationale": "Council confirms ordinary Sunday market; NMTF indexed standing exception is a material lead but direct page returned an interstitial. Do not infer Boxing Day 2027 closure from inaccessible or ambiguous policy.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1247,10 +1322,23 @@
             "published:2026-12-05:hackney-eight:chatsworthRoadMarket"
           ],
           "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:hackney-eight:chatsworthRoadMarket"
+          ],
+          "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-25; no new closure evidence, retained dates remain unestablished."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Review organiser's standing exception policy or 2027 festive announcement."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Retrieve NMTF entry or obtain Hackney market-specific Boxing Day 2027 confirmation."
     },
     {
       "productionId": "chatsworthRoadMarket",
