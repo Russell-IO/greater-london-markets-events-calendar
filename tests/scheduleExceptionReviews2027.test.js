@@ -178,9 +178,16 @@ test("official Green market New Year closures do not change the separate street 
  }
 });
 
-test("St James's existing New Year closure follows its explicit bank-holiday policy",()=>{
- const id="stJamesStreetFoodMarket";
- expect(calendarData.normalSchedules.find(r=>r.eventId===id).exclude.dates).toEqual(["2027-01-01"]);
+test("St James's market excludes all eight English bank holidays, not ordinary weekdays",()=>{
+ const id="stJamesStreetFoodMarket",name="St James's Piccadilly Street Food Market";
+ const holidays=["2027-01-01","2027-03-26","2027-03-29","2027-05-03","2027-05-31","2027-08-30","2027-12-27","2027-12-28"];
+ expect(calendarData.normalSchedules.find(r=>r.eventId===id).exclude.dates).toEqual(holidays);
  expect(calendarData.holidayReviewEventIds).not.toContain(id);
- expect(getNormalScheduleEvents(date("2027-01-01"),calendarData).some(e=>e.name==="St James's Street Food Market")).toBe(false);
+ for(const day of holidays){
+  expect(getEventsForDate(date(day),calendarData).some(e=>e.name===name)).toBe(false);
+  expect(getScheduleExceptionReviews(date(day),calendarData).some(e=>e.name===name)).toBe(false);
+ }
+ for(const day of ["2027-01-04","2027-03-25","2027-03-30","2027-05-04","2027-06-01","2027-08-31","2027-12-29"]){
+  expect(getNormalScheduleEvents(date(day),calendarData).find(e=>e.name===name).time).toBe("11:00–15:00");
+ }
 });

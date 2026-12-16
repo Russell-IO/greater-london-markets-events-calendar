@@ -71,7 +71,7 @@ const expected = {
   "struttonGroundMarket": 260,
   "whitecrossStreetMarket": 260,
   "lowerMarshMarket": 260,
-  "stJamesStreetFoodMarket": 260,
+  "stJamesStreetFoodMarket": 253,
   "shepherdsBushMarket": 304,
   "ryeLaneIndoorMarket": 362,
   "telegraphHillMarket": 51,

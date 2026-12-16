@@ -22,6 +22,13 @@ test("published worklist snapshot covers every outstanding live claim exactly on
  const revised=live.get(successor);
  expect(revised.status).toBe("not-established");
  expect(revised.verification.reviewHistory.some(h=>h.status==="not-established"&&key({...revised,value:h.value})===predecessor)).toBe(true);
+ const stJamesBefore=key({productionId:"stJamesStreetFoodMarket",scope:"normal",field:"exclusions",value:{dates:["2027-01-01"]}});
+ const stJamesAfter=key({productionId:"stJamesStreetFoodMarket",scope:"normal",field:"exclusions",value:{dates:["2027-01-01","2027-03-26","2027-03-29","2027-05-03","2027-05-31","2027-08-30","2027-12-27","2027-12-28"]}});
+ expect(keys).toContain(stJamesBefore);
+ expect(live.has(stJamesBefore)).toBe(false);
+ const stJames=live.get(stJamesAfter);
+ expect(stJames.status).toBe("supported");
+ expect(stJames.verification.reviewHistory.some(h=>h.status==="supported"&&key({...stJames,value:h.value})===stJamesBefore)).toBe(true);
  expect(report.outstanding.every(r=>keys.includes(r.claimKey)||r.claimKey===successor)).toBe(true);
  for(const row of manifest.rows){
   const current=live.get(key(row));

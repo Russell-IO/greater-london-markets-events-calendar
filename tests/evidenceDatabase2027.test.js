@@ -644,7 +644,7 @@ describe("2027 provenance database frozen inventory and migration",()=>{
       hounslowWestMarketCarBoot:{before:["2027-01-01","2027-12-25","2027-12-26"],after:["2027-12-25","2027-12-26"]},
       newAddingtonMarket:{before:["2027-01-01","2027-12-25","2027-12-26"],after:["2027-01-01"]},
       southHarrowIndoorMarket:{before:["2027-01-01","2027-12-25","2027-12-26"],after:["2027-01-01","2027-12-25"]},
-      stJamesStreetFoodMarket:{before:["2027-01-01","2027-12-25","2027-12-26"],after:["2027-01-01"]},
+      stJamesStreetFoodMarket:{before:["2027-01-01","2027-12-25","2027-12-26"],after:["2027-01-01","2027-03-26","2027-03-29","2027-05-03","2027-05-31","2027-08-30","2027-12-27","2027-12-28"]},
       hampsteadSaturdayIndoorMarket:{before:["2027-01-01","2027-12-25","2027-12-26"],after:["2027-12-25"]},
       islingtonSquareSaturdayMarket:{before:["2027-01-01","2027-12-25","2027-12-26"],after:["2027-12-25"]},
       rathboneMarket:{before:["2027-01-01","2027-12-25","2027-12-26"],after:["2027-01-01","2027-12-25"]},

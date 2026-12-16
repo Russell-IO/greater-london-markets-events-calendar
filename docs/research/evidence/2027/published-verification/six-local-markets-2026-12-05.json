@@ -365,7 +365,14 @@
       "field": "exclusions",
       "value": {
         "dates": [
-          "2027-01-01"
+          "2027-01-01",
+          "2027-03-26",
+          "2027-03-29",
+          "2027-05-03",
+          "2027-05-31",
+          "2027-08-30",
+          "2027-12-27",
+          "2027-12-28"
         ]
       },
       "scopeBasis": "standing-pattern-not-confirmed-dates",
@@ -375,7 +382,7 @@
         "published:2026-12-16:859:st-james-market-current",
         "published:2026-12-16:859:st-james-bank-holidays-2027"
       ],
-      "rationale": "Venue's market-specific standing closure on bank holidays and government calendar support the selected 1 January 2027 exclusion. Distinguish church building's festive opening hours. Seven additional bank holidays fall on usual weekdays and are absent from selected exclusions; track separate correction, do not assert that selected list is exhaustive.",
+      "rationale": "The venue explicitly states that StreetFoodish Market closes on bank holidays; the official England and Wales 2027 calendar lists these eight dates, all on ordinary market weekdays. This supports the complete exclusion list under the current standing policy, not individually announced closures. Church building hours are separate.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -404,10 +411,25 @@
             "published:2026-12-05:six-local:stJamesStreetFoodMarket"
           ],
           "rationale": "Exact 2027 holiday exclusion list not established. Structural reconciliation against supported ordinary weekdays removes only 2027-12-25, 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "supported",
+          "value": {
+            "dates": [
+              "2027-01-01"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-16:859:st-james-street-food-policy",
+            "published:2026-12-16:859:st-james-market-current",
+            "published:2026-12-16:859:st-james-bank-holidays-2027"
+          ],
+          "rationale": "Venue's market-specific standing closure on bank holidays and government calendar support the selected 1 January 2027 exclusion. Distinguish church building's festive opening hours. Seven additional bank holidays fall on usual weekdays and are absent from selected exclusions; track separate correction, do not assert that selected list is exhaustive."
         }
       ],
       "reviewedOn": "2026-12-16",
-      "nextReviewTrigger": "Correct remaining bank-holiday dates in reviewed PR, monitor changes to standing market policy."
+      "nextReviewTrigger": "Monitor changes to the venue's market-specific closure policy or official bank-holiday calendar."
     },
     {
       "productionId": "stJamesStreetFoodMarket",

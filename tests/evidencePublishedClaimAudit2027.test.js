@@ -53,7 +53,7 @@ test("retired exclusion reviews retain original evidence and do not alter the 20
  expect(report.retiredExclusions).toHaveLength(batch.retirements.length+1);
  expect(report.summary.retiredExclusionClaims).toBe(batch.retirements.length+1);
  expect(report.retiredExclusions.every(r=>r.verification.status==="not-established"&&r.verification.observationIds.length>0)).toBe(true);
- expect(inventory.renderedOccurrences.normal).toBe(24375);
+ expect(inventory.renderedOccurrences.normal).toBe(24368);
  const impact=holidayExclusionImpact();
  for(const r of report.retiredExclusions){
   expect(impact.some(i=>i.productionId===r.productionId)).toBe(false);
@@ -103,7 +103,8 @@ test("South Harrow ordinary hours and St James's selected bank-holiday closure h
  expect(harrow.verification.reviewHistory.some(h=>h.status==="not-established")).toBe(true);
  expect(report.rows.find(r=>r.productionId==="southHarrowIndoorMarket"&&r.field==="exclusions").status).toBe("not-established");
  const stJames=report.rows.find(r=>r.productionId==="stJamesStreetFoodMarket"&&r.field==="exclusions");
- expect(stJames.value).toEqual({dates:["2027-01-01"]});
+ expect(stJames.value).toEqual({dates:["2027-01-01","2027-03-26","2027-03-29","2027-05-03","2027-05-31","2027-08-30","2027-12-27","2027-12-28"]});
+ expect(stJames.verification.reviewHistory.some(h=>h.status==="supported"&&JSON.stringify(h.value)===JSON.stringify({dates:["2027-01-01"]}))).toBe(true);
  expect(stJames.status).toBe("supported");
  expect(stJames.verification.reviewHistory.some(h=>h.status==="not-established")).toBe(true);
 });
