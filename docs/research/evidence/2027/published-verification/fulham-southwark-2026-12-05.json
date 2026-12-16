@@ -120,6 +120,19 @@
       "outcome": "retrieved-page-text",
       "locator": "6–14,165–169",
       "facts": "Camberwell Green operator gives ordinary Saturday 10:00–15:00. No explicit Christmas Day 2027 exception established."
+    },
+    {
+      "id": "published:2026-12-16:857:deal-council",
+      "sourceId": "source:https://www.southwark.gov.uk/business-and-licences/markets-and-street-trading/southwark-council-run-markets/deal-porter-square",
+      "url": "https://www.southwark.gov.uk/business-and-licences/markets-and-street-trading/southwark-council-run-markets/deal-porter-square",
+      "publisher": "Southwark Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "26–36, 55",
+      "facts": "Visitor directory for Deal Porter Square lists daily 10:00–20:00 operation, last updated 15 October 2024. No specific holiday closure dates stated; existing conditional licensing policy does not establish all visitor-facing market closures."
     }
   ],
   "checks": [
@@ -320,9 +333,10 @@
       "observationIds": [
         "published:2026-12-05:fulham-southwark:dealPorterSquareMarket",
         "published:2026-12-06:standing-holiday:southwark-fulham-southwark",
-        "published:2026-12-06:trader-policy-reconciliation:southwark-licence"
+        "published:2026-12-06:trader-policy-reconciliation:southwark-licence",
+        "published:2026-12-16:857:deal-council"
       ],
-      "rationale": "Ordinary opening pattern does not establish exact holiday exclusions for 2027. June 2026 licensed-location schedule lists Canada Water and Camberwell Green Mon–Sat, but exact visitor-facing market scope needs checking (Deal Porter public directory advertises daily trading; Camberwell Green may be independently operated). Do not automatically apply the street-trader licence condition to all market activity. Archived licence clause 36 provides a conditional standing restriction but scope and current applicability to these two exact market identities are not established; no promotion.",
+      "rationale": "Ordinary opening pattern does not establish exact holiday exclusions for 2027. June 2026 licensed-location schedule lists Canada Water and Camberwell Green Mon–Sat, but exact visitor-facing market scope needs checking (Deal Porter public directory advertises daily trading; Camberwell Green may be independently operated). Do not automatically apply the street-trader licence condition to all market activity. Archived licence clause 36 provides a conditional standing restriction but scope and current applicability to these two exact market identities are not established; no promotion. Current visitor directory still lists daily ordinary trading without festive exceptions; prior conditional licensed trader rules and scope mismatch remain unresolved. No promotion for any of the three operative exclusions.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -354,10 +368,27 @@
             "published:2026-12-06:standing-holiday:southwark-fulham-southwark"
           ],
           "rationale": "Ordinary opening pattern does not establish exact holiday exclusions for 2027. June 2026 licensed-location schedule lists Canada Water and Camberwell Green Mon–Sat, but exact visitor-facing market scope needs checking (Deal Porter public directory advertises daily trading; Camberwell Green may be independently operated). Do not automatically apply the street-trader licence condition to all market activity."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25",
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:fulham-southwark:dealPorterSquareMarket",
+            "published:2026-12-06:standing-holiday:southwark-fulham-southwark",
+            "published:2026-12-06:trader-policy-reconciliation:southwark-licence"
+          ],
+          "rationale": "Ordinary opening pattern does not establish exact holiday exclusions for 2027. June 2026 licensed-location schedule lists Canada Water and Camberwell Green Mon–Sat, but exact visitor-facing market scope needs checking (Deal Porter public directory advertises daily trading; Camberwell Green may be independently operated). Do not automatically apply the street-trader licence condition to all market activity. Archived licence clause 36 provides a conditional standing restriction but scope and current applicability to these two exact market identities are not established; no promotion."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Confirm current market-specific licence/operator terms and any agreed festive exceptions."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek market-specific agreement/2027 festive operation plan or explicit applicable standing conditions."
     },
     {
       "productionId": "dealPorterSquareMarket",

@@ -67,6 +67,32 @@
       "outcome": "retrieved-page-text",
       "locator": "161–182",
       "facts": "Chrisp Street market trades ordinarily Monday–Saturday 08:00–18:00; no market-specific 2027 New Year or Christmas closure stated."
+    },
+    {
+      "id": "published:2026-12-16:857:columbia-visitor",
+      "sourceId": "source:https://columbiaroad.info/flower-market/",
+      "url": "https://columbiaroad.info/flower-market/",
+      "publisher": "Columbia Road Flower Market website",
+      "role": "market-visitor-site",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "24–48",
+      "facts": "Ordinary Sunday flower market starts at 08:00 and finishes around 15:00; no specific 26 December 2027 closure stated. Distinguish stalls from shops."
+    },
+    {
+      "id": "published:2026-12-16:857:columbia-independent",
+      "sourceId": "source:https://www.columbiaroadflowers.co.uk/market/columbia-road-flower-market-opening-times/",
+      "url": "https://www.columbiaroadflowers.co.uk/market/columbia-road-flower-market-opening-times/",
+      "publisher": "Columbia Road Flowers",
+      "role": "secondary-independent-guide",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "0, 11–16, 51–65",
+      "facts": "Independent guide explicitly not affiliated with the market. November 2026 update leaves 27 December 2026, 3 January 2027 and Easter 2027 awaiting confirmation; does not establish Boxing Day 2027 closure."
     }
   ],
   "checks": [
@@ -548,9 +574,11 @@
       "observationIds": [
         "published:2026-12-05:tower-eight",
         "published:2026-12-06:policy-sweep:th-directory",
-        "published:2026-12-06:policy-sweep:th-conditions"
+        "published:2026-12-06:policy-sweep:th-conditions",
+        "published:2026-12-16:857:columbia-visitor",
+        "published:2026-12-16:857:columbia-independent"
       ],
-      "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-01-01, 2027-12-25. No new closure evidence or promotion; remaining operative dates require review.",
+      "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-01-01, 2027-12-25. No new closure evidence or promotion; remaining operative dates require review. Market site confirms normal Sunday operation only; independent guide flags other festive Sundays as uncertain. Neither establishes the operative 26 December 2027 exclusion. Its approximate 15:00 finish is a separate ordinary-hours scope lead; do not change hours here.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -583,10 +611,25 @@
             "published:2026-12-06:policy-sweep:th-conditions"
           ],
           "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:tower-eight",
+            "published:2026-12-06:policy-sweep:th-directory",
+            "published:2026-12-06:policy-sweep:th-conditions"
+          ],
+          "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-01-01, 2027-12-25. No new closure evidence or promotion; remaining operative dates require review."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Check market-specific 2027 festive schedule or explicitly applicable standing holiday policy."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Check market/council dated 2027 festive notice or applicable standing policy."
     },
     {
       "productionId": "columbiaRoadFlowerMarket",

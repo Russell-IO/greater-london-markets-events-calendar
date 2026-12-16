@@ -327,6 +327,19 @@
       "outcome": "retrieved-page-text",
       "locator": "3–14,35–132; About/Visiting links return same page",
       "facts": "Readable extraction is predominantly navigation, image links and newsletter form; no readable specific Christmas Day 2027 trading notice. About and Visiting link retrieval returned same page."
+    },
+    {
+      "id": "published:2026-12-16:857:crystal-festive",
+      "sourceId": "source:https://www.crystalpalacefoodmarket.co.uk/",
+      "url": "https://www.crystalpalacefoodmarket.co.uk/",
+      "publisher": "Crystal Palace Food Market",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "51–53, 69–73",
+      "facts": "Current 12 December 2026 market notice schedules special Christmas Eve trading on 24 December 2026, no market on 26 December 2026 and 2 January 2027, and reopening on 9 January 2027. Does not establish Christmas Day 2027 closure."
     }
   ],
   "checks": [
@@ -784,9 +797,10 @@
       "scopeBasis": "standing-pattern-not-confirmed-dates",
       "status": "not-established",
       "observationIds": [
-        "published:2026-12-05:community-food-twelve:crystal"
+        "published:2026-12-05:community-food-twelve:crystal",
+        "published:2026-12-16:857:crystal-festive"
       ],
-      "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Structural reconciliation only, using existing retrieved ordinary recurrence evidence; no new holiday source or status promotion. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-26, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed.",
+      "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Structural reconciliation only, using existing retrieved ordinary recurrence evidence; no new holiday source or status promotion. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-26, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed. Organiser's dated 2026/early-2027 Christmas plan confirms historical closures and special trading, not Christmas Day 2027. The sole operative exclusion remains unconfirmed.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -802,9 +816,23 @@
             "published:2026-12-05:community-food-twelve:crystal"
           ],
           "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:community-food-twelve:crystal"
+          ],
+          "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Structural reconciliation only, using existing retrieved ordinary recurrence evidence; no new holiday source or status promotion. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-26, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed."
         }
       ],
-      "reviewedOn": "2026-12-06"
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Check organiser's Christmas 2027 plan when published."
     },
     {
       "productionId": "crystalPalaceFoodMarket",
