@@ -1,0 +1,634 @@
+{
+  "schemaVersion": 1,
+  "year": 2026,
+  "migratedOn": "2026-12-16",
+  "purpose": "Recover remaining one-off schedule decisions; distinguish reported archival assertions and unknown source/date precision from fresh retrieval. No duplicate admission/geography migration.",
+  "archive": {
+    "path": "docs/event-audit-2026-2027.md",
+    "commit": "fd8a6f89eec48c0c9fc3500d82a91cc414f6ebc3",
+    "blobSha": "aa07f872228caff0fcb7e797ae620a298c168bd1"
+  },
+  "sources": [
+    {
+      "id": "source:https://www.youractonbid.co.uk/your-acton-makers-market/",
+      "url": "https://www.youractonbid.co.uk/your-acton-makers-market/",
+      "publisher": "Your Acton BID",
+      "type": "bid",
+      "authority": "event-listing"
+    },
+    {
+      "id": "source:https://www.youractonbid.co.uk/events/acton-bid-makers-market-19th-september/",
+      "url": "https://www.youractonbid.co.uk/events/acton-bid-makers-market-19th-september/",
+      "publisher": "Your Acton BID",
+      "type": "bid",
+      "authority": "event-listing"
+    },
+    {
+      "id": "source:https://www.w4artanddesign.co.uk/",
+      "url": "https://www.w4artanddesign.co.uk/",
+      "publisher": "W4 Art & Design",
+      "type": "organiser",
+      "authority": "primary-event"
+    }
+  ],
+  "observations": [
+    {
+      "id": "observation:2026:makers-dates",
+      "eventId": "makersMarket",
+      "sourceId": "source:https://www.youractonbid.co.uk/your-acton-makers-market/",
+      "consultation": {
+        "value": null,
+        "precision": "unknown",
+        "basis": "exact consultation date not recorded for this assertion"
+      },
+      "recordedOutcome": "historical-reported-retrieval",
+      "facts": {
+        "dates": [
+          "2026-04-18",
+          "2026-06-20",
+          "2026-09-19",
+          "2026-12-12"
+        ],
+        "hours": {
+          "opens": "10:00",
+          "closes": "16:30"
+        },
+        "datesSubjectToChange": true
+      },
+      "evidenceRef": {
+        "lineStart": 60,
+        "lineEnd": 60
+      },
+      "sourceLocator": {
+        "lineStart": 152,
+        "lineEnd": 152
+      }
+    },
+    {
+      "id": "observation:2026:makers-dec-recheck",
+      "eventId": "makersMarket",
+      "sourceId": "source:https://www.youractonbid.co.uk/events/acton-bid-makers-market-19th-september/",
+      "consultation": {
+        "value": "2026-11-28",
+        "precision": "day",
+        "basis": "dated recheck section"
+      },
+      "recordedOutcome": "historical-reported-retrieval",
+      "facts": {
+        "date": "2026-12-12",
+        "hours": {
+          "opens": "10:00",
+          "closes": "16:30"
+        },
+        "reportedPostcode": "W3 6BD"
+      },
+      "evidenceRef": {
+        "lineStart": 281,
+        "lineEnd": 281
+      },
+      "sourceLocator": {
+        "lineStart": 299,
+        "lineEnd": 299
+      }
+    },
+    {
+      "id": "observation:2026:open-art-updates",
+      "eventId": "openArtMarket",
+      "sourceId": null,
+      "consultation": {
+        "value": null,
+        "precision": "unknown",
+        "basis": "exact consultation date not recorded for this assertion"
+      },
+      "recordedOutcome": "historical-reported-retrieval",
+      "facts": {
+        "dates": [
+          "2026-03-29",
+          "2026-05-31",
+          "2026-08-02",
+          "2026-11-01",
+          "2026-11-29"
+        ],
+        "hours": {
+          "opens": "11:00",
+          "closes": "16:00"
+        },
+        "unsupportedDate": "2026-08-30"
+      },
+      "evidenceRef": {
+        "lineStart": 44,
+        "lineEnd": 61
+      },
+      "sourceGap": "Exact individual organiser update URL not retained; stable market destination is not substituted."
+    },
+    {
+      "id": "observation:2026:winter-fair",
+      "eventId": "winterFair",
+      "sourceId": "source:https://www.w4artanddesign.co.uk/",
+      "consultation": {
+        "value": null,
+        "precision": "unknown",
+        "basis": "exact consultation date not recorded for this assertion"
+      },
+      "recordedOutcome": "historical-reported-retrieval",
+      "facts": {
+        "dates": [
+          "2026-11-20",
+          "2026-11-21"
+        ],
+        "sessions": [
+          {
+            "date": "2026-11-20",
+            "hours": {
+              "opens": "18:00",
+              "closes": "21:00"
+            }
+          },
+          {
+            "date": "2026-11-21",
+            "hours": {
+              "opens": "10:30",
+              "closes": "18:00"
+            }
+          }
+        ]
+      },
+      "evidenceRef": {
+        "lineStart": 62,
+        "lineEnd": 62
+      },
+      "sourceLocator": {
+        "lineStart": 154,
+        "lineEnd": 154
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim:2026:makers-dates",
+      "eventId": "makersMarket",
+      "scope": {
+        "year": 2026,
+        "kind": "date-set",
+        "dates": [
+          "2026-04-18",
+          "2026-06-20",
+          "2026-09-19",
+          "2026-12-12"
+        ]
+      },
+      "field": "dates",
+      "normalizedValue": [
+        "2026-04-18",
+        "2026-06-20",
+        "2026-09-19",
+        "2026-12-12"
+      ],
+      "relation": "supports",
+      "observationIds": [
+        "observation:2026:makers-dates"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    },
+    {
+      "id": "claim:2026:makers-hours",
+      "eventId": "makersMarket",
+      "scope": {
+        "year": 2026,
+        "kind": "date-set",
+        "dates": [
+          "2026-04-18",
+          "2026-06-20",
+          "2026-09-19",
+          "2026-12-12"
+        ]
+      },
+      "field": "hours",
+      "normalizedValue": {
+        "opens": "10:00",
+        "closes": "16:30"
+      },
+      "relation": "supports",
+      "observationIds": [
+        "observation:2026:makers-dates"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    },
+    {
+      "id": "claim:2026:makers-dec-hours",
+      "eventId": "makersMarket",
+      "scope": {
+        "year": 2026,
+        "kind": "date",
+        "date": "2026-12-12"
+      },
+      "field": "hours",
+      "normalizedValue": {
+        "opens": "10:00",
+        "closes": "16:30"
+      },
+      "relation": "supports",
+      "observationIds": [
+        "observation:2026:makers-dec-recheck"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    },
+    {
+      "id": "claim:2026:open-art-dates",
+      "eventId": "openArtMarket",
+      "scope": {
+        "year": 2026,
+        "kind": "date-set",
+        "dates": [
+          "2026-03-29",
+          "2026-05-31",
+          "2026-08-02",
+          "2026-11-01",
+          "2026-11-29"
+        ]
+      },
+      "field": "dates",
+      "normalizedValue": [
+        "2026-03-29",
+        "2026-05-31",
+        "2026-08-02",
+        "2026-11-01",
+        "2026-11-29"
+      ],
+      "relation": "supports",
+      "observationIds": [
+        "observation:2026:open-art-updates"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    },
+    {
+      "id": "claim:2026:open-art-hours",
+      "eventId": "openArtMarket",
+      "scope": {
+        "year": 2026,
+        "kind": "date-set",
+        "dates": [
+          "2026-03-29",
+          "2026-05-31",
+          "2026-08-02",
+          "2026-11-01",
+          "2026-11-29"
+        ]
+      },
+      "field": "hours",
+      "normalizedValue": {
+        "opens": "11:00",
+        "closes": "16:00"
+      },
+      "relation": "supports",
+      "observationIds": [
+        "observation:2026:open-art-updates"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    },
+    {
+      "id": "claim:2026:open-art-unsupported",
+      "eventId": "openArtMarket",
+      "scope": {
+        "year": 2026,
+        "kind": "date",
+        "date": "2026-08-30"
+      },
+      "field": "dates",
+      "normalizedValue": null,
+      "relation": "does-not-establish",
+      "observationIds": [
+        "observation:2026:open-art-updates"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    },
+    {
+      "id": "claim:2026:winter-fair-dates",
+      "eventId": "winterFair",
+      "scope": {
+        "year": 2026,
+        "kind": "date-set",
+        "dates": [
+          "2026-11-20",
+          "2026-11-21"
+        ]
+      },
+      "field": "dates",
+      "normalizedValue": [
+        "2026-11-20",
+        "2026-11-21"
+      ],
+      "relation": "supports",
+      "observationIds": [
+        "observation:2026:winter-fair"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    },
+    {
+      "id": "claim:2026:winter-fair-friday",
+      "eventId": "winterFair",
+      "scope": {
+        "year": 2026,
+        "kind": "date",
+        "date": "2026-11-20"
+      },
+      "field": "hours",
+      "normalizedValue": {
+        "opens": "18:00",
+        "closes": "21:00"
+      },
+      "relation": "supports",
+      "observationIds": [
+        "observation:2026:winter-fair"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    },
+    {
+      "id": "claim:2026:winter-fair-saturday",
+      "eventId": "winterFair",
+      "scope": {
+        "year": 2026,
+        "kind": "date",
+        "date": "2026-11-21"
+      },
+      "field": "hours",
+      "normalizedValue": {
+        "opens": "10:30",
+        "closes": "18:00"
+      },
+      "relation": "supports",
+      "observationIds": [
+        "observation:2026:winter-fair"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "decision:2026:makers-dates",
+      "eventId": "makersMarket",
+      "scope": {
+        "year": 2026,
+        "kind": "date-set",
+        "dates": [
+          "2026-04-18",
+          "2026-06-20",
+          "2026-09-19",
+          "2026-12-12"
+        ]
+      },
+      "field": "dates",
+      "selectedValue": [
+        "2026-04-18",
+        "2026-06-20",
+        "2026-09-19",
+        "2026-12-12"
+      ],
+      "status": "selected",
+      "claimIds": [
+        "claim:2026:makers-dates"
+      ],
+      "rationale": "Historical calendar selection reported in the original audit; not a fresh confirmation.",
+      "decisionDate": null,
+      "verificationState": "historical-reconciliation-not-fresh",
+      "evidenceRef": {
+        "lineStart": 60,
+        "lineEnd": 60
+      },
+      "nextReview": null
+    },
+    {
+      "id": "decision:2026:makers-hours",
+      "eventId": "makersMarket",
+      "scope": {
+        "year": 2026,
+        "kind": "date-set",
+        "dates": [
+          "2026-04-18",
+          "2026-06-20",
+          "2026-09-19",
+          "2026-12-12"
+        ]
+      },
+      "field": "hours",
+      "selectedValue": {
+        "opens": "10:00",
+        "closes": "16:30"
+      },
+      "status": "selected",
+      "claimIds": [
+        "claim:2026:makers-hours"
+      ],
+      "rationale": "Historical calendar selection reported in the original audit; not a fresh confirmation.",
+      "decisionDate": null,
+      "verificationState": "historical-reconciliation-not-fresh",
+      "evidenceRef": {
+        "lineStart": 60,
+        "lineEnd": 60
+      },
+      "nextReview": null
+    },
+    {
+      "id": "decision:2026:makers-dec-hours",
+      "eventId": "makersMarket",
+      "scope": {
+        "year": 2026,
+        "kind": "date",
+        "date": "2026-12-12"
+      },
+      "field": "hours",
+      "selectedValue": {
+        "opens": "10:00",
+        "closes": "16:30"
+      },
+      "status": "selected",
+      "claimIds": [
+        "claim:2026:makers-dec-hours"
+      ],
+      "rationale": "Historical calendar selection reported in the original audit; not a fresh confirmation.",
+      "decisionDate": null,
+      "verificationState": "historical-reconciliation-not-fresh",
+      "evidenceRef": {
+        "lineStart": 281,
+        "lineEnd": 281
+      },
+      "nextReview": null
+    },
+    {
+      "id": "decision:2026:open-art-dates",
+      "eventId": "openArtMarket",
+      "scope": {
+        "year": 2026,
+        "kind": "date-set",
+        "dates": [
+          "2026-03-29",
+          "2026-05-31",
+          "2026-08-02",
+          "2026-11-01",
+          "2026-11-29"
+        ]
+      },
+      "field": "dates",
+      "selectedValue": [
+        "2026-03-29",
+        "2026-05-31",
+        "2026-08-02",
+        "2026-11-01",
+        "2026-11-29"
+      ],
+      "status": "selected",
+      "claimIds": [
+        "claim:2026:open-art-dates"
+      ],
+      "rationale": "Historical calendar selection reported in the original audit; not a fresh confirmation.",
+      "decisionDate": null,
+      "verificationState": "historical-reconciliation-not-fresh",
+      "evidenceRef": {
+        "lineStart": 61,
+        "lineEnd": 61
+      },
+      "nextReview": null
+    },
+    {
+      "id": "decision:2026:open-art-hours",
+      "eventId": "openArtMarket",
+      "scope": {
+        "year": 2026,
+        "kind": "date-set",
+        "dates": [
+          "2026-03-29",
+          "2026-05-31",
+          "2026-08-02",
+          "2026-11-01",
+          "2026-11-29"
+        ]
+      },
+      "field": "hours",
+      "selectedValue": {
+        "opens": "11:00",
+        "closes": "16:00"
+      },
+      "status": "selected",
+      "claimIds": [
+        "claim:2026:open-art-hours"
+      ],
+      "rationale": "Historical calendar selection reported in the original audit; not a fresh confirmation.",
+      "decisionDate": null,
+      "verificationState": "historical-reconciliation-not-fresh",
+      "evidenceRef": {
+        "lineStart": 61,
+        "lineEnd": 61
+      },
+      "nextReview": null
+    },
+    {
+      "id": "decision:2026:open-art-unsupported",
+      "eventId": "openArtMarket",
+      "scope": {
+        "year": 2026,
+        "kind": "date",
+        "date": "2026-08-30"
+      },
+      "field": "dates",
+      "selectedValue": null,
+      "status": "held",
+      "claimIds": [
+        "claim:2026:open-art-unsupported"
+      ],
+      "rationale": "Unsupported 30 August entry was removed in favour of the reported 2 August date; this does not prove cancellation.",
+      "decisionDate": null,
+      "verificationState": "historical-reconciliation-not-fresh",
+      "evidenceRef": {
+        "lineStart": 44,
+        "lineEnd": 44
+      },
+      "nextReview": "Retain unsupported historical candidate; only revisit if original evidence is recovered."
+    },
+    {
+      "id": "decision:2026:winter-fair-dates",
+      "eventId": "winterFair",
+      "scope": {
+        "year": 2026,
+        "kind": "date-set",
+        "dates": [
+          "2026-11-20",
+          "2026-11-21"
+        ]
+      },
+      "field": "dates",
+      "selectedValue": [
+        "2026-11-20",
+        "2026-11-21"
+      ],
+      "status": "selected",
+      "claimIds": [
+        "claim:2026:winter-fair-dates"
+      ],
+      "rationale": "Historical calendar selection reported in the original audit; not a fresh confirmation.",
+      "decisionDate": null,
+      "verificationState": "historical-reconciliation-not-fresh",
+      "evidenceRef": {
+        "lineStart": 62,
+        "lineEnd": 62
+      },
+      "nextReview": null
+    },
+    {
+      "id": "decision:2026:winter-fair-friday",
+      "eventId": "winterFair",
+      "scope": {
+        "year": 2026,
+        "kind": "date",
+        "date": "2026-11-20"
+      },
+      "field": "hours",
+      "selectedValue": {
+        "opens": "18:00",
+        "closes": "21:00"
+      },
+      "status": "selected",
+      "claimIds": [
+        "claim:2026:winter-fair-friday"
+      ],
+      "rationale": "Historical calendar selection reported in the original audit; not a fresh confirmation.",
+      "decisionDate": null,
+      "verificationState": "historical-reconciliation-not-fresh",
+      "evidenceRef": {
+        "lineStart": 62,
+        "lineEnd": 62
+      },
+      "nextReview": null
+    },
+    {
+      "id": "decision:2026:winter-fair-saturday",
+      "eventId": "winterFair",
+      "scope": {
+        "year": 2026,
+        "kind": "date",
+        "date": "2026-11-21"
+      },
+      "field": "hours",
+      "selectedValue": {
+        "opens": "10:30",
+        "closes": "18:00"
+      },
+      "status": "selected",
+      "claimIds": [
+        "claim:2026:winter-fair-saturday"
+      ],
+      "rationale": "Historical calendar selection reported in the original audit; not a fresh confirmation.",
+      "decisionDate": null,
+      "verificationState": "historical-reconciliation-not-fresh",
+      "evidenceRef": {
+        "lineStart": 62,
+        "lineEnd": 62
+      },
+      "nextReview": null
+    }
+  ],
+  "limitations": [
+    "Open Art Spaces exact individual organiser update URLs were not recorded in the audit; do not equate the stable market landing page with those observations.",
+    "Makers Market summary and December recheck report different postcodes; no venue/geography decision migrated in this batch. Existing metadata history must be consulted before resolving.",
+    "No exact consultation date assigned to the undated schedule summary."
+  ]
+}
