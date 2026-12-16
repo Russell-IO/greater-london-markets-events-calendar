@@ -1,0 +1,891 @@
+{
+  "schemaVersion": 1,
+  "year": 2026,
+  "migratedOn": "2026-12-16",
+  "purpose": "Historical schedule evidence from the dated 28 November rechecks; not a fresh source retrieval. Admission and geography evidence in existing metadata ledgers are not recopied.",
+  "archive": {
+    "path": "docs/event-audit-2026-2027.md",
+    "commit": "fd8a6f89eec48c0c9fc3500d82a91cc414f6ebc3",
+    "blobSha": "aa07f872228caff0fcb7e797ae620a298c168bd1"
+  },
+  "sources": [
+    {
+      "id": "source:https://duckpondmarket.com/events/2026/12/05-duck-pond-market-chiswick-house",
+      "url": "https://duckpondmarket.com/events/2026/12/05-duck-pond-market-chiswick-house",
+      "publisher": "Duck Pond Market",
+      "type": "organiser",
+      "authority": "primary-event"
+    },
+    {
+      "id": "source:https://duckpondmarket.com/events/2026/12/06-duck-pond-market-chiswick-house",
+      "url": "https://duckpondmarket.com/events/2026/12/06-duck-pond-market-chiswick-house",
+      "publisher": "Duck Pond Market",
+      "type": "organiser",
+      "authority": "primary-event"
+    },
+    {
+      "id": "source:https://duckpondmarket.com/events/2026/12/19-duck-pond-market-chiswick-house",
+      "url": "https://duckpondmarket.com/events/2026/12/19-duck-pond-market-chiswick-house",
+      "publisher": "Duck Pond Market",
+      "type": "organiser",
+      "authority": "primary-event"
+    },
+    {
+      "id": "source:https://duckpondmarket.com/events/2026/12/20-duck-pond-market-chiswick-house",
+      "url": "https://duckpondmarket.com/events/2026/12/20-duck-pond-market-chiswick-house",
+      "publisher": "Duck Pond Market",
+      "type": "organiser",
+      "authority": "primary-event"
+    },
+    {
+      "id": "source:https://duckpondmarket.com/chiswick",
+      "url": "https://duckpondmarket.com/chiswick",
+      "publisher": "Duck Pond Market",
+      "type": "organiser",
+      "authority": "primary-event"
+    },
+    {
+      "id": "source:https://chiswickhouseandgardens.org.uk/event/duck-pond-festive-market/",
+      "url": "https://chiswickhouseandgardens.org.uk/event/duck-pond-festive-market/",
+      "publisher": "Chiswick House & Gardens",
+      "type": "venue",
+      "authority": "primary-venue"
+    },
+    {
+      "id": "source:https://chiswicktoday.co.uk/duck-pond-christmas-market-chiswick-house/",
+      "url": "https://chiswicktoday.co.uk/duck-pond-christmas-market-chiswick-house/",
+      "publisher": "Chiswick Today",
+      "type": "press",
+      "authority": "secondary"
+    },
+    {
+      "id": "source:https://www.youractonbid.co.uk/events/your-acton-makers-christmas-market-and-lights-switch-on-for-an-event/",
+      "url": "https://www.youractonbid.co.uk/events/your-acton-makers-christmas-market-and-lights-switch-on-for-an-event/",
+      "publisher": "Your Acton BID",
+      "type": "bid",
+      "authority": "event-listing"
+    },
+    {
+      "id": "source:https://www.youractonbid.co.uk/events/15791/",
+      "url": "https://www.youractonbid.co.uk/events/15791/",
+      "publisher": "Your Acton BID",
+      "type": "bid",
+      "authority": "event-listing"
+    },
+    {
+      "id": "source:https://docs.google.com/forms/d/e/1FAIpQLSfEfnPmtVy2jrrq3Aox4g1Z2fcun3__wDp-mHpjU40URFd2zw/viewform",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSfEfnPmtVy2jrrq3Aox4g1Z2fcun3__wDp-mHpjU40URFd2zw/viewform",
+      "publisher": "Little Club Acton (linked registration)",
+      "type": "registration",
+      "authority": "event-registration"
+    },
+    {
+      "id": "source:https://artification.org.uk/events/",
+      "url": "https://artification.org.uk/events/",
+      "publisher": "ARTification",
+      "type": "organiser",
+      "authority": "primary-event"
+    }
+  ],
+  "observations": [
+    {
+      "id": "observation:2026:duck-2026-12-05",
+      "eventId": "duckPondChristmas",
+      "sourceId": "source:https://duckpondmarket.com/events/2026/12/05-duck-pond-market-chiswick-house",
+      "consultation": {
+        "value": "2026-11-28",
+        "precision": "day",
+        "basis": "dated audit recheck section"
+      },
+      "recordedOutcome": "historical-reported-retrieval",
+      "facts": {
+        "date": "2026-12-05",
+        "hours": {
+          "opens": "10:00",
+          "closes": "15:00"
+        }
+      },
+      "evidenceRef": {
+        "lineStart": 250,
+        "lineEnd": 251
+      }
+    },
+    {
+      "id": "observation:2026:duck-2026-12-06",
+      "eventId": "duckPondChristmas",
+      "sourceId": "source:https://duckpondmarket.com/events/2026/12/06-duck-pond-market-chiswick-house",
+      "consultation": {
+        "value": "2026-11-28",
+        "precision": "day",
+        "basis": "dated audit recheck section"
+      },
+      "recordedOutcome": "historical-reported-retrieval",
+      "facts": {
+        "date": "2026-12-06",
+        "hours": {
+          "opens": "10:00",
+          "closes": "15:00"
+        }
+      },
+      "evidenceRef": {
+        "lineStart": 250,
+        "lineEnd": 252
+      }
+    },
+    {
+      "id": "observation:2026:duck-2026-12-19",
+      "eventId": "duckPondChristmas",
+      "sourceId": "source:https://duckpondmarket.com/events/2026/12/19-duck-pond-market-chiswick-house",
+      "consultation": {
+        "value": "2026-11-28",
+        "precision": "day",
+        "basis": "dated audit recheck section"
+      },
+      "recordedOutcome": "historical-reported-retrieval",
+      "facts": {
+        "date": "2026-12-19",
+        "hours": {
+          "opens": "10:00",
+          "closes": "15:00"
+        }
+      },
+      "evidenceRef": {
+        "lineStart": 250,
+        "lineEnd": 253
+      }
+    },
+    {
+      "id": "observation:2026:duck-2026-12-20",
+      "eventId": "duckPondChristmas",
+      "sourceId": "source:https://duckpondmarket.com/events/2026/12/20-duck-pond-market-chiswick-house",
+      "consultation": {
+        "value": "2026-11-28",
+        "precision": "day",
+        "basis": "dated audit recheck section"
+      },
+      "recordedOutcome": "historical-reported-retrieval",
+      "facts": {
+        "date": "2026-12-20",
+        "hours": {
+          "opens": "10:00",
+          "closes": "15:00"
+        }
+      },
+      "evidenceRef": {
+        "lineStart": 250,
+        "lineEnd": 254
+      }
+    },
+    {
+      "id": "observation:2026:duck-booking",
+      "eventId": "duckPondChristmas",
+      "sourceId": "source:https://duckpondmarket.com/chiswick",
+      "consultation": {
+        "value": "2026-11-28",
+        "precision": "day",
+        "basis": "dated audit recheck section"
+      },
+      "recordedOutcome": "historical-reported-retrieval",
+      "facts": {
+        "bookingHours": {
+          "opens": "10:00",
+          "closes": "15:00"
+        },
+        "publicVisitorWindowEstablished": false
+      },
+      "evidenceRef": {
+        "lineStart": 255,
+        "lineEnd": 255
+      }
+    },
+    {
+      "id": "observation:2026:duck-venue",
+      "eventId": "duckPondChristmas",
+      "sourceId": "source:https://chiswickhouseandgardens.org.uk/event/duck-pond-festive-market/",
+      "consultation": {
+        "value": "2026-11-28",
+        "precision": "day",
+        "basis": "dated audit recheck section"
+      },
+      "recordedOutcome": "historical-reported-retrieval",
+      "facts": {
+        "advertisedHours": {
+          "opens": "10:00",
+          "closes": "16:00"
+        },
+        "weekdaysDistinguished": false
+      },
+      "evidenceRef": {
+        "lineStart": 256,
+        "lineEnd": 256
+      }
+    },
+    {
+      "id": "observation:2026:duck-poster",
+      "eventId": "duckPondChristmas",
+      "sourceId": "source:https://chiswicktoday.co.uk/duck-pond-christmas-market-chiswick-house/",
+      "consultation": {
+        "value": "2026-11-28",
+        "precision": "day",
+        "basis": "dated audit recheck section"
+      },
+      "recordedOutcome": "historical-reported-retrieval",
+      "facts": {
+        "reportedPublicationDate": "2026-11-24",
+        "organiserPoster": {
+          "weekendDates": [
+            "2026-12-05",
+            "2026-12-06",
+            "2026-12-19",
+            "2026-12-20"
+          ],
+          "weekendHours": {
+            "opens": "10:00",
+            "closes": "16:00"
+          },
+          "weekdayDates": [
+            "2026-12-21",
+            "2026-12-22",
+            "2026-12-23",
+            "2026-12-24"
+          ],
+          "weekdayHours": {
+            "opens": "10:00",
+            "closes": "15:00"
+          }
+        },
+        "reportedWinterSheetHours": {
+          "opens": "10:00",
+          "closes": "16:00"
+        }
+      },
+      "evidenceRef": {
+        "lineStart": 257,
+        "lineEnd": 257
+      }
+    },
+    {
+      "id": "observation:2026:acton-christmas",
+      "eventId": "actonChristmasMakersMarket",
+      "sourceId": "source:https://www.youractonbid.co.uk/events/your-acton-makers-christmas-market-and-lights-switch-on-for-an-event/",
+      "consultation": {
+        "value": "2026-11-28",
+        "precision": "day",
+        "basis": "dated audit recheck section"
+      },
+      "recordedOutcome": "historical-reported-retrieval",
+      "facts": {
+        "date": "2026-11-29",
+        "hours": {
+          "opens": "10:00",
+          "closes": "17:00"
+        },
+        "venue": "St Mary's Church Hall, The Mount, Acton, W3 9NW"
+      },
+      "evidenceRef": {
+        "lineStart": 277,
+        "lineEnd": 277
+      },
+      "sourceLocator": {
+        "lineStart": 295,
+        "lineEnd": 295
+      }
+    },
+    {
+      "id": "observation:2026:little-club",
+      "eventId": "littleClubChristmasFair",
+      "sourceId": "source:https://www.youractonbid.co.uk/events/15791/",
+      "consultation": {
+        "value": "2026-11-28",
+        "precision": "day",
+        "basis": "dated audit recheck section"
+      },
+      "recordedOutcome": "historical-reported-retrieval",
+      "facts": {
+        "date": "2026-12-05",
+        "venue": "Oak Tree Anglican Fellowship, 216 High Street, Acton, W3 9NX"
+      },
+      "evidenceRef": {
+        "lineStart": 278,
+        "lineEnd": 278
+      },
+      "sourceLocator": {
+        "lineStart": 296,
+        "lineEnd": 296
+      }
+    },
+    {
+      "id": "observation:2026:little-club-registration",
+      "eventId": "littleClubChristmasFair",
+      "sourceId": "source:https://docs.google.com/forms/d/e/1FAIpQLSfEfnPmtVy2jrrq3Aox4g1Z2fcun3__wDp-mHpjU40URFd2zw/viewform",
+      "consultation": {
+        "value": "2026-11-28",
+        "precision": "day",
+        "basis": "dated audit recheck section"
+      },
+      "recordedOutcome": "historical-reported-retrieval",
+      "facts": {
+        "hours": {
+          "opens": "13:00",
+          "closes": "16:00"
+        }
+      },
+      "evidenceRef": {
+        "lineStart": 278,
+        "lineEnd": 278
+      },
+      "sourceLocator": {
+        "lineStart": 297,
+        "lineEnd": 297
+      }
+    },
+    {
+      "id": "observation:2026:artification",
+      "eventId": "artificationXmasMarket",
+      "sourceId": "source:https://artification.org.uk/events/",
+      "consultation": {
+        "value": "2026-11-28",
+        "precision": "day",
+        "basis": "dated audit recheck section"
+      },
+      "recordedOutcome": "historical-reported-retrieval",
+      "facts": {
+        "date": "2026-12-05",
+        "hours": {
+          "opens": "13:00",
+          "closes": "16:00"
+        },
+        "venue": "North Acton Pavilion, Eastfields Road, Acton, W3 0JF"
+      },
+      "evidenceRef": {
+        "lineStart": 279,
+        "lineEnd": 279
+      },
+      "sourceLocator": {
+        "lineStart": 298,
+        "lineEnd": 298
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim:2026:duck-weekend-individual",
+      "eventId": "duckPondChristmas",
+      "scope": {
+        "year": 2026,
+        "kind": "date-set",
+        "dates": [
+          "2026-12-05",
+          "2026-12-06",
+          "2026-12-19",
+          "2026-12-20"
+        ]
+      },
+      "field": "hours",
+      "normalizedValue": {
+        "opens": "10:00",
+        "closes": "15:00"
+      },
+      "relation": "supports",
+      "observationIds": [
+        "observation:2026:duck-2026-12-05",
+        "observation:2026:duck-2026-12-06",
+        "observation:2026:duck-2026-12-19",
+        "observation:2026:duck-2026-12-20"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    },
+    {
+      "id": "claim:2026:duck-weekend-venue",
+      "eventId": "duckPondChristmas",
+      "scope": {
+        "year": 2026,
+        "kind": "date-set",
+        "dates": [
+          "2026-12-05",
+          "2026-12-06",
+          "2026-12-19",
+          "2026-12-20"
+        ]
+      },
+      "field": "hours",
+      "normalizedValue": {
+        "opens": "10:00",
+        "closes": "16:00"
+      },
+      "relation": "contradicts",
+      "observationIds": [
+        "observation:2026:duck-venue"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    },
+    {
+      "id": "claim:2026:duck-weekend-poster",
+      "eventId": "duckPondChristmas",
+      "scope": {
+        "year": 2026,
+        "kind": "date-set",
+        "dates": [
+          "2026-12-05",
+          "2026-12-06",
+          "2026-12-19",
+          "2026-12-20"
+        ]
+      },
+      "field": "hours",
+      "normalizedValue": {
+        "opens": "10:00",
+        "closes": "16:00"
+      },
+      "relation": "contradicts",
+      "observationIds": [
+        "observation:2026:duck-poster"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    },
+    {
+      "id": "claim:2026:duck-booking-qualification",
+      "eventId": "duckPondChristmas",
+      "scope": {
+        "year": 2026,
+        "kind": "date-set",
+        "dates": [
+          "2026-12-05",
+          "2026-12-06",
+          "2026-12-19",
+          "2026-12-20"
+        ]
+      },
+      "field": "hours",
+      "normalizedValue": {
+        "bookingHours": {
+          "opens": "10:00",
+          "closes": "15:00"
+        },
+        "publicVisitorWindowEstablished": false
+      },
+      "relation": "qualifies",
+      "observationIds": [
+        "observation:2026:duck-booking"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    },
+    {
+      "id": "claim:2026:acton-christmas-dates",
+      "eventId": "actonChristmasMakersMarket",
+      "scope": {
+        "year": 2026,
+        "kind": "date",
+        "date": "2026-11-29"
+      },
+      "field": "dates",
+      "normalizedValue": [
+        "2026-11-29"
+      ],
+      "relation": "supports",
+      "observationIds": [
+        "observation:2026:acton-christmas"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    },
+    {
+      "id": "claim:2026:acton-christmas-hours",
+      "eventId": "actonChristmasMakersMarket",
+      "scope": {
+        "year": 2026,
+        "kind": "date",
+        "date": "2026-11-29"
+      },
+      "field": "hours",
+      "normalizedValue": {
+        "opens": "10:00",
+        "closes": "17:00"
+      },
+      "relation": "supports",
+      "observationIds": [
+        "observation:2026:acton-christmas"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    },
+    {
+      "id": "claim:2026:acton-christmas-venue",
+      "eventId": "actonChristmasMakersMarket",
+      "scope": {
+        "year": 2026,
+        "kind": "date",
+        "date": "2026-11-29"
+      },
+      "field": "venue",
+      "normalizedValue": "St Mary's Church Hall, The Mount, Acton, W3 9NW",
+      "relation": "supports",
+      "observationIds": [
+        "observation:2026:acton-christmas"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    },
+    {
+      "id": "claim:2026:little-club-dates",
+      "eventId": "littleClubChristmasFair",
+      "scope": {
+        "year": 2026,
+        "kind": "date",
+        "date": "2026-12-05"
+      },
+      "field": "dates",
+      "normalizedValue": [
+        "2026-12-05"
+      ],
+      "relation": "supports",
+      "observationIds": [
+        "observation:2026:little-club"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    },
+    {
+      "id": "claim:2026:little-club-hours",
+      "eventId": "littleClubChristmasFair",
+      "scope": {
+        "year": 2026,
+        "kind": "date",
+        "date": "2026-12-05"
+      },
+      "field": "hours",
+      "normalizedValue": {
+        "opens": "13:00",
+        "closes": "16:00"
+      },
+      "relation": "supports",
+      "observationIds": [
+        "observation:2026:little-club-registration"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    },
+    {
+      "id": "claim:2026:little-club-venue",
+      "eventId": "littleClubChristmasFair",
+      "scope": {
+        "year": 2026,
+        "kind": "date",
+        "date": "2026-12-05"
+      },
+      "field": "venue",
+      "normalizedValue": "Oak Tree Anglican Fellowship, 216 High Street, Acton, W3 9NX",
+      "relation": "supports",
+      "observationIds": [
+        "observation:2026:little-club"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    },
+    {
+      "id": "claim:2026:artification-dates",
+      "eventId": "artificationXmasMarket",
+      "scope": {
+        "year": 2026,
+        "kind": "date",
+        "date": "2026-12-05"
+      },
+      "field": "dates",
+      "normalizedValue": [
+        "2026-12-05"
+      ],
+      "relation": "supports",
+      "observationIds": [
+        "observation:2026:artification"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    },
+    {
+      "id": "claim:2026:artification-hours",
+      "eventId": "artificationXmasMarket",
+      "scope": {
+        "year": 2026,
+        "kind": "date",
+        "date": "2026-12-05"
+      },
+      "field": "hours",
+      "normalizedValue": {
+        "opens": "13:00",
+        "closes": "16:00"
+      },
+      "relation": "supports",
+      "observationIds": [
+        "observation:2026:artification"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    },
+    {
+      "id": "claim:2026:artification-venue",
+      "eventId": "artificationXmasMarket",
+      "scope": {
+        "year": 2026,
+        "kind": "date",
+        "date": "2026-12-05"
+      },
+      "field": "venue",
+      "normalizedValue": "North Acton Pavilion, Eastfields Road, Acton, W3 0JF",
+      "relation": "supports",
+      "observationIds": [
+        "observation:2026:artification"
+      ],
+      "verificationState": "curated-historical-not-fresh"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "decision:2026:duck-weekend-hours",
+      "eventId": "duckPondChristmas",
+      "scope": {
+        "year": 2026,
+        "kind": "date-set",
+        "dates": [
+          "2026-12-05",
+          "2026-12-06",
+          "2026-12-19",
+          "2026-12-20"
+        ]
+      },
+      "field": "hours",
+      "selectedValue": {
+        "opens": "10:00",
+        "closes": "15:00"
+      },
+      "status": "selected",
+      "claimIds": [
+        "claim:2026:duck-weekend-individual",
+        "claim:2026:duck-weekend-venue",
+        "claim:2026:duck-weekend-poster",
+        "claim:2026:duck-booking-qualification"
+      ],
+      "rationale": "Retained specific organiser listings; conflicting visitor/trader interpretation remained unresolved, not confirmed closing time.",
+      "decisionDate": null,
+      "verificationState": "historical-reconciliation-not-fresh",
+      "evidenceRef": {
+        "lineStart": 259,
+        "lineEnd": 267
+      },
+      "nextReview": "Recheck only if direct public-hours clarification is recoverable."
+    },
+    {
+      "id": "decision:2026:acton-christmas-dates",
+      "eventId": "actonChristmasMakersMarket",
+      "scope": {
+        "year": 2026,
+        "kind": "date",
+        "date": "2026-11-29"
+      },
+      "field": "dates",
+      "selectedValue": [
+        "2026-11-29"
+      ],
+      "status": "selected",
+      "claimIds": [
+        "claim:2026:acton-christmas-dates"
+      ],
+      "rationale": "Original dated audit recorded inclusion; historical reconstruction only.",
+      "decisionDate": null,
+      "verificationState": "historical-reconciliation-not-fresh",
+      "evidenceRef": {
+        "lineStart": 277,
+        "lineEnd": 277
+      },
+      "nextReview": null
+    },
+    {
+      "id": "decision:2026:acton-christmas-hours",
+      "eventId": "actonChristmasMakersMarket",
+      "scope": {
+        "year": 2026,
+        "kind": "date",
+        "date": "2026-11-29"
+      },
+      "field": "hours",
+      "selectedValue": {
+        "opens": "10:00",
+        "closes": "17:00"
+      },
+      "status": "selected",
+      "claimIds": [
+        "claim:2026:acton-christmas-hours"
+      ],
+      "rationale": "Original dated audit recorded inclusion; historical reconstruction only.",
+      "decisionDate": null,
+      "verificationState": "historical-reconciliation-not-fresh",
+      "evidenceRef": {
+        "lineStart": 277,
+        "lineEnd": 277
+      },
+      "nextReview": null
+    },
+    {
+      "id": "decision:2026:acton-christmas-venue",
+      "eventId": "actonChristmasMakersMarket",
+      "scope": {
+        "year": 2026,
+        "kind": "date",
+        "date": "2026-11-29"
+      },
+      "field": "venue",
+      "selectedValue": "St Mary's Church Hall, The Mount, Acton, W3 9NW",
+      "status": "selected",
+      "claimIds": [
+        "claim:2026:acton-christmas-venue"
+      ],
+      "rationale": "Original dated audit recorded inclusion; historical reconstruction only.",
+      "decisionDate": null,
+      "verificationState": "historical-reconciliation-not-fresh",
+      "evidenceRef": {
+        "lineStart": 277,
+        "lineEnd": 277
+      },
+      "nextReview": null
+    },
+    {
+      "id": "decision:2026:little-club-dates",
+      "eventId": "littleClubChristmasFair",
+      "scope": {
+        "year": 2026,
+        "kind": "date",
+        "date": "2026-12-05"
+      },
+      "field": "dates",
+      "selectedValue": [
+        "2026-12-05"
+      ],
+      "status": "selected",
+      "claimIds": [
+        "claim:2026:little-club-dates"
+      ],
+      "rationale": "Original dated audit recorded inclusion; historical reconstruction only.",
+      "decisionDate": null,
+      "verificationState": "historical-reconciliation-not-fresh",
+      "evidenceRef": {
+        "lineStart": 278,
+        "lineEnd": 278
+      },
+      "nextReview": null
+    },
+    {
+      "id": "decision:2026:little-club-hours",
+      "eventId": "littleClubChristmasFair",
+      "scope": {
+        "year": 2026,
+        "kind": "date",
+        "date": "2026-12-05"
+      },
+      "field": "hours",
+      "selectedValue": {
+        "opens": "13:00",
+        "closes": "16:00"
+      },
+      "status": "selected",
+      "claimIds": [
+        "claim:2026:little-club-hours"
+      ],
+      "rationale": "Original dated audit recorded inclusion; historical reconstruction only.",
+      "decisionDate": null,
+      "verificationState": "historical-reconciliation-not-fresh",
+      "evidenceRef": {
+        "lineStart": 278,
+        "lineEnd": 278
+      },
+      "nextReview": null
+    },
+    {
+      "id": "decision:2026:little-club-venue",
+      "eventId": "littleClubChristmasFair",
+      "scope": {
+        "year": 2026,
+        "kind": "date",
+        "date": "2026-12-05"
+      },
+      "field": "venue",
+      "selectedValue": "Oak Tree Anglican Fellowship, 216 High Street, Acton, W3 9NX",
+      "status": "selected",
+      "claimIds": [
+        "claim:2026:little-club-venue"
+      ],
+      "rationale": "Original dated audit recorded inclusion; historical reconstruction only.",
+      "decisionDate": null,
+      "verificationState": "historical-reconciliation-not-fresh",
+      "evidenceRef": {
+        "lineStart": 278,
+        "lineEnd": 278
+      },
+      "nextReview": null
+    },
+    {
+      "id": "decision:2026:artification-dates",
+      "eventId": "artificationXmasMarket",
+      "scope": {
+        "year": 2026,
+        "kind": "date",
+        "date": "2026-12-05"
+      },
+      "field": "dates",
+      "selectedValue": [
+        "2026-12-05"
+      ],
+      "status": "selected",
+      "claimIds": [
+        "claim:2026:artification-dates"
+      ],
+      "rationale": "Original dated audit recorded inclusion; historical reconstruction only.",
+      "decisionDate": null,
+      "verificationState": "historical-reconciliation-not-fresh",
+      "evidenceRef": {
+        "lineStart": 279,
+        "lineEnd": 279
+      },
+      "nextReview": null
+    },
+    {
+      "id": "decision:2026:artification-hours",
+      "eventId": "artificationXmasMarket",
+      "scope": {
+        "year": 2026,
+        "kind": "date",
+        "date": "2026-12-05"
+      },
+      "field": "hours",
+      "selectedValue": {
+        "opens": "13:00",
+        "closes": "16:00"
+      },
+      "status": "selected",
+      "claimIds": [
+        "claim:2026:artification-hours"
+      ],
+      "rationale": "Original dated audit recorded inclusion; historical reconstruction only.",
+      "decisionDate": null,
+      "verificationState": "historical-reconciliation-not-fresh",
+      "evidenceRef": {
+        "lineStart": 279,
+        "lineEnd": 279
+      },
+      "nextReview": null
+    },
+    {
+      "id": "decision:2026:artification-venue",
+      "eventId": "artificationXmasMarket",
+      "scope": {
+        "year": 2026,
+        "kind": "date",
+        "date": "2026-12-05"
+      },
+      "field": "venue",
+      "selectedValue": "North Acton Pavilion, Eastfields Road, Acton, W3 0JF",
+      "status": "selected",
+      "claimIds": [
+        "claim:2026:artification-venue"
+      ],
+      "rationale": "Original dated audit recorded inclusion; historical reconstruction only.",
+      "decisionDate": null,
+      "verificationState": "historical-reconciliation-not-fresh",
+      "evidenceRef": {
+        "lineStart": 279,
+        "lineEnd": 279
+      },
+      "nextReview": null
+    }
+  ]
+}
