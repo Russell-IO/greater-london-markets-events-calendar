@@ -444,6 +444,32 @@
       "outcome": "retrieved-page-text",
       "locator": "51–79",
       "facts": "Combined market and car boot ordinary Saturday and Sunday hours 06:00–15:00 at Hounslow West tube station car park. No specific 25 or 26 December 2027 cancellation stated."
+    },
+    {
+      "id": "published:2026-12-16:858:addington-bray-current",
+      "sourceId": "source:https://www.braymarkets.co.uk/new-addington-market",
+      "url": "https://www.braymarkets.co.uk/new-addington-market",
+      "publisher": "Bray Markets",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "51–65",
+      "facts": "Ordinary Tuesday and Friday 07:00–15:00, Central Parade. No specific 1 January 2027 exception stated."
+    },
+    {
+      "id": "published:2026-12-16:858:addington-council-current",
+      "sourceId": "source:https://www.croydon.gov.uk/business-licences-and-tenders/markets/find-market/new-addington-market",
+      "url": "https://www.croydon.gov.uk/business-licences-and-tenders/markets/find-market/new-addington-market",
+      "publisher": "Croydon Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "35–55",
+      "facts": "Council listing identifies market and operator contact, but no holiday timetable."
     }
   ],
   "checks": [
@@ -868,9 +894,11 @@
       "status": "not-established",
       "observationIds": [
         "published:2026-12-05:outer-borough-ten:addington",
-        "published:2026-12-06:outer-local-operative:bray-addington"
+        "published:2026-12-06:outer-local-operative:bray-addington",
+        "published:2026-12-16:858:addington-bray-current",
+        "published:2026-12-16:858:addington-council-current"
       ],
-      "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Structural reconciliation against supported ordinary weekdays removes only 2027-12-25, 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished. Newly retrieved operator/council material does not establish the retained festive dates.",
+      "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Structural reconciliation against supported ordinary weekdays removes only 2027-12-25, 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished. Newly retrieved operator/council material does not establish the retained festive dates. No exact New Year closure established by operator or council.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -886,10 +914,24 @@
             "published:2026-12-05:outer-borough-ten:addington"
           ],
           "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:outer-borough-ten:addington",
+            "published:2026-12-06:outer-local-operative:bray-addington"
+          ],
+          "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Structural reconciliation against supported ordinary weekdays removes only 2027-12-25, 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished. Newly retrieved operator/council material does not establish the retained festive dates."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Review authoritative 2027 festive trading notice or explicit standing exception policy when available."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek operator's specific 1 January 2027 notice or direct confirmation."
     },
     {
       "productionId": "newAddingtonMarket",

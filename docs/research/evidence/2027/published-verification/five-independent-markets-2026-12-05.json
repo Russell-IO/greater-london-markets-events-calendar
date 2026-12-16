@@ -145,6 +145,32 @@
       "outcome": "retrieved-page-text",
       "locator": "26–39",
       "facts": "Site ordinarily opens Monday, Tuesday and Sunday 09:00–18:00 and Wednesday through Saturday 09:00–22:00. Individual trader hours vary. No 2027 holiday exception stated."
+    },
+    {
+      "id": "published:2026-12-16:858:north-end-council-attempt",
+      "sourceId": "source:https://www.lbhf.gov.uk/business/markets-and-street-trading/north-end-road-market",
+      "url": "https://www.lbhf.gov.uk/business/markets-and-street-trading/north-end-road-market",
+      "publisher": "Hammersmith & Fulham Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "page-inaccessible-via-retrieval-tool",
+      "locator": "Direct open, lines 0–2",
+      "facts": "JavaScript anti-robot challenge; no market page content retrieved."
+    },
+    {
+      "id": "published:2026-12-16:858:north-end-conditions-index",
+      "sourceId": "source:https://democracy.lbhf.gov.uk/documents/s131429/Appendix%201%20-%20Prescribed%20Standard%20Conditions%20for%20Street%20Trading%20Licences.pdf#page=21",
+      "url": "https://democracy.lbhf.gov.uk/documents/s131429/Appendix%201%20-%20Prescribed%20Standard%20Conditions%20for%20Street%20Trading%20Licences.pdf#page=21",
+      "publisher": "Hammersmith & Fulham Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "indexed-page-extract",
+      "locator": "Indexed extract, page 21",
+      "facts": "Search extract mentions Monday to Saturday inclusive of bank holidays in North End Road conditions. Not directly inspected; permission does not guarantee operation."
     }
   ],
   "checks": [
@@ -476,9 +502,11 @@
         "published:2026-12-05:five-independent:northEndRoadMarket",
         "published:2026-12-06:operative-scope:hf-faq",
         "published:2026-12-06:operative-scope:hf-conditions",
-        "published:2026-12-06:operative-scope:hf-2026-adoption"
+        "published:2026-12-06:operative-scope:hf-2026-adoption",
+        "published:2026-12-16:858:north-end-council-attempt",
+        "published:2026-12-16:858:north-end-conditions-index"
       ],
-      "rationale": "Ordinary pattern does not establish exact 2027 holiday exclusions. Council FAQ and 2023 prescribed conditions conflict over bank-holiday trading; final 2026 policy agenda not directly accessible. Neither proves exact 2027 closures. Structural review against supported ordinary weekdays removes only 2027-12-26, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed.",
+      "rationale": "Ordinary pattern does not establish exact 2027 holiday exclusions. Council FAQ and 2023 prescribed conditions conflict over bank-holiday trading; final 2026 policy agenda not directly accessible. Neither proves exact 2027 closures. Structural review against supported ordinary weekdays removes only 2027-12-26, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed. Council page blocked; indexed conditions permit bank-holiday trading but do not establish actual operation. Existing conflicting conditions remain unresolved.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -494,9 +522,27 @@
             "published:2026-12-05:five-independent:northEndRoadMarket"
           ],
           "rationale": "Ordinary pattern does not establish exact 2027 holiday exclusions."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:five-independent:northEndRoadMarket",
+            "published:2026-12-06:operative-scope:hf-faq",
+            "published:2026-12-06:operative-scope:hf-conditions",
+            "published:2026-12-06:operative-scope:hf-2026-adoption"
+          ],
+          "rationale": "Ordinary pattern does not establish exact 2027 holiday exclusions. Council FAQ and 2023 prescribed conditions conflict over bank-holiday trading; final 2026 policy agenda not directly accessible. Neither proves exact 2027 closures. Structural review against supported ordinary weekdays removes only 2027-12-26, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed."
         }
       ],
-      "reviewedOn": "2026-12-06"
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek accessible final conditions and market-specific holiday notice."
     },
     {
       "productionId": "northEndRoadMarket",
