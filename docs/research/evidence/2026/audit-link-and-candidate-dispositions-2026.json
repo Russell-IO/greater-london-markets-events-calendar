@@ -1,0 +1,660 @@
+{
+  "schemaVersion": 1,
+  "year": 2026,
+  "migratedOn": "2026-12-16",
+  "purpose": "Preserve historical link-check outcomes and excluded/held candidates separately from schedule claims. No new retrieval.",
+  "archive": {
+    "path": "docs/event-audit-2026-2027.md",
+    "commit": "fd8a6f89eec48c0c9fc3500d82a91cc414f6ebc3",
+    "blobSha": "aa07f872228caff0fcb7e797ae620a298c168bd1"
+  },
+  "sources": [
+    {
+      "id": "source:https://chiswickflowermarket.com/calendar/",
+      "url": "https://chiswickflowermarket.com/calendar/"
+    },
+    {
+      "id": "source:https://duckpondmarket.com/chiswick",
+      "url": "https://duckpondmarket.com/chiswick"
+    },
+    {
+      "id": "source:https://chiswickcalendar.co.uk/this-is-chiswick/places/chiswick-antiques-vintage-market/",
+      "url": "https://chiswickcalendar.co.uk/this-is-chiswick/places/chiswick-antiques-vintage-market/"
+    },
+    {
+      "id": "source:https://www.chiswickcheesemarket.uk/",
+      "url": "https://www.chiswickcheesemarket.uk/"
+    },
+    {
+      "id": "source:https://www.foodst.co.uk/",
+      "url": "https://www.foodst.co.uk/"
+    },
+    {
+      "id": "source:https://thefoodmarketchiswick.com/",
+      "url": "https://thefoodmarketchiswick.com/"
+    },
+    {
+      "id": "source:https://chiswickcarbootsale.com/",
+      "url": "https://chiswickcarbootsale.com/"
+    },
+    {
+      "id": "source:https://www.youractonbid.co.uk/your-acton-makers-market/",
+      "url": "https://www.youractonbid.co.uk/your-acton-makers-market/"
+    },
+    {
+      "id": "source:https://www.openartspaces.co.uk/market",
+      "url": "https://www.openartspaces.co.uk/market"
+    },
+    {
+      "id": "source:https://www.w4artanddesign.co.uk/",
+      "url": "https://www.w4artanddesign.co.uk/"
+    },
+    {
+      "id": "source:https://artification.org.uk/events/",
+      "url": "https://artification.org.uk/events/"
+    },
+    {
+      "id": "source:https://www.youractonbid.co.uk/events/w3-community-day-artification-6/",
+      "url": "https://www.youractonbid.co.uk/events/w3-community-day-artification-6/"
+    },
+    {
+      "id": "source:https://ealingculture.org/venue/actone-cinema/",
+      "url": "https://ealingculture.org/venue/actone-cinema/"
+    }
+  ],
+  "linkAudit": {
+    "scope": "2026 generated recurring listings; historical reported outcomes only",
+    "consultation": {
+      "value": null,
+      "precision": "unknown",
+      "basis": "exact link-check date not individually recorded"
+    },
+    "counts": [
+      {
+        "eventId": "flowers",
+        "count": 11,
+        "evidenceRef": {
+          "lineStart": 91,
+          "lineEnd": 91
+        }
+      },
+      {
+        "eventId": "duckPond",
+        "count": 11,
+        "evidenceRef": {
+          "lineStart": 92,
+          "lineEnd": 92
+        }
+      },
+      {
+        "eventId": "antiques",
+        "count": 12,
+        "evidenceRef": {
+          "lineStart": 93,
+          "lineEnd": 93
+        }
+      },
+      {
+        "eventId": "cheese",
+        "count": 12,
+        "evidenceRef": {
+          "lineStart": 94,
+          "lineEnd": 94
+        }
+      },
+      {
+        "eventId": "foodSt",
+        "count": 12,
+        "evidenceRef": {
+          "lineStart": 95,
+          "lineEnd": 95
+        }
+      }
+    ],
+    "total": 58,
+    "evidenceRef": {
+      "lineStart": 87,
+      "lineEnd": 106
+    },
+    "outcomeLimitations": [
+      "Individual requested and final URLs, HTTP status codes and exact per-URL outcomes are not preserved in the summary.",
+      "Some returned the requested date, some showed later dates, some yielded no readable content; counts by outcome unknown."
+    ],
+    "mismatches": [
+      {
+        "id": "link-mismatch:2026:flowers",
+        "eventId": "flowers",
+        "requestedDate": "2026-02-01",
+        "displayedDate": "2026-11-01",
+        "requestedUrl": null,
+        "resolvedUrl": null,
+        "httpStatus": null,
+        "outcome": "different-occurrence-displayed",
+        "evidenceRef": {
+          "lineStart": 102,
+          "lineEnd": 102
+        }
+      },
+      {
+        "id": "link-mismatch:2026:antiques",
+        "eventId": "antiques",
+        "requestedDate": "2026-03-08",
+        "displayedDate": "2026-11-08",
+        "requestedUrl": null,
+        "resolvedUrl": null,
+        "httpStatus": null,
+        "outcome": "different-occurrence-displayed",
+        "evidenceRef": {
+          "lineStart": 103,
+          "lineEnd": 103
+        }
+      },
+      {
+        "id": "link-mismatch:2026:foodSt",
+        "eventId": "foodSt",
+        "requestedDate": "2026-04-26",
+        "displayedDate": "2026-11-22",
+        "requestedUrl": null,
+        "resolvedUrl": null,
+        "httpStatus": null,
+        "outcome": "different-occurrence-displayed",
+        "evidenceRef": {
+          "lineStart": 104,
+          "lineEnd": 104
+        }
+      }
+    ],
+    "stableDestinations": [
+      {
+        "id": "link-decision:2026:flowers",
+        "eventId": "flowers",
+        "scope": {
+          "year": 2026,
+          "kind": "link-policy"
+        },
+        "sourceId": "source:https://chiswickflowermarket.com/calendar/",
+        "selectedUrl": "https://chiswickflowermarket.com/calendar/",
+        "reportedOutcome": "opened-successfully",
+        "consultation": {
+          "value": null,
+          "precision": "unknown",
+          "basis": "exact link-check date not individually recorded"
+        },
+        "evidenceRef": {
+          "lineStart": 116,
+          "lineEnd": 116
+        },
+        "outcomeRef": {
+          "lineStart": 127,
+          "lineEnd": 127
+        },
+        "decisionDate": null,
+        "verificationState": "historical-reconciliation-not-fresh"
+      },
+      {
+        "id": "link-decision:2026:duckPond",
+        "eventId": "duckPond",
+        "scope": {
+          "year": 2026,
+          "kind": "link-policy"
+        },
+        "sourceId": "source:https://duckpondmarket.com/chiswick",
+        "selectedUrl": "https://duckpondmarket.com/chiswick",
+        "reportedOutcome": "opened-successfully",
+        "consultation": {
+          "value": null,
+          "precision": "unknown",
+          "basis": "exact link-check date not individually recorded"
+        },
+        "evidenceRef": {
+          "lineStart": 117,
+          "lineEnd": 117
+        },
+        "outcomeRef": {
+          "lineStart": 127,
+          "lineEnd": 127
+        },
+        "decisionDate": null,
+        "verificationState": "historical-reconciliation-not-fresh"
+      },
+      {
+        "id": "link-decision:2026:antiques",
+        "eventId": "antiques",
+        "scope": {
+          "year": 2026,
+          "kind": "link-policy"
+        },
+        "sourceId": "source:https://chiswickcalendar.co.uk/this-is-chiswick/places/chiswick-antiques-vintage-market/",
+        "selectedUrl": "https://chiswickcalendar.co.uk/this-is-chiswick/places/chiswick-antiques-vintage-market/",
+        "reportedOutcome": "opened-successfully",
+        "consultation": {
+          "value": null,
+          "precision": "unknown",
+          "basis": "exact link-check date not individually recorded"
+        },
+        "evidenceRef": {
+          "lineStart": 118,
+          "lineEnd": 118
+        },
+        "outcomeRef": {
+          "lineStart": 127,
+          "lineEnd": 127
+        },
+        "decisionDate": null,
+        "verificationState": "historical-reconciliation-not-fresh"
+      },
+      {
+        "id": "link-decision:2026:cheese",
+        "eventId": "cheese",
+        "scope": {
+          "year": 2026,
+          "kind": "link-policy"
+        },
+        "sourceId": "source:https://www.chiswickcheesemarket.uk/",
+        "selectedUrl": "https://www.chiswickcheesemarket.uk/",
+        "reportedOutcome": "opened-successfully",
+        "consultation": {
+          "value": null,
+          "precision": "unknown",
+          "basis": "exact link-check date not individually recorded"
+        },
+        "evidenceRef": {
+          "lineStart": 119,
+          "lineEnd": 119
+        },
+        "outcomeRef": {
+          "lineStart": 127,
+          "lineEnd": 127
+        },
+        "decisionDate": null,
+        "verificationState": "historical-reconciliation-not-fresh"
+      },
+      {
+        "id": "link-decision:2026:foodSt",
+        "eventId": "foodSt",
+        "scope": {
+          "year": 2026,
+          "kind": "link-policy"
+        },
+        "sourceId": "source:https://www.foodst.co.uk/",
+        "selectedUrl": "https://www.foodst.co.uk/",
+        "reportedOutcome": "opened-successfully",
+        "consultation": {
+          "value": null,
+          "precision": "unknown",
+          "basis": "exact link-check date not individually recorded"
+        },
+        "evidenceRef": {
+          "lineStart": 120,
+          "lineEnd": 120
+        },
+        "outcomeRef": {
+          "lineStart": 127,
+          "lineEnd": 127
+        },
+        "decisionDate": null,
+        "verificationState": "historical-reconciliation-not-fresh"
+      },
+      {
+        "id": "link-decision:2026:foodMarket",
+        "eventId": "foodMarket",
+        "scope": {
+          "year": 2026,
+          "kind": "link-policy"
+        },
+        "sourceId": "source:https://thefoodmarketchiswick.com/",
+        "selectedUrl": "https://thefoodmarketchiswick.com/",
+        "reportedOutcome": "opened-successfully",
+        "consultation": {
+          "value": null,
+          "precision": "unknown",
+          "basis": "exact link-check date not individually recorded"
+        },
+        "evidenceRef": {
+          "lineStart": 121,
+          "lineEnd": 121
+        },
+        "outcomeRef": {
+          "lineStart": 127,
+          "lineEnd": 127
+        },
+        "decisionDate": null,
+        "verificationState": "historical-reconciliation-not-fresh"
+      },
+      {
+        "id": "link-decision:2026:carBoot",
+        "eventId": "carBoot",
+        "scope": {
+          "year": 2026,
+          "kind": "link-policy"
+        },
+        "sourceId": "source:https://chiswickcarbootsale.com/",
+        "selectedUrl": "https://chiswickcarbootsale.com/",
+        "reportedOutcome": "opened-successfully",
+        "consultation": {
+          "value": null,
+          "precision": "unknown",
+          "basis": "exact link-check date not individually recorded"
+        },
+        "evidenceRef": {
+          "lineStart": 122,
+          "lineEnd": 122
+        },
+        "outcomeRef": {
+          "lineStart": 127,
+          "lineEnd": 127
+        },
+        "decisionDate": null,
+        "verificationState": "historical-reconciliation-not-fresh"
+      },
+      {
+        "id": "link-decision:2026:makersMarket",
+        "eventId": "makersMarket",
+        "scope": {
+          "year": 2026,
+          "kind": "link-policy"
+        },
+        "sourceId": "source:https://www.youractonbid.co.uk/your-acton-makers-market/",
+        "selectedUrl": "https://www.youractonbid.co.uk/your-acton-makers-market/",
+        "reportedOutcome": "opened-successfully",
+        "consultation": {
+          "value": null,
+          "precision": "unknown",
+          "basis": "exact link-check date not individually recorded"
+        },
+        "evidenceRef": {
+          "lineStart": 123,
+          "lineEnd": 123
+        },
+        "outcomeRef": {
+          "lineStart": 127,
+          "lineEnd": 127
+        },
+        "decisionDate": null,
+        "verificationState": "historical-reconciliation-not-fresh"
+      },
+      {
+        "id": "link-decision:2026:openArtMarket",
+        "eventId": "openArtMarket",
+        "scope": {
+          "year": 2026,
+          "kind": "link-policy"
+        },
+        "sourceId": "source:https://www.openartspaces.co.uk/market",
+        "selectedUrl": "https://www.openartspaces.co.uk/market",
+        "reportedOutcome": "opened-successfully",
+        "consultation": {
+          "value": null,
+          "precision": "unknown",
+          "basis": "exact link-check date not individually recorded"
+        },
+        "evidenceRef": {
+          "lineStart": 124,
+          "lineEnd": 124
+        },
+        "outcomeRef": {
+          "lineStart": 127,
+          "lineEnd": 127
+        },
+        "decisionDate": null,
+        "verificationState": "historical-reconciliation-not-fresh"
+      },
+      {
+        "id": "link-decision:2026:winterFair",
+        "eventId": "winterFair",
+        "scope": {
+          "year": 2026,
+          "kind": "link-policy"
+        },
+        "sourceId": "source:https://www.w4artanddesign.co.uk/",
+        "selectedUrl": "https://www.w4artanddesign.co.uk/",
+        "reportedOutcome": "opened-successfully",
+        "consultation": {
+          "value": null,
+          "precision": "unknown",
+          "basis": "exact link-check date not individually recorded"
+        },
+        "evidenceRef": {
+          "lineStart": 125,
+          "lineEnd": 125
+        },
+        "outcomeRef": {
+          "lineStart": 127,
+          "lineEnd": 127
+        },
+        "decisionDate": null,
+        "verificationState": "historical-reconciliation-not-fresh"
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "id": "candidate-decision:2026:station-house-wreath-workshop",
+      "candidateKey": "station-house-wreath-workshop",
+      "productionId": null,
+      "scopeYear": 2026,
+      "name": "Station House fabric-wreath workshop",
+      "dates": [
+        "2026-11-30"
+      ],
+      "status": "excluded",
+      "reason": "Workshop outside event taxonomy.",
+      "consultation": {
+        "value": "2026-11-28",
+        "precision": "day",
+        "basis": "dated Acton recheck"
+      },
+      "decisionDate": null,
+      "evidenceRef": {
+        "lineStart": 285,
+        "lineEnd": 285
+      },
+      "sourceReferences": [],
+      "sourceGap": "Exact candidate source URL not retained in audit.",
+      "verificationState": "historical-reconciliation-not-fresh",
+      "nextReview": null
+    },
+    {
+      "id": "candidate-decision:2026:actone-christmas-carol",
+      "candidateKey": "actone-christmas-carol",
+      "productionId": null,
+      "scopeYear": 2026,
+      "name": "The Muppet Christmas Carol Drink-Along",
+      "dates": [
+        "2026-12-12",
+        "2026-12-13"
+      ],
+      "hours": {
+        "opens": "20:30",
+        "closes": "23:00"
+      },
+      "status": "excluded",
+      "reason": "Special screening outside existing categories.",
+      "consultation": {
+        "value": "2026-11-28",
+        "precision": "day",
+        "basis": "dated Acton recheck"
+      },
+      "decisionDate": null,
+      "evidenceRef": {
+        "lineStart": 286,
+        "lineEnd": 286
+      },
+      "sourceReferences": [
+        {
+          "sourceId": "source:https://ealingculture.org/venue/actone-cinema/",
+          "role": "venue-listings-reference",
+          "evidenceRef": {
+            "lineStart": 301,
+            "lineEnd": 301
+          }
+        }
+      ],
+      "sourceGap": null,
+      "verificationState": "historical-reconciliation-not-fresh",
+      "nextReview": null
+    },
+    {
+      "id": "candidate-decision:2026:winter-arts-exhibition",
+      "candidateKey": "winter-arts-exhibition",
+      "productionId": null,
+      "scopeYear": 2026,
+      "name": "ARTification Winter Arts Exhibition",
+      "dateEnvelope": {
+        "start": "2026-11-05",
+        "end": "2027-02-16"
+      },
+      "publicDays": null,
+      "hours": null,
+      "reportedAdmission": "free",
+      "status": "held",
+      "reason": "No public visiting days or hours established; do not infer daily occurrences.",
+      "consultation": {
+        "value": "2026-11-28",
+        "precision": "day",
+        "basis": "dated Acton recheck"
+      },
+      "decisionDate": null,
+      "evidenceRef": {
+        "lineStart": 287,
+        "lineEnd": 287
+      },
+      "sourceReferences": [
+        {
+          "sourceId": "source:https://artification.org.uk/events/",
+          "role": "organiser-events-page",
+          "evidenceRef": {
+            "lineStart": 298,
+            "lineEnd": 298
+          }
+        }
+      ],
+      "sourceGap": null,
+      "verificationState": "historical-reconciliation-not-fresh",
+      "nextReview": "Recover original edition-specific clarification if available; no inferred dates."
+    },
+    {
+      "id": "candidate-decision:2026:w3-community-day",
+      "candidateKey": "w3-community-day",
+      "productionId": null,
+      "scopeYear": 2026,
+      "name": "W3 Community Day (ARTification)",
+      "dates": [
+        "2026-12-12"
+      ],
+      "status": "held",
+      "reason": "BID listing versus organiser's separate 5 December market; relationship and separate event not established.",
+      "consultation": {
+        "value": "2026-11-28",
+        "precision": "day",
+        "basis": "dated Acton recheck"
+      },
+      "decisionDate": null,
+      "evidenceRef": {
+        "lineStart": 288,
+        "lineEnd": 288
+      },
+      "sourceReferences": [
+        {
+          "sourceId": "source:https://www.youractonbid.co.uk/events/w3-community-day-artification-6/",
+          "role": "bid-listing",
+          "evidenceRef": {
+            "lineStart": 300,
+            "lineEnd": 300
+          }
+        },
+        {
+          "sourceId": "source:https://artification.org.uk/events/",
+          "role": "organiser-events-page",
+          "evidenceRef": {
+            "lineStart": 298,
+            "lineEnd": 298
+          }
+        }
+      ],
+      "sourceGap": null,
+      "verificationState": "historical-reconciliation-not-fresh",
+      "nextReview": "Recover original edition-specific clarification if available; no inferred dates."
+    },
+    {
+      "id": "candidate-decision:2026:st-vincents-christmas-fair",
+      "candidateKey": "st-vincents-christmas-fair",
+      "productionId": null,
+      "scopeYear": 2026,
+      "name": "St Vincent's Primary School Christmas Fair",
+      "dates": [
+        "2026-11-28"
+      ],
+      "hours": {
+        "opens": "13:00",
+        "closes": "16:00"
+      },
+      "status": "excluded",
+      "reason": "No longer upcoming at review; not a finding of cancellation.",
+      "consultation": {
+        "value": "2026-11-28",
+        "precision": "day",
+        "basis": "dated Acton recheck"
+      },
+      "decisionDate": null,
+      "evidenceRef": {
+        "lineStart": 289,
+        "lineEnd": 289
+      },
+      "sourceReferences": [],
+      "sourceGap": "Exact candidate source URL not retained in audit.",
+      "verificationState": "historical-reconciliation-not-fresh",
+      "nextReview": null
+    },
+    {
+      "id": "candidate-decision:2026:acton-big-weekender",
+      "candidateKey": "acton-big-weekender",
+      "productionId": null,
+      "scopeYear": 2026,
+      "name": "Acton Big Weekender",
+      "dateEnvelope": {
+        "start": "2026-11-27",
+        "end": "2026-11-29"
+      },
+      "status": "excluded",
+      "reason": "Live-music fundraiser outside event taxonomy.",
+      "consultation": {
+        "value": "2026-11-28",
+        "precision": "day",
+        "basis": "dated Acton recheck"
+      },
+      "decisionDate": null,
+      "evidenceRef": {
+        "lineStart": 290,
+        "lineEnd": 290
+      },
+      "sourceReferences": [],
+      "sourceGap": "Exact candidate source URL not retained in audit.",
+      "verificationState": "historical-reconciliation-not-fresh",
+      "nextReview": null
+    },
+    {
+      "id": "candidate-decision:2026:other-bid-listings",
+      "candidateKey": "other-bid-listings",
+      "productionId": null,
+      "scopeYear": 2026,
+      "name": "Other BID listings (aggregate)",
+      "status": "excluded",
+      "reason": "Out-of-scope workshops, library sessions, concerts, pub entertainment, tastings and church services; individual identities not retained.",
+      "consultation": {
+        "value": "2026-11-28",
+        "precision": "day",
+        "basis": "dated Acton recheck"
+      },
+      "decisionDate": null,
+      "evidenceRef": {
+        "lineStart": 291,
+        "lineEnd": 291
+      },
+      "sourceReferences": [],
+      "sourceGap": "Exact candidate source URL not retained in audit.",
+      "verificationState": "historical-reconciliation-not-fresh",
+      "nextReview": null
+    }
+  ]
+}
