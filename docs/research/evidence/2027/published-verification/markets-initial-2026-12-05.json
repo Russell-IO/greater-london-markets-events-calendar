@@ -145,6 +145,45 @@
       "outcome": "retrieved-page-text",
       "locator": "24–36",
       "facts": "Closure page says last trading day before Christmas and reopening third week of January. Wording differs from homepage; exact 2027 restart and last trade unannounced."
+    },
+    {
+      "id": "published:2026-12-16:856:acton-opening",
+      "sourceId": "source:https://www.actonmarket.co.uk/opening-times",
+      "url": "https://www.actonmarket.co.uk/opening-times",
+      "publisher": "Action West London / Acton Market",
+      "role": "primary-operator",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "24–26, 34–46",
+      "facts": "Dedicated opening-times page gives Wednesday–Saturday 10:00–16:30 weekly, subject to weather."
+    },
+    {
+      "id": "published:2026-12-16:856:acton-closure",
+      "sourceId": "source:https://www.actonmarket.co.uk/market-closures-and-bad-weather",
+      "url": "https://www.actonmarket.co.uk/market-closures-and-bad-weather",
+      "publisher": "Action West London / Acton Market",
+      "role": "primary-operator",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "24–36",
+      "facts": "Winter closure starts after the last trading day before Christmas; reopening in third week of January. No dated 2027 start or end; older hours differ from dedicated opening-times page."
+    },
+    {
+      "id": "published:2026-12-16:856:acton-home",
+      "sourceId": "source:https://www.actonmarket.co.uk/",
+      "url": "https://www.actonmarket.co.uk/",
+      "publisher": "Action West London / Acton Market",
+      "role": "primary-operator",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "27, 37, 90",
+      "facts": "Homepage describes winter break spanning late December and late January. No exact 2027 boundary; weekday descriptions vary within page."
     }
   ],
   "checks": [
@@ -484,9 +523,12 @@
       "observationIds": [
         "published:2026-12-05:acton-closures",
         "published:2026-12-06:late-material:acton-home",
-        "published:2026-12-06:late-material:acton-closures"
+        "published:2026-12-06:late-material:acton-closures",
+        "published:2026-12-16:856:acton-opening",
+        "published:2026-12-16:856:acton-closure",
+        "published:2026-12-16:856:acton-home"
       ],
-      "rationale": "Winter break wording does not establish these exact bounds. Fresh homepage says late January while closure page says third week; December end is described only relative to Christmas. Neither establishes exact 27 January/18 December.",
+      "rationale": "The current opening-times, winter-closure and homepage text still do not establish 27 January or 18 December 2027; third-week versus late-January descriptions remain imprecise. Retain conservative projection, not confirmed closure.",
       "scopeBasis": "standing-pattern-not-confirmed-dates",
       "reviewHistory": [
         {
@@ -500,10 +542,24 @@
             "published:2026-12-05:acton-closures"
           ],
           "rationale": "Winter break wording does not establish these exact bounds."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "from": "2027-01-27",
+            "until": "2027-12-18"
+          },
+          "observationIds": [
+            "published:2026-12-05:acton-closures",
+            "published:2026-12-06:late-material:acton-home",
+            "published:2026-12-06:late-material:acton-closures"
+          ],
+          "rationale": "Winter break wording does not establish these exact bounds. Fresh homepage says late January while closure page says third week; December end is described only relative to Christmas. Neither establishes exact 27 January/18 December."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Obtain dated 2027 winter break announcement."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Obtain a dated 2027 winter-break notice or direct operator confirmation; review unsupported bounds through #871 before any changed-key correction."
     },
     {
       "productionId": "maltbyStreetMarket",

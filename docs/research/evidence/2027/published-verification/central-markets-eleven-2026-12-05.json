@@ -210,6 +210,19 @@
       "outcome": "retrieved-page-text",
       "locator": "53–62",
       "facts": "Three market types across week; no exact festive schedule established."
+    },
+    {
+      "id": "published:2026-12-16:856:alfies-faq",
+      "sourceId": "source:https://alfiesantiques.com/faqs/",
+      "url": "https://alfiesantiques.com/faqs/",
+      "publisher": "Alfies Antique Market",
+      "role": "primary-operator",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "55–56",
+      "facts": "Ordinary Tuesday–Saturday 10:00–18:00, unspecified public-holiday closures. No exact New Year's Day or Christmas Day 2027 closure announcement."
     }
   ],
   "checks": [
@@ -241,9 +254,10 @@
         "published:2026-12-05:central-markets-eleven:alfies",
         "published:2026-12-06:policy-sweep:alfies",
         "published:2026-12-06:policy-sweep:covent",
-        "published:2026-12-06:policy-sweep:jubilee"
+        "published:2026-12-06:policy-sweep:jubilee",
+        "published:2026-12-16:856:alfies-faq"
       ],
-      "rationale": "Inspected sources do not establish all listed 2027 closure dates. Fresh operator pages establish ordinary trading and unspecified public holiday exceptions only; no exact 2027 closure set. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-26. No new closure evidence or promotion; remaining operative dates require review.",
+      "rationale": "Current operator FAQ confirms unspecified public-holiday closures, but does not establish the operative 1 January and 25 December 2027 exclusions. No inferred closures.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -277,10 +291,27 @@
             "published:2026-12-06:policy-sweep:jubilee"
           ],
           "rationale": "Inspected sources do not establish all listed 2027 closure dates. Fresh operator pages establish ordinary trading and unspecified public holiday exceptions only; no exact 2027 closure set."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:central-markets-eleven:alfies",
+            "published:2026-12-06:policy-sweep:alfies",
+            "published:2026-12-06:policy-sweep:covent",
+            "published:2026-12-06:policy-sweep:jubilee"
+          ],
+          "rationale": "Inspected sources do not establish all listed 2027 closure dates. Fresh operator pages establish ordinary trading and unspecified public holiday exceptions only; no exact 2027 closure set. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-26. No new closure evidence or promotion; remaining operative dates require review."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Check market-specific 2027 festive schedule or explicitly applicable standing holiday policy."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Check market-specific 2027 festive schedule or explicit standing policy covering both dates; retain uncertainty until then."
     },
     {
       "productionId": "alfiesAntiques",
