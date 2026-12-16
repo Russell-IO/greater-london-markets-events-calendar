@@ -522,6 +522,19 @@
       "outcome": "retrieved-page-text",
       "locator": "10–30",
       "facts": "General indoor retail, Monday–Saturday, operator New South Harrow Indoor Markets. Corroborates weekday pattern; no daily times or festive exceptions."
+    },
+    {
+      "id": "published:2026-12-16:860:surrey-street-current",
+      "sourceId": "source:https://www.croydon.gov.uk/business-licences-and-tenders/markets/find-market/surrey-street-market?src=D7",
+      "url": "https://www.croydon.gov.uk/business-licences-and-tenders/markets/find-market/surrey-street-market?src=D7",
+      "publisher": "Croydon Council",
+      "role": "primary-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "34–60",
+      "facts": "Council describes Sunday programme and festive events; ordinary Mon–Sat 06:00–18:00, Sun 10:30–17:00. No exact festive closure list stated."
     }
   ],
   "checks": [
@@ -1693,9 +1706,10 @@
       "observationIds": [
         "published:2026-12-05:outer-borough-ten:surrey",
         "published:2026-12-06:market-specific-late:surrey-visitor",
-        "published:2026-12-06:market-specific-late:surrey-trader"
+        "published:2026-12-06:market-specific-late:surrey-trader",
+        "published:2026-12-16:860:surrey-street-current"
       ],
-      "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Visitor and stall application pages establish no complete festive policy.",
+      "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Visitor and stall application pages establish no complete festive policy. Current council visitor page lists normal hours and Christmas-themed programming, not exact 2027 exceptions.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1711,9 +1725,27 @@
             "published:2026-12-05:outer-borough-ten:surrey"
           ],
           "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25",
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:outer-borough-ten:surrey",
+            "published:2026-12-06:market-specific-late:surrey-visitor",
+            "published:2026-12-06:market-specific-late:surrey-trader"
+          ],
+          "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Visitor and stall application pages establish no complete festive policy."
         }
       ],
-      "reviewedOn": "2026-12-06"
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek market-inspector holiday trading schedule, distinguish Sunday trading."
     },
     {
       "productionId": "surreyStreetMarket",

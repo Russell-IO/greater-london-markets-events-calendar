@@ -314,6 +314,19 @@
       "outcome": "retrieved-page-text",
       "locator": "103–143",
       "facts": "Indoor market described as open seven days with day-specific hours at 22 Seven Sisters Road. Separate open-air weekend market at Grafton Primary School is not the same identity. No holiday exceptions stated."
+    },
+    {
+      "id": "published:2026-12-16:860:stroud-green-current",
+      "sourceId": "source:https://stroudgreenmarket.com/",
+      "url": "https://stroudgreenmarket.com/",
+      "publisher": "Stroud Green Market",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "0–35, 103–145",
+      "facts": "Organiser's current notice lists Sunday 20 December with Christmas traders, weekly Sunday 10:00–14:30 at Stroud Green School. No 26 December 2027 closure or standing holiday exception stated."
     }
   ],
   "checks": [
@@ -1012,9 +1025,10 @@
       "scopeBasis": "standing-pattern-not-confirmed-dates",
       "status": "not-established",
       "observationIds": [
-        "published:2026-12-05:islington-eight"
+        "published:2026-12-05:islington-eight",
+        "published:2026-12-16:860:stroud-green-current"
       ],
-      "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-25; no new closure evidence, retained dates remain unestablished.",
+      "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-25; no new closure evidence, retained dates remain unestablished. Current organiser's December programme does not establish 26 December 2027 closure. Retain unverified exact exclusion.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1030,10 +1044,23 @@
             "published:2026-12-05:islington-eight"
           ],
           "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:islington-eight"
+          ],
+          "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-25; no new closure evidence, retained dates remain unestablished."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Review organiser's standing exception policy or 2027 festive announcement."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Check organiser's December 2027 programme or standing exception."
     },
     {
       "productionId": "stroudGreenMarket",
