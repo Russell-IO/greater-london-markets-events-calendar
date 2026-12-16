@@ -470,6 +470,45 @@
       "outcome": "retrieved-page-text",
       "locator": "8–14,28–30",
       "facts": "Ordinary Saturday 09:00–14:00 at Bute Street; no 2027 Christmas Day closure stated."
+    },
+    {
+      "id": "published:2026-12-16:858:twickenham-current",
+      "sourceId": "source:https://www.lfm.org.uk/markets/twickenham/",
+      "url": "https://www.lfm.org.uk/markets/twickenham/",
+      "publisher": "London Farmers' Markets",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "7–20,38–40",
+      "facts": "Ordinary Saturday 09:00–13:00 at Holly Road Car Park; no specific Christmas Day 2027 exception stated."
+    },
+    {
+      "id": "published:2026-12-16:858:westhampstead-current",
+      "sourceId": "source:https://www.lfm.org.uk/markets/westhampstead/",
+      "url": "https://www.lfm.org.uk/markets/westhampstead/",
+      "publisher": "London Farmers' Markets",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "7–21,38–40",
+      "facts": "Ordinary Saturday 10:00–14:00; extra Tuesday 22 December 10:00–13:00 belongs to 2026 festive period, not 2027."
+    },
+    {
+      "id": "published:2026-12-16:858:wimbledon-current",
+      "sourceId": "source:https://www.lfm.org.uk/markets/wimbledon/",
+      "url": "https://www.lfm.org.uk/markets/wimbledon/",
+      "publisher": "London Farmers' Markets",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "7–23,41–42",
+      "facts": "Ordinary Saturday 09:00–13:00; extra Tuesday 22 December 09:00–12:00 refers to 2026 festive period; no Christmas Day 2027 confirmation."
     }
   ],
   "checks": [
@@ -2840,9 +2879,11 @@
         "published:2026-12-06:evening-operator:lfm-faq",
         "published:2026-12-06:evening-operator:lfm-trader-2023",
         "published:2026-12-06:evening-operator:lfm-twickenham",
-        "published:2026-12-06:operative-scope:lfm-producer"
+        "published:2026-12-06:operative-scope:lfm-producer",
+        "published:2026-12-16:858:lfm-festive-2026",
+        "published:2026-12-16:858:twickenham-current"
       ],
-      "rationale": "Operator's 2025 notice documents historical festive closure policy, and directory states 51 trading weeks. Neither establishes this exact December 2027 date. Only 25 December (Saturday) affects this rule; other two exclusions are redundant. Keep not-established; no December 2027 announcement inferred. Rechecked current operator directory, FAQ and older trader notice: no exact December 2027 programme established. Individual ordinary-hours page was also retrieved; it does not establish the complete exact festive list. New producer newsletter confirms additional 2026 pre-Christmas markets for some sites and historical 2022 Sunday Christmas Day replacements. Does not establish Saturday Christmas Day 2027 for these nine markets. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-26, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed.",
+      "rationale": "Operator's 2025 notice documents historical festive closure policy, and directory states 51 trading weeks. Neither establishes this exact December 2027 date. Only 25 December (Saturday) affects this rule; other two exclusions are redundant. Keep not-established; no December 2027 announcement inferred. Rechecked current operator directory, FAQ and older trader notice: no exact December 2027 programme established. Individual ordinary-hours page was also retrieved; it does not establish the complete exact festive list. New producer newsletter confirms additional 2026 pre-Christmas markets for some sites and historical 2022 Sunday Christmas Day replacements. Does not establish Saturday Christmas Day 2027 for these nine markets. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-26, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed. Current market page supports ordinary Saturday trading but not 25 December 2027. Reuse the shared December 2026 festive notice without duplicating it.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -2897,10 +2938,30 @@
             "published:2026-12-06:evening-operator:lfm-twickenham"
           ],
           "rationale": "Operator's 2025 notice documents historical festive closure policy, and directory states 51 trading weeks. Neither establishes this exact December 2027 date. Only 25 December (Saturday) affects this rule; other two exclusions are redundant. Keep not-established; no December 2027 announcement inferred. Rechecked current operator directory, FAQ and older trader notice: no exact December 2027 programme established. Individual ordinary-hours page was also retrieved; it does not establish the complete exact festive list."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:lfm-six:directory",
+            "published:2026-12-05:lfm-six:news",
+            "published:2026-12-06:operator-holiday:lfm-six:2025-notice",
+            "published:2026-12-06:evening-operator:lfm-directory",
+            "published:2026-12-06:evening-operator:lfm-faq",
+            "published:2026-12-06:evening-operator:lfm-trader-2023",
+            "published:2026-12-06:evening-operator:lfm-twickenham",
+            "published:2026-12-06:operative-scope:lfm-producer"
+          ],
+          "rationale": "Operator's 2025 notice documents historical festive closure policy, and directory states 51 trading weeks. Neither establishes this exact December 2027 date. Only 25 December (Saturday) affects this rule; other two exclusions are redundant. Keep not-established; no December 2027 announcement inferred. Rechecked current operator directory, FAQ and older trader notice: no exact December 2027 programme established. Individual ordinary-hours page was also retrieved; it does not establish the complete exact festive list. New producer newsletter confirms additional 2026 pre-Christmas markets for some sites and historical 2022 Sunday Christmas Day replacements. Does not establish Saturday Christmas Day 2027 for these nine markets. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-26, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Check the operator's 2027 festive schedule; for Highbury Fields reconcile redundant dates using the explicit standing policy."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Check 2027 operator festive announcement or applicable standing policy."
     },
     {
       "productionId": "lfmTwickenham",
@@ -3171,9 +3232,11 @@
         "published:2026-12-06:evening-operator:lfm-trader-2023",
         "published:2026-12-06:lfm-market-specific:westhampstead",
         "published:2026-12-06:lfm-market-specific:west-hampstead-failed",
-        "published:2026-12-06:operative-scope:lfm-producer"
+        "published:2026-12-06:operative-scope:lfm-producer",
+        "published:2026-12-16:858:lfm-festive-2026",
+        "published:2026-12-16:858:westhampstead-current"
       ],
-      "rationale": "Operator's 2025 notice documents historical festive closure policy, and directory states 51 trading weeks. Neither establishes this exact December 2027 date. Only 25 December (Saturday) affects this rule; other two exclusions are redundant. Keep not-established; no December 2027 announcement inferred. Rechecked current operator directory, FAQ and older trader notice: no exact December 2027 programme established. Individual market page retrieved and reviewed; no exact 2027 festive closure established. New producer newsletter confirms additional 2026 pre-Christmas markets for some sites and historical 2022 Sunday Christmas Day replacements. Does not establish Saturday Christmas Day 2027 for these nine markets. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-26, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed.",
+      "rationale": "Operator's 2025 notice documents historical festive closure policy, and directory states 51 trading weeks. Neither establishes this exact December 2027 date. Only 25 December (Saturday) affects this rule; other two exclusions are redundant. Keep not-established; no December 2027 announcement inferred. Rechecked current operator directory, FAQ and older trader notice: no exact December 2027 programme established. Individual market page retrieved and reviewed; no exact 2027 festive closure established. New producer newsletter confirms additional 2026 pre-Christmas markets for some sites and historical 2022 Sunday Christmas Day replacements. Does not establish Saturday Christmas Day 2027 for these nine markets. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-26, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed. Current market page confirms ordinary schedule and extra 2026 pre-Christmas date, not the 2027 exclusion.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -3249,10 +3312,31 @@
             "published:2026-12-06:lfm-market-specific:west-hampstead-failed"
           ],
           "rationale": "Operator's 2025 notice documents historical festive closure policy, and directory states 51 trading weeks. Neither establishes this exact December 2027 date. Only 25 December (Saturday) affects this rule; other two exclusions are redundant. Keep not-established; no December 2027 announcement inferred. Rechecked current operator directory, FAQ and older trader notice: no exact December 2027 programme established. Individual market page retrieved and reviewed; no exact 2027 festive closure established."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:lfm-six:directory",
+            "published:2026-12-05:lfm-six:news",
+            "published:2026-12-06:operator-holiday:lfm-six:2025-notice",
+            "published:2026-12-06:evening-operator:lfm-directory",
+            "published:2026-12-06:evening-operator:lfm-faq",
+            "published:2026-12-06:evening-operator:lfm-trader-2023",
+            "published:2026-12-06:lfm-market-specific:westhampstead",
+            "published:2026-12-06:lfm-market-specific:west-hampstead-failed",
+            "published:2026-12-06:operative-scope:lfm-producer"
+          ],
+          "rationale": "Operator's 2025 notice documents historical festive closure policy, and directory states 51 trading weeks. Neither establishes this exact December 2027 date. Only 25 December (Saturday) affects this rule; other two exclusions are redundant. Keep not-established; no December 2027 announcement inferred. Rechecked current operator directory, FAQ and older trader notice: no exact December 2027 programme established. Individual market page retrieved and reviewed; no exact 2027 festive closure established. New producer newsletter confirms additional 2026 pre-Christmas markets for some sites and historical 2022 Sunday Christmas Day replacements. Does not establish Saturday Christmas Day 2027 for these nine markets. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-26, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Check market-specific 2027 festive announcements before December."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Check 2027 operator festive announcement or applicable standing policy."
     },
     {
       "productionId": "lfmWestHampstead",
@@ -3466,9 +3550,11 @@
         "published:2026-12-06:evening-operator:lfm-directory",
         "published:2026-12-06:evening-operator:lfm-faq",
         "published:2026-12-06:evening-operator:lfm-trader-2023",
-        "published:2026-12-06:operative-scope:lfm-producer"
+        "published:2026-12-06:operative-scope:lfm-producer",
+        "published:2026-12-16:858:lfm-festive-2026",
+        "published:2026-12-16:858:wimbledon-current"
       ],
-      "rationale": "Operator's 2025 notice documents historical festive closure policy, and directory states 51 trading weeks. Neither establishes this exact December 2027 date. Only 25 December (Saturday) affects this rule; other two exclusions are redundant. Keep not-established; no December 2027 announcement inferred. Rechecked current operator directory, FAQ and older trader notice: no exact December 2027 programme established. New producer newsletter confirms additional 2026 pre-Christmas markets for some sites and historical 2022 Sunday Christmas Day replacements. Does not establish Saturday Christmas Day 2027 for these nine markets. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-26, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed.",
+      "rationale": "Operator's 2025 notice documents historical festive closure policy, and directory states 51 trading weeks. Neither establishes this exact December 2027 date. Only 25 December (Saturday) affects this rule; other two exclusions are redundant. Keep not-established; no December 2027 announcement inferred. Rechecked current operator directory, FAQ and older trader notice: no exact December 2027 programme established. New producer newsletter confirms additional 2026 pre-Christmas markets for some sites and historical 2022 Sunday Christmas Day replacements. Does not establish Saturday Christmas Day 2027 for these nine markets. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-26, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed. Current market page confirms ordinary schedule and extra 2026 pre-Christmas date, not the 2027 exclusion.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -3522,10 +3608,29 @@
             "published:2026-12-06:evening-operator:lfm-trader-2023"
           ],
           "rationale": "Operator's 2025 notice documents historical festive closure policy, and directory states 51 trading weeks. Neither establishes this exact December 2027 date. Only 25 December (Saturday) affects this rule; other two exclusions are redundant. Keep not-established; no December 2027 announcement inferred. Rechecked current operator directory, FAQ and older trader notice: no exact December 2027 programme established."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:lfm-six:directory",
+            "published:2026-12-05:lfm-six:news",
+            "published:2026-12-06:operator-holiday:lfm-six:2025-notice",
+            "published:2026-12-06:evening-operator:lfm-directory",
+            "published:2026-12-06:evening-operator:lfm-faq",
+            "published:2026-12-06:evening-operator:lfm-trader-2023",
+            "published:2026-12-06:operative-scope:lfm-producer"
+          ],
+          "rationale": "Operator's 2025 notice documents historical festive closure policy, and directory states 51 trading weeks. Neither establishes this exact December 2027 date. Only 25 December (Saturday) affects this rule; other two exclusions are redundant. Keep not-established; no December 2027 announcement inferred. Rechecked current operator directory, FAQ and older trader notice: no exact December 2027 programme established. New producer newsletter confirms additional 2026 pre-Christmas markets for some sites and historical 2022 Sunday Christmas Day replacements. Does not establish Saturday Christmas Day 2027 for these nine markets. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-26, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Check the operator's 2027 festive schedule; for Highbury Fields reconcile redundant dates using the explicit standing policy."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Check 2027 operator festive announcement or applicable standing policy."
     },
     {
       "productionId": "lfmWimbledon",

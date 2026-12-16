@@ -470,6 +470,97 @@
       "outcome": "indexed-page-extract",
       "locator": "Search result, Upcoming Markets section (indexed page extract)",
       "facts": "Indexed organiser content includes Boston Manor and Brentford Project 2027 market listings; direct opening remains unreadable. Index is a lead, not live-link verification."
+    },
+    {
+      "id": "published:2026-12-16:858:makers-index-current",
+      "sourceId": "source:https://localmakers.uk/markets",
+      "url": "https://localmakers.uk/markets",
+      "publisher": "Local Makers Market",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "indexed-page-extract",
+      "locator": "Search result indexed today; Market Dates 2027 heading",
+      "facts": "Indexed title and excerpt describe 2027 markets across Norwich, London and Cambridge; not directly retrieved page content."
+    },
+    {
+      "id": "published:2026-12-16:858:makers-direct-current",
+      "sourceId": "source:https://localmakers.uk/markets",
+      "url": "https://localmakers.uk/markets",
+      "publisher": "Local Makers Market",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "page-inaccessible-via-retrieval-tool",
+      "locator": "Direct open, total lines 0",
+      "facts": "No readable lines returned; cannot independently establish the published visitor URL content."
+    },
+    {
+      "id": "published:2026-12-16:858:makers-www-current",
+      "sourceId": "source:https://www.localmakers.uk/markets",
+      "url": "https://www.localmakers.uk/markets",
+      "publisher": "Local Makers Market",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "page-inaccessible-via-retrieval-tool",
+      "locator": "Direct open, total lines 0",
+      "facts": "Alternate hostname also returns no readable lines."
+    },
+    {
+      "id": "published:2026-12-16:858:makers-apply-market-index",
+      "sourceId": "source:https://localmakers.uk/apply-market",
+      "url": "https://localmakers.uk/apply-market",
+      "publisher": "Local Makers Market",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "indexed-page-extract",
+      "locator": "Search-indexed trader application text, preferred markets section",
+      "facts": "Indexed application includes all eleven London dates in published claim, including six Corner Corner dates. Trader application is not visitor link confirmation."
+    },
+    {
+      "id": "published:2026-12-16:858:makers-apply-index-current",
+      "sourceId": "source:https://localmakers.uk/apply",
+      "url": "https://localmakers.uk/apply",
+      "publisher": "Local Makers Market",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "indexed-page-extract",
+      "locator": "Search result crawled 5 days ago; preferred markets fields",
+      "facts": "More recent indexed application includes Abney February and November and Wanstead November, but omits six Corner Corner dates. Absence in an application is not proof of cancellation."
+    },
+    {
+      "id": "published:2026-12-16:858:makers-apply-direct-current",
+      "sourceId": "source:https://localmakers.uk/apply",
+      "url": "https://localmakers.uk/apply",
+      "publisher": "Local Makers Market",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "page-inaccessible-via-retrieval-tool",
+      "locator": "Direct open, total lines 0",
+      "facts": "No readable lines returned; cannot reconcile application versions directly."
+    },
+    {
+      "id": "published:2026-12-16:858:makers-corner-index-current",
+      "sourceId": "source:https://localmakers.uk/market-locations/corner-corner",
+      "url": "https://localmakers.uk/market-locations/corner-corner",
+      "publisher": "Local Makers Market",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "indexed-page-extract",
+      "locator": "Search-indexed venue page, upcoming market dates",
+      "facts": "Indexed venue page lists six dates 3 April, 1 May, 5 June, 3 July, 7 August, 4 September 2027; 11:00–16:00. Indexed venue information cannot confirm the exact visitor URL."
     }
   ],
   "checks": [
@@ -721,9 +812,16 @@
         "published:2026-12-06:late-material:local-makers-corner",
         "published:2026-12-06:hackney-public-holiday:makers-apply",
         "published:2026-12-06:venue-scope:makers-archive",
-        "published:2026-12-06:venue-scope:makers-setup"
+        "published:2026-12-06:venue-scope:makers-setup",
+        "published:2026-12-16:858:makers-index-current",
+        "published:2026-12-16:858:makers-direct-current",
+        "published:2026-12-16:858:makers-www-current",
+        "published:2026-12-16:858:makers-apply-market-index",
+        "published:2026-12-16:858:makers-apply-index-current",
+        "published:2026-12-16:858:makers-apply-direct-current",
+        "published:2026-12-16:858:makers-corner-index-current"
       ],
-      "rationale": "Direct page extraction returned no readable lines; indexed visitor timetable is available but live page content not verified. Repeat direct retrieval including alternate host or public programme did not yield readable content; no promotion. Fresh alternative visitor and venue pages returned zero readable lines; no promotion. Alternative trader application also returned no readable lines; no visitor link promotion. Alternative archive and trader setup links from independently retrieved local guide did not yield readable text; not a substitute for verifying live visitor URL.",
+      "rationale": "Direct page extraction returned no readable lines; indexed visitor timetable is available but live page content not verified. Repeat direct retrieval including alternate host or public programme did not yield readable content; no promotion. Fresh alternative visitor and venue pages returned zero readable lines; no promotion. Alternative trader application also returned no readable lines; no visitor link promotion. Alternative archive and trader setup links from independently retrieved local guide did not yield readable text; not a substitute for verifying live visitor URL. Exact visitor URL and alternate hostname still yield no readable content. Indexed application versions differ on Corner Corner dates, while indexed venue page lists them. Retain as a possible schedule change lead, not a cancellation or confirmation; no substitution of trader application for visitor link.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -773,10 +871,40 @@
             "published:2026-12-06:hackney-public-holiday:makers-apply"
           ],
           "rationale": "Direct page extraction returned no readable lines; indexed visitor timetable is available but live page content not verified. Repeat direct retrieval including alternate host or public programme did not yield readable content; no promotion. Fresh alternative visitor and venue pages returned zero readable lines; no promotion. Alternative trader application also returned no readable lines; no visitor link promotion."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": "https://localmakers.uk/markets",
+          "observationIds": [
+            "published:2026-12-05:local-market-review:makers-live",
+            "published:2026-12-06:evening-link-recheck:makers",
+            "published:2026-12-06:evening-link-recheck:makers-www",
+            "published:2026-12-06:late-material:local-makers",
+            "published:2026-12-06:late-material:local-makers-root",
+            "published:2026-12-06:late-material:local-makers-corner",
+            "published:2026-12-06:hackney-public-holiday:makers-apply",
+            "published:2026-12-06:venue-scope:makers-archive",
+            "published:2026-12-06:venue-scope:makers-setup"
+          ],
+          "rationale": "Direct page extraction returned no readable lines; indexed visitor timetable is available but live page content not verified. Repeat direct retrieval including alternate host or public programme did not yield readable content; no promotion. Fresh alternative visitor and venue pages returned zero readable lines; no promotion. Alternative trader application also returned no readable lines; no visitor link promotion. Alternative archive and trader setup links from independently retrieved local guide did not yield readable text; not a substitute for verifying live visitor URL.",
+          "dates": [
+            "2027-02-06",
+            "2027-02-07",
+            "2027-04-03",
+            "2027-05-01",
+            "2027-06-05",
+            "2027-07-03",
+            "2027-08-07",
+            "2027-09-04",
+            "2027-11-20",
+            "2027-11-21",
+            "2027-11-27"
+          ]
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Seek accessible current operator visitor page."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Obtain readable visitor programme via browser or operator, reconcile Corner Corner dates before any change."
     },
     {
       "productionId": "localMakers",

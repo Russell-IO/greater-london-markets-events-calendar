@@ -431,6 +431,32 @@
       "outcome": "retrieved-page-text",
       "locator": "21–26",
       "facts": "BID states Saturdays 10:00–16:00, in conflict with current public homepage and newer agreement."
+    },
+    {
+      "id": "published:2026-12-16:858:lloyd-council-current",
+      "sourceId": "source:https://www.walthamforest.gov.uk/libraries-arts-parks-and-leisure/local-markets/lloyd-park-market",
+      "url": "https://www.walthamforest.gov.uk/libraries-arts-parks-and-leisure/local-markets/lloyd-park-market",
+      "publisher": "Waltham Forest Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "13–29",
+      "facts": "Council page last updated 23 July 2026 lists Saturday and Sunday 10:00–16:00, Sunday hot food only, and links operator. No 2027 holiday exceptions."
+    },
+    {
+      "id": "published:2026-12-16:858:lloyd-operator-current",
+      "sourceId": "source:https://www.lloydparkmarket.com/",
+      "url": "https://www.lloydparkmarket.com/",
+      "publisher": "Lloyd Park Market",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "0–8",
+      "facts": "Operator's brief homepage advertises Saturdays 10:00–16:00, without Sunday or 2027 festive information. This is a recurrence scope discrepancy with council's weekend listing, not proof of Sunday cessation."
     }
   ],
   "checks": [
@@ -536,9 +562,11 @@
       "scopeBasis": "standing-pattern-not-confirmed-dates",
       "status": "not-established",
       "observationIds": [
-        "published:2026-12-05:duckpond-local-twelve:lloyd"
+        "published:2026-12-05:duckpond-local-twelve:lloyd",
+        "published:2026-12-16:858:lloyd-council-current",
+        "published:2026-12-16:858:lloyd-operator-current"
       ],
-      "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-01-01; these cannot suppress a normal occurrence. Operative exclusion remains unestablished.",
+      "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-01-01; these cannot suppress a normal occurrence. Operative exclusion remains unestablished. Neither council nor operator confirms either operative 2027 holiday date. Operator advertises only Saturday, while council includes Sunday hot food; record this recurrence scope lead separately rather than assuming Sunday cancellation.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -554,10 +582,24 @@
             "published:2026-12-05:duckpond-local-twelve:lloyd"
           ],
           "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-25",
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:duckpond-local-twelve:lloyd"
+          ],
+          "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-01-01; these cannot suppress a normal occurrence. Operative exclusion remains unestablished."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Review authoritative 2027 festive notice or standing exception policy."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek 2027 festive notice and clarify current Sunday operation with organiser."
     },
     {
       "productionId": "lloydParkMarket",
