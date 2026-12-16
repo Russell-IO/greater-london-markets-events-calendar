@@ -171,6 +171,45 @@
       "outcome": "indexed-page-extract",
       "locator": "Indexed extract, page 21",
       "facts": "Search extract mentions Monday to Saturday inclusive of bank holidays in North End Road conditions. Not directly inspected; permission does not guarantee operation."
+    },
+    {
+      "id": "published:2026-12-16:859:portobello-green-operator",
+      "sourceId": "source:https://www.portobellofashionmarket.com/index.html",
+      "url": "https://www.portobellofashionmarket.com/index.html",
+      "publisher": "Portobello Green Market",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "9–40, 50",
+      "facts": "Operator advertises ordinary Friday–Sunday 09:00–17:00; no festive closure dates specified."
+    },
+    {
+      "id": "published:2026-12-16:859:portobello-festive-guide",
+      "sourceId": "source:https://www.visitportobello.com/visit/bank-holiday-hours",
+      "url": "https://www.visitportobello.com/visit/bank-holiday-hours",
+      "publisher": "Visit Portobello",
+      "role": "secondary-visitor-guide",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "18–124",
+      "facts": "Dated 2026/27 festive schedule names Portobello Green closed 1, 2 and 3 January 2027, distinct from full street market reopening 2 January. Also lists Christmas Day and Boxing Day 2026, not December 2027. Secondary guide, requires operator corroboration before correcting additional closure dates."
+    },
+    {
+      "id": "published:2026-12-16:859:portobello-green-guide",
+      "sourceId": "source:https://www.visitportobello.com/market/portobello-green",
+      "url": "https://www.visitportobello.com/market/portobello-green",
+      "publisher": "Visit Portobello",
+      "role": "secondary-visitor-guide",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "16–33, 60–76",
+      "facts": "Guide distinguishes covered weekend vintage market from arcade shops; advertises closure Christmas Eve through Sunday 3 January and differing usual hours from operator. Same publisher as festive guide, not independent corroboration."
     }
   ],
   "checks": [
@@ -768,9 +807,31 @@
       "scopeBasis": "standing-pattern-not-confirmed-dates",
       "status": "not-established",
       "observationIds": [
-        "published:2026-12-05:five-independent:portobelloGreenMarket"
+        "published:2026-12-05:five-independent:portobelloGreenMarket",
+        "published:2026-12-16:859:portobello-green-operator",
+        "published:2026-12-16:859:portobello-festive-guide",
+        "published:2026-12-16:859:portobello-green-guide"
       ],
-      "rationale": "Ordinary pattern does not establish exact 2027 holiday exclusions."
+      "rationale": "Ordinary pattern does not establish exact 2027 holiday exclusions. Dated secondary visitor guide specifically indicates 1–3 January 2027 closures; selected exclusion includes Jan 1 but not Jan 2–3. Operator's page does not specify festive exceptions; both December 2027 dates remain unsupported. Flag potential missing Jan 2–3 and hours discrepancy for separate reviewed correction, not silent extrapolation.",
+      "reviewHistory": [
+        {
+          "reviewedOn": "2026-12-05",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25",
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:five-independent:portobelloGreenMarket"
+          ],
+          "rationale": "Ordinary pattern does not establish exact 2027 holiday exclusions."
+        }
+      ],
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Confirm 1–3 January 2027 with operator, review additional omissions before cutover and seek December 2027 festive notice."
     },
     {
       "productionId": "portobelloGreenMarket",

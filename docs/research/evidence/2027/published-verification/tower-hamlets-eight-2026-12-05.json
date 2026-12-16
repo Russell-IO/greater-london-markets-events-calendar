@@ -93,6 +93,45 @@
       "outcome": "retrieved-page-text",
       "locator": "0, 11–16, 51–65",
       "facts": "Independent guide explicitly not affiliated with the market. November 2026 update leaves 27 December 2026, 3 January 2027 and Easter 2027 awaiting confirmation; does not establish Boxing Day 2027 closure."
+    },
+    {
+      "id": "published:2026-12-16:859:petticoat-council",
+      "sourceId": "source:https://www.towerhamlets.gov.uk/lgnl/business/markets/markets_in_tower_hamlets.aspx",
+      "url": "https://www.towerhamlets.gov.uk/lgnl/business/markets/markets_in_tower_hamlets.aspx",
+      "publisher": "Tower Hamlets Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "103–141",
+      "facts": "Distinguishes Sunday general market, 09:00–15:00, from weekday food market, 08:00–16:00. No date-specific festive exception in either section."
+    },
+    {
+      "id": "published:2026-12-16:859:petticoat-bid-faq",
+      "sourceId": "source:https://petticoatlane.london/frequently-asked-questions/",
+      "url": "https://petticoatlane.london/frequently-asked-questions/",
+      "publisher": "Aldgate Connect BID",
+      "role": "local-business-improvement-district",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "61–73, 113–128",
+      "facts": "Sunday market 09:00–15:00; weekday food court 11:00–15:30. Food court's visitor hours differ from council's street-trading listing; neither confirms selected holiday closures."
+    },
+    {
+      "id": "published:2026-12-16:859:tower-designation-notice",
+      "sourceId": "source:https://publicnoticeportal.uk/notice/statutory/6b06d291288b4fcdf57655d7",
+      "url": "https://publicnoticeportal.uk/notice/statutory/6b06d291288b4fcdf57655d7",
+      "publisher": "Tower Hamlets Council via Public Notice Portal",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": "2026-11-19",
+      "outcome": "retrieved-page-text",
+      "locator": "25–38, 41–47",
+      "facts": "Proposed changes to street-market designations include Petticoat Lane weekday set-up and Sunday trading-end times. Notice identifies proposal, not adoption, and no festive dates. Feedback date display is internally inconsistent."
     }
   ],
   "checks": [
@@ -721,9 +760,12 @@
       "observationIds": [
         "published:2026-12-05:tower-eight",
         "published:2026-12-06:policy-sweep:th-directory",
-        "published:2026-12-06:policy-sweep:th-conditions"
+        "published:2026-12-06:policy-sweep:th-conditions",
+        "published:2026-12-16:859:petticoat-council",
+        "published:2026-12-16:859:petticoat-bid-faq",
+        "published:2026-12-16:859:tower-designation-notice"
       ],
-      "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-01-01, 2027-12-25. No new closure evidence or promotion; remaining operative dates require review.",
+      "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-01-01, 2027-12-25. No new closure evidence or promotion; remaining operative dates require review. Current council and BID sources describe ordinary Sunday schedule; statutory designation notice is only a proposal. No 26 December 2027 closure established.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -756,10 +798,25 @@
             "published:2026-12-06:policy-sweep:th-conditions"
           ],
           "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:tower-eight",
+            "published:2026-12-06:policy-sweep:th-directory",
+            "published:2026-12-06:policy-sweep:th-conditions"
+          ],
+          "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-01-01, 2027-12-25. No new closure evidence or promotion; remaining operative dates require review."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Check market-specific 2027 festive schedule or explicitly applicable standing holiday policy."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Check final designation and dated 2027 festive notice."
     },
     {
       "productionId": "petticoatLaneMarket",
@@ -851,9 +908,12 @@
       "observationIds": [
         "published:2026-12-05:tower-eight",
         "published:2026-12-06:policy-sweep:th-directory",
-        "published:2026-12-06:policy-sweep:th-conditions"
+        "published:2026-12-06:policy-sweep:th-conditions",
+        "published:2026-12-16:859:petticoat-council",
+        "published:2026-12-16:859:petticoat-bid-faq",
+        "published:2026-12-16:859:tower-designation-notice"
       ],
-      "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-25, 2027-12-26. No new closure evidence or promotion; remaining operative dates require review.",
+      "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-25, 2027-12-26. No new closure evidence or promotion; remaining operative dates require review. BID food-court visitor hours and council street-trading hours differ; neither establishes 1 January 2027 closure. Proposed designation does not establish operation or festive exceptions.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -886,10 +946,25 @@
             "published:2026-12-06:policy-sweep:th-conditions"
           ],
           "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:tower-eight",
+            "published:2026-12-06:policy-sweep:th-directory",
+            "published:2026-12-06:policy-sweep:th-conditions"
+          ],
+          "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-25, 2027-12-26. No new closure evidence or promotion; remaining operative dates require review."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Check market-specific 2027 festive schedule or explicitly applicable standing holiday policy."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek operator/council New Year notice and clarify visitor hours separately."
     },
     {
       "productionId": "petticoatLaneStreetFood",

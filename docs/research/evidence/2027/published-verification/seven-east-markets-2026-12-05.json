@@ -145,6 +145,45 @@
       "outcome": "retrieved-page-text",
       "locator": "78–86",
       "facts": "Council states ordinary trading Tuesday, Thursday, Friday and Saturday 09:00–18:00. No date-specific holiday exceptions in Kelland Road section."
+    },
+    {
+      "id": "published:2026-12-16:859:pilgrims-current",
+      "sourceId": "source:https://www.newham.gov.uk/community-parks-leisure/newham-markets/2",
+      "url": "https://www.newham.gov.uk/community-parks-leisure/newham-markets/2",
+      "publisher": "Newham Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "81–100",
+      "facts": "Daily ordinary hours 09:00–18:00. Explicit warning that Christmas/New Year hours differ, without exact dates."
+    },
+    {
+      "id": "published:2026-12-16:859:newham-holiday-2025",
+      "sourceId": "source:https://www.newham.gov.uk/council/revised-dates-times-services-christmas-new-year-202526/10",
+      "url": "https://www.newham.gov.uk/council/revised-dates-times-services-christmas-new-year-202526/10",
+      "publisher": "Newham Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "114–150",
+      "facts": "2025/26 table lists Pilgrim's Way closed Christmas Day 2025 and New Year's Day 2026, with 10:00–16:00 trading Boxing Day 2025. This historical counterexample cautions against blanket Boxing Day closure assumptions; does not confirm the selected 2027 dates."
+    },
+    {
+      "id": "published:2026-12-16:859:newham-holiday-current-overview",
+      "sourceId": "source:https://www.newham.gov.uk/council/changes-to-council-services-during-christmas-and-new-year-2026-27",
+      "url": "https://www.newham.gov.uk/council/changes-to-council-services-during-christmas-and-new-year-2026-27",
+      "publisher": "Newham Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "63–84",
+      "facts": "Current 2026/27 service-change overview has 13 sections and no markets timetable among them; no market-specific confirmation of 1 January 2027."
     }
   ],
   "checks": [
@@ -244,9 +283,31 @@
       "scopeBasis": "standing-pattern-not-confirmed-dates",
       "status": "not-established",
       "observationIds": [
-        "published:2026-12-05:seven-east:pilgrimsWayMarket"
+        "published:2026-12-05:seven-east:pilgrimsWayMarket",
+        "published:2026-12-16:859:pilgrims-current",
+        "published:2026-12-16:859:newham-holiday-2025",
+        "published:2026-12-16:859:newham-holiday-current-overview"
       ],
-      "rationale": "Council warns festive hours differ but exact 2027 exclusions not given."
+      "rationale": "Council warns festive hours differ but exact 2027 exclusions not given. Prior festive timetable includes Boxing Day trading, so cannot presume 2027 Boxing Day closure; current service overview lacks market table. No selected exact 2027 exclusion established.",
+      "reviewHistory": [
+        {
+          "reviewedOn": "2026-12-05",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25",
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:seven-east:pilgrimsWayMarket"
+          ],
+          "rationale": "Council warns festive hours differ but exact 2027 exclusions not given."
+        }
+      ],
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek 2026/27 dated market table for New Year and 2027/28 table for December."
     },
     {
       "productionId": "kellandRoadMarket",
