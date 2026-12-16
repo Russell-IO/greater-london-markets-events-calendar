@@ -223,6 +223,45 @@
       "outcome": "retrieved-page-text",
       "locator": "63–84",
       "facts": "2026/27 council service overview currently has thirteen sections; no market timetable listed. No conclusion on New Year's Day 2027 market trading."
+    },
+    {
+      "id": "published:2026-12-16:860:wanstead-ace-current",
+      "sourceId": "source:https://www.aceeventsltd.co.uk/our-markets",
+      "url": "https://www.aceeventsltd.co.uk/our-markets",
+      "publisher": "Ace Events",
+      "role": "primary-operator",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "6–12",
+      "facts": "Ordinary first Sunday monthly 10:00–16:00; no September 2027 exception stated."
+    },
+    {
+      "id": "published:2026-12-16:860:wanstead-redbridge-current",
+      "sourceId": "source:https://www.redbridge.gov.uk/business/licences-and-permits/street-trading-licences",
+      "url": "https://www.redbridge.gov.uk/business/licences-and-permits/street-trading-licences",
+      "publisher": "Redbridge Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "163–166",
+      "facts": "Council confirms ordinary first Sunday and a September 13 festival-related displacement matching 2026, not a 2027 dated notice or permanent September closure."
+    },
+    {
+      "id": "published:2026-12-16:860:wanstead-guide-current",
+      "sourceId": "source:https://madeinwanstead.com/posts/wanstead-market",
+      "url": "https://madeinwanstead.com/posts/wanstead-market",
+      "publisher": "Made in Wanstead",
+      "role": "secondary-local-directory",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "69–88",
+      "facts": "Guide explicitly labels 2027 dates projections and September possible move. No confirmed September 2027 date; erroneous Easter Sunday label for 4 April 2027 cautions against relying on derived dates."
     }
   ],
   "checks": [
@@ -991,9 +1030,12 @@
         "published:2026-12-05:seven-east:wansteadMarket",
         "published:2026-12-06:venue-scope:redbridge",
         "published:2026-12-06:venue-scope:wanstead-guide",
-        "published:2026-12-06:venue-scope:ace"
+        "published:2026-12-06:venue-scope:ace",
+        "published:2026-12-16:860:wanstead-ace-current",
+        "published:2026-12-16:860:wanstead-redbridge-current",
+        "published:2026-12-16:860:wanstead-guide-current"
       ],
-      "rationale": "Operator says first Sunday every month; September exception not established, nor exact holiday exclusions. Council explains the festival-related September displacement in 2026, but not a 2027 September date or an indefinite month closure. The first-Sunday ordinary pattern makes all three prior exact festive dates non-operative. Preserve September hold pending 2027 operator or council festival timetable; no promotion.",
+      "rationale": "Operator says first Sunday every month; September exception not established, nor exact holiday exclusions. Council explains the festival-related September displacement in 2026, but not a 2027 September date or an indefinite month closure. The first-Sunday ordinary pattern makes all three prior exact festive dates non-operative. Preserve September hold pending 2027 operator or council festival timetable; no promotion. Current operator, council and local guide still do not establish September 2027 displacement. A month hold is not a confirmed closure.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1012,10 +1054,26 @@
             "published:2026-12-05:seven-east:wansteadMarket"
           ],
           "rationale": "Operator says first Sunday every month; September exception not established, nor exact holiday exclusions."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "months": [
+              9
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:seven-east:wansteadMarket",
+            "published:2026-12-06:venue-scope:redbridge",
+            "published:2026-12-06:venue-scope:wanstead-guide",
+            "published:2026-12-06:venue-scope:ace"
+          ],
+          "rationale": "Operator says first Sunday every month; September exception not established, nor exact holiday exclusions. Council explains the festival-related September displacement in 2026, but not a 2027 September date or an indefinite month closure. The first-Sunday ordinary pattern makes all three prior exact festive dates non-operative. Preserve September hold pending 2027 operator or council festival timetable; no promotion."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Recheck Ace Events and Redbridge 2027 September festival and market notices."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek 2027 festival date and operator/council displaced market notice; review September hold."
     }
   ]
 }

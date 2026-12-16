@@ -366,6 +366,32 @@
       "outcome": "retrieved-page-text",
       "locator": "9–26",
       "facts": "Ordinary Saturdays 10:00–14:30 at Yerbury Primary School. Links to organiser website; no holiday exceptions. Contrasts with current operator header."
+    },
+    {
+      "id": "published:2026-12-16:860:whitecross-council-current",
+      "sourceId": "source:https://www.islington.gov.uk/business/markets/market-information-for-customers",
+      "url": "https://www.islington.gov.uk/business/markets/market-information-for-customers",
+      "publisher": "Islington Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "166–183",
+      "facts": "Ordinary Monday–Thursday 11:00–14:00, Friday 09:00–18:00. No New Year 2027 exception stated."
+    },
+    {
+      "id": "published:2026-12-16:860:whitecross-life-current",
+      "sourceId": "source:https://islingtonlife.london/things-to-do/whitecross-street-market/",
+      "url": "https://islingtonlife.london/things-to-do/whitecross-street-market/",
+      "publisher": "Islington Life / Islington Council",
+      "role": "local-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "9–29",
+      "facts": "Same ordinary weekday hours and venue; no New Year's Day exception. Same authority, not independent confirmation."
     }
   ],
   "checks": [
@@ -1316,9 +1342,11 @@
       "scopeBasis": "standing-pattern-not-confirmed-dates",
       "status": "not-established",
       "observationIds": [
-        "published:2026-12-05:islington-eight"
+        "published:2026-12-05:islington-eight",
+        "published:2026-12-16:860:whitecross-council-current",
+        "published:2026-12-16:860:whitecross-life-current"
       ],
-      "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Structural reconciliation against supported ordinary weekdays removes only 2027-12-25, 2027-12-26; no new closure evidence, retained dates remain unestablished.",
+      "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Structural reconciliation against supported ordinary weekdays removes only 2027-12-25, 2027-12-26; no new closure evidence, retained dates remain unestablished. Council and its magazine repeat ordinary hours, not 1 January 2027 exception. Council-linked bitecross site inaccessible on recheck.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1334,10 +1362,23 @@
             "published:2026-12-05:islington-eight"
           ],
           "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:islington-eight"
+          ],
+          "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Structural reconciliation against supported ordinary weekdays removes only 2027-12-25, 2027-12-26; no new closure evidence, retained dates remain unestablished."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Review organiser's standing exception policy or 2027 festive announcement."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Prioritise market-specific New Year 2027 notice or explicit applicable standing policy."
     },
     {
       "productionId": "whitecrossStreetMarket",

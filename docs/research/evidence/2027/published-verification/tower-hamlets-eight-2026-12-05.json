@@ -145,6 +145,32 @@
       "outcome": "retrieved-page-text",
       "locator": "183–225",
       "facts": "Distinct markets: Roman Road E3 trades Tue/Thu/Sat 08:00–18:00; Roman Road Square E2 0RN trades Mon–Sat 08:00–18:00. Neither section specifies selected festive dates."
+    },
+    {
+      "id": "published:2026-12-16:860:tower-hamlets-current",
+      "sourceId": "source:https://www.towerhamlets.gov.uk/lgnl/business/markets/markets_in_tower_hamlets.aspx",
+      "url": "https://www.towerhamlets.gov.uk/lgnl/business/markets/markets_in_tower_hamlets.aspx",
+      "publisher": "Tower Hamlets Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "145–156, 226–237",
+      "facts": "Whitechapel ordinary Mon–Sat 08:00–18:00 and Watney Mon–Sat 08:30–18:00. No specific 2027 festive exclusion stated."
+    },
+    {
+      "id": "published:2026-12-16:860:tower-hamlets-trader-current",
+      "sourceId": "source:https://www.towerhamlets.gov.uk/lgnl/business/markets/markets_information/markets_trader_information.aspx",
+      "url": "https://www.towerhamlets.gov.uk/lgnl/business/markets/markets_information/markets_trader_information.aspx",
+      "publisher": "Tower Hamlets Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "46–74",
+      "facts": "Describes year-round trading and links standard conditions; no specific holiday closure rule in retrieved directory."
     }
   ],
   "checks": [
@@ -1375,9 +1401,11 @@
       "observationIds": [
         "published:2026-12-05:tower-eight",
         "published:2026-12-06:policy-sweep:th-directory",
-        "published:2026-12-06:policy-sweep:th-conditions"
+        "published:2026-12-06:policy-sweep:th-conditions",
+        "published:2026-12-16:860:tower-hamlets-current",
+        "published:2026-12-16:860:tower-hamlets-trader-current"
       ],
-      "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-26. No new closure evidence or promotion; remaining operative dates require review.",
+      "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-26. No new closure evidence or promotion; remaining operative dates require review. Current council market and trader pages confirm ordinary pattern but no explicit market holiday policy. Linked conditions still inaccessible on recheck.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1410,10 +1438,26 @@
             "published:2026-12-06:policy-sweep:th-conditions"
           ],
           "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:tower-eight",
+            "published:2026-12-06:policy-sweep:th-directory",
+            "published:2026-12-06:policy-sweep:th-conditions"
+          ],
+          "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-26. No new closure evidence or promotion; remaining operative dates require review."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Check market-specific 2027 festive schedule or explicitly applicable standing holiday policy."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Prioritise council confirmation for 1 January 2027; Christmas 2027 separate."
     },
     {
       "productionId": "watneyMarket",
@@ -1511,9 +1555,11 @@
       "observationIds": [
         "published:2026-12-05:tower-eight",
         "published:2026-12-06:policy-sweep:th-directory",
-        "published:2026-12-06:policy-sweep:th-conditions"
+        "published:2026-12-06:policy-sweep:th-conditions",
+        "published:2026-12-16:860:tower-hamlets-current",
+        "published:2026-12-16:860:tower-hamlets-trader-current"
       ],
-      "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-26. No new closure evidence or promotion; remaining operative dates require review.",
+      "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-26. No new closure evidence or promotion; remaining operative dates require review. Current council market and trader pages confirm ordinary pattern but no explicit market holiday policy. Linked conditions still inaccessible on recheck.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1546,10 +1592,26 @@
             "published:2026-12-06:policy-sweep:th-conditions"
           ],
           "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:tower-eight",
+            "published:2026-12-06:policy-sweep:th-directory",
+            "published:2026-12-06:policy-sweep:th-conditions"
+          ],
+          "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-26. No new closure evidence or promotion; remaining operative dates require review."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Check market-specific 2027 festive schedule or explicitly applicable standing holiday policy."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Prioritise council confirmation for 1 January 2027; Christmas 2027 separate."
     },
     {
       "productionId": "whitechapelMarket",
