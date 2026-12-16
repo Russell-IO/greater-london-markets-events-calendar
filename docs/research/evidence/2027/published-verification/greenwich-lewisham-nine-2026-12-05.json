@@ -67,6 +67,45 @@
       "outcome": "retrieved-page-text",
       "locator": "77–88",
       "facts": "Daily 10:00–17:30 including bank holidays; whole market closed Christmas Day; market stalls closed Mondays 4 January to 8 February 2027 inclusive, reopen 15 February; shops, pubs and cafes remain open."
+    },
+    {
+      "id": "published:2026-12-16:856:beresford-directory",
+      "sourceId": "source:https://www.royalgreenwich.gov.uk/directory_record/2678/beresford_square_market",
+      "url": "https://www.royalgreenwich.gov.uk/directory_record/2678/beresford_square_market",
+      "publisher": "Royal Borough of Greenwich",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "31–53",
+      "facts": "Council-run Beresford Square Market ordinary daily 08:00–16:00; bank holiday hours may vary, without identifying closure dates."
+    },
+    {
+      "id": "published:2026-12-16:856:beresford-festive-download-index",
+      "sourceId": "source:https://www.royalgreenwich.gov.uk/downloads/download/1319/beresford_square_market_trading_days_during_the_festive_period",
+      "url": "https://www.royalgreenwich.gov.uk/downloads/download/1319/beresford_square_market_trading_days_during_the_festive_period",
+      "publisher": "Royal Borough of Greenwich",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "42–47",
+      "facts": "Landing page links a 13.77 KB DOCX with festive trading days in its title, but provides no dates or applicability year."
+    },
+    {
+      "id": "published:2026-12-16:856:beresford-festive-document-attempt",
+      "sourceId": "source:https://www.royalgreenwich.gov.uk/downloads/file/5995/beresford_square_market_trading_days_during_the_festive_period",
+      "url": "https://www.royalgreenwich.gov.uk/downloads/file/5995/beresford_square_market_trading_days_during_the_festive_period",
+      "publisher": "Royal Borough of Greenwich",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "page-inaccessible-via-retrieval-tool",
+      "locator": "31–32; direct linked file retrieval returned HTML wrapper",
+      "facts": "Returned file type and size only; the document contents were not retrieved. Cannot establish which festive period or any closure date."
     }
   ],
   "checks": [
@@ -96,9 +135,32 @@
       "scopeBasis": "standing-pattern-not-confirmed-dates",
       "status": "not-established",
       "observationIds": [
-        "published:2026-12-05:greenwich-lewisham-nine:beresford"
+        "published:2026-12-05:greenwich-lewisham-nine:beresford",
+        "published:2026-12-16:856:beresford-directory",
+        "published:2026-12-16:856:beresford-festive-download-index",
+        "published:2026-12-16:856:beresford-festive-document-attempt"
       ],
-      "rationale": "Council explicitly says bank-holiday hours may vary; this is not a closure announcement for the three dates."
+      "rationale": "Council's ordinary schedule qualifies bank holiday hours; the separately linked festive DOCX could not be read via direct retrieval (HTML wrapper only). No exact closure established for 1 January, 25 December or 26 December 2027.",
+      "reviewHistory": [
+        {
+          "reviewedOn": "2026-12-05",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25",
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:greenwich-lewisham-nine:beresford"
+          ],
+          "rationale": "Council explicitly says bank-holiday hours may vary; this is not a closure announcement for the three dates.",
+          "reviewDateBasis": "Original dated batch and source consultation date; separate editorial review timestamp not recorded."
+        }
+      ],
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Obtain readable council festive trading document and confirm its applicability year; seek 2027-specific notice if historical."
     },
     {
       "productionId": "beresfordSquareMarket",
