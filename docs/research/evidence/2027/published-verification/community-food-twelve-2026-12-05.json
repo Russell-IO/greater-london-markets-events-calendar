@@ -340,6 +340,45 @@
       "outcome": "retrieved-page-text",
       "locator": "51–53, 69–73",
       "facts": "Current 12 December 2026 market notice schedules special Christmas Eve trading on 24 December 2026, no market on 26 December 2026 and 2 January 2027, and reopening on 9 January 2027. Does not establish Christmas Day 2027 closure."
+    },
+    {
+      "id": "published:2026-12-16:857:herne-operator",
+      "sourceId": "source:https://www.weareccfm.com/our-markets/herne-hill/",
+      "url": "https://www.weareccfm.com/our-markets/herne-hill/",
+      "publisher": "City & Country Farmers' Markets",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "28–38, 47–50",
+      "facts": "Operator describes ordinary Sunday trading 10:00–16:00 in Station Square outside Herne Hill station. No specific 26 December 2027 closure stated."
+    },
+    {
+      "id": "published:2026-12-16:857:horniman-market",
+      "sourceId": "source:https://www.horniman.ac.uk/event/horniman-market/",
+      "url": "https://www.horniman.ac.uk/event/horniman-market/",
+      "publisher": "Horniman Museum and Gardens",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "70–89",
+      "facts": "Sunday market on Bandstand Terrace; seasonal Christmas special on Sunday 6 December (consistent with 2026), 10:00–15:00. No Boxing Day 2027 cancellation stated."
+    },
+    {
+      "id": "published:2026-12-16:857:horniman-gardens",
+      "sourceId": "source:https://www.horniman.ac.uk/event/gardens/",
+      "url": "https://www.horniman.ac.uk/event/gardens/",
+      "publisher": "Horniman Museum and Gardens",
+      "role": "primary-venue",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "175–198, 225–265",
+      "facts": "2026 garden full-closure list includes 25 December, not 26 December; indoor attractions have different closure periods. Garden access does not establish stall operation, and 2027 Boxing Day market remains unconfirmed."
     }
   ],
   "checks": [
@@ -926,9 +965,10 @@
         "published:2026-12-06:policy-sweep:alexandra",
         "published:2026-12-06:policy-sweep:herne",
         "published:2026-12-06:policy-sweep:stepney",
-        "published:2026-12-06:policy-sweep:horniman"
+        "published:2026-12-06:policy-sweep:horniman",
+        "published:2026-12-16:857:herne-operator"
       ],
-      "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Current market/venue pages do not establish the operative 2027 festive exceptions. Structural reconciliation only, using existing retrieved ordinary recurrence evidence; no new holiday source or status promotion. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-25, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed.",
+      "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Current market/venue pages do not establish the operative 2027 festive exceptions. Structural reconciliation only, using existing retrieved ordinary recurrence evidence; no new holiday source or status promotion. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-25, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed. Operator confirms ordinary Sunday trading, not the operative 2027 Boxing Day exclusion.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -963,10 +1003,27 @@
             "published:2026-12-06:policy-sweep:horniman"
           ],
           "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Current market/venue pages do not establish the operative 2027 festive exceptions."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:community-food-twelve:herne",
+            "published:2026-12-06:policy-sweep:alexandra",
+            "published:2026-12-06:policy-sweep:herne",
+            "published:2026-12-06:policy-sweep:stepney",
+            "published:2026-12-06:policy-sweep:horniman"
+          ],
+          "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Current market/venue pages do not establish the operative 2027 festive exceptions. Structural reconciliation only, using existing retrieved ordinary recurrence evidence; no new holiday source or status promotion. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-25, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Check market-specific 2027 festive schedule or explicitly applicable standing holiday policy."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek market-specific 2027 festive notice or applicable standing exception policy."
     },
     {
       "productionId": "herneHillMarket",
@@ -1064,9 +1121,11 @@
         "published:2026-12-06:policy-sweep:stepney",
         "published:2026-12-06:policy-sweep:horniman",
         "published:2026-12-06:venue-scope:horniman-gardens",
-        "published:2026-12-06:venue-scope:horniman-market"
+        "published:2026-12-06:venue-scope:horniman-market",
+        "published:2026-12-16:857:horniman-market",
+        "published:2026-12-16:857:horniman-gardens"
       ],
-      "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Current market/venue pages do not establish the operative 2027 festive exceptions. Structural reconciliation only, using existing retrieved ordinary recurrence evidence; no new holiday source or status promotion. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-25, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed. Venue garden closure evidence does not support using indoor museum's 24–26 December closure as a market closure. Actual 2027 Sunday market timetable remains unknown.",
+      "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Current market/venue pages do not establish the operative 2027 festive exceptions. Structural reconciliation only, using existing retrieved ordinary recurrence evidence; no new holiday source or status promotion. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-25, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed. Venue garden closure evidence does not support using indoor museum's 24–26 December closure as a market closure. Actual 2027 Sunday market timetable remains unknown. Current market page and garden closure schedule do not establish Boxing Day 2027 cancellation; indoor museum closures cannot be transferred to the outdoor market.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1121,10 +1180,30 @@
             "published:2026-12-06:policy-sweep:horniman"
           ],
           "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Current market/venue pages do not establish the operative 2027 festive exceptions. Structural reconciliation only, using existing retrieved ordinary recurrence evidence; no new holiday source or status promotion. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-25, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:community-food-twelve:lewisham",
+            "published:2026-12-05:community-food-twelve:horniman",
+            "published:2026-12-06:policy-sweep:alexandra",
+            "published:2026-12-06:policy-sweep:herne",
+            "published:2026-12-06:policy-sweep:stepney",
+            "published:2026-12-06:policy-sweep:horniman",
+            "published:2026-12-06:venue-scope:horniman-gardens",
+            "published:2026-12-06:venue-scope:horniman-market"
+          ],
+          "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Current market/venue pages do not establish the operative 2027 festive exceptions. Structural reconciliation only, using existing retrieved ordinary recurrence evidence; no new holiday source or status promotion. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-25, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed. Venue garden closure evidence does not support using indoor museum's 24–26 December closure as a market closure. Actual 2027 Sunday market timetable remains unknown."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Check 2027 market-specific festive announcement rather than museum opening times."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek 2027 market-specific festive announcement or direct organiser confirmation."
     },
     {
       "productionId": "hornimanMarket",

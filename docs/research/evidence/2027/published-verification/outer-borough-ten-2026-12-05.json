@@ -431,6 +431,19 @@
       "outcome": "retrieved-page-text",
       "locator": "19–27, 70–77",
       "facts": "Operator's ordinary Thursday, Friday and Saturday hours 09:00–16:00; no exact holiday exclusions stated."
+    },
+    {
+      "id": "published:2026-12-16:857:hounslow-bray",
+      "sourceId": "source:https://www.braymarkets.co.uk/hounslow-west-market-and-car-boot",
+      "url": "https://www.braymarkets.co.uk/hounslow-west-market-and-car-boot",
+      "publisher": "Bray Markets",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "51–79",
+      "facts": "Combined market and car boot ordinary Saturday and Sunday hours 06:00–15:00 at Hounslow West tube station car park. No specific 25 or 26 December 2027 cancellation stated."
     }
   ],
   "checks": [
@@ -725,9 +738,10 @@
       "status": "not-established",
       "observationIds": [
         "published:2026-12-05:outer-borough-ten:hounslow",
-        "published:2026-12-06:outer-local-operative:bray-hounslow"
+        "published:2026-12-06:outer-local-operative:bray-hounslow",
+        "published:2026-12-16:857:hounslow-bray"
       ],
-      "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01; these cannot suppress a normal occurrence. Retained dates remain unestablished. Newly retrieved operator/council material does not establish the retained festive dates.",
+      "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01; these cannot suppress a normal occurrence. Retained dates remain unestablished. Newly retrieved operator/council material does not establish the retained festive dates. Bray's ordinary weekend schedule does not establish either operative 2027 festive exclusion.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -743,10 +757,25 @@
             "published:2026-12-05:outer-borough-ten:hounslow"
           ],
           "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-25",
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:outer-borough-ten:hounslow",
+            "published:2026-12-06:outer-local-operative:bray-hounslow"
+          ],
+          "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01; these cannot suppress a normal occurrence. Retained dates remain unestablished. Newly retrieved operator/council material does not establish the retained festive dates."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Review authoritative 2027 festive trading notice or explicit standing exception policy when available."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek Bray Markets' 2027 Christmas trading notice or explicit standing policy."
     },
     {
       "productionId": "hounslowWestMarketCarBoot",

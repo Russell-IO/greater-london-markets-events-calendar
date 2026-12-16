@@ -210,6 +210,32 @@
       "outcome": "retrieved-page-text",
       "locator": "26–44, 51–55",
       "facts": "Ordinary indoor market every Saturday 10:00–17:00 at 78 Hampstead High Street. No Christmas Day 2027 exception stated."
+    },
+    {
+      "id": "published:2026-12-16:857:islington-square-saturday",
+      "sourceId": "source:https://www.islingtonsquare.com/all-events/saturday-market",
+      "url": "https://www.islingtonsquare.com/all-events/saturday-market",
+      "publisher": "Islington Square",
+      "role": "primary-venue",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "3–15, 20–27",
+      "facts": "Page for 12 December 2026 describes recurring Urban Food Fest Saturdays 11:00–17:00; venue and individual store hours are separate. No 25 December 2027 cancellation stated."
+    },
+    {
+      "id": "published:2026-12-16:857:islington-square-festive",
+      "sourceId": "source:https://www.islingtonsquare.com/christmas-at-islington-square",
+      "url": "https://www.islingtonsquare.com/christmas-at-islington-square",
+      "publisher": "Islington Square",
+      "role": "primary-venue",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "4–9, 20–27, 32–37",
+      "facts": "Seasonal programme advertises Christmas markets on 5 and 12 December, consistent with Saturdays in 2026; not a 2027 festive timetable."
     }
   ],
   "checks": [
@@ -752,9 +778,11 @@
       "status": "not-established",
       "observationIds": [
         "published:2026-12-05:six-local:islingtonSquareSaturdayMarket",
-        "published:2026-12-06:outer-local-operative:islington-festive"
+        "published:2026-12-06:outer-local-operative:islington-festive",
+        "published:2026-12-16:857:islington-square-saturday",
+        "published:2026-12-16:857:islington-square-festive"
       ],
-      "rationale": "Exact 2027 holiday exclusion list not established. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished. Newly retrieved operator/council material does not establish the retained festive dates.",
+      "rationale": "Exact 2027 holiday exclusion list not established. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished. Newly retrieved operator/council material does not establish the retained festive dates. Venue's 2026 event and seasonal programme are not evidence for Christmas Day 2027 closure.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -770,10 +798,24 @@
             "published:2026-12-05:six-local:islingtonSquareSaturdayMarket"
           ],
           "rationale": "Exact 2027 holiday exclusion list not established."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:six-local:islingtonSquareSaturdayMarket",
+            "published:2026-12-06:outer-local-operative:islington-festive"
+          ],
+          "rationale": "Exact 2027 holiday exclusion list not established. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished. Newly retrieved operator/council material does not establish the retained festive dates."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Review authoritative 2027 festive trading notice or explicit standing exception policy when available."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek Urban Food Fest or Islington Square's 2027 Christmas market schedule."
     },
     {
       "productionId": "islingtonSquareSaturdayMarket",
