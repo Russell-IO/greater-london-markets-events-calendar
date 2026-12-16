@@ -158,6 +158,19 @@
       "outcome": "retrieved-page-text",
       "locator": "103–107,122–126",
       "facts": "Street market closes on bank holidays other than Good Friday, and the guide explicitly includes Christmas Day, Boxing Day and New Year's Day in its definition; separate operators are listed, including Portobello Green."
+    },
+    {
+      "id": "published:2026-12-16:857:elephant-council-dates",
+      "sourceId": "source:https://www.southwark.gov.uk/southwark-presents/latin-american-market-liverpool-grove",
+      "url": "https://www.southwark.gov.uk/southwark-presents/latin-american-market-liverpool-grove",
+      "publisher": "Southwark Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "425–505",
+      "facts": "Recurring event listing explicitly includes Saturday 25 December 2027 and 1 January 2028 at 09:55–15:55, alongside successive Saturdays with identical times. This conflicts with the selected Christmas exclusion; listing pattern may be generated from recurrence, not individual festive confirmation."
     }
   ],
   "checks": [
@@ -498,9 +511,10 @@
       "scopeBasis": "standing-pattern-not-confirmed-dates",
       "status": "not-established",
       "observationIds": [
-        "published:2026-12-05:mixed:elephant"
+        "published:2026-12-05:mixed:elephant",
+        "published:2026-12-16:857:elephant-council-dates"
       ],
-      "rationale": "Exact holiday exclusions not established. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished.",
+      "rationale": "Exact holiday exclusions not established. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished. Explicit dated listing contradicts the selected exclusion but identical weekly entries including New Year's Day 2028 make individual confirmation uncertain. Retain not-established pending organiser confirmation; no inference of closure or opening.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -516,10 +530,23 @@
             "published:2026-12-05:mixed:elephant"
           ],
           "rationale": "Exact holiday exclusions not established."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:mixed:elephant"
+          ],
+          "rationale": "Exact holiday exclusions not established. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Review authoritative 2027 festive trading notice or explicit standing exception policy when available."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Ask organiser to confirm whether the 25 December 2027 entry is intentional; review dated festive notice."
     },
     {
       "productionId": "portobelloRoadMarket",

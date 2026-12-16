@@ -288,6 +288,19 @@
       "outcome": "page-inaccessible-via-retrieval-tool",
       "locator": "Direct retrieval line 0",
       "facts": "Only challenge/interstitial returned; no market schedule retrieved."
+    },
+    {
+      "id": "published:2026-12-16:857:exmouth-council",
+      "sourceId": "source:https://www.islington.gov.uk/business/markets/market-information-for-customers",
+      "url": "https://www.islington.gov.uk/business/markets/market-information-for-customers",
+      "publisher": "Islington Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "69–89",
+      "facts": "Council states ordinary Monday–Friday 09:00–18:00 street market hours, distinct from surrounding businesses. No New Year's Day exception in section."
     }
   ],
   "checks": [
@@ -701,9 +714,10 @@
       "scopeBasis": "standing-pattern-not-confirmed-dates",
       "status": "not-established",
       "observationIds": [
-        "published:2026-12-05:islington-eight"
+        "published:2026-12-05:islington-eight",
+        "published:2026-12-16:857:exmouth-council"
       ],
-      "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Structural reconciliation against supported ordinary weekdays removes only 2027-12-25, 2027-12-26; no new closure evidence, retained dates remain unestablished.",
+      "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Structural reconciliation against supported ordinary weekdays removes only 2027-12-25, 2027-12-26; no new closure evidence, retained dates remain unestablished. No 2027 New Year's Day closure established from the ordinary timetable.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -719,10 +733,23 @@
             "published:2026-12-05:islington-eight"
           ],
           "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:islington-eight"
+          ],
+          "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Structural reconciliation against supported ordinary weekdays removes only 2027-12-25, 2027-12-26; no new closure evidence, retained dates remain unestablished."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Review organiser's standing exception policy or 2027 festive announcement."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek Exmouth-specific festive notice or applicable standing policy."
     },
     {
       "productionId": "exmouthMarket",

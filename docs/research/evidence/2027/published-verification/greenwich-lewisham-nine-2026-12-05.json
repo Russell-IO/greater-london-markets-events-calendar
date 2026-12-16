@@ -119,6 +119,19 @@
       "outcome": "retrieved-page-text",
       "locator": "43–55,139–148,164",
       "facts": "Council street market ordinary Monday–Saturday 09:00–17:00; covered market is separately operated. Published 4 November 2026. No explicit 2027 holiday closure stated."
+    },
+    {
+      "id": "published:2026-12-16:857:deptford-council",
+      "sourceId": "source:https://lewisham.gov.uk/inmyarea/markets/deptford-markets",
+      "url": "https://lewisham.gov.uk/inmyarea/markets/deptford-markets",
+      "publisher": "Lewisham Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-16",
+      "timePrecision": "date",
+      "publicationDate": "2026-11-04",
+      "outcome": "retrieved-page-text",
+      "locator": "64–76, 149–161",
+      "facts": "Ordinary Wednesday, Friday and Saturday operation 09:00–17:30; no holiday-specific exception in Deptford section."
     }
   ],
   "checks": [
@@ -402,9 +415,10 @@
       "scopeBasis": "standing-pattern-not-confirmed-dates",
       "status": "not-established",
       "observationIds": [
-        "published:2026-12-05:greenwich-lewisham-nine:lewisham"
+        "published:2026-12-05:greenwich-lewisham-nine:lewisham",
+        "published:2026-12-16:857:deptford-council"
       ],
-      "rationale": "No complete 2027 closure policy establishes exact listed exclusions; active dates need confirmation and redundant dates can be removed later. Structural reconciliation against supported ordinary weekdays removes only 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished.",
+      "rationale": "No complete 2027 closure policy establishes exact listed exclusions; active dates need confirmation and redundant dates can be removed later. Structural reconciliation against supported ordinary weekdays removes only 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished. Current council schedule does not establish either 2027 holiday exclusion.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -420,10 +434,24 @@
             "published:2026-12-05:greenwich-lewisham-nine:lewisham"
           ],
           "rationale": "No complete 2027 closure policy establishes exact listed exclusions; active dates need confirmation and redundant dates can be removed later."
+        },
+        {
+          "reviewedOn": "2026-12-06",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:greenwich-lewisham-nine:lewisham"
+          ],
+          "rationale": "No complete 2027 closure policy establishes exact listed exclusions; active dates need confirmation and redundant dates can be removed later. Structural reconciliation against supported ordinary weekdays removes only 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished."
         }
       ],
-      "reviewedOn": "2026-12-06",
-      "nextReviewTrigger": "Review authoritative 2027 festive trading notice or explicit standing exception policy when available."
+      "reviewedOn": "2026-12-16",
+      "nextReviewTrigger": "Seek market-specific 2027 festive timetable or applicable standing policy."
     },
     {
       "productionId": "deptfordMarket",
