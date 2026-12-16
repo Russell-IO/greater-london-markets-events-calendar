@@ -1,0 +1,697 @@
+{
+  "schemaVersion": 1,
+  "year": 2027,
+  "snapshotCommit": "1f16937969f02b56ea60d7887189cf98cb29d6e7",
+  "archiveSnapshot": "fd8a6f89eec48c0c9fc3500d82a91cc414f6ebc3",
+  "generatedFrom": {
+    "workflowRun": 49693995994,
+    "job": 153074543150,
+    "checkpoint": "HISTORICAL_GAP_CHECKPOINT / ATTRIBUTION"
+  },
+  "summary": {
+    "candidates": 324,
+    "stagedKeys": 324,
+    "candidateDispositions": {
+      "Partially integrated": 18,
+      "Integrated — verified": 287,
+      "Held": 19
+    },
+    "unaccountedCandidates": 0,
+    "scheduledIdentities": 328,
+    "newScheduledIds": [],
+    "removedScheduledIds": [],
+    "stagingKeysNotInInventory": [],
+    "indexedVerificationManifests": 51,
+    "importedVerificationManifests": 51,
+    "unimportedVerificationPaths": 0,
+    "heldCandidates": 19,
+    "heldFieldSlots": 114,
+    "missingHeldFields": 0,
+    "historicalObservations": 932,
+    "observationMetadataGaps": 0,
+    "recordedAccessLimitations": 103,
+    "sourceOnlyOrUnresolvedReferences": 4,
+    "unreviewedNarratives": 0,
+    "unreviewedAtomic": 0,
+    "unresolvedAttribution": 45,
+    "negativeSectionLeads": 29,
+    "sourceRegistry": {
+      "uniqueExactUrls": 2146,
+      "structuredObservationLinks": 932,
+      "heldReferenceLinks": 47,
+      "curatedReferenceLinks": 3787,
+      "markdownUrlOccurrences": 3660,
+      "reviewedObservationRoles": 932,
+      "urlsWithoutStructuredObservation": 1588,
+      "urlsWithoutPublisher": 1544,
+      "urlsWithoutRole": 1520,
+      "urlsWithoutReviewedAuthorityScope": 1526,
+      "freshVerificationPerformed": false
+    }
+  },
+  "attributionRows": [
+    {
+      "factId": "claim:2027-book-swap-reconciled-2026-12-03.json#/freshVerification/observations/9/facts#atomic-2",
+      "archive": "docs/research/verification/2027-book-swap-reconciled-2026-12-03.json",
+      "pointer": "/freshVerification/observations/9/facts",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    },
+    {
+      "factId": "claim:2027-book-swap-reconciled-2026-12-03.json#/freshVerification/observations/9/facts#atomic-3",
+      "archive": "docs/research/verification/2027-book-swap-reconciled-2026-12-03.json",
+      "pointer": "/freshVerification/observations/9/facts",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    },
+    {
+      "factId": "claim:2027-chiswick-baseline-2026-12-03.json#/observations/3/factualExtract#atomic-2",
+      "archive": "docs/research/verification/2027-chiswick-baseline-2026-12-03.json",
+      "pointer": "/observations/3/factualExtract",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    },
+    {
+      "factId": "claim:2027-chiswick-baseline-2026-12-03.json#/observations/9/factualExtract#atomic-2",
+      "archive": "docs/research/verification/2027-chiswick-baseline-2026-12-03.json",
+      "pointer": "/observations/9/factualExtract",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    },
+    {
+      "factId": "claim:2027-chiswick-baseline-2026-12-03.json#/observations/14/factualExtract#atomic-2",
+      "archive": "docs/research/verification/2027-chiswick-baseline-2026-12-03.json",
+      "pointer": "/observations/14/factualExtract",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    },
+    {
+      "factId": "claim:2027-farmers-market-operator-batch-2026-12-02.json#/observations/0/facts#atomic-3",
+      "archive": "docs/research/verification/2027-farmers-market-operator-batch-2026-12-02.json",
+      "pointer": "/observations/0/facts",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    },
+    {
+      "factId": "claim:2027-farmers-market-operator-batch-2026-12-02.json#/observations/1/facts#atomic-2",
+      "archive": "docs/research/verification/2027-farmers-market-operator-batch-2026-12-02.json",
+      "pointer": "/observations/1/facts",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    },
+    {
+      "factId": "claim:2027-farmers-market-operator-batch-2026-12-02.json#/observations/5/facts#atomic-1",
+      "archive": "docs/research/verification/2027-farmers-market-operator-batch-2026-12-02.json",
+      "pointer": "/observations/5/facts",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    },
+    {
+      "factId": "claim:2027-flea-winter-evidence-2026-12-01.json#/sourceObservations/0/note#atomic-1",
+      "archive": "docs/research/verification/2027-flea-winter-evidence-2026-12-01.json",
+      "pointer": "/sourceObservations/0/note",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    },
+    {
+      "factId": "claim:2027-flea-winter-evidence-2026-12-01.json#/sourceObservations/0/note#atomic-2",
+      "archive": "docs/research/verification/2027-flea-winter-evidence-2026-12-01.json",
+      "pointer": "/sourceObservations/0/note",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    },
+    {
+      "factId": "claim:2027-flea-winter-evidence-2026-12-01.json#/sourceObservations/3/note#atomic-1",
+      "archive": "docs/research/verification/2027-flea-winter-evidence-2026-12-01.json",
+      "pointer": "/sourceObservations/3/note",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    },
+    {
+      "factId": "claim:2027-flea-winter-evidence-2026-12-01.json#/sourceObservations/4/note#atomic-1",
+      "archive": "docs/research/verification/2027-flea-winter-evidence-2026-12-01.json",
+      "pointer": "/sourceObservations/4/note",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    },
+    {
+      "factId": "claim:2027-flea-winter-evidence-2026-12-01.json#/sourceObservations/6/note#atomic-1",
+      "archive": "docs/research/verification/2027-flea-winter-evidence-2026-12-01.json",
+      "pointer": "/sourceObservations/6/note",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    },
+    {
+      "factId": "claim:2027-flea-winter-evidence-2026-12-01.json#/sourceObservations/13/claims/published#atomic-1",
+      "archive": "docs/research/verification/2027-flea-winter-evidence-2026-12-01.json",
+      "pointer": "/sourceObservations/13/claims/published",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    },
+    {
+      "factId": "claim:2027-flea-winter-evidence-2026-12-01.json#/sourceObservations/13/note#atomic-1",
+      "archive": "docs/research/verification/2027-flea-winter-evidence-2026-12-01.json",
+      "pointer": "/sourceObservations/13/note",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    },
+    {
+      "factId": "claim:2027-flea-winter-evidence-2026-12-01.json#/sourceObservations/25/note#atomic-1",
+      "archive": "docs/research/verification/2027-flea-winter-evidence-2026-12-01.json",
+      "pointer": "/sourceObservations/25/note",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    },
+    {
+      "factId": "claim:2027-flea-winter-evidence-2026-12-01.json#/sourceObservations/26/note#atomic-1",
+      "archive": "docs/research/verification/2027-flea-winter-evidence-2026-12-01.json",
+      "pointer": "/sourceObservations/26/note",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    },
+    {
+      "factId": "claim:2027-flea-winter-evidence-2026-12-01.json#/sourceObservations/27/note#atomic-1",
+      "archive": "docs/research/verification/2027-flea-winter-evidence-2026-12-01.json",
+      "pointer": "/sourceObservations/27/note",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    },
+    {
+      "factId": "claim:2027-flea-winter-evidence-2026-12-01.json#/sourceObservations/29/note#atomic-1",
+      "archive": "docs/research/verification/2027-flea-winter-evidence-2026-12-01.json",
+      "pointer": "/sourceObservations/29/note",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    },
+    {
+      "factId": "claim:2027-maltby-and-parallel-rechecks-2026-12-03.json#/observations/20/facts#atomic-4",
+      "archive": "docs/research/verification/2027-maltby-and-parallel-rechecks-2026-12-03.json",
+      "pointer": "/observations/20/facts",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    },
+    {
+      "factId": "claim:2027-normal-schedule-pilot-evidence-2026-12-01.json#/sourceObservations/0/note#atomic-1",
+      "archive": "docs/research/verification/2027-normal-schedule-pilot-evidence-2026-12-01.json",
+      "pointer": "/sourceObservations/0/note",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    },
+    {
+      "factId": "claim:2027-normal-schedule-pilot-evidence-2026-12-01.json#/sourceObservations/1/note#atomic-1",
+      "archive": "docs/research/verification/2027-normal-schedule-pilot-evidence-2026-12-01.json",
+      "pointer": "/sourceObservations/1/note",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    },
+    {
+      "factId": "claim:2027-normal-schedule-pilot-evidence-2026-12-01.json#/sourceObservations/2/note#atomic-1",
+      "archive": "docs/research/verification/2027-normal-schedule-pilot-evidence-2026-12-01.json",
+      "pointer": "/sourceObservations/2/note",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    },
+    {
+      "factId": "claim:2027-normal-schedule-pilot-evidence-2026-12-01.json#/sourceObservations/3/note#atomic-1",
+      "archive": "docs/research/verification/2027-normal-schedule-pilot-evidence-2026-12-01.json",
+      "pointer": "/sourceObservations/3/note",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    },
+    {
+      "factId": "claim:2027-normal-schedule-pilot-evidence-2026-12-01.json#/sourceObservations/4/note#atomic-1",
+      "archive": "docs/research/verification/2027-normal-schedule-pilot-evidence-2026-12-01.json",
+      "pointer": "/sourceObservations/4/note",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    },
+    {
+      "factId": "claim:2027-normal-schedule-pilot-evidence-2026-12-01.json#/sourceObservations/5/note#atomic-1",
+      "archive": "docs/research/verification/2027-normal-schedule-pilot-evidence-2026-12-01.json",
+      "pointer": "/sourceObservations/5/note",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    },
+    {
+      "factId": "claim:2027-normal-schedule-pilot-evidence-2026-12-01.json#/sourceObservations/6/note#atomic-1",
+      "archive": "docs/research/verification/2027-normal-schedule-pilot-evidence-2026-12-01.json",
+      "pointer": "/sourceObservations/6/note",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    },
+    {
+      "factId": "claim:2027-normal-schedule-pilot-evidence-2026-12-01.json#/sourceObservations/7/note#atomic-1",
+      "archive": "docs/research/verification/2027-normal-schedule-pilot-evidence-2026-12-01.json",
+      "pointer": "/sourceObservations/7/note",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    },
+    {
+      "factId": "claim:2027-normal-schedule-pilot-evidence-2026-12-01.json#/sourceObservations/8/note#atomic-2",
+      "archive": "docs/research/verification/2027-normal-schedule-pilot-evidence-2026-12-01.json",
+      "pointer": "/sourceObservations/8/note",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    },
+    {
+      "factId": "claim:2027-normal-schedule-pilot-evidence-2026-12-01.json#/sourceObservations/10/note#atomic-1",
+      "archive": "docs/research/verification/2027-normal-schedule-pilot-evidence-2026-12-01.json",
+      "pointer": "/sourceObservations/10/note",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    },
+    {
+      "factId": "claim:2027-normal-schedule-pilot-evidence-2026-12-01.json#/sourceObservations/12/note#atomic-1",
+      "archive": "docs/research/verification/2027-normal-schedule-pilot-evidence-2026-12-01.json",
+      "pointer": "/sourceObservations/12/note",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    },
+    {
+      "factId": "claim:2027-normal-schedule-pilot-evidence-2026-12-01.json#/sourceObservations/13/note#atomic-1",
+      "archive": "docs/research/verification/2027-normal-schedule-pilot-evidence-2026-12-01.json",
+      "pointer": "/sourceObservations/13/note",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    },
+    {
+      "factId": "claim:2027-six-workstream-recheck-four-2026-12-03.json#/observations/24/facts#atomic-2",
+      "archive": "docs/research/verification/2027-six-workstream-recheck-four-2026-12-03.json",
+      "pointer": "/observations/24/facts",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    },
+    {
+      "factId": "claim:2027-six-workstream-recheck-one-2026-12-03.json#/observations/5/facts#atomic-3",
+      "archive": "docs/research/verification/2027-six-workstream-recheck-one-2026-12-03.json",
+      "pointer": "/observations/5/facts",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    },
+    {
+      "factId": "claim:2027-six-workstream-recheck-one-2026-12-03.json#/observations/16/facts#atomic-5",
+      "archive": "docs/research/verification/2027-six-workstream-recheck-one-2026-12-03.json",
+      "pointer": "/observations/16/facts",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    },
+    {
+      "factId": "claim:2027-six-workstream-recheck-one-2026-12-03.json#/observations/20/facts#atomic-3",
+      "archive": "docs/research/verification/2027-six-workstream-recheck-one-2026-12-03.json",
+      "pointer": "/observations/20/facts",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    },
+    {
+      "factId": "claim:2027-six-workstream-recheck-three-2026-12-03.json#/observations/22/facts#atomic-2",
+      "archive": "docs/research/verification/2027-six-workstream-recheck-three-2026-12-03.json",
+      "pointer": "/observations/22/facts",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    },
+    {
+      "factId": "claim:2027-six-workstream-recheck-two-2026-12-03.json#/observations/0/facts#atomic-6",
+      "archive": "docs/research/verification/2027-six-workstream-recheck-two-2026-12-03.json",
+      "pointer": "/observations/0/facts",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    },
+    {
+      "factId": "claim:2027-six-workstream-recheck-two-2026-12-03.json#/observations/10/facts#atomic-2",
+      "archive": "docs/research/verification/2027-six-workstream-recheck-two-2026-12-03.json",
+      "pointer": "/observations/10/facts",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    },
+    {
+      "factId": "claim:2027-vintage-collectors-evidence-2026-12-01.json#/sourceObservations/0/note#atomic-1",
+      "archive": "docs/research/verification/2027-vintage-collectors-evidence-2026-12-01.json",
+      "pointer": "/sourceObservations/0/note",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    },
+    {
+      "factId": "claim:2027-vintage-collectors-evidence-2026-12-01.json#/sourceObservations/0/note#atomic-2",
+      "archive": "docs/research/verification/2027-vintage-collectors-evidence-2026-12-01.json",
+      "pointer": "/sourceObservations/0/note",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    },
+    {
+      "factId": "claim:2027-vintage-collectors-evidence-2026-12-01.json#/sourceObservations/1/note#atomic-1",
+      "archive": "docs/research/verification/2027-vintage-collectors-evidence-2026-12-01.json",
+      "pointer": "/sourceObservations/1/note",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    },
+    {
+      "factId": "claim:2027-vintage-collectors-evidence-2026-12-01.json#/sourceObservations/1/note#atomic-2",
+      "archive": "docs/research/verification/2027-vintage-collectors-evidence-2026-12-01.json",
+      "pointer": "/sourceObservations/1/note",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    },
+    {
+      "factId": "claim:2027-vintage-collectors-evidence-2026-12-01.json#/sourceObservations/19/note#atomic-1",
+      "archive": "docs/research/verification/2027-vintage-collectors-evidence-2026-12-01.json",
+      "pointer": "/sourceObservations/19/note",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    },
+    {
+      "factId": "claim:2027-vip-record-fair-recovery-2026-12-03.json#/observations/0/factualExtract#atomic-5",
+      "archive": "docs/research/verification/2027-vip-record-fair-recovery-2026-12-03.json",
+      "pointer": "/observations/0/factualExtract",
+      "originalProductionIds": [],
+      "originalCandidateKeys": [],
+      "status": "unassigned"
+    }
+  ],
+  "negativeSectionLeads": [
+    {
+      "archive": "docs/event-audit-2026-2027.md",
+      "blobSha": "aa07f872228caff0fcb7e797ae620a298c168bd1",
+      "line": 14,
+      "heading": "2. Recurring-event exclusion model"
+    },
+    {
+      "archive": "docs/event-audit-2026-2027.md",
+      "blobSha": "aa07f872228caff0fcb7e797ae620a298c168bd1",
+      "line": 233,
+      "heading": "Inclusion and exclusion decisions"
+    },
+    {
+      "archive": "docs/event-audit-2026-2027.md",
+      "blobSha": "aa07f872228caff0fcb7e797ae620a298c168bd1",
+      "line": 283,
+      "heading": "Research leads not added"
+    },
+    {
+      "archive": "docs/research/2027-competitor-event-parity-audit.md",
+      "blobSha": "03bc6b5676b18eac74e14d136eb75a28f807a533",
+      "line": 38,
+      "heading": "2.3 Exclusions and safeguards"
+    },
+    {
+      "archive": "docs/research/2027-competitor-event-parity-audit.md",
+      "blobSha": "03bc6b5676b18eac74e14d136eb75a28f807a533",
+      "line": 1050,
+      "heading": "32. Roam February — deduplicated bilingual reconciliation"
+    },
+    {
+      "archive": "docs/research/2027-competitor-event-parity-audit.md",
+      "blobSha": "03bc6b5676b18eac74e14d136eb75a28f807a533",
+      "line": 3756,
+      "heading": "Verification qualifications and exclusions"
+    },
+    {
+      "archive": "docs/research/2027-competitor-event-parity-audit.md",
+      "blobSha": "03bc6b5676b18eac74e14d136eb75a28f807a533",
+      "line": 4282,
+      "heading": "New core ledger addition and resolved hold"
+    },
+    {
+      "archive": "docs/research/2027-competitor-event-parity-audit.md",
+      "blobSha": "03bc6b5676b18eac74e14d136eb75a28f807a533",
+      "line": 4538,
+      "heading": "January indexed search exclusions"
+    },
+    {
+      "archive": "docs/research/2027-competitor-event-parity-audit.md",
+      "blobSha": "03bc6b5676b18eac74e14d136eb75a28f807a533",
+      "line": 4921,
+      "heading": "Follow-up scope and holds"
+    },
+    {
+      "archive": "docs/research/2027-competitor-event-parity-audit.md",
+      "blobSha": "03bc6b5676b18eac74e14d136eb75a28f807a533",
+      "line": 6905,
+      "heading": "Supplemental primary evidence and holds"
+    },
+    {
+      "archive": "docs/research/2027-competitor-event-parity-audit.md",
+      "blobSha": "03bc6b5676b18eac74e14d136eb75a28f807a533",
+      "line": 6980,
+      "heading": "Supplemental dated discovery and seasonal hold"
+    },
+    {
+      "archive": "docs/research/2027-event-publication-tracker.md",
+      "blobSha": "a0c9e3c9bb83811ac24036143fc7786e14944fb6",
+      "line": 512,
+      "heading": "Hold resolution batch one — 3 December 2026"
+    },
+    {
+      "archive": "docs/research/2027-event-publication-tracker.md",
+      "blobSha": "a0c9e3c9bb83811ac24036143fc7786e14944fb6",
+      "line": 516,
+      "heading": "Hold resolution batch two — 3 December 2026"
+    },
+    {
+      "archive": "docs/research/2027-event-publication-tracker.md",
+      "blobSha": "a0c9e3c9bb83811ac24036143fc7786e14944fb6",
+      "line": 520,
+      "heading": "Hold resolution two merged; baseline fair recheck two — 3 December 2026"
+    },
+    {
+      "archive": "docs/research/archive/2027-greater-london-discovery-passes-01-65.md",
+      "blobSha": "a30e574ffbfc17944303acfde4d8715c76bf51aa",
+      "line": 69,
+      "heading": "2.3 Existing calendar entries and duplicate controls"
+    },
+    {
+      "archive": "docs/research/archive/2027-greater-london-discovery-passes-01-65.md",
+      "blobSha": "a30e574ffbfc17944303acfde4d8715c76bf51aa",
+      "line": 221,
+      "heading": "7.4 Exclusions and cautions from this pass"
+    },
+    {
+      "archive": "docs/research/archive/2027-greater-london-discovery-passes-01-65.md",
+      "blobSha": "a30e574ffbfc17944303acfde4d8715c76bf51aa",
+      "line": 408,
+      "heading": "12.2 Existing entries confirmed; do not duplicate"
+    },
+    {
+      "archive": "docs/research/archive/2027-greater-london-discovery-passes-01-65.md",
+      "blobSha": "a30e574ffbfc17944303acfde4d8715c76bf51aa",
+      "line": 774,
+      "heading": "19.3 Further source-level checks and exclusions"
+    },
+    {
+      "archive": "docs/research/archive/2027-greater-london-discovery-passes-01-65.md",
+      "blobSha": "a30e574ffbfc17944303acfde4d8715c76bf51aa",
+      "line": 1810,
+      "heading": "38.2 Twickenham — Rotary Fair has a 2027 diary placeholder, not a fully confirmed programme"
+    },
+    {
+      "archive": "docs/research/archive/2027-greater-london-discovery-passes-01-65.md",
+      "blobSha": "a30e574ffbfc17944303acfde4d8715c76bf51aa",
+      "line": 2087,
+      "heading": "42.6 Boundary exclusion — Great Bromley Village Hall"
+    },
+    {
+      "archive": "docs/research/archive/2027-greater-london-discovery-passes-01-65.md",
+      "blobSha": "a30e574ffbfc17944303acfde4d8715c76bf51aa",
+      "line": 2279,
+      "heading": "46.3 Kensington and Chelsea — Hugglets Winter BearFest verification; no duplicate candidate"
+    },
+    {
+      "archive": "docs/research/archive/2027-greater-london-discovery-passes-01-65.md",
+      "blobSha": "a30e574ffbfc17944303acfde4d8715c76bf51aa",
+      "line": 2452,
+      "heading": "49.5 Ealing neighbourhood checks — useful negatives and monitoring"
+    },
+    {
+      "archive": "docs/research/archive/2027-greater-london-discovery-passes-01-65.md",
+      "blobSha": "a30e574ffbfc17944303acfde4d8715c76bf51aa",
+      "line": 3284,
+      "heading": "Sutton — Carshalton Artists Open Studios (CAOS27): strong monitoring lead, dates not published"
+    },
+    {
+      "archive": "docs/research/archive/2027-greater-london-discovery-passes-01-65.md",
+      "blobSha": "a30e574ffbfc17944303acfde4d8715c76bf51aa",
+      "line": 3345,
+      "heading": "Chiswick — Chiswick Regatta: recorded as an adjacent-scope exclusion"
+    },
+    {
+      "archive": "docs/research/london-event-discovery-competitor-benchmark-2026-11-30.md",
+      "blobSha": "1a38324198705844ed3d87de3e57b04047ff90dc",
+      "line": 2044,
+      "heading": "Exclusions and interpretation"
+    },
+    {
+      "archive": "docs/research/london-event-discovery-competitor-benchmark-2026-11-30.md",
+      "blobSha": "1a38324198705844ed3d87de3e57b04047ff90dc",
+      "line": 2101,
+      "heading": "Important discovery leads and exclusions"
+    },
+    {
+      "archive": "docs/research/london-event-discovery-competitor-benchmark-2026-11-30.md",
+      "blobSha": "1a38324198705844ed3d87de3e57b04047ff90dc",
+      "line": 3494,
+      "heading": "Richmond upon Thames: licensing page clarifies a negative inventory boundary"
+    },
+    {
+      "archive": "docs/research/verification/2027-normal-schedule-pilot-2026-12-01.md",
+      "blobSha": "5fa3764c1f0fc7231e4ea23a0503a15742092e2f",
+      "line": 31,
+      "heading": "Holds"
+    },
+    {
+      "archive": "docs/research/verification/2027-specialist-fairs-2026-12-01.md",
+      "blobSha": "15a1d28691ab22d9f3257f43b6894fc0aba12a15",
+      "line": 13,
+      "heading": "Caveats and duplicate prevention"
+    }
+  ],
+  "partitions": [
+    {
+      "id": "attribution-1",
+      "kind": "fact-attribution",
+      "keys": [
+        "claim:2027-book-swap-reconciled-2026-12-03.json#/freshVerification/observations/9/facts#atomic-2",
+        "claim:2027-book-swap-reconciled-2026-12-03.json#/freshVerification/observations/9/facts#atomic-3",
+        "claim:2027-chiswick-baseline-2026-12-03.json#/observations/3/factualExtract#atomic-2",
+        "claim:2027-chiswick-baseline-2026-12-03.json#/observations/9/factualExtract#atomic-2",
+        "claim:2027-chiswick-baseline-2026-12-03.json#/observations/14/factualExtract#atomic-2",
+        "claim:2027-farmers-market-operator-batch-2026-12-02.json#/observations/0/facts#atomic-3",
+        "claim:2027-farmers-market-operator-batch-2026-12-02.json#/observations/1/facts#atomic-2",
+        "claim:2027-farmers-market-operator-batch-2026-12-02.json#/observations/5/facts#atomic-1",
+        "claim:2027-flea-winter-evidence-2026-12-01.json#/sourceObservations/0/note#atomic-1",
+        "claim:2027-flea-winter-evidence-2026-12-01.json#/sourceObservations/0/note#atomic-2",
+        "claim:2027-flea-winter-evidence-2026-12-01.json#/sourceObservations/3/note#atomic-1",
+        "claim:2027-flea-winter-evidence-2026-12-01.json#/sourceObservations/4/note#atomic-1",
+        "claim:2027-flea-winter-evidence-2026-12-01.json#/sourceObservations/6/note#atomic-1",
+        "claim:2027-flea-winter-evidence-2026-12-01.json#/sourceObservations/13/claims/published#atomic-1",
+        "claim:2027-flea-winter-evidence-2026-12-01.json#/sourceObservations/13/note#atomic-1",
+        "claim:2027-flea-winter-evidence-2026-12-01.json#/sourceObservations/25/note#atomic-1",
+        "claim:2027-flea-winter-evidence-2026-12-01.json#/sourceObservations/26/note#atomic-1",
+        "claim:2027-flea-winter-evidence-2026-12-01.json#/sourceObservations/27/note#atomic-1",
+        "claim:2027-flea-winter-evidence-2026-12-01.json#/sourceObservations/29/note#atomic-1",
+        "claim:2027-maltby-and-parallel-rechecks-2026-12-03.json#/observations/20/facts#atomic-4"
+      ]
+    },
+    {
+      "id": "attribution-2",
+      "kind": "fact-attribution",
+      "keys": [
+        "claim:2027-normal-schedule-pilot-evidence-2026-12-01.json#/sourceObservations/0/note#atomic-1",
+        "claim:2027-normal-schedule-pilot-evidence-2026-12-01.json#/sourceObservations/1/note#atomic-1",
+        "claim:2027-normal-schedule-pilot-evidence-2026-12-01.json#/sourceObservations/2/note#atomic-1",
+        "claim:2027-normal-schedule-pilot-evidence-2026-12-01.json#/sourceObservations/3/note#atomic-1",
+        "claim:2027-normal-schedule-pilot-evidence-2026-12-01.json#/sourceObservations/4/note#atomic-1",
+        "claim:2027-normal-schedule-pilot-evidence-2026-12-01.json#/sourceObservations/5/note#atomic-1",
+        "claim:2027-normal-schedule-pilot-evidence-2026-12-01.json#/sourceObservations/6/note#atomic-1",
+        "claim:2027-normal-schedule-pilot-evidence-2026-12-01.json#/sourceObservations/7/note#atomic-1",
+        "claim:2027-normal-schedule-pilot-evidence-2026-12-01.json#/sourceObservations/8/note#atomic-2",
+        "claim:2027-normal-schedule-pilot-evidence-2026-12-01.json#/sourceObservations/10/note#atomic-1",
+        "claim:2027-normal-schedule-pilot-evidence-2026-12-01.json#/sourceObservations/12/note#atomic-1",
+        "claim:2027-normal-schedule-pilot-evidence-2026-12-01.json#/sourceObservations/13/note#atomic-1",
+        "claim:2027-six-workstream-recheck-four-2026-12-03.json#/observations/24/facts#atomic-2",
+        "claim:2027-six-workstream-recheck-one-2026-12-03.json#/observations/5/facts#atomic-3",
+        "claim:2027-six-workstream-recheck-one-2026-12-03.json#/observations/16/facts#atomic-5",
+        "claim:2027-six-workstream-recheck-one-2026-12-03.json#/observations/20/facts#atomic-3",
+        "claim:2027-six-workstream-recheck-three-2026-12-03.json#/observations/22/facts#atomic-2",
+        "claim:2027-six-workstream-recheck-two-2026-12-03.json#/observations/0/facts#atomic-6",
+        "claim:2027-six-workstream-recheck-two-2026-12-03.json#/observations/10/facts#atomic-2",
+        "claim:2027-vintage-collectors-evidence-2026-12-01.json#/sourceObservations/0/note#atomic-1",
+        "claim:2027-vintage-collectors-evidence-2026-12-01.json#/sourceObservations/0/note#atomic-2",
+        "claim:2027-vintage-collectors-evidence-2026-12-01.json#/sourceObservations/1/note#atomic-1",
+        "claim:2027-vintage-collectors-evidence-2026-12-01.json#/sourceObservations/1/note#atomic-2",
+        "claim:2027-vintage-collectors-evidence-2026-12-01.json#/sourceObservations/19/note#atomic-1",
+        "claim:2027-vip-record-fair-recovery-2026-12-03.json#/observations/0/factualExtract#atomic-5"
+      ]
+    },
+    {
+      "id": "section-review-1",
+      "kind": "archival-negative-section-review",
+      "keys": [
+        "docs/event-audit-2026-2027.md#L14",
+        "docs/event-audit-2026-2027.md#L233",
+        "docs/event-audit-2026-2027.md#L283",
+        "docs/research/2027-competitor-event-parity-audit.md#L38",
+        "docs/research/2027-competitor-event-parity-audit.md#L1050",
+        "docs/research/2027-competitor-event-parity-audit.md#L3756",
+        "docs/research/2027-competitor-event-parity-audit.md#L4282",
+        "docs/research/2027-competitor-event-parity-audit.md#L4538",
+        "docs/research/2027-competitor-event-parity-audit.md#L4921",
+        "docs/research/2027-competitor-event-parity-audit.md#L6905",
+        "docs/research/2027-competitor-event-parity-audit.md#L6980",
+        "docs/research/2027-event-publication-tracker.md#L512",
+        "docs/research/2027-event-publication-tracker.md#L516",
+        "docs/research/2027-event-publication-tracker.md#L520"
+      ]
+    },
+    {
+      "id": "section-review-2",
+      "kind": "archival-negative-section-review",
+      "keys": [
+        "docs/research/archive/2027-greater-london-discovery-passes-01-65.md#L69",
+        "docs/research/archive/2027-greater-london-discovery-passes-01-65.md#L221",
+        "docs/research/archive/2027-greater-london-discovery-passes-01-65.md#L408",
+        "docs/research/archive/2027-greater-london-discovery-passes-01-65.md#L774",
+        "docs/research/archive/2027-greater-london-discovery-passes-01-65.md#L1810",
+        "docs/research/archive/2027-greater-london-discovery-passes-01-65.md#L2087",
+        "docs/research/archive/2027-greater-london-discovery-passes-01-65.md#L2279",
+        "docs/research/archive/2027-greater-london-discovery-passes-01-65.md#L2452",
+        "docs/research/archive/2027-greater-london-discovery-passes-01-65.md#L3284",
+        "docs/research/archive/2027-greater-london-discovery-passes-01-65.md#L3345",
+        "docs/research/london-event-discovery-competitor-benchmark-2026-11-30.md#L2044",
+        "docs/research/london-event-discovery-competitor-benchmark-2026-11-30.md#L2101",
+        "docs/research/london-event-discovery-competitor-benchmark-2026-11-30.md#L3494",
+        "docs/research/verification/2027-normal-schedule-pilot-2026-12-01.md#L31",
+        "docs/research/verification/2027-specialist-fairs-2026-12-01.md#L13"
+      ]
+    }
+  ],
+  "limitations": [
+    "45 atomic records have no original resolved subject; row count is not an event identity count. Review actual subjects before attributing; maximum 25 distinct event identities per follow-up, split further if necessary.",
+    "29 section headings are bounded archival review leads, not individual events or proven missing claims. Some are policy/duplicate or already covered, including 2026 findings from #724. Review original text and exact references before migration. This heading heuristic is not an exhaustive detection of every negative statement in narrative archives.",
+    "103 access limitations already exist as historical observation records; do not duplicate or re-fetch indiscriminately.",
+    "Four original URL-only references have explicit missing-original-observation dispositions. No evidence of an additional recoverable original consultation; retain separately dated later observations.",
+    "1588 URLs without structured observations include archive-only leads; source registry role/publisher gaps are not a count of missing consultations. Only material attributable gaps warrant further work."
+  ]
+}
