@@ -105,3 +105,21 @@ For an in-year change, look up the event and source history, check only material
 For annual preparation (#39), reuse existing source, organiser and stable event identities, retain 2027 evidence as historical context, and create new year-scoped claims only when supported. The synthetic lifecycle test demonstrates the query index can append mid-year and next-year entries without modifying prior observations; it is not a real 2028 research run or end-to-end annual automation.
 
 Handoff: #49 consumes exact source histories and access failures for monitoring; #42 consumes event/candidate histories for deduplication and gap-aware discovery; #43 consumes validated field/decision references; future #40/#59-style updates append evidence before publication. These integrations are interfaces and workflow guidance, not completed automation in those separate issues.
+
+## Provenance model and pilot audit — 16 December 2026 (#723)
+
+Reviewed the frozen model at commit `235214c9f664072ac4e532c1c81a86e4064109eb` without re-fetching historical sources or changing the published calendar. The original curated pilot contains 15 classified source records, five organisations, five venues, five event identities, 34 claims, 27 decisions (22 selected, five unknown/held) and two access attempts. These counts describe this pilot only, not overall verification coverage.
+
+| Pilot | Retained evidence and limitation |
+| --- | --- |
+| Crook Log | Reported 404 without recovered URL, January trade/public hour distinction, later hours and tariff unknown in the historical pilot. |
+| Giant London Flea | Malformed January hours and March range retained alongside ticket evidence; March historically held. |
+| Judy's Blackheath | Original borough disagreement retained with Greenwich selection; edition-specific admission options and unknown online fee. |
+| Canary Wharf Winter Lights | Dated historical programme, free admission claim and explicitly unknown hours. |
+| Seven Sisters | Conflicting operator hours, separate Sunday and bank holiday scopes, statutory calendar authority limited to dates, festive timetable held rather than asserting closure. |
+
+Model and editorial workflow, authority classification, scoped multi-source claims, consultation precision, decisions, unknown/held dispositions and existing generated review reports are already documented above. Existing tests validate archive references/pointers, unique claim and decision IDs, inventory links and historical coverage; the published-claim audit separately validates actual retrieved-page evidence, explicit dates, normal-pattern qualifications and review metadata. Neither is independent source recertification.
+
+Bounded validation improvement: the original pilot now has explicit regression checks requiring every selected decision to match a supporting claim's event identity, field, normalized value and exact scope, and requiring unknown/held decisions to retain a next review trigger. Specific pilot qualifications and source authority are also tested. This is a pilot-level contract, not a blanket assertion that every historical batch has exact atomic attribution; broader migration and review belong to the later slices.
+
+Remaining #48 work: #724 historical 2026 reconciliation, #725 current 2027 missing-evidence inventory and bounded migration, #726 generated history/review workflow and integration handoff verification. Keep historical unknowns, failed retrievals and alternative values; do not invent missing consultation dates or treat archive links as fresh observations. Canonical path migration remains #287. No data, runtime, cutover or deployment configuration changes in this audit.

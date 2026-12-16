@@ -882,6 +882,52 @@ describe("2027 provenance database frozen inventory and migration",()=>{
     expect(pilot.decisions.some(d=>d.candidateKey==="seven-sisters"&&d.status==="held"&&d.selectedValue===null)).toBe(true);
     expect(pilot.accessAttempts.find(a=>a.candidateKey==="crook-log").sourceId).toBeNull();
   });
+  test("original pilot selections match the value, field, identity and scope of a supporting claim",()=>{
+    const pilot=json("docs/research/evidence/2027/curated/pilot.json");
+    const claims=new Map(pilot.claims.map(c=>[c.id,c]));
+    for(const decision of pilot.decisions.filter(d=>d.status==="selected")){
+      const support=decision.claimIds.map(id=>claims.get(id)).filter(c=>
+        c.relation==="supports"&&c.candidateKey===decision.candidateKey&&
+        c.productionId===decision.productionId&&c.field===decision.field);
+      expect(support.map(c=>({scope:c.scope,value:c.normalizedValue}))).toContainEqual({
+        scope:decision.scope,value:decision.selectedValue
+      });
+    }
+    for(const decision of pilot.decisions.filter(d=>d.status!=="selected")){
+      expect(["unknown","held"]).toContain(decision.status);
+      expect(typeof decision.nextReview).toBe("string");
+      expect(decision.nextReview.trim().length).toBeGreaterThan(0);
+    }
+  });
+  test("original pilot retains the precise source authority and unresolved qualifications",()=>{
+    const pilot=json("docs/research/evidence/2027/curated/pilot.json");
+    const claim=id=>pilot.claims.find(c=>c.id===id);
+    const decision=id=>pilot.decisions.find(d=>d.id===id);
+    const source=id=>pilot.sources.find(s=>s.id===id);
+    for(const s of pilot.sources){
+      expect(s.id).toBe("source:"+s.url);
+      expect(["http:","https:"]).toContain(new URL(s.url).protocol);
+      expect(s.publisher).toBeTruthy();
+      expect(s.type).toBeTruthy();
+      expect(["primary-event","official-location","official-holiday-calendar"]).toContain(s.authority);
+    }
+    expect(pilot.accessAttempts.find(a=>a.id==="attempt:crook-log:former-url")).toMatchObject({
+      sourceId:null,recordedOutcome:"404-reported-url-not-preserved",consultation:{value:"2026-12-01",precision:"day"}
+    });
+    expect(claim("claim:crook-log:jan-trade:v1").normalizedValue).toEqual({tradeFrom:"09:00",publicFrom:"10:00"});
+    expect(decision("decision:crook-log:later-hours:v1").status).toBe("unknown");
+    expect(claim("claim:giant-london-flea:malformed-jan:v1").relation).toBe("contradicts");
+    expect(claim("claim:giant-london-flea:malformed-march:v1").relation).toBe("contradicts");
+    expect(decision("decision:giant-london-flea:march:v1").status).toBe("held");
+    expect(decision("decision:judys-blackheath:borough:v1")).toMatchObject({
+      selectedValue:"Greenwich",claimIds:expect.arrayContaining(["claim:judys-blackheath:borough-staging:v1"])
+    });
+    expect(decision("decision:canary-wharf-winter-lights:hours:v1")).toMatchObject({status:"unknown",selectedValue:null});
+    expect(claim("claim:seven-sisters:holiday-hours:v1").scope.kind).toBe("exception");
+    expect(source("source:https://www.gov.uk/bank-holidays").authority).toBe("official-holiday-calendar");
+    expect(decision("decision:seven-sisters:festive-hold:v1")).toMatchObject({status:"held",selectedValue:null});
+    expect(claim("claim:seven-sisters:festive-unknown:v1").relation).toBe("does-not-establish");
+  });
   test("all curated batches preserve valid references, distinct IDs and explicit scope",()=>{
     unique(db.curated.flatMap(b=>b.claims.map(c=>c.id)));
     unique(db.curated.flatMap(b=>b.decisions.map(d=>d.id)));
