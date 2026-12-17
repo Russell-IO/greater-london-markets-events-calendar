@@ -17,6 +17,17 @@ export function validatePublishedObservation(o) {
   if(o.timePrecision!=="date") return "time precision";
   if(o.monitoring!==undefined||o.outcome.startsWith("monitoring-")||o.id.startsWith("monitoring:")){
     const m=o.monitoring;
+    if(m?.accessEvidence!==undefined&&m.accessEvidence!==null){
+      const a=m.accessEvidence;
+      if(!a||a.sourceId!==o.sourceId||a.url!==o.url||
+         a.robotsUrl!==new URL(o.url).origin+"/robots.txt"||
+         !Number.isSafeInteger(a.retrievedAt)||a.retrievedAt<0||
+         a.retrievedAt>Date.parse(m.consultedAt)||
+         typeof a.rawDigest!=="string"||!/^[a-f0-9]{64}$/.test(a.rawDigest)||
+         !text(a.product)||!text(a.termsReviewRef)||!text(a.decision)||
+         Object.keys(a).some(k=>!["sourceId","url","robotsUrl","retrievedAt","rawDigest","product","termsReviewRef","decision"].includes(k)))
+        return "monitoring access evidence";
+    }
     const hex=v=>typeof v==="string"&&/^[a-f0-9]{64}$/.test(v);
     if(!m||m.schemaVersion!==1||!/^monitoring:[a-f0-9]{64}$/.test(o.id)||
        !text(m.anchorObservationId)||m.anchorObservationId.startsWith("monitoring:")||
