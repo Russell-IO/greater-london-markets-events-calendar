@@ -13,8 +13,12 @@ FEED_NAME = "calendar.ics"
 
 def write_calendar_feed(repo, path):
     subprocess.run(["node", str(repo / "scripts/build-calendar-feed.mjs"), str(path)], check=True)
-    if path.stat().st_size > MAX_FILE_BYTES:
-        raise ValueError("Calendar feed exceeds the per-file budget")
+
+def measure_within_budget(site):
+    sizes = [p.stat().st_size for p in site.rglob("*") if p.is_file()]
+    if not sizes or len(sizes) > MAX_SITE_FILES or sum(sizes) > MAX_SITE_BYTES or max(sizes) > MAX_FILE_BYTES:
+        raise ValueError("Site exceeds project budget")
+    return {"files": len(sizes), "bytes": sum(sizes), "largestFileBytes": max(sizes)}
 
 CONFIG = re.compile(r'export const POSTCODE_RELEASE = Object\.freeze\(\{enabled:(true|false),snapshotSha256:(null|"[0-9a-f]{64}")\}\);')
 
@@ -35,30 +39,32 @@ def stage_site(repo, destination, consumer=consume, feed=write_calendar_feed):
         release_identity(lock)
         if selected != lock["provenanceSha256"]:
             raise ValueError("Configuration and published lock differ")
-        report = consumer(repo, lock, destination)
-        feed(repo, destination / FEED_NAME)
-        return report
-    if selected is not None:
+    elif selected is not None:
         raise ValueError("Disabled release must not select a snapshot")
+    # Both modes stage into one temporary tree, add the feed, check the whole
+    # budget, then rename: a failure at any step leaves no destination.
     with tempfile.TemporaryDirectory(dir=destination.parent) as tmp:
         site = Path(tmp) / "site"
-        site.mkdir()
-        for name in (*PUBLIC_FILES, *PUBLIC_DIRS):
-            source = repo / name
-            if source.is_symlink() or any(p.is_symlink() for p in source.rglob("*")):
-                raise ValueError("Unsafe site input: " + name)
-            if name in PUBLIC_FILES:
-                shutil.copy2(source, site / name)
-            else:
-                shutil.copytree(source, site / name)
+        if enabled:
+            report = dict(consumer(repo, lock, site))
+        else:
+            copy_public_files(repo, site)
+            report = {"schemaVersion": 1, "mode": "postcode disabled", "snapshotId": None}
         feed(repo, site / FEED_NAME)
-        sizes = [p.stat().st_size for p in site.rglob("*") if p.is_file()]
-        if not sizes or len(sizes) > MAX_SITE_FILES or sum(sizes) > MAX_SITE_BYTES or max(sizes) > MAX_FILE_BYTES:
-            raise ValueError("Site exceeds project budget")
-        report = {"schemaVersion": 1, "mode": "postcode disabled", "snapshotId": None,
-                  "files": len(sizes), "bytes": sum(sizes), "largestFileBytes": max(sizes)}
+        report.update(measure_within_budget(site))
         site.rename(destination)
     return report
+
+def copy_public_files(repo, site):
+    site.mkdir()
+    for name in (*PUBLIC_FILES, *PUBLIC_DIRS):
+        source = repo / name
+        if source.is_symlink() or any(p.is_symlink() for p in source.rglob("*")):
+            raise ValueError("Unsafe site input: " + name)
+        if name in PUBLIC_FILES:
+            shutil.copy2(source, site / name)
+        else:
+            shutil.copytree(source, site / name)
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)

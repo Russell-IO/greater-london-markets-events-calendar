@@ -35,14 +35,16 @@ No central import or registry needs to be edited when a year is added. Only the 
 
 ## Calendar subscription feed
 
-The site publishes `calendar.ics`, an iCalendar feed that visitors can subscribe to in Google Calendar, Apple Calendar or Outlook. Unlike the page, the feed is not limited to `ACTIVE_YEAR`: it lists every occurrence of every year folder under `data/`, past and future, including provisional years. Each entry matches what the site shows (or will show) for that date.
+The site publishes `calendar.ics`, an iCalendar subscription feed. It lists every occurrence of the published years: `ACTIVE_YEAR` and every earlier year folder under `data/`. A later, provisional year folder is never included; it joins the feed when `ACTIVE_YEAR` is changed to it. Each entry matches what the site shows for that date.
 
-- Every entry is an all-day event. Short hours such as `10:00–16:00` appear in the title. Every hours text appears in the notes.
+- Every entry is an all-day event (an agreed product choice). Short hours such as `10:00–16:00` appear in the title. Every hours text appears in the notes.
 - Usual-schedule (normal) entries are titled `Usual: ...`, and their notes say they are not confirmed dates.
 - Notes contain only the hours, the usual-schedule warning and the organiser link. Research and evidence fields are never published.
-- An entry's UID is built from its event ID, date, kind and session. A renamed event updates in place. A moved date, or a usual-schedule date replaced by a confirmed one, appears as a new entry.
+- An entry's UID is built from its event ID, date and session. It stays the same when an event is renamed, its hours change, or a usual-schedule date is confirmed. A moved date appears as a new entry and the old one is removed.
 
-The feed is generated at deploy time by `scripts/metadata/stage_public_site.py`, which runs `node scripts/build-calendar-feed.mjs`. It is not committed. To inspect it locally:
+Compatibility with specific calendar applications (Google Calendar, Apple Calendar, Outlook), and their refresh behaviour, has not yet been verified with real subscriptions.
+
+The feed is generated at deploy time by `scripts/metadata/stage_public_site.py`, which runs `node scripts/build-calendar-feed.mjs` and counts the feed in the site's file and byte budgets. It is not committed. To inspect it locally:
 
 ```bash
 node scripts/build-calendar-feed.mjs /tmp/calendar.ics

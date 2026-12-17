@@ -7,6 +7,13 @@ const MAX_LINE_OCTETS = 75;
 const TITLE_HOURS = /^(From )?\d\d:\d\d(–\d\d:\d\d)?$/;
 const USUAL_SCHEDULE_NOTE = "Usual schedule, not a confirmed date: check with the organiser before travelling.";
 
+// Only years the site has released: the active year and approved history.
+// A provisional future folder must not reach subscribers.
+export function selectPublishedYears(folderYears, activeYear) {
+  if (!folderYears.includes(activeYear)) throw new Error("Active year " + activeYear + " has no data folder");
+  return folderYears.filter(year => year <= activeYear).sort((a, b) => a - b);
+}
+
 export function buildCalendarFeed(calendars, generatedAt) {
   const stamp = generatedAt.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
   const lines = [
@@ -19,16 +26,26 @@ export function buildCalendarFeed(calendars, generatedAt) {
     "REFRESH-INTERVAL;VALUE=DURATION:PT12H",
     "X-PUBLISHED-TTL:PT12H"
   ];
+  const uids = new Set();
   for (const calendarData of calendars) {
     for (const occurrence of buildOccurrenceIndex(calendarData).occurrences) {
-      lines.push(...eventLines(occurrence, stamp));
+      const uid = occurrenceUid(occurrence);
+      if (uids.has(uid)) throw new Error("Duplicate calendar feed UID: " + uid);
+      uids.add(uid);
+      lines.push(...eventLines(occurrence, uid, stamp));
     }
   }
   lines.push("END:VCALENDAR");
   return lines.map(foldLine).join("\r\n") + "\r\n";
 }
 
-function eventLines({eventId, date, kind, sessionId, event}, stamp) {
+// Kind is left out so a usual-schedule date keeps its UID once the organiser confirms it.
+function occurrenceUid({eventId, date, sessionId}) {
+  const parts = sessionId === null ? [eventId, date] : [eventId, date, sessionId];
+  return parts.map(encodeURIComponent).join("/") + "@" + UID_DOMAIN;
+}
+
+function eventLines({date, kind, event}, uid, stamp) {
   const isUsual = kind === "normal";
   const title = (isUsual ? "Usual: " : "") + event.name +
     (TITLE_HOURS.test(event.time ?? "") ? " (" + event.time + ")" : "");
@@ -38,12 +55,11 @@ function eventLines({eventId, date, kind, sessionId, event}, stamp) {
     isUsual && USUAL_SCHEDULE_NOTE,
     event.link
   ].filter(Boolean);
-  const uidParts = [eventId, date, kind, sessionId].filter(part => part !== null);
   return [
     "BEGIN:VEVENT",
-    "UID:" + uidParts.map(encodeURIComponent).join("/") + "@" + UID_DOMAIN,
+    "UID:" + uid,
     "DTSTAMP:" + stamp,
-    "DTSTART;VALUE=DATE:" + date.replace(/-/g, ""),
+    "DTSTART;VALUE=DATE:" + compactDate(date),
     "DTEND;VALUE=DATE:" + nextDay(date),
     "TRANSP:TRANSPARENT",
     "SUMMARY:" + escapeText(title),
@@ -53,13 +69,19 @@ function eventLines({eventId, date, kind, sessionId, event}, stamp) {
   ];
 }
 
+function compactDate(date) {
+  return date.replace(/-/g, "");
+}
+
 function nextDay(date) {
   const [year, month, day] = date.split("-").map(Number);
   return new Date(Date.UTC(year, month - 1, day + 1)).toISOString().slice(0, 10).replace(/-/g, "");
 }
 
 function escapeText(value) {
-  return value.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+  // eslint-disable-next-line no-control-regex
+  if (/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/.test(value)) throw new Error("Unsupported control character in feed text: " + JSON.stringify(value));
+  return value.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r\n|\r|\n/g, "\\n");
 }
 
 function utf8Length(character) {
