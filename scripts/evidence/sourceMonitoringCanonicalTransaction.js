@@ -22,13 +22,11 @@ export function createCanonicalMonitoringTransaction(root){
      // Access provenance belongs to the same atomic observation, never a sidecar.
      const snapshot=JSON.parse(JSON.stringify(change));
      const observation=snapshot.batch?.observations?.at(-1);
-     if(snapshot.accessEvidence!=null||observation?.monitoring?.accessEvidence!=null){
-      const amended=batches.map((batch,i)=>i===snapshot.batchIndex?snapshot.batch:batch);
-      if(observation?.id!==snapshot.observationId||!validateMonitoringAppend(batches,{
-       expectedBatches:batches,batches:amended,batchIndex:snapshot.batchIndex,
-       observation,changed:true,accessEvidence:snapshot.accessEvidence
-      }))return false;
-     }
+     const amended=batches.map((batch,i)=>i===snapshot.batchIndex?snapshot.batch:batch);
+     if(observation?.id!==snapshot.observationId||!validateMonitoringAppend(batches,{
+      expectedBatches:batches,batches:amended,batchIndex:snapshot.batchIndex,
+      observation,changed:true,accessEvidence:snapshot.accessEvidence
+     }))return false;
      staged=snapshot;
      return true;
     }
