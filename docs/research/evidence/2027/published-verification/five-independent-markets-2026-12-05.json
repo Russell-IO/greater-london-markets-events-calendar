@@ -301,6 +301,19 @@
       "outcome": "retrieved-page-text",
       "locator": "150–162",
       "facts": "Ordinary Monday–Saturday 09:00–18:00; market generally closes on bank holidays, with exceptions announced on social channels. Qualified general policy does not confirm every selected date; 25 December 2027 is a Saturday and not the listed substitute bank holiday."
+    },
+    {
+      "id": "published:2026-12-17:48:netil-december-programme",
+      "sourceId": "source:https://eatworkart.com/events",
+      "url": "https://eatworkart.com/events",
+      "publisher": "Eat Work Art",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "25–42",
+      "facts": "Operator events calendar lists Netil Christmas Market on 3 December 2026 at 17:00; this specific event is not a market-wide holiday closure schedule."
     }
   ],
   "checks": [
@@ -515,9 +528,10 @@
       "status": "not-established",
       "observationIds": [
         "published:2026-12-05:five-independent:netilMarket",
-        "published:2026-12-16:858:netil-operator-current"
+        "published:2026-12-16:858:netil-operator-current",
+        "published:2026-12-17:48:netil-december-programme"
       ],
-      "rationale": "Ordinary pattern does not establish exact 2027 holiday exclusions. Ordinary site hours and individual trader variability do not establish the three selected market-wide closures.",
+      "rationale": "Ordinary pattern does not establish exact 2027 holiday exclusions. Ordinary site hours and individual trader variability do not establish the three selected market-wide closures. Operator’s December 2026 events calendar confirms a separate Christmas event, not any of the three selected 2027 closure dates.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -533,9 +547,25 @@
             "published:2026-12-05:five-independent:netilMarket"
           ],
           "rationale": "Ordinary pattern does not establish exact 2027 holiday exclusions."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25",
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:five-independent:netilMarket",
+            "published:2026-12-16:858:netil-operator-current"
+          ],
+          "rationale": "Ordinary pattern does not establish exact 2027 holiday exclusions. Ordinary site hours and individual trader variability do not establish the three selected market-wide closures."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Seek operator's dated festive notice or market-wide standing exception policy."
     },
     {

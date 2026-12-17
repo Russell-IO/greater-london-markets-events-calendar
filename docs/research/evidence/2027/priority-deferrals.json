@@ -178,5 +178,35 @@
     "reviewedOn": "2026-12-16",
     "revisitOn": "2026-12-23",
     "reason": "Await market-specific authoritative festive evidence; avoid repeating existing review."
+  },
+  {
+    "claimKey": "[\"nagsHeadIndoorMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\",\"2027-12-26\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await market-specific authoritative festive evidence; avoid repeating existing review."
+  },
+  {
+    "claimKey": "[\"netilMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\",\"2027-12-26\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await market-specific authoritative festive evidence; avoid repeating existing review."
+  },
+  {
+    "claimKey": "[\"newAddingtonMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\"]}]",
+    "reviewedOn": "2026-12-16",
+    "revisitOn": "2026-12-23",
+    "reason": "Await market-specific authoritative festive evidence; avoid repeating existing review."
+  },
+  {
+    "claimKey": "[\"northEndRoadMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-16",
+    "revisitOn": "2026-12-23",
+    "reason": "Await market-specific authoritative festive evidence; avoid repeating existing review."
+  },
+  {
+    "claimKey": "[\"oldSpitalfieldsDailyMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\",\"2027-12-26\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await market-specific authoritative festive evidence; avoid repeating existing review."
   }
 ]

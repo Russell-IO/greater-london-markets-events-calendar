@@ -392,6 +392,19 @@
       "outcome": "retrieved-page-text",
       "locator": "9–29",
       "facts": "Same ordinary weekday hours and venue; no New Year's Day exception. Same authority, not independent confirmation."
+    },
+    {
+      "id": "published:2026-12-17:48:nags-head-operator",
+      "sourceId": "source:https://nagsheadmarket.com/",
+      "url": "https://nagsheadmarket.com/",
+      "publisher": "Nag’s Head Market",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "12–32; 80–82; 182–195",
+      "facts": "Operator lists more than 47 businesses, variable individual trader hours, address and info@nagsheadmarket.com. No market-wide festive closure dates stated."
     }
   ],
   "checks": [
@@ -937,9 +950,10 @@
       "status": "not-established",
       "observationIds": [
         "published:2026-12-05:islington-eight",
-        "published:2026-12-16:858:nags-head-council-current"
+        "published:2026-12-16:858:nags-head-council-current",
+        "published:2026-12-17:48:nags-head-operator"
       ],
-      "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council ordinary seven-day schedule does not establish any of the three holiday closures. Do not apply open-air market information to indoor market.",
+      "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council ordinary seven-day schedule does not establish any of the three holiday closures. Do not apply open-air market information to indoor market. Operator website identifies trader-level hours and a direct contact but no market-wide holiday schedule.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -955,9 +969,25 @@
             "published:2026-12-05:islington-eight"
           ],
           "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25",
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:islington-eight",
+            "published:2026-12-16:858:nags-head-council-current"
+          ],
+          "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council ordinary seven-day schedule does not establish any of the three holiday closures. Do not apply open-air market information to indoor market."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Seek indoor market operator festive timetable or explicit standing policy."
     },
     {
