@@ -91,3 +91,17 @@ test("transport charges a failed request across independent instances",async()=>
  expect(again).toEqual({kind:"budget-deferred",reason:"host-spacing"});
  expect(request).toHaveBeenCalledTimes(1);
 });
+
+test("DNS preflight snapshots survive restart and cannot bypass an active lease",async()=>{
+ const a=createMonitoringLedger(root);
+ await a.withExclusiveLease(async()=>{
+  expect(await a.persistReservation(row(0))).toBe(true);
+  await expect(createMonitoringLedger(root).readLedger()).rejects.toThrow();
+ });
+ const restarted=createMonitoringLedger(root);
+ const snapshot=await restarted.readLedger();
+ expect(snapshot).toEqual([row(0)]);
+ snapshot.length=0;
+ expect(await restarted.readLedger()).toEqual([row(0)]);
+ expect(await restarted.persistReservation(row(1,now+10000))).toBe(false);
+});

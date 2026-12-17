@@ -130,5 +130,10 @@ export function createMonitoringLedger(directory){
    throw error;
   }finally{token.writing=false;}
  }
- return {withExclusiveLease,persistReservation};
+ // Advisory snapshot for DNS preflight. The actual transport must acquire
+ // a fresh exclusive lease and recheck policy before charging an attempt.
+ async function readSnapshot(){
+  return withExclusiveLease(async rows=>rows);
+ }
+ return {withExclusiveLease,persistReservation,readLedger:readSnapshot};
 }
