@@ -118,5 +118,35 @@
     "reviewedOn": "2026-12-17",
     "revisitOn": "2026-12-23",
     "reason": "Await authoritative market-specific holiday evidence."
+  },
+  {
+    "claimKey": "[\"exmouthMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\"]}]",
+    "reviewedOn": "2026-12-16",
+    "revisitOn": "2026-12-23",
+    "reason": "Await market-specific authoritative festive evidence; avoid repeating existing review."
+  },
+  {
+    "claimKey": "[\"goodgePlaceMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\"]}]",
+    "reviewedOn": "2026-12-16",
+    "revisitOn": "2026-12-23",
+    "reason": "Await market-specific authoritative festive evidence; avoid repeating existing review."
+  },
+  {
+    "claimKey": "[\"hampsteadCommunityMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\",\"2027-12-26\"]}]",
+    "reviewedOn": "2026-12-16",
+    "revisitOn": "2026-12-23",
+    "reason": "Await market-specific authoritative festive evidence; avoid repeating existing review."
+  },
+  {
+    "claimKey": "[\"invernessStreetMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\",\"2027-12-26\"]}]",
+    "reviewedOn": "2026-12-16",
+    "revisitOn": "2026-12-23",
+    "reason": "Await market-specific authoritative festive evidence; avoid repeating existing review."
+  },
+  {
+    "claimKey": "[\"jubileeMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\",\"2027-12-26\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await market-specific authoritative festive evidence; avoid repeating existing review."
   }
 ]
