@@ -379,6 +379,32 @@
       "outcome": "retrieved-page-text",
       "locator": "0–1,38–49",
       "facts": "Historical operator blog lists closure from 13:00 on 24 December 2016 until 10:00 on 3 January 2017. Historical only."
+    },
+    {
+      "id": "published:2026-12-17:48:camden-festive-2026",
+      "sourceId": "source:https://camdenmarket.com/journal/christmas-opening-hours-2026",
+      "url": "https://camdenmarket.com/journal/christmas-opening-hours-2026",
+      "publisher": "Camden Market",
+      "role": "primary-operator",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": "2026-11-24",
+      "outcome": "retrieved-page-text",
+      "locator": "67–80",
+      "facts": "Christmas Opening Hours 2026 announcement dated Tuesday 24 November specifies 1 January 12:00–18:00 following December 2026 festive dates. No projection to December 2027."
+    },
+    {
+      "id": "published:2026-12-17:48:camden-visit-festive",
+      "sourceId": "source:https://camdenmarket.com/visit-us",
+      "url": "https://camdenmarket.com/visit-us",
+      "publisher": "Camden Market",
+      "role": "primary-operator",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "94–123,155",
+      "facts": "Visitor page repeats festive 1 January 12:00–18:00 and ordinary Camden Market daily 10:00–19:00 including bank holidays. Individual traders may vary; separate Hawley Wharf schedule is not attributed to Camden Market."
     }
   ],
   "checks": [
@@ -1397,6 +1423,41 @@
         "published:2026-12-05:central-markets-eleven:jubilee"
       ],
       "rationale": "Exact published URL retrieved; identifies relevant market."
+    },
+    {
+      "productionId": "camdenMarket",
+      "scope": "normal",
+      "field": "hours",
+      "value": "12:00–18:00",
+      "scopeBasis": "standing-pattern-not-confirmed-dates",
+      "status": "supported",
+      "observationIds": [
+        "published:2026-12-17:48:camden-festive-2026",
+        "published:2026-12-17:48:camden-visit-festive"
+      ],
+      "rationale": "Dated organiser festive notice and current visitor page explicitly specify 1 January 2027 opening 12:00–18:00. Date-specific hours override only; normal recurrence and Christmas exclusion unchanged. Individual trader times may differ.",
+      "reviewedOn": "2026-12-17",
+      "nextReviewTrigger": "Recheck any revised operator festive hours before 1 January 2027."
+    },
+    {
+      "productionId": "camdenMarket",
+      "scope": "normal",
+      "field": "exceptionHours",
+      "value": {
+        "2027-01-01": {
+          "opens": "12:00",
+          "closes": "18:00"
+        }
+      },
+      "scopeBasis": "standing-pattern-not-confirmed-dates",
+      "status": "supported",
+      "observationIds": [
+        "published:2026-12-17:48:camden-festive-2026",
+        "published:2026-12-17:48:camden-visit-festive"
+      ],
+      "rationale": "Dated organiser festive notice and current visitor page explicitly specify 1 January 2027 opening 12:00–18:00. Date-specific hours override only; normal recurrence and Christmas exclusion unchanged. Individual trader times may differ.",
+      "reviewedOn": "2026-12-17",
+      "nextReviewTrigger": "Recheck any revised operator festive hours before 1 January 2027."
     }
   ]
 }

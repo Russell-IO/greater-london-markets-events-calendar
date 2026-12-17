@@ -613,7 +613,7 @@ describe("normal schedules: validation and independent publication assertions", 
 });
 
 // #48: operator policy supports the usual holiday pattern, not individual confirmation.
-test.each(["2027-01-01","2027-12-26"])("Camden and Greenwich retain usual opening pattern on %s", key => {
+test.each(["2027-01-01","2027-12-26"])("Camden and Greenwich retain normal-schedule status on %s", key => {
   const events=getEventsForDate(new Date(key+"T12:00:00"),calendarData);
   for(const name of ["Camden Market","Greenwich Market"]) expect(events.find(e=>e.name===name)).toMatchObject({scheduleStatus:"normal"});
 });
@@ -652,4 +652,11 @@ test("Chalton publishes the ordinary Wed–Fri schedule with trial qualification
  expect(find(new Date(2027,1,3,12))?.name).toBe("Chalton Street Market (Mon/Tue trial — check council)");
  expect(find(new Date(2027,1,1,12))).toBeUndefined();
  expect(find(new Date(2027,1,2,12))).toBeUndefined();
+});
+
+test("Camden New Year's Day festive hours override only 1 January 2027",()=>{
+  const on=key=>getEventsForDate(new Date(key+"T12:00:00"),calendarData).find(e=>e.name==="Camden Market");
+  expect(on("2027-01-01")).toMatchObject({time:"12:00–18:00",scheduleStatus:"normal"});
+  for(const key of ["2027-01-02","2027-12-26","2027-12-31"]) expect(on(key)).toMatchObject({time:"10:00–19:00",scheduleStatus:"normal"});
+  expect(on("2027-12-25")).toBeUndefined();
 });

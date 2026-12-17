@@ -115,3 +115,13 @@ test("Tufnell Park Christmas Day exclusion is supported by market's standing pol
  expect(row.status).toBe("supported");
  expect(row.verification.reviewHistory.some(h=>h.status==="not-established")).toBe(true);
 });
+
+test("Camden festive hours have separate supported exact checks and unchanged ordinary hours",()=>{
+ const rows=report.rows.filter(r=>r.productionId==="camdenMarket"&&r.scope==="normal");
+ const festive=rows.find(r=>r.field==="hours"&&r.value==="12:00–18:00");
+ expect(festive).toMatchObject({status:"supported",dates:["2027-01-01"]});
+ const ordinary=rows.find(r=>r.field==="hours"&&r.value==="10:00–19:00");
+ expect(ordinary.status).toBe("supported");
+ expect(ordinary.dates).not.toContain("2027-01-01");
+ expect(rows.find(r=>r.field==="exceptionHours")).toMatchObject({status:"supported",value:{"2027-01-01":{opens:"12:00",closes:"18:00"}}});
+});

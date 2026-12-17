@@ -756,6 +756,10 @@ describe("2027 provenance database frozen inventory and migration",()=>{
       return rest;
     });
     const scopeCorrected=correctedRules.map(rule=>{
+      if(rule.eventId==="camdenMarket"){
+        expect(rule.hoursByDate).toBeUndefined();
+        return {...rule,hoursByDate:{"2027-01-01":{opens:"12:00",closes:"18:00"}}};
+      }
       if(rule.eventId==="capitalCarbootSunday"){
         expect(rule.from).toBe("2027-02-01");
         expect(rule.until).toBe("2027-11-30");
