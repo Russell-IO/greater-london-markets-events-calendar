@@ -353,6 +353,32 @@
       "outcome": "retrieved-page-text",
       "locator": "26, 32–55, 75–79",
       "facts": "Visitor guide checked 21 November 2026 distinguishes public access, ordinary Apple and East Colonnade stall hours and unspecified festive dates including New Year's Day. It relies on estate material and is not independent operator confirmation."
+    },
+    {
+      "id": "published:2026-12-17:48:alfies-2015-festive",
+      "sourceId": "source:https://alfiesantiques.blogspot.com/2015/12/?m=0",
+      "url": "https://alfiesantiques.blogspot.com/2015/12/?m=0",
+      "publisher": "Alfies Antique Market",
+      "role": "primary-operator",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": "2015-12-23",
+      "outcome": "retrieved-page-text",
+      "locator": "0–1,21–24",
+      "facts": "Historical operator blog lists closure 25 December 2015 through 1 January 2016, reopening 2 January. Historical only."
+    },
+    {
+      "id": "published:2026-12-17:48:alfies-2016-festive",
+      "sourceId": "source:https://alfiesantiques.blogspot.com/2016/",
+      "url": "https://alfiesantiques.blogspot.com/2016/",
+      "publisher": "Alfies Antique Market",
+      "role": "primary-operator",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": "2016-12-22",
+      "outcome": "retrieved-page-text",
+      "locator": "0–1,38–49",
+      "facts": "Historical operator blog lists closure from 13:00 on 24 December 2016 until 10:00 on 3 January 2017. Historical only."
     }
   ],
   "checks": [
@@ -385,9 +411,11 @@
         "published:2026-12-06:policy-sweep:alfies",
         "published:2026-12-06:policy-sweep:covent",
         "published:2026-12-06:policy-sweep:jubilee",
-        "published:2026-12-16:856:alfies-faq"
+        "published:2026-12-16:856:alfies-faq",
+        "published:2026-12-17:48:alfies-2015-festive",
+        "published:2026-12-17:48:alfies-2016-festive"
       ],
-      "rationale": "Current operator FAQ confirms unspecified public-holiday closures, but does not establish the operative 1 January and 25 December 2027 exclusions. No inferred closures.",
+      "rationale": "Current operator FAQ confirms unspecified public-holiday closures, but does not establish the operative 1 January and 25 December 2027 exclusions. No inferred closures. Two dated operator archive notices corroborate previous closures across Christmas and New Year. Current FAQ refers only to certain public holidays, not a specifically inclusive recurring policy; neither archive establishes exact 2027 dates.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -438,9 +466,27 @@
             "published:2026-12-06:policy-sweep:jubilee"
           ],
           "rationale": "Inspected sources do not establish all listed 2027 closure dates. Fresh operator pages establish ordinary trading and unspecified public holiday exceptions only; no exact 2027 closure set. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-26. No new closure evidence or promotion; remaining operative dates require review."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:central-markets-eleven:alfies",
+            "published:2026-12-06:policy-sweep:alfies",
+            "published:2026-12-06:policy-sweep:covent",
+            "published:2026-12-06:policy-sweep:jubilee",
+            "published:2026-12-16:856:alfies-faq"
+          ],
+          "rationale": "Current operator FAQ confirms unspecified public-holiday closures, but does not establish the operative 1 January and 25 December 2027 exclusions. No inferred closures."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Check market-specific 2027 festive schedule or explicit standing policy covering both dates; retain uncertainty until then."
     },
     {

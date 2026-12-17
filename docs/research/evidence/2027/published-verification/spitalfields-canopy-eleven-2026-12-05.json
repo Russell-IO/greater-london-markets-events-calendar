@@ -236,6 +236,19 @@
       "outcome": "retrieved-page-text",
       "locator": "18–42; 66–78",
       "facts": "Operator distinguishes Daily Market, Kitchens, individual shops and vintage/vinyl events; ordinary year-round operation explicitly includes Easter, May and August bank holidays but does not identify New Year or Christmas trading exceptions."
+    },
+    {
+      "id": "published:2026-12-17:48:canopy-estate-festive-scope",
+      "sourceId": "source:https://www.kingscross.co.uk/christmas/markets",
+      "url": "https://www.kingscross.co.uk/christmas/markets",
+      "publisher": "King’s Cross estate",
+      "role": "primary-venue",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "63–80,89–109,128–138,253–255",
+      "facts": "Estate distinguishes Christmas Under the Canopy (20 November–23 December 2026) from Granary Square Winter Market (26 November 2026–3 January 2027); explicit 1 January closure applies to the latter, not ordinary Canopy Market. No ordinary Canopy closure decision for 1 January 2027 or December 2027."
     }
   ],
   "checks": [
@@ -267,9 +280,10 @@
       "observationIds": [
         "published:2026-12-05:spitalfields-canopy-eleven:canopy",
         "published:2026-12-06:market-specific-late:canopy",
-        "published:2026-12-16:856:canopy-christmas"
+        "published:2026-12-16:856:canopy-christmas",
+        "published:2026-12-17:48:canopy-estate-festive-scope"
       ],
-      "rationale": "Operator's dated festive programme explicitly covers November–December 2026, not the current 2027 rule. No support for the aggregate 1 January, 25 December and 26 December 2027 closure set.",
+      "rationale": "Operator's dated festive programme explicitly covers November–December 2026, not the current 2027 rule. No support for the aggregate 1 January, 25 December and 26 December 2027 closure set. Estate festive overview explicitly separates West Handyside Canopy and Granary Square Winter Market; the latter's January 1 closure must not be attributed to ordinary Canopy. No promotion.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -301,9 +315,26 @@
             "published:2026-12-06:market-specific-late:canopy"
           ],
           "rationale": "Inspected sources do not establish all listed 2027 closure dates. Seasonal 2026 programme cannot establish 2027 holiday exceptions."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25",
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:spitalfields-canopy-eleven:canopy",
+            "published:2026-12-06:market-specific-late:canopy",
+            "published:2026-12-16:856:canopy-christmas"
+          ],
+          "rationale": "Operator's dated festive programme explicitly covers November–December 2026, not the current 2027 rule. No support for the aggregate 1 January, 25 December and 26 December 2027 closure set."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Seek 2027 New Year operating decision and dated December 2027 schedule; do not conflate separate King's Cross festive markets."
     },
     {
