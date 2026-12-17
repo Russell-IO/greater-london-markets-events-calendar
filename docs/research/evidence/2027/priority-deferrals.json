@@ -478,5 +478,35 @@
     "reviewedOn": "2026-12-17",
     "revisitOn": "2026-12-23",
     "reason": "Await Bray's market-specific Christmas 2027 notice."
+  },
+  {
+    "claimKey": "[\"islingtonSquareSaturdayMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await actual 2027 festive programme; third-party listing has conflicting date and description."
+  },
+  {
+    "claimKey": "[\"lfmBalham\",\"normal\",\"exclusions\",{\"dates\":[\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await dated 2027 operator programme or explicit standing festive policy; historical schedules do not establish 2027."
+  },
+  {
+    "claimKey": "[\"lfmEaling\",\"normal\",\"exclusions\",{\"dates\":[\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await dated 2027 operator programme or explicit standing festive policy; historical schedules do not establish 2027."
+  },
+  {
+    "claimKey": "[\"lfmNottingHill\",\"normal\",\"exclusions\",{\"dates\":[\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await dated 2027 operator programme or explicit standing festive policy; historical schedules do not establish 2027."
+  },
+  {
+    "claimKey": "[\"lfmParliamentHill\",\"normal\",\"exclusions\",{\"dates\":[\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await dated 2027 operator programme or explicit standing festive policy; historical schedules do not establish 2027."
   }
 ]
