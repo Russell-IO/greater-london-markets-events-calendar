@@ -1,6 +1,7 @@
 import {open,readdir,readFile,unlink} from "node:fs/promises";
 import {join} from "node:path";
 import {isDeepStrictEqual} from "node:util";
+import {validateMonitoringAppend} from "./sourceMonitoringAppendGuard.js";
 import {createMonitoringFileTransaction} from "./sourceMonitoringFileTransaction.js";
 
 // Local checkout only. Every monitoring writer must use this directory lock.
@@ -17,10 +18,18 @@ export function createCanonicalMonitoringTransaction(root){
    const accepted=await work({
     readBatches:async()=>JSON.parse(JSON.stringify(batches)),
     stageAppend:async change=>{
-     // Fail closed until access evidence has a canonical validated schema.
-     if(staged||change.accessEvidence!==null||!Number.isInteger(change.batchIndex)||
-        !names[change.batchIndex])return false;
-     staged=change;
+     if(staged||!Number.isInteger(change.batchIndex)||!names[change.batchIndex])return false;
+     // Access provenance belongs to the same atomic observation, never a sidecar.
+     const snapshot=JSON.parse(JSON.stringify(change));
+     const observation=snapshot.batch?.observations?.at(-1);
+     if(snapshot.accessEvidence!=null||observation?.monitoring?.accessEvidence!=null){
+      const amended=batches.map((batch,i)=>i===snapshot.batchIndex?snapshot.batch:batch);
+      if(observation?.id!==snapshot.observationId||!validateMonitoringAppend(batches,{
+       expectedBatches:batches,batches:amended,batchIndex:snapshot.batchIndex,
+       observation,changed:true,accessEvidence:snapshot.accessEvidence
+      }))return false;
+     }
+     staged=snapshot;
      return true;
     }
    });

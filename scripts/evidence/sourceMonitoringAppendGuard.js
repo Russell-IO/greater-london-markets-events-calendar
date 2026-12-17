@@ -9,7 +9,8 @@ export function validateMonitoringAppend(current,amendment){
  if(changed!==true||!Array.isArray(current)||!Array.isArray(batches)||
     current.length!==batches.length||!Number.isInteger(batchIndex)||
     batchIndex<0||batchIndex>=current.length||!observation?.monitoring||
-    validatePublishedObservation(observation))return false;
+    validatePublishedObservation(observation)||
+    !equal(amendment.accessEvidence??null,observation.monitoring.accessEvidence??null))return false;
  const ids=new Set();
  for(const batch of current){
   if(!Array.isArray(batch.observations))return false;

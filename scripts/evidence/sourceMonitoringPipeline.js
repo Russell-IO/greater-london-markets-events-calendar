@@ -27,7 +27,7 @@ export async function monitorOneSource({config,sourceId,terms,robots,batches,rep
    if(retrieved.kind==="http"&&retrieved.status===200)result.extraction=extractMonitoringSource(sourceId,retrieved);
   }
  }
- const prepared=prepareMonitoringEvidence({config,batches,report,sourceId,targetYear:2027,consultedAt:new Date(clock()).toISOString(),result});
+ const prepared=prepareMonitoringEvidence({config,batches,report,sourceId,targetYear:2027,consultedAt:new Date(clock()).toISOString(),result,accessEvidence:access.evidence??null});
  // CAS append must atomically retain the review lead and new baseline.
  // Never return a successful checkpoint before durable acknowledgement.
  if(prepared.changed&&await appendEvidence({expectedBatches:batches,...prepared,accessEvidence:access.evidence??null})!==true)throw Error("Monitoring evidence append not confirmed");

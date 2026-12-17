@@ -35,7 +35,7 @@ function associatedClaims(report,observations,sourceId){
 // result must come from the trusted transport/extractor or a test fixture.
 // This function never certifies that a real request happened; callers must
 // supply actual timestamps and distinguish requests from access deferrals.
-export function prepareMonitoringEvidence({config,batches,report,sourceId,targetYear,consultedAt,result}){
+export function prepareMonitoringEvidence({config,batches,report,sourceId,targetYear,consultedAt,result,accessEvidence=null}){
  // The existing published-verification schema is specifically for 2027.
  // Earlier years in a source's extracts are retained as leads, not inserted
  // as 2027 claims. Other evidence partitions require #870 integration.
@@ -85,7 +85,8 @@ export function prepareMonitoringEvidence({config,batches,report,sourceId,target
    targetYear,priorObservationId:observation.priorObservationId,
    editorialStatus:"not-reviewed",retrieval:observation.retrieval,content:observation.content,
    targetYearCoverage:observation.targetYearCoverage,rawDigest:observation.rawDigest,
-   ...boundedExcerpts(result),...links,review,state
+   ...boundedExcerpts(result),...links,review,state,
+   ...(accessEvidence===null?{}:{accessEvidence:JSON.parse(JSON.stringify(accessEvidence))})
   }
  };
  const error=validatePublishedObservation(record);

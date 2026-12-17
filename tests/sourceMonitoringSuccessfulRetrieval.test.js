@@ -41,6 +41,9 @@ test("approved synthetic retrieval retains cross-year evidence after reservation
  expect(result.observation.monitoring.content).toBe("baseline-established");
  expect(result.observation.monitoring.extractedYears).toEqual([2026,2027]);
  expect(result.observation.monitoring.rawDigest).toBe(digest(body));
+ expect(result.observation.monitoring.accessEvidence).toMatchObject({sourceId,url,robotsUrl:new URL(url).origin+"/robots.txt",retrievedAt:now-1000,rawDigest:digest(robotsBody),termsReviewRef:"synthetic fixture"});
+ expect(result.observation.monitoring.accessEvidence).not.toHaveProperty("body");
  expect(appendEvidence).toHaveBeenCalledTimes(1);
+ expect(appendEvidence.mock.calls[0][0].accessEvidence).toEqual(result.observation.monitoring.accessEvidence);
  expect(batches[0].observations).toEqual([anchor]);
 });
