@@ -53,7 +53,7 @@ test("retired exclusion reviews retain original evidence and do not alter the 20
  expect(report.retiredExclusions).toHaveLength(batch.retirements.length+1);
  expect(report.summary.retiredExclusionClaims).toBe(batch.retirements.length+1);
  expect(report.retiredExclusions.every(r=>r.verification.status==="not-established"&&r.verification.observationIds.length>0)).toBe(true);
- expect(inventory.renderedOccurrences.normal).toBe(24368);
+ expect(inventory.renderedOccurrences.normal).toBe(24369);
  const impact=holidayExclusionImpact();
  for(const r of report.retiredExclusions){
   expect(impact.some(i=>i.productionId===r.productionId)).toBe(false);

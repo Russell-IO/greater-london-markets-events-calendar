@@ -756,6 +756,10 @@ describe("2027 provenance database frozen inventory and migration",()=>{
       return rest;
     });
     const scopeCorrected=correctedRules.map(rule=>{
+      if(rule.eventId==="ruislipDuckPondMarket"){
+        expect(rule.exclude).toEqual({months:[1]});
+        return {...rule,exclude:{dates:["2027-01-03"]}};
+      }
       if(rule.eventId==="chaltonStreetMarket"){
         expect(rule.overrides).toBeUndefined();
         return {...rule,overrides:{name:"Chalton Street Market (Mon/Tue trial — check council)"}};

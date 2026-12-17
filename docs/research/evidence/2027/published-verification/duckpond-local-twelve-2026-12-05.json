@@ -1237,6 +1237,34 @@
     {
       "productionId": "ruislipDuckPondMarket",
       "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-03"
+        ]
+      },
+      "scopeBasis": "standing-pattern-not-confirmed-dates",
+      "status": "not-established",
+      "observationIds": [
+        "published:2026-12-05:duckpond-local-twelve:ruislip",
+        "published:2026-12-06:hackney-public-holiday:ruislip-operator",
+        "published:2026-12-06:hackney-public-holiday:ruislip-trail",
+        "published:2026-12-06:weekend-scope:ruislip-2024",
+        "published:2026-12-06:weekend-scope:ruislip-2026",
+        "published:2026-12-06:weekend-scope:ruislip-council",
+        "published:2026-12-06:weekend-scope:ruislip-current",
+        "published:2026-12-16:859:ruislip-operator-current",
+        "published:2026-12-16:859:ruislip-mrktmap-january",
+        "published:2026-12-16:859:ruislip-aft-current",
+        "published:2026-12-17:48:ruislip-pedddle"
+      ],
+      "rationale": "Editorially narrow the blanket January hold to the first Sunday immediately after New Year. The organiser's ordinary first/third Sunday schedule, historical third-Sunday January editions and secondary listings support restoring 17 January as a usual-pattern projection, not an individually confirmed opening. No source establishes closure on 3 January 2027; retain that date as an unresolved festive exception, not verified cancellation.",
+      "reviewedOn": "2026-12-17",
+      "nextReviewTrigger": "Seek dated organiser programme for 3 and 17 January 2027 before cutover; revise the hold or usual-pattern listing if confirmed."
+    },
+    {
+      "productionId": "ruislipDuckPondMarket",
+      "scope": "normal",
       "field": "hours",
       "value": "10:00–15:00",
       "scopeBasis": "standing-pattern-not-confirmed-dates",
@@ -1653,6 +1681,31 @@
         "published:2026-12-05:duckpond-local-twelve:victoria"
       ],
       "rationale": "Exact published visitor URL retrieved and identifies event."
+    }
+  ],
+  "supersessions": [
+    {
+      "productionId": "ruislipDuckPondMarket",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "months": [
+          1
+        ]
+      },
+      "disposition": "changed-value",
+      "reviewedOn": "2026-12-17",
+      "reason": "Issue #895: organiser standing recurrence and historical January trading contradict a blanket month hold; restore the third Sunday as a usual-pattern projection and retain only the unresolved first-Sunday festive exception.",
+      "successor": {
+        "productionId": "ruislipDuckPondMarket",
+        "scope": "normal",
+        "field": "exclusions",
+        "value": {
+          "dates": [
+            "2027-01-03"
+          ]
+        }
+      }
     }
   ]
 }

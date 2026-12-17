@@ -29,7 +29,7 @@ const expected = {
   "walthamstowSaturdaySocial": 51,
   "southWoodfordMarket": 12,
   "wansteadMarket": 11,
-  "ruislipDuckPondMarket": 22,
+  "ruislipDuckPondMarket": 23,
   "urbanMakersSpitalfields": 52,
   "greenwichMarket": 358,
   "oldSpitalfieldsDailyMarket": 310,
@@ -536,7 +536,8 @@ describe("normal schedules: validation and independent publication assertions", 
     expect(find(date(2,21),"South Woodford Market").time).toBe("10:00–16:00 (approximate)");
     expect(find(date(9,5),"Wanstead Market")).toBeUndefined();
     expect(find(date(10,3),"Wanstead Market").time).toBe("10:00–16:00");
-    expect(find(date(1,17),"Ruislip Duck Pond Market")).toBeUndefined();
+    expect(find(date(1,3),"Ruislip Duck Pond Market")).toBeUndefined();
+    expect(find(date(1,17),"Ruislip Duck Pond Market")).toMatchObject({time:"10:00–15:00",scheduleStatus:"normal"});
     expect(find(date(2,7),"Ruislip Duck Pond Market").time).toBe("10:00–15:00");
     expect(find(date(2,21),"Ruislip Duck Pond Market")).toBeDefined();
     expect(find(date(2,14),"Ruislip Duck Pond Market")).toBeUndefined();

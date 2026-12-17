@@ -29,7 +29,17 @@ test("published worklist snapshot covers every outstanding live claim exactly on
  const stJames=live.get(stJamesAfter);
  expect(stJames.status).toBe("supported");
  expect(stJames.verification.reviewHistory.some(h=>h.status==="supported"&&key({...stJames,value:h.value})===stJamesBefore)).toBe(true);
- expect(report.outstanding.every(r=>keys.includes(r.claimKey)||r.claimKey===successor)).toBe(true);
+ // #895: the original month exclusion is preserved as a superseded exact key.
+ const ruislipBefore=key({productionId:"ruislipDuckPondMarket",scope:"normal",field:"exclusions",value:{months:[1]}});
+ const ruislipAfter=key({productionId:"ruislipDuckPondMarket",scope:"normal",field:"exclusions",value:{dates:["2027-01-03"]}});
+ expect(keys).toContain(ruislipBefore);
+ expect(live.has(ruislipBefore)).toBe(false);
+ const historical=report.supersededClaims.find(r=>key(r)===ruislipBefore);
+ expect(historical.disposition).toBe("changed-value");
+ expect(key(historical.successor)).toBe(ruislipAfter);
+ expect(historical.verification.status).toBe("not-established");
+ expect(live.get(ruislipAfter).status).toBe("not-established");
+ expect(report.outstanding.every(r=>keys.includes(r.claimKey)||r.claimKey===successor||r.claimKey===ruislipAfter)).toBe(true);
  for(const row of manifest.rows){
   const current=live.get(key(row));
   if(current&&row.scope==="explicit")expect(current.dates).toEqual(row.dates);
