@@ -49,16 +49,19 @@ function retrievalClass(result){
 // An extractor supplies only selected event-bearing fields, not whole HTML.
 // No generic HTML-to-text normalization or heuristic removal of digits/dates.
 export function scopedFingerprint(extraction){
- if(!extraction||extraction.quality!=="complete"||typeof extraction.version!=="string"||!extraction.version.trim()||extraction.version.length>100||!Array.isArray(extraction.facts)||!extraction.facts.length||extraction.facts.length>1000||!Array.isArray(extraction.years)||!extraction.years.length||!extraction.years.every(y=>Number.isInteger(y)&&y>=1900&&y<=9999))return null;
+ if(!extraction||extraction.quality!=="complete"||typeof extraction.version!=="string"||!extraction.version.trim()||extraction.version.length>100||!Array.isArray(extraction.facts)||!extraction.facts.length||extraction.facts.length>1000||!Array.isArray(extraction.years)||!extraction.years.every(y=>Number.isInteger(y)&&y>=1900&&y<=9999))return null;
+ const scopeKind=extraction.scopeKind??"dated";
+ if(!["dated","standing"].includes(scopeKind)||(scopeKind==="standing"?extraction.years.length!==0:extraction.years.length===0))return null;
  const facts=[];
  for(const fact of extraction.facts){
   if(!fact||!fields.has(fact.field)||typeof fact.scope!=="string"||!fact.scope.trim()||fact.scope.length>250||typeof fact.value!=="string"||!fact.value.trim()||fact.value.length>4000)return null;
+  if(scopeKind==="standing"&&(fact.field!=="policy"||!fact.scope.startsWith("acton-standing:")))return null;
   facts.push([normalize(fact.scope),fact.field,normalize(fact.value)]);
  }
  // Preserve conflicting values but ignore ordering and duplicate identical rows.
  const rows=[...new Set(facts.map(x=>JSON.stringify(x)))].sort(compare);
  const years=[...new Set(extraction.years)].sort((a,b)=>a-b);
- return {version:extraction.version,years,digest:digest(JSON.stringify({years,rows}))};
+ return {version:extraction.version,scopeKind,years,digest:digest(JSON.stringify({scopeKind,years,rows}))};
 }
 
 export function classifyObservation({sourceId,consultedAt,targetYear,result,previous=null}){
@@ -71,26 +74,33 @@ export function classifyObservation({sourceId,consultedAt,targetYear,result,prev
  let baseline=previous?.baseline??null;
  let content="not-assessed";
  let finding=null;
+ let targetYearCoverage="not-assessed";
  const deferred=["access-refused","budget-deferred"].includes(retrieval);
  const failure=!["success","not-modified"].includes(retrieval)&&!deferred;
  const consecutiveFailures=failure?(previous?.retrieval===retrieval?(previous.consecutiveFailures??0)+1:1):deferred?(previous?.consecutiveFailures??0):0;
  if(retrieval==="success"){
   const fp=rawDigest?scopedFingerprint(result.extraction):null;
   if(!fp){content="parser-uncertain";finding="parser-uncertain";}
-  else if(!fp.years.includes(targetYear)){
+  else if(fp.scopeKind==="dated"&&!fp.years.includes(targetYear)){
+   targetYearCoverage="not-established";
    content="target-year-not-established";finding="target-year-not-established";
-  }else if(!baseline||baseline.version!==fp.version){
+  }else if(!baseline||baseline.version!==fp.version||(baseline.scopeKind??"dated")!==fp.scopeKind){
+   targetYearCoverage=fp.scopeKind==="standing"?"not-established":"present-in-extraction";
    content=baseline?"extractor-version-changed":"baseline-established";
    finding=baseline?"extractor-version-changed":null;
    baseline={...fp,rawDigest};
   }else{
+   targetYearCoverage=fp.scopeKind==="standing"?"not-established":"present-in-extraction";
    content=baseline.digest===fp.digest?"unchanged":"changed";
    if(content==="changed")finding="meaningful-change";
    baseline={...fp,rawDigest};
   }
  }else if(retrieval==="not-modified"){
   // Only a response tied to the actual prior validated representation is usable.
-  if(baseline&&hex(result.conditionalBaselineDigest)&&result.conditionalBaselineDigest===baseline.rawDigest)content="unchanged";
+  if(baseline&&hex(result.conditionalBaselineDigest)&&result.conditionalBaselineDigest===baseline.rawDigest){
+   content="unchanged";
+   targetYearCoverage=baseline.scopeKind==="standing"?"not-established":"present-in-extraction";
+  }
   else{content="parser-uncertain";finding="unusable-not-modified";}
  }else if(retrieval==="redirect"){
   finding="redirect";
@@ -98,9 +108,9 @@ export function classifyObservation({sourceId,consultedAt,targetYear,result,prev
   if(failure)finding=retrieval;
  }
  if(!finding&&["success","not-modified"].includes(retrieval)&&previous?.consecutiveFailures>0&&["unchanged","changed","baseline-established","extractor-version-changed"].includes(content))finding="recovery";
- const state={sourceId,targetYear,consultedAt,retrieval,content,baseline,consecutiveFailures};
+ const state={sourceId,targetYear,consultedAt,retrieval,content,targetYearCoverage,baseline,consecutiveFailures};
  const id="monitoring:"+digest(JSON.stringify([sourceId,targetYear,consultedAt,retrieval,rawDigest,content,baseline?.digest??null]));
- const observation={id,sourceId,url,consultedAt,consultedOn:consultedAt.slice(0,10),targetYear,retrieval,content,rawDigest,extractionVersion:result.extraction?.version??null,priorObservationId:previous?.observationId??null,editorialStatus:"not-reviewed"};
- const review=finding?{kind:finding,sourceId,targetYear,observationId:id,editorialStatus:"not-reviewed",dedupKey:digest(JSON.stringify([sourceId,targetYear,finding,baseline?.version??null,baseline?.digest??null]))}:null;
+ const observation={id,sourceId,url,consultedAt,consultedOn:consultedAt.slice(0,10),targetYear,retrieval,content,targetYearCoverage,rawDigest,extractionVersion:result.extraction?.version??null,priorObservationId:previous?.observationId??null,editorialStatus:"not-reviewed"};
+ const review=finding?{kind:finding,sourceId,targetYear,targetYearCoverage,observationId:id,editorialStatus:"not-reviewed",dedupKey:digest(JSON.stringify([sourceId,targetYear,finding,baseline?.version??null,baseline?.digest??null]))}:null;
  return {observation,review,state:{...state,observationId:id}};
 }

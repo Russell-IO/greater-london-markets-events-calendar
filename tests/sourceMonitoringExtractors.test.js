@@ -73,3 +73,42 @@ test("integrates with detector, keeps past years eligible and missing target yea
  const stale=classifyObservation({sourceId,targetYear:2028,consultedAt:"2027-07-02T10:00:00Z",result:{...first,extraction:extractMonitoringSource(sourceId,first)}});
  expect(stale.review.kind).toBe("target-year-not-established");
 });
+
+const actonId="source:https://www.actonmarket.co.uk/market-closures-and-bad-weather";
+// Illustrative fixture based on rendered headings and standing-policy scope;
+// deliberately not a copied live page or a claim about actual opening times.
+const actonHtml=(week="third week",noise="Menu",copyright=2026)=>[
+ "<html><body><nav>"+noise+"</nav><main><h2>Bad Weather and Acton Market Closures</h2>",
+ "<h5>We understand the disappointment.</h5><p>We keep the market open on normal trading days.</p>",
+ "<ol><li>Weather</li></ol><p>Bad weather may close the market.</p><p>Decisions may be made in the morning.</p>",
+ "<ol><li>Late December to Early January (Christmas &amp; New year)</li></ol>",
+ "<p>The market closes before Christmas and reopens in the "+week+" of January.</p>",
+ "</main><footer>Copyright © "+copyright+"</footer></body></html>"
+].join("");
+const acton=markup=>extractMonitoringSource(actonId,response(markup));
+test("standing Acton policy has no edition year, preserves ordinary and exception wording",()=>{
+ const out=acton(actonHtml());
+ expect(out).toMatchObject({quality:"complete",scopeKind:"standing",years:[]});
+ expect(out.facts.some(f=>f.scope==="acton-standing:winter"&&f.value.includes("third week"))).toBe(true);
+ expect(out.facts.some(f=>f.scope==="acton-standing:weather"&&f.value.includes("morning"))).toBe(true);
+ expect(scopedFingerprint(acton(actonHtml("third week","different menu",2027)))).toEqual(scopedFingerprint(out));
+ expect(scopedFingerprint(acton(actonHtml("fourth week"))).digest).not.toBe(scopedFingerprint(out).digest);
+});
+test("standing extractor refuses missing sections, ambiguous heading and explicit annual dates",()=>{
+ for(const markup of [
+  actonHtml().replace("Weather</li>","Other</li>"),
+  actonHtml().replace("reopens in the third week of January","reopens in 2027"),
+  actonHtml().replace("third week of January","third week of January 2027"),
+  actonHtml().replace("<h2>Bad Weather and Acton Market Closures</h2>","<h2>Other</h2>"),
+  actonHtml().replace("Bad weather may close the market.","A general statement.")
+ ])expect(acton(markup).quality).toBe("partial");
+});
+test("standing policy changes are detected without claiming a target-year programme",()=>{
+ const first=response(actonHtml());
+ const baseline=classifyObservation({sourceId:actonId,targetYear:2027,consultedAt:"2027-07-01T10:00:00Z",result:{...first,extraction:extractMonitoringSource(actonId,first)}});
+ expect(baseline.observation).toMatchObject({content:"baseline-established",targetYearCoverage:"not-established",editorialStatus:"not-reviewed"});
+ const next=response(actonHtml("fourth week"));
+ const changed=classifyObservation({sourceId:actonId,targetYear:2027,consultedAt:"2027-07-02T10:00:00Z",previous:baseline.state,result:{...next,extraction:extractMonitoringSource(actonId,next)}});
+ expect(changed.review).toMatchObject({kind:"meaningful-change",targetYearCoverage:"not-established",editorialStatus:"not-reviewed"});
+ expect(changed.state.baseline.years).toEqual([]);
+});

@@ -96,3 +96,15 @@ test("past and future editions are equally represented, never inferred from elap
  expect(()=>classifyObservation({sourceId:"source:http://example.test",consultedAt:later,targetYear:2027,result:ok()})).toThrow("Invalid source URL");
  expect(()=>run(ok(),null,"2027-02-30T10:00:00Z")).toThrow("Invalid consultation timestamp");
 });
+
+test("only explicit standing policy scopes allow an empty years list",()=>{
+ const standing={quality:"complete",version:"fixture-standing",scopeKind:"standing",years:[],facts:[{scope:"acton-standing:winter",field:"policy",value:"Winter closure policy"}]};
+ expect(scopedFingerprint(standing)).toMatchObject({scopeKind:"standing",years:[]});
+ expect(scopedFingerprint({...standing,scopeKind:"dated"})).toBeNull();
+ expect(scopedFingerprint({...standing,years:[2027]})).toBeNull();
+ expect(scopedFingerprint({...standing,facts:[{scope:"edition",field:"date",value:"2027-01-01"}]})).toBeNull();
+ const first=run(ok(standing));
+ expect(first.observation.targetYearCoverage).toBe("not-established");
+ const next=run({kind:"http",status:304,conditionalBaselineDigest:rawDigest},first.state,later);
+ expect(next.observation).toMatchObject({content:"unchanged",targetYearCoverage:"not-established"});
+});
