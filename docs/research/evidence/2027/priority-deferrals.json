@@ -508,5 +508,35 @@
     "reviewedOn": "2026-12-17",
     "revisitOn": "2026-12-23",
     "reason": "Await dated 2027 operator programme or explicit standing festive policy; historical schedules do not establish 2027."
+  },
+  {
+    "claimKey": "[\"lfmPimlicoRoad\",\"normal\",\"exclusions\",{\"dates\":[\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await explicit inclusive Christmas Day standing policy or dated 2027 notice; already-recorded handbook and annual notices are insufficient for the endpoint."
+  },
+  {
+    "claimKey": "[\"lfmSouthKensington\",\"normal\",\"exclusions\",{\"dates\":[\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await explicit inclusive Christmas Day standing policy or dated 2027 notice; already-recorded handbook and annual notices are insufficient for the endpoint."
+  },
+  {
+    "claimKey": "[\"lfmTwickenham\",\"normal\",\"exclusions\",{\"dates\":[\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await explicit inclusive Christmas Day standing policy or dated 2027 notice; already-recorded handbook and annual notices are insufficient for the endpoint."
+  },
+  {
+    "claimKey": "[\"lfmWestHampstead\",\"normal\",\"exclusions\",{\"dates\":[\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await explicit inclusive Christmas Day standing policy or dated 2027 notice; already-recorded handbook and annual notices are insufficient for the endpoint."
+  },
+  {
+    "claimKey": "[\"lfmWimbledon\",\"normal\",\"exclusions\",{\"dates\":[\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await explicit inclusive Christmas Day standing policy or dated 2027 notice; already-recorded handbook and annual notices are insufficient for the endpoint."
   }
 ]
