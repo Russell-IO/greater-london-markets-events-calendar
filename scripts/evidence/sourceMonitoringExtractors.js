@@ -11,20 +11,23 @@ const actonId="source:https://www.actonmarket.co.uk/market-closures-and-bad-weat
 const actonVersion="acton-standing-closure-v1";
 const ruislipId="source:https://duckpondmarket.com/events?category=Ruislip";
 const ruislipVersion="ruislip-multi-year-listing-v1";
+const westminsterId="source:https://www.westminster.gov.uk/licensing/markets-and-street-trading/street-trading-compliance";
+const westminsterVersion="westminster-compliance-v1";
 const normalize=value=>value.normalize("NFC").replace(/\s+/gu," ").trim();
 const skipped=new Set(["script","style","noscript","template","nav","footer","header","aside","form","svg"]);
 const blocks=new Set(["address","article","blockquote","div","h1","h2","h3","h4","h5","h6","li","main","ol","p","section","table","td","th","tr","ul","br","hr"]);
 const partial=(reason,adapterVersion=version)=>({quality:"partial",version:adapterVersion,reason,years:[],facts:[]});
 
-function contentRows(html,{separators=false}={}){
+function contentRows(html,{separators=false,links=false}={}){
  const root=parse(html);
  const rows=[];
  let pending="";
  let heading="";
+ let references=[];
  function flush(){
   const text=normalize(pending);
-  if(text)rows.push({heading,text});
-  pending="";
+  if(text)rows.push({heading,text,...(links?{references:[...references]}:{})});
+  pending="";references=[];
  }
  let visited=0;
  function visit(node,depth=0){
@@ -37,6 +40,7 @@ function contentRows(html,{separators=false}={}){
   if(block)flush();
   const before=heading;
   if(/^h[1-6]$/.test(name??""))heading=name;
+  if(links&&name==="a")references.push((node.attrs??[]).find(a=>a.name==="href")?.value??"");
   for(const child of node.childNodes??[])visit(child,depth+1);
   if(block)flush();
   heading=before;
@@ -192,12 +196,55 @@ function extractRuislip(body){
  return {quality:"complete",version:ruislipVersion,scopeKind:"multi-year-listing",years:[...years].sort((x,y)=>x-y),facts};
 }
 
+function extractWestminster(body){
+ const refuse=reason=>partial(reason,westminsterVersion);
+ let rows;
+ try{rows=contentRows(new TextDecoder("utf-8",{fatal:true}).decode(body),{links:true});}catch{return refuse("invalid-or-complex-html");}
+ const exact=(heading,text)=>rows.map((r,i)=>r.heading===heading&&r.text.toLowerCase()===text?i:-1).filter(i=>i>=0);
+ const title=exact("h1","street trading compliance");
+ const standard=exact("h2","street trading and temporary licence standard conditions");
+ const casual=exact("h2","casual trader licence conditions");
+ const updates=rows.map((r,i)=>/^Last updated:\s+\d{1,2} [A-Za-z]+ \d{4}$/i.test(r.text)?i:-1).filter(i=>i>=0);
+ if([title,standard,casual,updates].some(x=>x.length!==1)||!(title[0]<standard[0]&&standard[0]<casual[0]&&casual[0]<updates[0]))return refuse("policy-boundaries-not-established");
+ const sections=[
+  ["overview",rows.slice(title[0]+1,standard[0])],
+  ["standard",rows.slice(standard[0]+1,casual[0])],
+  ["casual",rows.slice(casual[0]+1,updates[0])]
+ ];
+ const facts=[];
+ for(const [name,section] of sections){
+  if(section.length<1||section.length>50||section.some(r=>r.text.length>4000))return refuse("policy-section-incomplete");
+  if(name==="overview"){
+   if(!section.some(r=>/\blicen[cs]es?\b/i.test(r.text)&&/\bconditions\b/i.test(r.text)))return refuse("policy-overview-incomplete");
+  }else{
+   const label=name==="standard"?/^Street trading licence standard conditions\b/i:/^Conditions for casual licence holders\b/i;
+   const docs=section.filter(r=>label.test(r.text)&&r.references?.length);
+   if(docs.length!==1||docs[0].references.length!==1||!section.some(r=>/\binspections?\b/i.test(r.text)))return refuse("policy-document-or-text-incomplete");
+   let url;
+   try{url=new URL(docs[0].references[0],westminsterId.slice(7));}catch{return refuse("invalid-document-link");}
+   if(url.protocol!=="https:"||url.origin!=="https://www.westminster.gov.uk"||url.username||url.password||url.hash||url.href.length>2048)return refuse("unapproved-document-link");
+   // Record link identity only. Never request the linked document.
+   facts.push({scope:"westminster-standing:"+name,field:"policy",value:"Document URL: "+url.href});
+  }
+  for(const row of section){
+   // The contents navigation is not itself a substantive policy.
+   if(name==="overview"&&(row.heading==="h2"&&row.text==="Page contents"||["Street trading and temporary licence standard conditions","Casual trader licence conditions"].includes(row.text)))continue;
+   if(row.heading)return refuse("unexpected-policy-heading");
+   facts.push({scope:"westminster-standing:"+name,field:"policy",value:row.text});
+  }
+ }
+ const update=rows[updates[0]].text;
+ // Preserve publication metadata as metadata, not an event edition year.
+ facts.push({scope:"westminster-standing:page-metadata",field:"policy",value:update});
+ return {quality:"complete",version:westminsterVersion,scopeKind:"standing",years:[],facts};
+}
+
 export function extractMonitoringSource(id,retrieval){
- if(id!==sourceId&&id!==actonId&&id!==ruislipId)return partial("unsupported-source");
- const adapterVersion=id===ruislipId?ruislipVersion:id===actonId?actonVersion:version;
+ if(id!==sourceId&&id!==actonId&&id!==ruislipId&&id!==westminsterId)return partial("unsupported-source");
+ const adapterVersion=id===westminsterId?westminsterVersion:id===ruislipId?ruislipVersion:id===actonId?actonVersion:version;
  if(retrieval?.kind!=="http"||retrieval.status!==200||!Buffer.isBuffer(retrieval.body)||
     retrieval.body.length===0||retrieval.body.length>2097152||
     typeof retrieval.contentType!=="string"||!/^text\/html(?:\s*;|$)/i.test(retrieval.contentType))return partial("unsupported-response",adapterVersion);
  if(createHash("sha256").update(retrieval.body).digest("hex")!==retrieval.rawDigest)return partial("body-digest-mismatch",adapterVersion);
- return id===ruislipId?extractRuislip(retrieval.body):id===actonId?extractActon(retrieval.body):extractBorough(retrieval.body);
+ return id===westminsterId?extractWestminster(retrieval.body):id===ruislipId?extractRuislip(retrieval.body):id===actonId?extractActon(retrieval.body):extractBorough(retrieval.body);
 }

@@ -55,7 +55,7 @@ export function scopedFingerprint(extraction){
  const facts=[];
  for(const fact of extraction.facts){
   if(!fact||!fields.has(fact.field)||typeof fact.scope!=="string"||!fact.scope.trim()||fact.scope.length>250||typeof fact.value!=="string"||!fact.value.trim()||fact.value.length>4000)return null;
-  if(scopeKind==="standing"&&(fact.field!=="policy"||!fact.scope.startsWith("acton-standing:")))return null;
+  if(scopeKind==="standing"&&(fact.field!=="policy"||!["acton-standing:","westminster-standing:"].some(prefix=>fact.scope.startsWith(prefix))))return null;
   if(scopeKind==="multi-year-listing"&&!/^ruislip-listing:(?:upcoming|archive):\d{4}-\d{2}-\d{2}:/.test(fact.scope))return null;
   facts.push([normalize(fact.scope),fact.field,normalize(fact.value)]);
  }
