@@ -535,6 +535,19 @@
       "outcome": "retrieved-page-text",
       "locator": "34–60",
       "facts": "Council describes Sunday programme and festive events; ordinary Mon–Sat 06:00–18:00, Sun 10:30–17:00. No exact festive closure list stated."
+    },
+    {
+      "id": "published:2026-12-17:48:enfieldMarket",
+      "sourceId": "source:https://enfieldmarket.co.uk/",
+      "url": "https://enfieldmarket.co.uk/",
+      "publisher": "Enfield Market",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "Visit the market",
+      "facts": "Ordinary Thursday–Saturday 09:00–16:00; daily food court is distinct. No specific 2027 holiday exceptions."
     }
   ],
   "checks": [
@@ -699,9 +712,10 @@
       "observationIds": [
         "published:2026-12-05:outer-borough-ten:enfield",
         "published:2026-12-06:market-specific-late:enfield",
-        "published:2026-12-16:857:enfield-visit"
+        "published:2026-12-16:857:enfield-visit",
+        "published:2026-12-17:48:enfieldMarket"
       ],
-      "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Current operator visit page establishes ordinary days but not festive dates. Removed only non-operative dates (outside the normal rule's weekdays or bounds): 2027-12-26. Remaining dates are not promoted. Operator's current visitor page does not establish closure on the two operative 2027 dates.",
+      "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Current operator visit page establishes ordinary days but not festive dates. Removed only non-operative dates (outside the normal rule's weekdays or bounds): 2027-12-26. Remaining dates are not promoted. Operator's current visitor page does not establish closure on the two operative 2027 dates. Ordinary Thursday–Saturday 09:00–16:00; daily food court is distinct. No specific 2027 holiday exceptions.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -732,9 +746,25 @@
             "published:2026-12-06:market-specific-late:enfield"
           ],
           "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Current operator visit page establishes ordinary days but not festive dates. Removed only non-operative dates (outside the normal rule's weekdays or bounds): 2027-12-26. Remaining dates are not promoted."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:outer-borough-ten:enfield",
+            "published:2026-12-06:market-specific-late:enfield",
+            "published:2026-12-16:857:enfield-visit"
+          ],
+          "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Current operator visit page establishes ordinary days but not festive dates. Removed only non-operative dates (outside the normal rule's weekdays or bounds): 2027-12-26. Remaining dates are not promoted. Operator's current visitor page does not establish closure on the two operative 2027 dates."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Check organiser's 2027 festive timetable or explicit standing exception policy."
     },
     {

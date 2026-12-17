@@ -88,5 +88,35 @@
     "reviewedOn": "2026-12-17",
     "revisitOn": "2026-12-23",
     "reason": "Await market-specific confirmation tracked in #910."
+  },
+  {
+    "claimKey": "[\"coventGardenEastColonnadeMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\",\"2027-12-26\"]}]",
+    "reviewedOn": "2026-12-16",
+    "revisitOn": "2026-12-23",
+    "reason": "Await authoritative market-specific holiday evidence."
+  },
+  {
+    "claimKey": "[\"dealPorterSquareMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\",\"2027-12-26\"]}]",
+    "reviewedOn": "2026-12-16",
+    "revisitOn": "2026-12-23",
+    "reason": "Await authoritative market-specific holiday evidence."
+  },
+  {
+    "claimKey": "[\"deptfordMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await authoritative market-specific holiday evidence."
+  },
+  {
+    "claimKey": "[\"earlhamStreetMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-16",
+    "revisitOn": "2026-12-23",
+    "reason": "Await authoritative market-specific holiday evidence."
+  },
+  {
+    "claimKey": "[\"enfieldMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await authoritative market-specific holiday evidence."
   }
 ]

@@ -145,6 +145,19 @@
       "outcome": "retrieved-page-text",
       "locator": "87–109,149–161",
       "facts": "Council lists ordinary Mon–Sat 09:00–18:00 and Sunday 10:00–16:00 at Lewisham Shopping Centre frontage; no exact holiday closure list. Historical six-day description does not override separate Sunday schedule."
+    },
+    {
+      "id": "published:2026-12-17:48:deptfordMarket",
+      "sourceId": "source:https://lewisham.gov.uk/inmyarea/markets/deptford-markets",
+      "url": "https://lewisham.gov.uk/inmyarea/markets/deptford-markets",
+      "publisher": "Lewisham Council",
+      "role": "local-authority",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": "2026-11-04",
+      "outcome": "retrieved-page-text",
+      "locator": "Apply to trade at a council-run market; Contact us",
+      "facts": "Council identifies Deptford as council-run and lists markets@lewisham.gov.uk and 020 8314 2050. No exact 2027 closure confirmation in retrieved text."
     }
   ],
   "checks": [
@@ -429,9 +442,10 @@
       "status": "not-established",
       "observationIds": [
         "published:2026-12-05:greenwich-lewisham-nine:lewisham",
-        "published:2026-12-16:857:deptford-council"
+        "published:2026-12-16:857:deptford-council",
+        "published:2026-12-17:48:deptfordMarket"
       ],
-      "rationale": "No complete 2027 closure policy establishes exact listed exclusions; active dates need confirmation and redundant dates can be removed later. Structural reconciliation against supported ordinary weekdays removes only 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished. Current council schedule does not establish either 2027 holiday exclusion.",
+      "rationale": "No complete 2027 closure policy establishes exact listed exclusions; active dates need confirmation and redundant dates can be removed later. Structural reconciliation against supported ordinary weekdays removes only 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished. Current council schedule does not establish either 2027 holiday exclusion. Council identifies Deptford as council-run and lists markets@lewisham.gov.uk and 020 8314 2050. No exact 2027 closure confirmation in retrieved text.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -461,9 +475,24 @@
             "published:2026-12-05:greenwich-lewisham-nine:lewisham"
           ],
           "rationale": "No complete 2027 closure policy establishes exact listed exclusions; active dates need confirmation and redundant dates can be removed later. Structural reconciliation against supported ordinary weekdays removes only 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:greenwich-lewisham-nine:lewisham",
+            "published:2026-12-16:857:deptford-council"
+          ],
+          "rationale": "No complete 2027 closure policy establishes exact listed exclusions; active dates need confirmation and redundant dates can be removed later. Structural reconciliation against supported ordinary weekdays removes only 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished. Current council schedule does not establish either 2027 holiday exclusion."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Seek market-specific 2027 festive timetable or applicable standing policy."
     },
     {
