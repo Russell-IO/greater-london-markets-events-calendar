@@ -51,11 +51,12 @@ function retrievalClass(result){
 export function scopedFingerprint(extraction){
  if(!extraction||extraction.quality!=="complete"||typeof extraction.version!=="string"||!extraction.version.trim()||extraction.version.length>100||!Array.isArray(extraction.facts)||!extraction.facts.length||extraction.facts.length>1000||!Array.isArray(extraction.years)||!extraction.years.every(y=>Number.isInteger(y)&&y>=1900&&y<=9999))return null;
  const scopeKind=extraction.scopeKind??"dated";
- if(!["dated","standing"].includes(scopeKind)||(scopeKind==="standing"?extraction.years.length!==0:extraction.years.length===0))return null;
+ if(!["dated","standing","multi-year-listing"].includes(scopeKind)||(scopeKind==="standing"?extraction.years.length!==0:extraction.years.length===0))return null;
  const facts=[];
  for(const fact of extraction.facts){
   if(!fact||!fields.has(fact.field)||typeof fact.scope!=="string"||!fact.scope.trim()||fact.scope.length>250||typeof fact.value!=="string"||!fact.value.trim()||fact.value.length>4000)return null;
   if(scopeKind==="standing"&&(fact.field!=="policy"||!fact.scope.startsWith("acton-standing:")))return null;
+  if(scopeKind==="multi-year-listing"&&!/^ruislip-listing:(?:upcoming|archive):\d{4}-\d{2}-\d{2}:/.test(fact.scope))return null;
   facts.push([normalize(fact.scope),fact.field,normalize(fact.value)]);
  }
  // Preserve conflicting values but ignore ordering and duplicate identical rows.
@@ -85,12 +86,12 @@ export function classifyObservation({sourceId,consultedAt,targetYear,result,prev
    targetYearCoverage="not-established";
    content="target-year-not-established";finding="target-year-not-established";
   }else if(!baseline||baseline.version!==fp.version||(baseline.scopeKind??"dated")!==fp.scopeKind){
-   targetYearCoverage=fp.scopeKind==="standing"?"not-established":"present-in-extraction";
+   targetYearCoverage=fp.years.includes(targetYear)?"present-in-extraction":"not-established";
    content=baseline?"extractor-version-changed":"baseline-established";
    finding=baseline?"extractor-version-changed":null;
    baseline={...fp,rawDigest};
   }else{
-   targetYearCoverage=fp.scopeKind==="standing"?"not-established":"present-in-extraction";
+   targetYearCoverage=fp.years.includes(targetYear)?"present-in-extraction":"not-established";
    content=baseline.digest===fp.digest?"unchanged":"changed";
    if(content==="changed")finding="meaningful-change";
    baseline={...fp,rawDigest};
@@ -99,7 +100,7 @@ export function classifyObservation({sourceId,consultedAt,targetYear,result,prev
   // Only a response tied to the actual prior validated representation is usable.
   if(baseline&&hex(result.conditionalBaselineDigest)&&result.conditionalBaselineDigest===baseline.rawDigest){
    content="unchanged";
-   targetYearCoverage=baseline.scopeKind==="standing"?"not-established":"present-in-extraction";
+   targetYearCoverage=baseline.years.includes(targetYear)?"present-in-extraction":"not-established";
   }
   else{content="parser-uncertain";finding="unusable-not-modified";}
  }else if(retrieval==="redirect"){

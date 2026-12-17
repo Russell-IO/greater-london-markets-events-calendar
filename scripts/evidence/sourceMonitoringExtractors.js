@@ -1,4 +1,4 @@
-// Read-only HTML parser for one exact pilot source. parse5 constructs an
+// Read-only HTML parsers for exact pilot sources. parse5 constructs an
 // inert tree; no script, external resource, DOM event, or network execution.
 import {parse} from "parse5";
 import {Buffer} from "node:buffer";
@@ -9,12 +9,14 @@ const sourceId="source:https://boroughmarket.org.uk/events/bank-holiday-opening-
 const version="borough-festive-v1";
 const actonId="source:https://www.actonmarket.co.uk/market-closures-and-bad-weather";
 const actonVersion="acton-standing-closure-v1";
+const ruislipId="source:https://duckpondmarket.com/events?category=Ruislip";
+const ruislipVersion="ruislip-multi-year-listing-v1";
 const normalize=value=>value.normalize("NFC").replace(/\s+/gu," ").trim();
 const skipped=new Set(["script","style","noscript","template","nav","footer","header","aside","form","svg"]);
 const blocks=new Set(["address","article","blockquote","div","h1","h2","h3","h4","h5","h6","li","main","ol","p","section","table","td","th","tr","ul","br","hr"]);
 const partial=(reason,adapterVersion=version)=>({quality:"partial",version:adapterVersion,reason,years:[],facts:[]});
 
-function contentRows(html){
+function contentRows(html,{separators=false}={}){
  const root=parse(html);
  const rows=[];
  let pending="";
@@ -30,6 +32,7 @@ function contentRows(html){
   const name=node.tagName;
   if(skipped.has(name)||(node.attrs??[]).some(a=>a.name==="hidden"||(a.name==="aria-hidden"&&a.value==="true")))return;
   if(node.nodeName==="#text"){pending+=node.value;return;}
+  if(separators&&name==="hr"){flush();rows.push({heading:"separator",text:""});return;}
   const block=blocks.has(name);
   if(block)flush();
   const before=heading;
@@ -116,12 +119,85 @@ function extractActon(body){
  return {quality:"complete",version:actonVersion,scopeKind:"standing",years:[],facts};
 }
 
+const months=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const weekdays=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+function listingDay(text){
+ const match=/^(Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday) (\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})$/.exec(text);
+ if(!match)return null;
+ const year=Number(match[4]),month=months.indexOf(match[3]),day=Number(match[2]);
+ if(year<1900||year>9999)return null;
+ const date=new Date(Date.UTC(year,month,day));
+ if(date.getUTCMonth()!==month||date.getUTCDate()!==day||weekdays[date.getUTCDay()]!==match[1])return null;
+ return date.toISOString().slice(0,10);
+}
+function listingHours(text){
+ // The rendered listing may expose both 12-hour and 24-hour representations.
+ // Require the two representations to agree when both are present.
+ const m=/^(\d{1,2}):([0-5]\d)\s*(am|pm)\s+(\d{1,2}):([0-5]\d)\s*(am|pm)(?:\s+([01]\d|2[0-3]):([0-5]\d)\s+([01]\d|2[0-3]):([0-5]\d))?$/i.exec(text);
+ if(!m||Number(m[1])<1||Number(m[1])>12||Number(m[4])<1||Number(m[4])>12)return null;
+ const minutes=(h,min,period)=>(Number(h)%12+(period.toLowerCase()==="pm"?12:0))*60+Number(min);
+ const start=minutes(m[1],m[2],m[3]),end=minutes(m[4],m[5],m[6]);
+ if(end<=start||m[7]&&(start!==Number(m[7])*60+Number(m[8])||end!==Number(m[9])*60+Number(m[10])))return null;
+ const format=n=>String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");
+ return format(start)+"–"+format(end);
+}
+function extractRuislip(body){
+ const refuse=reason=>partial(reason,ruislipVersion);
+ let rows;
+ try{rows=contentRows(new TextDecoder("utf-8",{fatal:true}).decode(body),{separators:true});}catch{return refuse("invalid-or-complex-html");}
+ const filter=rows.map((row,index)=>({row,index})).filter(({row})=>/^filtering by:\s*ruislip$/i.test(row.text));
+ if(filter.length!==1)return refuse("ruislip-filter-not-established");
+ const tail=rows.slice(filter[0].index+1);
+ const separators=tail.map((row,i)=>row.heading==="separator"?i:-1).filter(i=>i>=0);
+ if(separators.length!==1)return refuse("upcoming-archive-boundary-not-established");
+ const facts=[],years=new Set(),identities=new Set();
+ for(const [phase,section] of [["upcoming",tail.slice(0,separators[0])],["archive",tail.slice(separators[0]+1)]]){
+  const headings=section.map((row,index)=>({row,index})).filter(({row})=>row.heading==="h1"&&/^Ruislip\b/i.test(row.text));
+  if(!headings.length||headings.length>150)return refuse("listing-section-incomplete");
+  // Date badge/category precede the title; they are not authoritative
+  // full dates. Reject unrecognized content before the first title.
+  const isBadge=text=>/^(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec) \d{1,2}(?: \d{1,2}:\d{2}\s*(?:am|pm)(?: \d{1,2}:\d{2})?)?$/i.test(text);
+  const isPrelude=row=>!row.heading&&(row.text==="Ruislip"||isBadge(row.text));
+  if(!section.slice(0,headings[0].index).every(isPrelude))return refuse("unexpected-listing-preamble");
+  let previousDate=null;
+  for(let n=0;n<headings.length;n++){
+   const {row,index}=headings[n];
+   const card=section.slice(index+1,headings[n+1]?.index??section.length);
+   if(card.some(r=>r.heading)||card.length<4||card.length>20)return refuse("unexpected-listing-card");
+   const dates=card.map((r,i)=>({i,day:listingDay(r.text)})).filter(x=>x.day);
+   if(dates.length!==1||dates[0].i!==0)return refuse("listing-date-not-established");
+   const day=dates[0].day;
+   if(previousDate&&(phase==="upcoming"?day<previousDate:day>previousDate))return refuse("listing-order-unexpected");
+   previousDate=day;
+   const hours=listingHours(card[1].text);
+   if(!hours||!/^Duck Pond (?:Ruislip|Market)(?:\s*\(map\))?$/i.test(card[2].text))return refuse("listing-hours-or-venue-not-established");
+   const end=card.findIndex(r=>/^View Event\s*(?:→)?$/i.test(r.text));
+   if(end<3||!card.slice(end+1).every(isPrelude))return refuse("listing-card-boundary-not-established");
+   const details=card.slice(3,end).filter(r=>!/^Google Calendar(?:\s+ICS)?$|^ICS$/i.test(r.text));
+   const title=normalize(row.text);
+   const key=day+":"+title.toLowerCase()+":"+hours;
+   if(identities.has(key))return refuse("duplicate-listing");
+   identities.add(key);
+   years.add(Number(day.slice(0,4)));
+   // Short stable title hash prevents collisions between same-day listings.
+   // The phase is source presentation, not proof the event occurred.
+   const scope="ruislip-listing:"+phase+":"+day+":"+createHash("sha256").update(title.toLowerCase()+"|"+hours).digest("hex").slice(0,24);
+   for(const [field,value] of [["name",title],["date",day],["hours",hours],["venue",card[2].text],...details.map(r=>["schedule",r.text])]){
+    if(value.length>4000)return refuse("listing-value-too-long");
+    facts.push({scope,field,value});
+   }
+  }
+ }
+ if(facts.length>1000)return refuse("listing-fact-limit");
+ return {quality:"complete",version:ruislipVersion,scopeKind:"multi-year-listing",years:[...years].sort((x,y)=>x-y),facts};
+}
+
 export function extractMonitoringSource(id,retrieval){
- if(id!==sourceId&&id!==actonId)return partial("unsupported-source");
- const adapterVersion=id===actonId?actonVersion:version;
+ if(id!==sourceId&&id!==actonId&&id!==ruislipId)return partial("unsupported-source");
+ const adapterVersion=id===ruislipId?ruislipVersion:id===actonId?actonVersion:version;
  if(retrieval?.kind!=="http"||retrieval.status!==200||!Buffer.isBuffer(retrieval.body)||
     retrieval.body.length===0||retrieval.body.length>2097152||
     typeof retrieval.contentType!=="string"||!/^text\/html(?:\s*;|$)/i.test(retrieval.contentType))return partial("unsupported-response",adapterVersion);
  if(createHash("sha256").update(retrieval.body).digest("hex")!==retrieval.rawDigest)return partial("body-digest-mismatch",adapterVersion);
- return id===actonId?extractActon(retrieval.body):extractBorough(retrieval.body);
+ return id===ruislipId?extractRuislip(retrieval.body):id===actonId?extractActon(retrieval.body):extractBorough(retrieval.body);
 }
