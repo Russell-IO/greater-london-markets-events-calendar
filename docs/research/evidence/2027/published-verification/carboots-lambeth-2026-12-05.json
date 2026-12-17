@@ -457,6 +457,45 @@
       "outcome": "retrieved-page-text",
       "locator": "0–18, 34–38",
       "facts": "Operator homepage states both car boots operate all year round and lists St Augustine's every Saturday 07:30–14:00. No explicit Christmas Day exception or edition-specific 2027 confirmation."
+    },
+    {
+      "id": "published:2026-12-17:936:capital-home",
+      "sourceId": "source:https://www.capitalcarboot.com/",
+      "url": "https://www.capitalcarboot.com/",
+      "publisher": "Capital Carboot",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "15–21, 40–48, 94–107",
+      "facts": "Organiser describes Sunday trading all year, ordinary walk-up entry 10:15 to 14:30, and named Easter, Christmas, New Year and late-August bank holiday exceptions; advises checking availability. No exact 2027 festive dates. Saturday wording not part of this correction."
+    },
+    {
+      "id": "published:2026-12-17:936:capital-about",
+      "sourceId": "source:https://www.capitalcarboot.com/about",
+      "url": "https://www.capitalcarboot.com/about",
+      "publisher": "Capital Carboot",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "7–10",
+      "facts": "Year-round Sunday trading except Christmas, Easter and late-August bank holiday; New Year not separately named here. No exact 2027 dates."
+    },
+    {
+      "id": "published:2026-12-17:936:capital-booking",
+      "sourceId": "source:https://www.capitalcarboot.com/book/seller",
+      "url": "https://www.capitalcarboot.com/book/seller",
+      "publisher": "Capital Carboot",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "page-inaccessible-via-retrieval-tool",
+      "locator": "Direct seller booking page, zero readable lines",
+      "facts": "Booking page returned no readable dates; cannot confirm actual festive editions."
     }
   ],
   "checks": [
@@ -992,6 +1031,37 @@
     {
       "productionId": "capitalCarbootSunday",
       "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-01-03",
+          "2027-03-28",
+          "2027-08-29",
+          "2027-12-26"
+        ]
+      },
+      "scopeBasis": "standing-pattern-not-confirmed-dates",
+      "status": "not-established",
+      "observationIds": [
+        "published:2026-12-06:standing-holiday:capital-home",
+        "published:2026-12-06:standing-holiday:capital-about",
+        "published:2026-12-06:standing-holiday:bank-holidays",
+        "published:2026-12-05:carboots-lambeth:capitalCarbootSunday",
+        "published:2026-12-06:evening-operator:capital-home",
+        "published:2026-12-06:evening-operator:capital-about",
+        "published:2026-12-16:856:capital-home",
+        "published:2026-12-17:48:capital-carboot-map",
+        "published:2026-12-17:936:capital-home",
+        "published:2026-12-17:936:capital-about",
+        "published:2026-12-17:936:capital-booking"
+      ],
+      "rationale": "Year-round ordinary Sunday recurrence directly supported. Retain previously supported Easter Sunday 28 March and August bank holiday Sunday 29 August exceptions; the historic exact two-date review remains supported. Hold 3 January and 26 December conservatively as unresolved festive exceptions because organiser names holiday periods but not exact dates, and the booking page supplies no readable dates. Neither hold is a confirmed closure; full four-date exclusion key remains not-established. The seven other previously suppressed January/December Sundays are ordinary projections, not confirmed editions.",
+      "reviewedOn": "2026-12-17",
+      "nextReviewTrigger": "Check organiser availability and dated January and December 2027 programme, prioritising 3 January before cutover; reassess Christmas period closer to date."
+    },
+    {
+      "productionId": "capitalCarbootSunday",
+      "scope": "normal",
       "field": "hours",
       "value": "10:15–14:30",
       "scopeBasis": "standing-pattern-not-confirmed-dates",
@@ -1478,6 +1548,47 @@
         "published:2026-12-05:carboots-lambeth:lowerMarshMarket"
       ],
       "rationale": "Retrieved operator page supports published value within ordinary schedule scope."
+    }
+  ],
+  "supersessions": [
+    {
+      "productionId": "capitalCarbootSunday",
+      "scope": "normal",
+      "field": "bounds",
+      "value": {
+        "from": "2027-02-01",
+        "until": "2027-11-30"
+      },
+      "disposition": "removed-field",
+      "reviewedOn": "2026-12-17",
+      "reason": "Issue #936: official year-round Sunday trading contradicts artificial February–November seasonal bounds. Keep prior exact review and observations; ordinary Sunday projections are not individually confirmed."
+    },
+    {
+      "productionId": "capitalCarbootSunday",
+      "scope": "normal",
+      "field": "exclusions",
+      "value": {
+        "dates": [
+          "2027-03-28",
+          "2027-08-29"
+        ]
+      },
+      "disposition": "changed-value",
+      "reviewedOn": "2026-12-17",
+      "reason": "Issue #936: removing bounds exposes New Year/Christmas Sundays. Preserve previously supported Easter/August exclusions and conservatively hold two unconfirmed festive dates; review replacement independently.",
+      "successor": {
+        "productionId": "capitalCarbootSunday",
+        "scope": "normal",
+        "field": "exclusions",
+        "value": {
+          "dates": [
+            "2027-01-03",
+            "2027-03-28",
+            "2027-08-29",
+            "2027-12-26"
+          ]
+        }
+      }
     }
   ]
 }

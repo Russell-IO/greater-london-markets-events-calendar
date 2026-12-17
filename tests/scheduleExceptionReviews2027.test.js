@@ -65,7 +65,7 @@ test.each(["lfmHighStreetKensington","lfmIslington","lfmMarylebone","lfmQueensPa
  expect(calendarData.holidayReviewEventIds).not.toContain(id);
 });
 
-test.each([["eastStreetMarket",["2027-01-01","2027-12-25","2027-12-26"]],["northCrossRoadMarket",["2027-12-25"]],["bermondseyAntiqueMarket",["2027-01-01"]],["blueMarket",["2027-01-01","2027-12-25"]],["capitalCarbootSunday",["2027-03-28","2027-08-29"]]])("%s standing holiday exceptions are distinct from unresolved reviews",(id,dates)=>{
+test.each([["eastStreetMarket",["2027-01-01","2027-12-25","2027-12-26"]],["northCrossRoadMarket",["2027-12-25"]],["bermondseyAntiqueMarket",["2027-01-01"]],["blueMarket",["2027-01-01","2027-12-25"]]])("%s standing holiday exceptions are distinct from unresolved reviews",(id,dates)=>{
  const rule=calendarData.normalSchedules.find(r=>r.eventId===id);
  expect(rule.exclude.dates).toEqual(dates);
  expect(calendarData.holidayReviewEventIds).not.toContain(id);
@@ -212,4 +212,27 @@ test("Stroud Green's supported Sunday-after-Christmas exception does not surface
  expect(rule.exclude.dates).toEqual(["2027-12-26"]);
  expect(getEventsForDate(date("2027-12-26"),calendarData).some(e=>e.name===normal.name)).toBe(false);
  expect(getScheduleExceptionReviews(date("2027-12-26"),calendarData).some(e=>e.name===normal.name)).toBe(false);
+});
+
+test("Capital Carboot restores year-round ordinary Sundays without confirming festive dates",()=>{
+ const id="capitalCarbootSunday",name="Capital Carboot Sale — Sunday";
+ const rule=calendarData.normalSchedules.find(r=>r.eventId===id);
+ expect(rule.from).toBeUndefined();
+ expect(rule.until).toBeUndefined();
+ expect(rule.exclude.dates).toEqual(["2027-01-03","2027-03-28","2027-08-29","2027-12-26"]);
+ expect(calendarData.holidayReviewEventIds).toContain(id);
+ for(const key of ["2027-01-10","2027-01-17","2027-01-24","2027-01-31","2027-12-05","2027-12-12","2027-12-19"]){
+  const matches=getEventsForDate(date(key),calendarData).filter(e=>e.name===name);
+  expect(matches).toHaveLength(1);
+  expect(matches[0]).toMatchObject({time:"10:15–14:30",scheduleStatus:"normal"});
+ }
+ for(const key of rule.exclude.dates){
+  expect(getEventsForDate(date(key),calendarData).some(e=>e.name===name)).toBe(false);
+  expect(getScheduleExceptionReviews(date(key),calendarData).some(e=>e.name===name)).toBe(true);
+ }
+ const report=auditPublishedClaims(publishedClaimInventory(),readPublishedChecks(process.cwd()));
+ expect(report.rows.some(r=>r.productionId===id&&r.field==="bounds")).toBe(false);
+ expect(report.rows.find(r=>r.productionId===id&&r.field==="exclusions")).toMatchObject({value:rule.exclude,status:"not-established"});
+ expect(report.supersededClaims.find(r=>r.productionId===id&&r.field==="bounds")).toMatchObject({disposition:"removed-field",verification:{status:"not-established"}});
+ expect(report.supersededClaims.find(r=>r.productionId===id&&r.field==="exclusions")).toMatchObject({disposition:"changed-value",verification:{status:"supported"},successor:{value:rule.exclude}});
 });

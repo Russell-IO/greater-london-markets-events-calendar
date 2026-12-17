@@ -16,7 +16,7 @@ const expected = {
   "canopyMarket": 154,
   "canopyStreetFood": 104,
   "sevenSistersMarket": 360,
-  "capitalCarbootSunday": 41,
+  "capitalCarbootSunday": 48,
   "stepneyCityFarmFarmersMarket": 51,
   "stokeNewingtonFarmersMarket": 50,
   "elephantPassageLatinAmericanMarket": 51,

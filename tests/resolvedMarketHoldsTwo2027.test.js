@@ -31,6 +31,7 @@ describe("partial market hold resolution",()=>{
   test("Capital Carboot door admission and withheld Saturday or holiday editions",()=>{
     expect(find("2027-02-07","Capital Carboot Sale — Sunday").time).toBe("10:15–14:30");
     expect(find("2027-02-06","Capital Carboot Sale — Sunday")).toBeUndefined();
-    for(const key of ["2027-01-10","2027-03-28","2027-08-29","2027-12-05"])expect(find(key,"Capital Carboot Sale — Sunday")).toBeUndefined();
+    for(const key of ["2027-01-03","2027-03-28","2027-08-29","2027-12-26"])expect(find(key,"Capital Carboot Sale — Sunday")).toBeUndefined();
+    for(const key of ["2027-01-10","2027-12-05"])expect(find(key,"Capital Carboot Sale — Sunday")).toMatchObject({time:"10:15–14:30",scheduleStatus:"normal"});
   });
 });

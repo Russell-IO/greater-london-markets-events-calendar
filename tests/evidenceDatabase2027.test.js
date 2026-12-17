@@ -756,6 +756,15 @@ describe("2027 provenance database frozen inventory and migration",()=>{
       return rest;
     });
     const scopeCorrected=correctedRules.map(rule=>{
+      if(rule.eventId==="capitalCarbootSunday"){
+        expect(rule.from).toBe("2027-02-01");
+        expect(rule.until).toBe("2027-11-30");
+        expect(rule.exclude).toEqual({dates:["2027-03-28","2027-08-29"]});
+        const {from,until,...rest}=rule;
+        expect(from).toBeDefined();
+        expect(until).toBeDefined();
+        return {...rest,exclude:{dates:["2027-01-03","2027-03-28","2027-08-29","2027-12-26"]}};
+      }
       if(rule.eventId==="ruislipDuckPondMarket"){
         expect(rule.exclude).toEqual({months:[1]});
         return {...rule,exclude:{dates:["2027-01-03"]}};

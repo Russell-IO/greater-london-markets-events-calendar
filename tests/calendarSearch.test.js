@@ -34,7 +34,7 @@ test("dense 2027 retains lazy normal groups, review distinctions and deep-link f
  expect(document.querySelectorAll(".schedule-exception-reviews")).toHaveLength(0);
  controller.clear();
  expect(document.querySelectorAll(".event")).toHaveLength(627);
- expect([...document.querySelectorAll(".normal-schedules")].reduce((n,g)=>n+Number(g.dataset.count),0)).toBe(24369);
+ expect([...document.querySelectorAll(".normal-schedules")].reduce((n,g)=>n+Number(g.dataset.count),0)).toBe(24376);
  expect(document.querySelectorAll(".schedule-exception-reviews").length).toBeGreaterThan(0);
  const group=document.querySelector(".normal-schedules");group.open=true;group.dispatchEvent(new Event("toggle"));
  expect(group.querySelectorAll(".event").length).toBeGreaterThan(0);

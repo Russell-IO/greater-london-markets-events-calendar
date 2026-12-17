@@ -39,7 +39,19 @@ test("published worklist snapshot covers every outstanding live claim exactly on
  expect(key(historical.successor)).toBe(ruislipAfter);
  expect(historical.verification.status).toBe("not-established");
  expect(live.get(ruislipAfter).status).toBe("not-established");
- expect(report.outstanding.every(r=>keys.includes(r.claimKey)||r.claimKey===successor||r.claimKey===ruislipAfter)).toBe(true);
+ // #936: the frozen bounds gap is historically retained; a newly operative festive exclusion replaces the supported old exclusion.
+ const capitalBounds=key({productionId:"capitalCarbootSunday",scope:"normal",field:"bounds",value:{from:"2027-02-01",until:"2027-11-30"}});
+ const capitalOldEx=key({productionId:"capitalCarbootSunday",scope:"normal",field:"exclusions",value:{dates:["2027-03-28","2027-08-29"]}});
+ const capitalNewEx=key({productionId:"capitalCarbootSunday",scope:"normal",field:"exclusions",value:{dates:["2027-01-03","2027-03-28","2027-08-29","2027-12-26"]}});
+ expect(keys).toContain(capitalBounds);
+ expect(live.has(capitalBounds)).toBe(false);
+ expect(live.has(capitalOldEx)).toBe(false);
+ expect(report.supersededClaims.find(r=>key(r)===capitalBounds)).toMatchObject({disposition:"removed-field",verification:{status:"not-established"}});
+ const capitalEx=report.supersededClaims.find(r=>key(r)===capitalOldEx);
+ expect(capitalEx.verification.status).toBe("supported");
+ expect(key(capitalEx.successor)).toBe(capitalNewEx);
+ expect(live.get(capitalNewEx).status).toBe("not-established");
+ expect(report.outstanding.every(r=>keys.includes(r.claimKey)||[successor,ruislipAfter,capitalNewEx].includes(r.claimKey))).toBe(true);
  for(const row of manifest.rows){
   const current=live.get(key(row));
   if(current&&row.scope==="explicit")expect(current.dates).toEqual(row.dates);
