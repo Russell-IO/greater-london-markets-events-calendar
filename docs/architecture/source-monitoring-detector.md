@@ -59,3 +59,7 @@ The preflight now separates authorization/budget validation from the final IP-pi
 ## Robots evaluation (#738)
 
 Conservative pure evaluator for the exact transport product token, same-origin robots URL, bounded UTF-8 text/plain HTTP 200. Supports exact agent groups, wildcard fallback, combined groups, path/query matching, wildcard and end anchors, percent normalization and allow on equal specificity. Unsupported directives and malformed or unavailable responses require manual review; no automatic redirect or 404 allowance. This is not a terms approval, not a complete RFC 9309 implementation and not wired to live transport. Synthetic fixtures only; all four actual source approvals remain pending.
+
+## Access review evidence (#738)
+
+The pure access approval derivation requires trusted explicit terms review for each exact source or robots URL. A source approval additionally requires a same-source robots HTTP result, matching SHA-256 body digest, successful conservative evaluation for the monitoring product, and retrieval less than 24 hours old. Approval expires at the earlier of terms expiry or robots freshness deadline. Evidence metadata retains digest, exact URL, retrieval timestamp, product and terms review reference, not raw bytes. Redirect approvals are intentionally unsupported here. The caller must obtain trusted review records and retrieval results; this is not a signature or proof of origin and does not yet replace the existing trusted approval input at the transport boundary. No actual terms approval, network request or activation.
