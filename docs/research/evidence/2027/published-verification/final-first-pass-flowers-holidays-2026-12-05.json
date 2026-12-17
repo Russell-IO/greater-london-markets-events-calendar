@@ -197,6 +197,19 @@
       "outcome": "retrieved-page-text",
       "locator": "61–75, 118–120",
       "facts": "Operator contact page describes seven-day trading and ordinary hours Mon–Sat 09:00–20:00 and Sun 10:00–16:00. Footer specifies Sunday/bank holiday 10:00–16:00. No selected holiday closure dates."
+    },
+    {
+      "id": "published:2026-12-17:48:maltby-council-visitor",
+      "sourceId": "source:https://www.southwark.gov.uk/business-and-licences/markets-and-street-trading/private-and-community-run-markets/maltby-street",
+      "url": "https://www.southwark.gov.uk/business-and-licences/markets-and-street-trading/private-and-community-run-markets/maltby-street",
+      "publisher": "Southwark Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "26–53",
+      "facts": "Council page updated 21 October 2025 identifies the food market and weekend trading, Saturday 09:00–16:00 and Sunday 11:00–16:00, with stall enquiry contact. Saturday hours conflict with newer operator schedule; no festive exception stated."
     }
   ],
   "checks": [
@@ -405,9 +418,10 @@
         "published:2026-12-05:final-flowers-holidays:maltby",
         "published:2026-12-06:market-specific-late:maltby",
         "published:2026-12-06:market-specific-late:goeast",
-        "published:2026-12-16:858:maltby-current"
+        "published:2026-12-16:858:maltby-current",
+        "published:2026-12-17:48:maltby-council-visitor"
       ],
-      "rationale": "Current notice confirms 9 January 2027 reopening, so New Year exclusion is redundant under rule bounds. No December 2027 closure schedule published; do not extrapolate the December 2026 closing date. Fresh operator announcement reconfirms reopening bound; separate Go East listing must not be conflated with the food market. Removed only non-operative dates (outside the normal rule's weekdays or bounds): 2027-01-01. Remaining dates are not promoted. The notice confirms the current winter break, not the selected December 2027 exclusions; normal rule bounds already address early January.",
+      "rationale": "Current notice confirms 9 January 2027 reopening, so New Year exclusion is redundant under rule bounds. No December 2027 closure schedule published; do not extrapolate the December 2026 closing date. Fresh operator announcement reconfirms reopening bound; separate Go East listing must not be conflated with the food market. Removed only non-operative dates (outside the normal rule's weekdays or bounds): 2027-01-01. Remaining dates are not promoted. The notice confirms the current winter break, not the selected December 2027 exclusions; normal rule bounds already address early January. Council market page provides a contact route and older conflicting Saturday hours. Retain current operator timetable; no Christmas 2027 closure established.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -439,9 +453,26 @@
             "published:2026-12-06:market-specific-late:goeast"
           ],
           "rationale": "Current notice confirms 9 January 2027 reopening, so New Year exclusion is redundant under rule bounds. No December 2027 closure schedule published; do not extrapolate the December 2026 closing date. Fresh operator announcement reconfirms reopening bound; separate Go East listing must not be conflated with the food market. Removed only non-operative dates (outside the normal rule's weekdays or bounds): 2027-01-01. Remaining dates are not promoted."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-25",
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:final-flowers-holidays:maltby",
+            "published:2026-12-06:market-specific-late:maltby",
+            "published:2026-12-06:market-specific-late:goeast",
+            "published:2026-12-16:858:maltby-current"
+          ],
+          "rationale": "Current notice confirms 9 January 2027 reopening, so New Year exclusion is redundant under rule bounds. No December 2027 closure schedule published; do not extrapolate the December 2026 closing date. Fresh operator announcement reconfirms reopening bound; separate Go East listing must not be conflated with the food market. Removed only non-operative dates (outside the normal rule's weekdays or bounds): 2027-01-01. Remaining dates are not promoted. The notice confirms the current winter break, not the selected December 2027 exclusions; normal rule bounds already address early January."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Seek December 2027 Ropewalk food market festive timetable."
     },
     {

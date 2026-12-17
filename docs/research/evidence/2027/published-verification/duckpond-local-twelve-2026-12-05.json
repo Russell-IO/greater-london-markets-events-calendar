@@ -707,9 +707,10 @@
       "observationIds": [
         "published:2026-12-05:duckpond-local-twelve:lloyd",
         "published:2026-12-16:858:lloyd-council-current",
-        "published:2026-12-16:858:lloyd-operator-current"
+        "published:2026-12-16:858:lloyd-operator-current",
+        "published:2026-12-06:evening-material:lloyd-operator"
       ],
-      "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-01-01; these cannot suppress a normal occurrence. Operative exclusion remains unestablished. Neither council nor operator confirms either operative 2027 holiday date. Operator advertises only Saturday, while council includes Sunday hot food; record this recurrence scope lead separately rather than assuming Sunday cancellation.",
+      "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-01-01; these cannot suppress a normal occurrence. Operative exclusion remains unestablished. Neither council nor operator confirms either operative 2027 holiday date. Operator advertises only Saturday, while council includes Sunday hot food; record this recurrence scope lead separately rather than assuming Sunday cancellation. Rechecked operator group location page and council page on 17 December; existing observations still describe Saturday only versus council Sunday hot-food-only scope. Reuse existing group observation; holiday dates remain unestablished.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -739,9 +740,25 @@
             "published:2026-12-05:duckpond-local-twelve:lloyd"
           ],
           "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-01-01; these cannot suppress a normal occurrence. Operative exclusion remains unestablished."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-25",
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:duckpond-local-twelve:lloyd",
+            "published:2026-12-16:858:lloyd-council-current",
+            "published:2026-12-16:858:lloyd-operator-current"
+          ],
+          "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-01-01; these cannot suppress a normal occurrence. Operative exclusion remains unestablished. Neither council nor operator confirms either operative 2027 holiday date. Operator advertises only Saturday, while council includes Sunday hot food; record this recurrence scope lead separately rather than assuming Sunday cancellation."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Seek 2027 festive notice and clarify current Sunday operation with organiser."
     },
     {

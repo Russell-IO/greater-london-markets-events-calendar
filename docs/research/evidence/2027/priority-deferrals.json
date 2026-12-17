@@ -538,5 +538,35 @@
     "reviewedOn": "2026-12-17",
     "revisitOn": "2026-12-23",
     "reason": "Await explicit inclusive Christmas Day standing policy or dated 2027 notice; already-recorded handbook and annual notices are insufficient for the endpoint."
+  },
+  {
+    "claimKey": "[\"lloydParkMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-12-25\",\"2027-12-26\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await festive timetable and clarify Sunday hot-food operation."
+  },
+  {
+    "claimKey": "[\"maltbyStreetMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-12-25\",\"2027-12-26\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await Ropewalk food market's December 2027 timetable."
+  },
+  {
+    "claimKey": "[\"ovalFarmersMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await operator holiday notice; news page under construction."
+  },
+  {
+    "claimKey": "[\"primroseHillFoodMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await direct operator festive confirmation."
+  },
+  {
+    "claimKey": "[\"princessMayCarBoot\",\"normal\",\"exclusions\",{\"dates\":[\"2027-12-25\",\"2027-12-26\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Year-round booking wording is contrary context; exact bookings only available for weekend ahead."
   }
 ]
