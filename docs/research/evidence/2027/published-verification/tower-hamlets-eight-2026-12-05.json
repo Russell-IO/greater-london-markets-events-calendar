@@ -223,6 +223,19 @@
       "outcome": "retrieved-page-text",
       "locator": "17–34",
       "facts": "Trade directory gives Monday–Saturday trading and borough markets projects contact. No holiday exceptions."
+    },
+    {
+      "id": "published:2026-12-17:48:roman-road-canary-wharf-trader",
+      "sourceId": "source:https://www.towerhamlets.gov.uk/News_events/2026/December/Canary-Wharf-to-host-special-Christmas-market-celebrating-Londons-independent-traders.aspx",
+      "url": "https://www.towerhamlets.gov.uk/News_events/2026/December/Canary-Wharf-to-host-special-Christmas-market-celebrating-Londons-independent-traders.aspx",
+      "publisher": "Tower Hamlets Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": "2026-12-07",
+      "outcome": "retrieved-page-text",
+      "locator": "50–52, 59–76",
+      "facts": "Council news dated 7 December 2026 names a Roman Road Market trader participating in a separate Canary Wharf Christmas market on 9 December 2026. Not Roman Road market holiday trading notice."
     }
   ],
   "checks": [
@@ -1171,9 +1184,10 @@
         "published:2026-12-05:tower-eight",
         "published:2026-12-06:policy-sweep:th-directory",
         "published:2026-12-06:policy-sweep:th-conditions",
-        "published:2026-12-16:859:roman-road-council-current"
+        "published:2026-12-16:859:roman-road-council-current",
+        "published:2026-12-17:48:roman-road-canary-wharf-trader"
       ],
-      "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-01-01, 2027-12-26. No new closure evidence or promotion; remaining operative dates require review. Current council listing confirms distinct Tue/Thu/Sat pattern, not Christmas Day 2027 closure.",
+      "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-01-01, 2027-12-26. No new closure evidence or promotion; remaining operative dates require review. Current council listing confirms distinct Tue/Thu/Sat pattern, not Christmas Day 2027 closure. Council news dated 7 December 2026 names a Roman Road Market trader participating in a separate Canary Wharf Christmas market on 9 December 2026. Not Roman Road market holiday trading notice. Retain outstanding status.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1221,9 +1235,25 @@
             "published:2026-12-06:policy-sweep:th-conditions"
           ],
           "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-01-01, 2027-12-26. No new closure evidence or promotion; remaining operative dates require review."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:tower-eight",
+            "published:2026-12-06:policy-sweep:th-directory",
+            "published:2026-12-06:policy-sweep:th-conditions",
+            "published:2026-12-16:859:roman-road-council-current"
+          ],
+          "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-01-01, 2027-12-26. No new closure evidence or promotion; remaining operative dates require review. Current council listing confirms distinct Tue/Thu/Sat pattern, not Christmas Day 2027 closure."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Seek council market-specific 2027 festive schedule."
     },
     {

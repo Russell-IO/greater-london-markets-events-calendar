@@ -483,6 +483,32 @@
       "outcome": "retrieved-page-text",
       "locator": "28–35",
       "facts": "Operator news page is under construction with no published articles or holiday programme. Homepage lines 72–78 confirms ordinary Saturday trading at St Mark's Church, not Christmas Day 2027."
+    },
+    {
+      "id": "published:2026-12-17:48:stepney-council-venue",
+      "sourceId": "source:https://www.towerhamlets.gov.uk/lgnl/leisure_and_culture/parks_and_open_spaces/farms_in_tower_hamlets/stepney_city_farm.aspx",
+      "url": "https://www.towerhamlets.gov.uk/lgnl/leisure_and_culture/parks_and_open_spaces/farms_in_tower_hamlets/stepney_city_farm.aspx",
+      "publisher": "Tower Hamlets Council",
+      "role": "primary-venue-authority",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "55–77",
+      "facts": "Council venue page distinguishes general farm opening from Saturday farmers market 10:00–15:00 and gives phone number. No Christmas Day 2027 exception."
+    },
+    {
+      "id": "published:2026-12-17:48:telegraph-fishmonger-schedule",
+      "sourceId": "source:https://potterstreetfishmongers.com/markets/",
+      "url": "https://potterstreetfishmongers.com/markets/",
+      "publisher": "Potter Street Fishmongers",
+      "role": "secondary-visitor-guide",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "13–40",
+      "facts": "Individual trader lists alternating Saturday attendance at Telegraph Hill and Stepney, with example February dates lacking a year. This describes trader attendance, not the full market's weekly schedule or festive closure."
     }
   ],
   "checks": [
@@ -1692,9 +1718,10 @@
         "published:2026-12-06:venue-scope:stepney-operator",
         "published:2026-12-16:859:stepney-operator-current",
         "published:2026-12-16:859:stepney-venue-year-round",
-        "published:2026-12-16:859:stepney-festive-2026"
+        "published:2026-12-16:859:stepney-festive-2026",
+        "published:2026-12-17:48:stepney-council-venue"
       ],
-      "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Current market/venue pages do not establish the operative 2027 festive exceptions. Structural reconciliation only, using existing retrieved ordinary recurrence evidence; no new holiday source or status promotion. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-26, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed. Venue FAQ and market operator distinguish general opening from market trading; neither establishes 25 December 2027 closure. Venue year-round wording and ordinary Saturday operator pattern do not establish a specific Christmas Day 2027 opening or closure. Separate 5 Dec 2026 festive market does not settle the selected date.",
+      "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Current market/venue pages do not establish the operative 2027 festive exceptions. Structural reconciliation only, using existing retrieved ordinary recurrence evidence; no new holiday source or status promotion. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-26, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed. Venue FAQ and market operator distinguish general opening from market trading; neither establishes 25 December 2027 closure. Venue year-round wording and ordinary Saturday operator pattern do not establish a specific Christmas Day 2027 opening or closure. Separate 5 Dec 2026 festive market does not settle the selected date. Council venue page distinguishes general farm opening from Saturday farmers market 10:00–15:00 and gives phone number. No Christmas Day 2027 exception. Retain outstanding status.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1765,9 +1792,31 @@
             "published:2026-12-06:venue-scope:stepney-operator"
           ],
           "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Current market/venue pages do not establish the operative 2027 festive exceptions. Structural reconciliation only, using existing retrieved ordinary recurrence evidence; no new holiday source or status promotion. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-26, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed. Venue FAQ and market operator distinguish general opening from market trading; neither establishes 25 December 2027 closure."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:community-food-twelve:stepney",
+            "published:2026-12-06:policy-sweep:alexandra",
+            "published:2026-12-06:policy-sweep:herne",
+            "published:2026-12-06:policy-sweep:stepney",
+            "published:2026-12-06:policy-sweep:horniman",
+            "published:2026-12-06:venue-scope:stepney-faq",
+            "published:2026-12-06:venue-scope:stepney-operator",
+            "published:2026-12-16:859:stepney-operator-current",
+            "published:2026-12-16:859:stepney-venue-year-round",
+            "published:2026-12-16:859:stepney-festive-2026"
+          ],
+          "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Current market/venue pages do not establish the operative 2027 festive exceptions. Structural reconciliation only, using existing retrieved ordinary recurrence evidence; no new holiday source or status promotion. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-26, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed. Venue FAQ and market operator distinguish general opening from market trading; neither establishes 25 December 2027 closure. Venue year-round wording and ordinary Saturday operator pattern do not establish a specific Christmas Day 2027 opening or closure. Separate 5 Dec 2026 festive market does not settle the selected date."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Seek venue/operator Christmas 2027 trading announcement."
     },
     {
@@ -1861,9 +1910,10 @@
       "observationIds": [
         "published:2026-12-05:community-food-twelve:lewisham",
         "published:2026-12-05:community-food-twelve:telegraph",
-        "published:2026-12-16:860:telegraph-operator"
+        "published:2026-12-16:860:telegraph-operator",
+        "published:2026-12-17:48:telegraph-fishmonger-schedule"
       ],
-      "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Structural reconciliation only, using existing retrieved ordinary recurrence evidence; no new holiday source or status promotion. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-26, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed. Organiser confirms weekly Saturdays but no specific Christmas Day closure or standing exception.",
+      "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Structural reconciliation only, using existing retrieved ordinary recurrence evidence; no new holiday source or status promotion. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-26, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed. Organiser confirms weekly Saturdays but no specific Christmas Day closure or standing exception. Individual trader lists alternating Saturday attendance at Telegraph Hill and Stepney, with example February dates lacking a year. This describes trader attendance, not the full market's weekly schedule or festive closure. Retain outstanding status.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1894,9 +1944,24 @@
             "published:2026-12-05:community-food-twelve:telegraph"
           ],
           "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Structural reconciliation only, using existing retrieved ordinary recurrence evidence; no new holiday source or status promotion. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-26, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:community-food-twelve:lewisham",
+            "published:2026-12-05:community-food-twelve:telegraph",
+            "published:2026-12-16:860:telegraph-operator"
+          ],
+          "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Structural reconciliation only, using existing retrieved ordinary recurrence evidence; no new holiday source or status promotion. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-26, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed. Organiser confirms weekly Saturdays but no specific Christmas Day closure or standing exception."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Check organiser's December 2027 programme or explicit festive policy."
     },
     {

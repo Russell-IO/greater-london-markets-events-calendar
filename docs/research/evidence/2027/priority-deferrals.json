@@ -568,5 +568,35 @@
     "reviewedOn": "2026-12-17",
     "revisitOn": "2026-12-23",
     "reason": "Year-round booking wording is contrary context; exact bookings only available for weekend ahead."
+  },
+  {
+    "claimKey": "[\"richmondDuckPondMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-12-25\",\"2027-12-26\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await organiser's December 2027 programme; repeating directory dates not confirmed."
+  },
+  {
+    "claimKey": "[\"romanRoadMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await market-specific council holiday notice; separate Canary Wharf event not applicable."
+  },
+  {
+    "claimKey": "[\"stAugustinesCarBoot\",\"normal\",\"exclusions\",{\"dates\":[\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Year-round wording is contrary context; seek explicit Christmas Day decision."
+  },
+  {
+    "claimKey": "[\"stepneyCityFarmFarmersMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await market operator or venue festive confirmation."
+  },
+  {
+    "claimKey": "[\"telegraphHillMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await market-wide festive notice; individual trader schedule does not establish market closure."
   }
 ]
