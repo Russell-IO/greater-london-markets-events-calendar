@@ -587,6 +587,19 @@
       "outcome": "retrieved-page-text",
       "locator": "2–12",
       "facts": "Ordinary Sunday food market 10:00–16:00 on Nightwalk between Bonner and Gore gates. No exact 26 December 2027 closure stated."
+    },
+    {
+      "id": "published:2026-12-17:48:ruislip-pedddle",
+      "sourceId": "source:https://pedddle.com/market/ruislip-artisan-market/",
+      "url": "https://pedddle.com/market/ruislip-artisan-market/",
+      "publisher": "Pedddle",
+      "role": "secondary-visitor-guide",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "24–46, 61–79",
+      "facts": "Market directory states first and third Sundays monthly, 10:00–15:00; next dated edition shown is 20 December 2026. Contact form links to Duck Pond Market. No dated January 2027 edition on this page."
     }
   ],
   "checks": [
@@ -1045,9 +1058,10 @@
         "published:2026-12-06:weekend-scope:ruislip-current",
         "published:2026-12-16:859:ruislip-operator-current",
         "published:2026-12-16:859:ruislip-mrktmap-january",
-        "published:2026-12-16:859:ruislip-aft-current"
+        "published:2026-12-16:859:ruislip-aft-current",
+        "published:2026-12-17:48:ruislip-pedddle"
       ],
-      "rationale": "Operator says first/third Sundays each month but no explicit January 2027 closure or exclusion policy. January suppression needs evidence; general wording does not establish a January exception. Secondary January 17 listing is a contrary lead to the current January exclusion; operator repeats monthly pattern but does not confirm dated 2027 editions. Keep unresolved and seek operator's January programme. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-01-01, 2027-12-25, 2027-12-26; these cannot suppress a normal occurrence. Operative exclusion remains unestablished. The organiser archives specifically list third-Sunday January editions in 2024 and 2026; organiser and council standing monthly wording has no blanket January closure. This is material contrary evidence against the current January suppression, but exact January 2027 programme is not established. Retain the existing month hold pending a deliberate publication correction, not as verified policy. Official current page still states first and third Sundays every month with no January exception. Two directories list 17 January 2027, but their repeating third-Sunday patterns cannot confirm actual edition; prior organiser archives establish January operation historically. Material evidence against blanket month suppression. Seek focused correction review before January, not silent promotion.",
+      "rationale": "Operator says first/third Sundays each month but no explicit January 2027 closure or exclusion policy. January suppression needs evidence; general wording does not establish a January exception. Secondary January 17 listing is a contrary lead to the current January exclusion; operator repeats monthly pattern but does not confirm dated 2027 editions. Keep unresolved and seek operator's January programme. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-01-01, 2027-12-25, 2027-12-26; these cannot suppress a normal occurrence. Operative exclusion remains unestablished. The organiser archives specifically list third-Sunday January editions in 2024 and 2026; organiser and council standing monthly wording has no blanket January closure. This is material contrary evidence against the current January suppression, but exact January 2027 programme is not established. Retain the existing month hold pending a deliberate publication correction, not as verified policy. Official current page still states first and third Sundays every month with no January exception. Two directories list 17 January 2027, but their repeating third-Sunday patterns cannot confirm actual edition; prior organiser archives establish January operation historically. Material evidence against blanket month suppression. Seek focused correction review before January, not silent promotion. Additional directory corroborates the standing pattern but displays only the December 20 upcoming date. Neither January opening nor closure is established.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1105,9 +1119,31 @@
             "published:2026-12-06:weekend-scope:ruislip-current"
           ],
           "rationale": "Operator says first/third Sundays each month but no explicit January 2027 closure or exclusion policy. January suppression needs evidence; general wording does not establish a January exception. Secondary January 17 listing is a contrary lead to the current January exclusion; operator repeats monthly pattern but does not confirm dated 2027 editions. Keep unresolved and seek operator's January programme. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-01-01, 2027-12-25, 2027-12-26; these cannot suppress a normal occurrence. Operative exclusion remains unestablished. The organiser archives specifically list third-Sunday January editions in 2024 and 2026; organiser and council standing monthly wording has no blanket January closure. This is material contrary evidence against the current January suppression, but exact January 2027 programme is not established. Retain the existing month hold pending a deliberate publication correction, not as verified policy."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "months": [
+              1
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:duckpond-local-twelve:ruislip",
+            "published:2026-12-06:hackney-public-holiday:ruislip-operator",
+            "published:2026-12-06:hackney-public-holiday:ruislip-trail",
+            "published:2026-12-06:weekend-scope:ruislip-2024",
+            "published:2026-12-06:weekend-scope:ruislip-2026",
+            "published:2026-12-06:weekend-scope:ruislip-council",
+            "published:2026-12-06:weekend-scope:ruislip-current",
+            "published:2026-12-16:859:ruislip-operator-current",
+            "published:2026-12-16:859:ruislip-mrktmap-january",
+            "published:2026-12-16:859:ruislip-aft-current"
+          ],
+          "rationale": "Operator says first/third Sundays each month but no explicit January 2027 closure or exclusion policy. January suppression needs evidence; general wording does not establish a January exception. Secondary January 17 listing is a contrary lead to the current January exclusion; operator repeats monthly pattern but does not confirm dated 2027 editions. Keep unresolved and seek operator's January programme. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-01-01, 2027-12-25, 2027-12-26; these cannot suppress a normal occurrence. Operative exclusion remains unestablished. The organiser archives specifically list third-Sunday January editions in 2024 and 2026; organiser and council standing monthly wording has no blanket January closure. This is material contrary evidence against the current January suppression, but exact January 2027 programme is not established. Retain the existing month hold pending a deliberate publication correction, not as verified policy. Official current page still states first and third Sundays every month with no January exception. Two directories list 17 January 2027, but their repeating third-Sunday patterns cannot confirm actual edition; prior organiser archives establish January operation historically. Material evidence against blanket month suppression. Seek focused correction review before January, not silent promotion."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Prioritise organiser confirmation or explicitly justified usual-pattern correction for 17 January; distinguish 3 January festive period."
     },
     {

@@ -288,6 +288,19 @@
       "outcome": "retrieved-page-text",
       "locator": "69–79",
       "facts": "England and Wales 2027 listed bank holidays: 1 January, 26 March, 29 March, 3 May, 31 May, 30 August, 27 December, 28 December. All weekdays; establishes dates, not market policy independently."
+    },
+    {
+      "id": "published:2026-12-17:48:rye-lane-trader-page",
+      "sourceId": "source:https://www.ryelanemarket.com/trade",
+      "url": "https://www.ryelanemarket.com/trade",
+      "publisher": "Rye Lane Market",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "0–2, 21–32",
+      "facts": "Operator trader enquiry page repeats seven-day opening and lists market office telephone and email. No festive exceptions stated."
     }
   ],
   "checks": [
@@ -528,9 +541,10 @@
       "status": "not-established",
       "observationIds": [
         "published:2026-12-05:six-local:ryeLaneIndoorMarket",
-        "published:2026-12-16:859:rye-lane-operator-current"
+        "published:2026-12-16:859:rye-lane-operator-current",
+        "published:2026-12-17:48:rye-lane-trader-page"
       ],
-      "rationale": "Exact 2027 holiday exclusion list not established. Current operator confirms usual daily opening, not selected 2027 festive closures. Market office contact route identified.",
+      "rationale": "Exact 2027 holiday exclusion list not established. Current operator confirms usual daily opening, not selected 2027 festive closures. Market office contact route identified. Operator trader page corroborates usual hours and office contact, not the selected 2027 closures.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -546,9 +560,25 @@
             "published:2026-12-05:six-local:ryeLaneIndoorMarket"
           ],
           "rationale": "Exact 2027 holiday exclusion list not established."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25",
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:six-local:ryeLaneIndoorMarket",
+            "published:2026-12-16:859:rye-lane-operator-current"
+          ],
+          "rationale": "Exact 2027 holiday exclusion list not established. Current operator confirms usual daily opening, not selected 2027 festive closures. Market office contact route identified."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Seek operator's dated festive announcement or applicable standing policy."
     },
     {

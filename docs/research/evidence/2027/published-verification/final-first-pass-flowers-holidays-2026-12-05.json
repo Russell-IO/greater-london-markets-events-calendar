@@ -184,6 +184,19 @@
       "outcome": "retrieved-page-text",
       "locator": "28–36",
       "facts": "What's On page describes community and seasonal events and invites visitors to check back. Retrieved text does not identify any selected 2027 closure dates."
+    },
+    {
+      "id": "published:2026-12-17:48:seven-sisters-contact",
+      "sourceId": "source:https://sevensisters.market/contact-us/",
+      "url": "https://sevensisters.market/contact-us/",
+      "publisher": "Seven Sisters Market",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "61–75, 118–120",
+      "facts": "Operator contact page describes seven-day trading and ordinary hours Mon–Sat 09:00–20:00 and Sun 10:00–16:00. Footer specifies Sunday/bank holiday 10:00–16:00. No selected holiday closure dates."
     }
   ],
   "checks": [
@@ -485,9 +498,10 @@
         "published:2026-12-05:final-flowers-holidays:bank-holidays",
         "published:2026-12-16:859:seven-sisters-visit-current",
         "published:2026-12-16:859:seven-sisters-home-current",
-        "published:2026-12-16:859:seven-sisters-whats-on-current"
+        "published:2026-12-16:859:seven-sisters-whats-on-current",
+        "published:2026-12-17:48:seven-sisters-contact"
       ],
-      "rationale": "General Sunday/bank-holiday hours are published but no specific closure notice for these dates. The generic timetable does not establish Christmas/New Year exclusions; verify with operator closer to date. Visit page retains Sunday/bank-holiday opening pattern; home panel and footer conflict on normal weekday start time. Neither What's On nor visitor pages confirm selected closures. General bank-holiday wording is contrary contextual evidence to selected New Year and substitute holidays but not confirmation of actual festive trading. Preserve all selected exclusions pending deliberate correction; separate ordinary-hours discrepancy from festive claims.",
+      "rationale": "General Sunday/bank-holiday hours are published but no specific closure notice for these dates. The generic timetable does not establish Christmas/New Year exclusions; verify with operator closer to date. Visit page retains Sunday/bank-holiday opening pattern; home panel and footer conflict on normal weekday start time. Neither What's On nor visitor pages confirm selected closures. General bank-holiday wording is contrary contextual evidence to selected New Year and substitute holidays but not confirmation of actual festive trading. Preserve all selected exclusions pending deliberate correction; separate ordinary-hours discrepancy from festive claims. Contact page corroborates the published Sunday/bank-holiday opening pattern and identifies an enquiry route, but does not establish a specific holiday opening or closure.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -506,9 +520,30 @@
             "published:2026-12-05:final-flowers-holidays:bank-holidays"
           ],
           "rationale": "General Sunday/bank-holiday hours are published but no specific closure notice for these dates. The generic timetable does not establish Christmas/New Year exclusions; verify with operator closer to date."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25",
+              "2027-12-26",
+              "2027-12-27",
+              "2027-12-28"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:final-flowers-holidays:seven",
+            "published:2026-12-05:final-flowers-holidays:bank-holidays",
+            "published:2026-12-16:859:seven-sisters-visit-current",
+            "published:2026-12-16:859:seven-sisters-home-current",
+            "published:2026-12-16:859:seven-sisters-whats-on-current"
+          ],
+          "rationale": "General Sunday/bank-holiday hours are published but no specific closure notice for these dates. The generic timetable does not establish Christmas/New Year exclusions; verify with operator closer to date. Visit page retains Sunday/bank-holiday opening pattern; home panel and footer conflict on normal weekday start time. Neither What's On nor visitor pages confirm selected closures. General bank-holiday wording is contrary contextual evidence to selected New Year and substitute holidays but not confirmation of actual festive trading. Preserve all selected exclusions pending deliberate correction; separate ordinary-hours discrepancy from festive claims."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Prioritise specific New Year 2027 opening confirmation, then Christmas 2027 and substitute holidays; clarify weekday hours separately."
     }
   ]

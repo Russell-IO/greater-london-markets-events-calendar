@@ -268,5 +268,35 @@
     "reviewedOn": "2026-12-17",
     "revisitOn": "2026-12-23",
     "reason": "Await authoritative market-specific holiday timetable; new source does not establish exact closures."
+  },
+  {
+    "claimKey": "[\"ruislipDuckPondMarket\",\"normal\",\"exclusions\",{\"months\":[1]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Focused pre-cutover correction tracked in #895; await dated January programme."
+  },
+  {
+    "claimKey": "[\"ryeLaneIndoorMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\",\"2027-12-26\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await operator festive timetable."
+  },
+  {
+    "claimKey": "[\"sevenSistersMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\",\"2027-12-26\",\"2027-12-27\",\"2027-12-28\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await market-specific festive exceptions; standing bank-holiday hours do not establish dates."
+  },
+  {
+    "claimKey": "[\"shepherdsBushMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-03-26\",\"2027-03-29\",\"2027-05-03\",\"2027-05-31\",\"2027-08-30\",\"2027-12-25\",\"2027-12-27\",\"2027-12-28\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await explicit year on festive notice and remaining 2027 exceptions."
+  },
+  {
+    "claimKey": "[\"southHarrowIndoorMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await operator confirmation."
   }
 ]
