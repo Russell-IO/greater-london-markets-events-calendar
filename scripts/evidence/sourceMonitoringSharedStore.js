@@ -11,6 +11,8 @@ import {newMonitoringProviderState,validateMonitoringProviderState,transitionMon
 
 import {newMonitoringLeaseState,replayMonitoringLeaseState,advanceMonitoringLeaseState} from "./sourceMonitoringLeaseState.js";
 
+import {newMonitoringPublicationJournal,replayMonitoringPublicationJournal,advanceMonitoringPublicationJournal} from "./sourceMonitoringPublicationJournal.js";
+
 export const MONITORING_STATE_BRANCH="ops/calendar-source-monitoring-state";
 const root="https://api.github.com/repos/SachinKainth/greater-london-markets-events-calendar/contents/";
 // Wrap existing accounting state with a revision derived from its
@@ -25,6 +27,7 @@ function validateAccounting(journal,validateState,revisionFor){
 const requestRevision=rows=>rows.length;
 const providerRevision=rows=>rows.length+rows.filter(row=>row.providerId!==undefined).length;
 const kinds=Object.freeze({
+ publication:{path:"source-monitoring-state/publication.json",initial:newMonitoringPublicationJournal,validate:replayMonitoringPublicationJournal,advance:advanceMonitoringPublicationJournal},
  lease:{path:"source-monitoring-state/lease.json",initial:newMonitoringLeaseState,validate:replayMonitoringLeaseState,advance:advanceMonitoringLeaseState},
  requests:{
   path:"source-monitoring-state/requests.json",
