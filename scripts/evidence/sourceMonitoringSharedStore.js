@@ -1,14 +1,48 @@
 // Isolated GitHub-backed CAS for operational monitoring journals. Does not
-// create branches, initialize remote state, acquire leases or publish evidence.
+// create branches, initialize remote state or publish evidence.
 import {Buffer} from "node:buffer";
 import {createHash,randomUUID} from "node:crypto";
 import {setTimeout as sleep} from "node:timers/promises";
 import {newMonitoringRunJournal,replayMonitoringRunJournal,appendMonitoringRunCheckpoint} from "./sourceMonitoringRunJournal.js";
 import {newMonitoringReviewState,replayMonitoringReviewState,advanceMonitoringReviewState} from "./sourceMonitoringReviewState.js";
 
+import {monitoringRequestState,validateMonitoringRequestState,appendMonitoringReservation} from "./sourceMonitoringLedger.js";
+import {newMonitoringProviderState,validateMonitoringProviderState,transitionMonitoringProviderState} from "./sourceMonitoringProviderJournal.js";
+
+import {newMonitoringLeaseState,replayMonitoringLeaseState,advanceMonitoringLeaseState} from "./sourceMonitoringLeaseState.js";
+
 export const MONITORING_STATE_BRANCH="ops/calendar-source-monitoring-state";
 const root="https://api.github.com/repos/SachinKainth/greater-london-markets-events-calendar/contents/";
+// Wrap existing accounting state with a revision derived from its
+// irreversible transitions, not a second history or arbitrary counter.
+function accountingJournal(state,revision){return {revision,state};}
+function validateAccounting(journal,validateState,revisionFor){
+ need(journal&&Object.keys(journal).sort().join(",")==="revision,state","Invalid accounting journal");
+ const rows=validateState(journal.state);
+ need(Number.isSafeInteger(journal.revision)&&journal.revision===revisionFor(rows),"Invalid accounting revision");
+ return rows;
+}
+const requestRevision=rows=>rows.length;
+const providerRevision=rows=>rows.length+rows.filter(row=>row.providerId!==undefined).length;
 const kinds=Object.freeze({
+ lease:{path:"source-monitoring-state/lease.json",initial:newMonitoringLeaseState,validate:replayMonitoringLeaseState,advance:advanceMonitoringLeaseState},
+ requests:{
+  path:"source-monitoring-state/requests.json",
+  initial:()=>accountingJournal(monitoringRequestState(),0),
+  validate:j=>validateAccounting(j,validateMonitoringRequestState,requestRevision),
+  advance:(j,event)=>accountingJournal(appendMonitoringReservation(j.state,event),j.revision+1)
+ },
+ provider:{
+  path:"source-monitoring-state/provider.json",
+  initial:()=>accountingJournal(newMonitoringProviderState(),0),
+  validate:j=>validateAccounting(j,validateMonitoringProviderState,providerRevision),
+  advance:(j,event)=>{
+   need(event&&Object.keys(event).sort().join(",")==="input,type","Invalid provider transition");
+   const result=transitionMonitoringProviderState(j.state,event.type,event.input);
+   need(result.changed,"Provider transition is already recorded");
+   return accountingJournal(result.state,j.revision+1);
+  }
+ },
  runs:{path:"source-monitoring-state/runs.json",initial:newMonitoringRunJournal,validate:replayMonitoringRunJournal,advance:appendMonitoringRunCheckpoint},
  reviews:{path:"source-monitoring-state/reviews.json",initial:newMonitoringReviewState,validate:replayMonitoringReviewState,advance:advanceMonitoringReviewState}
 });
@@ -101,4 +135,67 @@ export function createSharedMonitoringStore({kind,token,drillBranch=null,fetchIm
   return {...after,reconciled:failed};
  }
  return {read,advance};
+}
+
+// The caller must hold a confirmed whole-operation distributed lease. CAS
+// alone cannot guarantee an exclusive interval spanning external HTTP I/O.
+// A failed or ambiguous reservation must never authorize an HTTP request.
+export function createSharedRequestAccounting(options){
+ const store=createSharedMonitoringStore({...options,kind:"requests"});
+ return {
+  async read(){const before=await store.read();return {rows:before.state.journal.state.rows,blobSha:before.blobSha,revision:before.state.journal.revision};},
+  async reserve({expectedBlobSha,expectedRevision,reservation}){
+   const result=await store.advance({expectedBlobSha,expectedRevision,event:reservation});
+   return {rows:result.state.journal.state.rows,blobSha:result.blobSha,revision:result.state.journal.revision};
+  }
+ };
+}
+export function createSharedProviderJournal(options){
+ const store=createSharedMonitoringStore({...options,kind:"provider"});
+ async function transition(type,input){
+  const before=await store.read(),journal=before.state.journal;
+  const result=transitionMonitoringProviderState(journal.state,type,input);
+  // Replaying a confirmed reservation/receipt is read-only. The caller must
+  // independently hold exclusive ownership of notification execution.
+  if(!result.changed)return result.record;
+  const after=await store.advance({expectedBlobSha:before.blobSha,expectedRevision:journal.revision,event:{type,input}});
+  return after.state.journal.state.records.find(r=>r.key===input.key);
+ }
+ return {reserve:input=>transition("reserve",input),accept:input=>transition("accept",input)};
+}
+
+// One shared lock spans the entire monitoring operation (including
+// notifications). Only the exact confirmed acquisition authorizes work.
+// A failed callback, interrupted runner or uncertain release is not a
+// takeover signal. Reconciliation belongs to a separate reviewed procedure.
+export function createSharedMonitoringLease({holder,clock=Date.now,...options}){
+ need(typeof holder==="string"&&/^[a-zA-Z0-9][a-zA-Z0-9:._-]{0,199}$/.test(holder)&&typeof clock==="function","Invalid monitoring lease holder");
+ const store=createSharedMonitoringStore({...options,kind:"lease"});
+ let busy=false;
+ async function withLease(work){
+  need(typeof work==="function"&&!busy,"Monitoring lease unavailable");
+  busy=true;
+  try{
+   const before=await store.read();
+   need(replayMonitoringLeaseState(before.state.journal)===null,"Monitoring lease already held");
+   const leaseId=randomUUID(),identity={holder,leaseId};
+   const acquired=await store.advance({expectedBlobSha:before.blobSha,expectedRevision:before.state.journal.revision,event:{...identity,type:"acquire",at:clock()}});
+   let active=true;
+   async function assertOwned(){
+    need(active,"Monitoring lease no longer active");
+    const current=await store.read();
+    const owner=replayMonitoringLeaseState(current.state.journal);
+    need(owner?.holder===holder&&owner.leaseId===leaseId&&current.blobSha===acquired.blobSha,"Monitoring lease ownership unconfirmed");
+    return current;
+   }
+   try{
+    await assertOwned();
+    const result=await work({leaseId,assertOwned});
+    const current=await assertOwned();
+    await store.advance({expectedBlobSha:current.blobSha,expectedRevision:current.state.journal.revision,event:{...identity,type:"release",at:clock()}});
+    return result;
+   }finally{active=false;}
+  }finally{busy=false;}
+ }
+ return {withLease,read:store.read};
 }
