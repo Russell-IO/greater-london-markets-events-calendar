@@ -15,6 +15,30 @@ export function validatePublishedObservation(o) {
   }
   if(!text(o.id)||!text(o.publisher)||!text(o.role)||!text(o.locator)||!text(o.facts)||!text(o.outcome)) return "required metadata";
   if(o.timePrecision!=="date") return "time precision";
+  if(o.monitoring!==undefined||o.outcome.startsWith("monitoring-")||o.id.startsWith("monitoring:")){
+    const m=o.monitoring;
+    const hex=v=>typeof v==="string"&&/^[a-f0-9]{64}$/.test(v);
+    if(!m||m.schemaVersion!==1||!/^monitoring:[a-f0-9]{64}$/.test(o.id)||
+       !text(m.anchorObservationId)||m.anchorObservationId.startsWith("monitoring:")||
+       m.editorialStatus!=="not-reviewed"||m.targetYear!==2027||
+       typeof m.consultedAt!=="string"||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/.test(m.consultedAt)||
+       !Number.isFinite(Date.parse(m.consultedAt))||m.consultedAt.slice(0,10)!==o.consultedOn||
+       !text(m.retrieval)||o.outcome!=="monitoring-"+m.retrieval||
+       !text(m.content)||!["not-assessed","not-established","present-in-extraction"].includes(m.targetYearCoverage)||
+       m.consultationBasis!==(["access-refused","budget-deferred"].includes(m.retrieval)?"no-source-request":"retrieval-attempt")||
+       (m.rawDigest!==null&&!hex(m.rawDigest))||
+       (m.priorObservationId!==null&&!/^monitoring:[a-f0-9]{64}$/.test(m.priorObservationId))||
+       !Array.isArray(m.candidateClaimKeys)||!m.candidateClaimKeys.every(text)||
+       !Array.isArray(m.candidateProductionIds)||!m.candidateProductionIds.every(text)||
+       !Array.isArray(m.extractedYears)||!m.extractedYears.every(y=>Number.isInteger(y)&&y>=1900&&y<=9999)||
+       !Array.isArray(m.excerpts)||m.excerpts.length>100||!m.excerpts.every(e=>e&&text(e.scope)&&e.scope.length<=250&&text(e.field)&&text(e.value)&&e.value.length<=300&&typeof e.truncated==="boolean")||
+       typeof m.excerptsLimited!=="boolean"||
+       !m.state||m.state.observationId!==o.id||m.state.sourceId!==o.sourceId||
+       m.state.targetYear!==m.targetYear||m.state.consultedAt!==m.consultedAt||
+       m.state.retrieval!==m.retrieval||m.state.content!==m.content||m.state.targetYearCoverage!==m.targetYearCoverage||
+       (m.review!==null&&(!m.review||m.review.observationId!==o.id||m.review.sourceId!==o.sourceId||
+       m.review.targetYear!==m.targetYear||m.review.editorialStatus!=="not-reviewed"||!hex(m.review.dedupKey))))return "monitoring observation metadata";
+  }
   return null;
 }
 export function validateReviewMetadata(c,observations) {
