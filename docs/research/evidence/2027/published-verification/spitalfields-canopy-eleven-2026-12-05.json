@@ -249,6 +249,19 @@
       "outcome": "retrieved-page-text",
       "locator": "63–80,89–109,128–138,253–255",
       "facts": "Estate distinguishes Christmas Under the Canopy (20 November–23 December 2026) from Granary Square Winter Market (26 November 2026–3 January 2027); explicit 1 January closure applies to the latter, not ordinary Canopy Market. No ordinary Canopy closure decision for 1 January 2027 or December 2027."
+    },
+    {
+      "id": "published:2026-12-17:48:spitalfields-november-guide-stale",
+      "sourceId": "source:https://thingstodoin-london.com/spitalfields-market/",
+      "url": "https://thingstodoin-london.com/spitalfields-market/",
+      "publisher": "Things to Do in London",
+      "role": "secondary-listing",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "58–64, 102–124, 211–213",
+      "facts": "Secondary guide explicitly reports checking official festive article on 25 November 2026 and still describes New Year's Day retail stalls as closed. Direct 17 December recheck of https://oldspitalfieldsmarket.com/journal/our-christmas-2026-new-year-opening-times lines 18–43 now advertises Vinyl Friday and some stalls on the intended 1 January 2027, with printed year error; 31 December now vintage market rather than daily market as in guide. Guide reflects earlier source version, not independent closure confirmation."
     }
   ],
   "checks": [
@@ -654,9 +667,10 @@
         "published:2026-12-06:policy-sweep:spitalfields",
         "published:2026-12-16:858:spitalfields-festive-revised",
         "published:2026-12-16:858:spitalfields-daily-current",
-        "published:2026-12-17:48:spitalfields-visitor-scope"
+        "published:2026-12-17:48:spitalfields-visitor-scope",
+        "published:2026-12-17:48:spitalfields-november-guide-stale"
       ],
-      "rationale": "Season-specific article retrieved via non-www URL. Title and weekday sequence indicate January 2027 retail-stall closure but row misprints year 2026 and next row misprints 2024. Food and some shops open, so not entire site closure. December 2027 dates not announced; keep aggregate not-established. Current festive notice could not be opened; search index alone not sufficient. Revised festive notice advertises some stalls on apparent 1 January 2027, contradicting full closure assumption; scope of Daily Market versus special vinyl event unclear. December 2027 not established. Visitor information distinguishes daily, vinyl and food trading scope and names Easter/May/August bank holidays only. Recheck of festive article still advertises some stalls and Vinyl Friday on the apparent January 1 date; daily-market scope remains unresolved. Vinyl correction #888 did not change the Daily Market.",
+      "rationale": "Season-specific article retrieved via non-www URL. Title and weekday sequence indicate January 2027 retail-stall closure but row misprints year 2026 and next row misprints 2024. Food and some shops open, so not entire site closure. December 2027 dates not announced; keep aggregate not-established. Current festive notice could not be opened; search index alone not sufficient. Revised festive notice advertises some stalls on apparent 1 January 2027, contradicting full closure assumption; scope of Daily Market versus special vinyl event unclear. December 2027 not established. Visitor information distinguishes daily, vinyl and food trading scope and names Easter/May/August bank holidays only. Recheck of festive article still advertises some stalls and Vinyl Friday on the apparent January 1 date; daily-market scope remains unresolved. Vinyl correction #888 did not change the Daily Market. Dated secondary guide documents the earlier 25 November version of the festive notice; comparison with current directly retrieved operator text shows two changed entries. Do not mistake stale guide for independent corroboration of full daily stall closure. The full daily market remains unestablished for 1 January.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -727,6 +741,27 @@
             "published:2026-12-16:858:spitalfields-daily-current"
           ],
           "rationale": "Season-specific article retrieved via non-www URL. Title and weekday sequence indicate January 2027 retail-stall closure but row misprints year 2026 and next row misprints 2024. Food and some shops open, so not entire site closure. December 2027 dates not announced; keep aggregate not-established. Current festive notice could not be opened; search index alone not sufficient. Revised festive notice advertises some stalls on apparent 1 January 2027, contradicting full closure assumption; scope of Daily Market versus special vinyl event unclear. December 2027 not established."
+        },
+        {
+          "reviewedOn": "2026-12-17",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25",
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:spitalfields-canopy-eleven:daily",
+            "published:2026-12-06:operator-holiday:spitalfields-canopy-eleven:festive",
+            "published:2026-12-06:operator-holiday:spitalfields-canopy-eleven:www-attempt",
+            "published:2026-12-06:policy-sweep:spitalfields",
+            "published:2026-12-16:858:spitalfields-festive-revised",
+            "published:2026-12-16:858:spitalfields-daily-current",
+            "published:2026-12-17:48:spitalfields-visitor-scope"
+          ],
+          "rationale": "Season-specific article retrieved via non-www URL. Title and weekday sequence indicate January 2027 retail-stall closure but row misprints year 2026 and next row misprints 2024. Food and some shops open, so not entire site closure. December 2027 dates not announced; keep aggregate not-established. Current festive notice could not be opened; search index alone not sufficient. Revised festive notice advertises some stalls on apparent 1 January 2027, contradicting full closure assumption; scope of Daily Market versus special vinyl event unclear. December 2027 not established. Visitor information distinguishes daily, vinyl and food trading scope and names Easter/May/August bank holidays only. Recheck of festive article still advertises some stalls and Vinyl Friday on the apparent January 1 date; daily-market scope remains unresolved. Vinyl correction #888 did not change the Daily Market."
         }
       ],
       "reviewedOn": "2026-12-17",

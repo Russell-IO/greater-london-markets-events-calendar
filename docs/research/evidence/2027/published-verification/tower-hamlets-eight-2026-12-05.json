@@ -275,6 +275,19 @@
       "outcome": "retrieved-page-text",
       "locator": "10–16, 84–88",
       "facts": "Market-branded site describes Sundays 08:00–14:00 in header but 08:00–15:00 in footer, no festive dates. Source itself has inconsistent closing times."
+    },
+    {
+      "id": "published:2026-12-17:48:columbia-secondary-closure-only",
+      "sourceId": "source:https://londoncityauthority.com/en/attractions/columbia-road-flower-market-london",
+      "url": "https://londoncityauthority.com/en/attractions/columbia-road-flower-market-london",
+      "publisher": "London Authority (visitor guide)",
+      "role": "secondary-listing",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": "2026-11-07",
+      "outcome": "retrieved-page-text",
+      "locator": "28–31, 64–79",
+      "facts": "Secondary guide claims year-round Sunday operation except Christmas Day, attributing this to market website. Direct inspection of https://columbiaroadmarket.co.uk/ lines 14 and 84–86 finds normal Sunday hours but no Christmas wording anywhere in retrieved text. Guide is not a council or organiser decision and does not establish Boxing Day 2027 operation."
     }
   ],
   "checks": [
@@ -778,9 +791,10 @@
         "published:2026-12-16:857:columbia-visitor",
         "published:2026-12-16:857:columbia-independent",
         "published:2026-12-17:48:columbia-road-traders-site",
-        "published:2026-12-17:48:tower-hamlets-proposed-designation-2026"
+        "published:2026-12-17:48:tower-hamlets-proposed-designation-2026",
+        "published:2026-12-17:48:columbia-secondary-closure-only"
       ],
-      "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-01-01, 2027-12-25. No new closure evidence or promotion; remaining operative dates require review. Market site confirms normal Sunday operation only; independent guide flags other festive Sundays as uncertain. Neither establishes the operative 26 December 2027 exclusion. Its approximate 15:00 finish is a separate ordinary-hours scope lead; do not change hours here. Market-branded site gives inconsistent closing times; statutory notice proposes a later licensed closing time, not yet established as adopted. No 26 December 2027 decision.",
+      "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-01-01, 2027-12-25. No new closure evidence or promotion; remaining operative dates require review. Market site confirms normal Sunday operation only; independent guide flags other festive Sundays as uncertain. Neither establishes the operative 26 December 2027 exclusion. Its approximate 15:00 finish is a separate ordinary-hours scope lead; do not change hours here. Market-branded site gives inconsistent closing times; statutory notice proposes a later licensed closing time, not yet established as adopted. No 26 December 2027 decision. A secondary guide updated 7 November attributes Christmas-Day-only closure to the market site; the directly rechecked site does not contain that claim. Contrary evidence to investigate, not confirmation of 26 December 2027 opening.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -845,6 +859,25 @@
             "published:2026-12-16:857:columbia-independent"
           ],
           "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-01-01, 2027-12-25. No new closure evidence or promotion; remaining operative dates require review. Market site confirms normal Sunday operation only; independent guide flags other festive Sundays as uncertain. Neither establishes the operative 26 December 2027 exclusion. Its approximate 15:00 finish is a separate ordinary-hours scope lead; do not change hours here."
+        },
+        {
+          "reviewedOn": "2026-12-17",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:tower-eight",
+            "published:2026-12-06:policy-sweep:th-directory",
+            "published:2026-12-06:policy-sweep:th-conditions",
+            "published:2026-12-16:857:columbia-visitor",
+            "published:2026-12-16:857:columbia-independent",
+            "published:2026-12-17:48:columbia-road-traders-site",
+            "published:2026-12-17:48:tower-hamlets-proposed-designation-2026"
+          ],
+          "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-01-01, 2027-12-25. No new closure evidence or promotion; remaining operative dates require review. Market site confirms normal Sunday operation only; independent guide flags other festive Sundays as uncertain. Neither establishes the operative 26 December 2027 exclusion. Its approximate 15:00 finish is a separate ordinary-hours scope lead; do not change hours here. Market-branded site gives inconsistent closing times; statutory notice proposes a later licensed closing time, not yet established as adopted. No 26 December 2027 decision."
         }
       ],
       "reviewedOn": "2026-12-17",
