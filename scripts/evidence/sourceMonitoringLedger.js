@@ -29,14 +29,30 @@ export function checkedRows(rows){
  return rows;
 }
 
+// Pure state transitions used by both local and future shared storage.
+export function monitoringRequestState(rows=[]){
+ checkedRows(rows);
+ return {schemaVersion:1,rows,checksum:checksum(rows)};
+}
+export function validateMonitoringRequestState(state){
+ if(!state||Object.keys(state).sort().join(",")!=="checksum,rows,schemaVersion"||state.schemaVersion!==1)
+  throw Error("Invalid request ledger");
+ const rows=checkedRows(state.rows);
+ if(state.checksum!==checksum(rows))throw Error("Request ledger checksum mismatch");
+ return rows;
+}
+export function appendMonitoringReservation(state,reservation){
+ const rows=validateMonitoringRequestState(state);
+ return monitoringRequestState([...rows,{...reservation}]);
+}
+
 async function syncDirectory(path){
  const handle=await open(path,"r");
  try{await handle.sync();}finally{await handle.close();}
 }
 
 async function writeLedger(directory,rows){
- checkedRows(rows);
- const body=JSON.stringify({schemaVersion:1,rows,checksum:checksum(rows)})+"\n";
+ const body=JSON.stringify(monitoringRequestState(rows))+"\n";
  if(BufferByteLength(body)>limit)throw Error("Request ledger capacity exceeded");
  const temporary=join(directory,".ledger-"+randomUUID()+".tmp");
  const destination=join(directory,"ledger.json");
@@ -65,10 +81,7 @@ async function readLedger(directory){
   if(!stat.isFile()||stat.size>limit)throw Error("Invalid request ledger file");
   const content=await handle.readFile("utf8");
   const state=JSON.parse(content);
-  if(state?.schemaVersion!==1||typeof state.checksum!=="string")throw Error("Invalid request ledger");
-  const rows=checkedRows(state.rows);
-  if(state.checksum!==checksum(rows))throw Error("Request ledger checksum mismatch");
-  return rows;
+  return validateMonitoringRequestState(state);
  }finally{await handle.close();}
 }
 
@@ -119,7 +132,7 @@ export function createMonitoringLedger(directory){
   if(!token||token.closed||token.failed||token.writing)return false;
   token.writing=true;
   try{
-   const next=[...token.rows,{...reservation}];
+   const next=appendMonitoringReservation(monitoringRequestState(token.rows),reservation).rows;
    await writeLedger(root,next);
    token.rows=next;
    return true;
