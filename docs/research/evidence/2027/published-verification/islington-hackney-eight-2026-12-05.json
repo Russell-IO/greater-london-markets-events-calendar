@@ -444,6 +444,32 @@
       "outcome": "page-inaccessible-via-retrieval-tool",
       "locator": "Direct retrieval returned inaccessible error",
       "facts": "Individual market page could not be opened. Search-indexed excerpt describes Wednesday/Saturday trading; the separate markets page is indexed with a Christmas 2026 notice but direct access also failed. Neither establishes Christmas 2027."
+    },
+    {
+      "id": "published:2026-12-17:48:chatsworth-nmtf-recheck",
+      "sourceId": "source:https://www.nmtf.co.uk/market-near-me/chatsworth-road-market",
+      "url": "https://www.nmtf.co.uk/market-near-me/chatsworth-road-market",
+      "publisher": "NMTF",
+      "role": "secondary-trade-association",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "page-inaccessible-via-retrieval-tool",
+      "locator": "direct open line 0 verification interstitial",
+      "facts": "Direct open still returns verification interstitial."
+    },
+    {
+      "id": "published:2026-12-17:48:chatsworth-discover-walks-policy",
+      "sourceId": "source:https://www.discoverwalks.com/blog/london/top-five-farmers-markets-in-london/",
+      "url": "https://www.discoverwalks.com/blog/london/top-five-farmers-markets-in-london/",
+      "publisher": "Discover Walks",
+      "role": "secondary-visitor-guide",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "169–182",
+      "facts": "Older visitor guide states market closes on Sundays after Christmas and New Year, corroborating indexed trade directory language, but lists older hours 11:00–16:00. Not current council policy or individually dated 2027 notice."
     }
   ],
   "checks": [
@@ -1606,9 +1632,11 @@
         "published:2026-12-05:hackney-eight:chatsworthRoadMarket",
         "published:2026-12-16:857:chatsworth-council",
         "published:2026-12-16:857:chatsworth-nmtf-index",
-        "published:2026-12-16:857:chatsworth-nmtf-attempt"
+        "published:2026-12-16:857:chatsworth-nmtf-attempt",
+        "published:2026-12-17:48:chatsworth-nmtf-recheck",
+        "published:2026-12-17:48:chatsworth-discover-walks-policy"
       ],
-      "rationale": "Council confirms ordinary Sunday market; NMTF indexed standing exception is a material lead but direct page returned an interstitial. Do not infer Boxing Day 2027 closure from inaccessible or ambiguous policy.",
+      "rationale": "Council confirms ordinary Sunday market; NMTF indexed standing exception is a material lead but direct page returned an interstitial. Do not infer Boxing Day 2027 closure from inaccessible or ambiguous policy. Two secondary sources corroborate a plausible standing exception encompassing 26 December 2027; neither establishes a current council policy. Keep outstanding pending primary confirmation.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1637,9 +1665,25 @@
             "published:2026-12-05:hackney-eight:chatsworthRoadMarket"
           ],
           "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-25; no new closure evidence, retained dates remain unestablished."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:hackney-eight:chatsworthRoadMarket",
+            "published:2026-12-16:857:chatsworth-council",
+            "published:2026-12-16:857:chatsworth-nmtf-index",
+            "published:2026-12-16:857:chatsworth-nmtf-attempt"
+          ],
+          "rationale": "Council confirms ordinary Sunday market; NMTF indexed standing exception is a material lead but direct page returned an interstitial. Do not infer Boxing Day 2027 closure from inaccessible or ambiguous policy."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Retrieve NMTF entry or obtain Hackney market-specific Boxing Day 2027 confirmation."
     },
     {

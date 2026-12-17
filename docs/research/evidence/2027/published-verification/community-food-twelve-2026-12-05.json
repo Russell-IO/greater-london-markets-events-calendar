@@ -522,6 +522,19 @@
       "outcome": "retrieved-page-text",
       "locator": "8–12, 14–26, 45–55, 68–76",
       "facts": "Historical 2022/23 notice distinguishes the Food & Farmers Market, closed on Christmas Day and New Year's Day, from cafes closed on Boxing Day. In that season Christmas and New Year fell on Sundays. It does not establish the market's 26 December 2027 closure."
+    },
+    {
+      "id": "published:2026-12-17:48:herne-hill-forum-operator-scope",
+      "sourceId": "source:https://www.hernehillforum.org.uk/about/faqs/",
+      "url": "https://www.hernehillforum.org.uk/about/faqs/",
+      "publisher": "Herne Hill Forum",
+      "role": "secondary-visitor-guide",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "42–47",
+      "facts": "Local forum explicitly identifies CCFM as market operator and explains it only manages the weekly community tent. No holiday programme; seek market-wide decision from CCFM."
     }
   ],
   "checks": [
@@ -1175,9 +1188,10 @@
         "published:2026-12-06:policy-sweep:herne",
         "published:2026-12-06:policy-sweep:stepney",
         "published:2026-12-06:policy-sweep:horniman",
-        "published:2026-12-16:857:herne-operator"
+        "published:2026-12-16:857:herne-operator",
+        "published:2026-12-17:48:herne-hill-forum-operator-scope"
       ],
-      "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Current market/venue pages do not establish the operative 2027 festive exceptions. Structural reconciliation only, using existing retrieved ordinary recurrence evidence; no new holiday source or status promotion. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-25, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed. Operator confirms ordinary Sunday trading, not the operative 2027 Boxing Day exclusion.",
+      "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Current market/venue pages do not establish the operative 2027 festive exceptions. Structural reconciliation only, using existing retrieved ordinary recurrence evidence; no new holiday source or status promotion. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-25, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed. Operator confirms ordinary Sunday trading, not the operative 2027 Boxing Day exclusion. Local forum clarifies operator responsibility, not a festive exception.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1229,9 +1243,27 @@
             "published:2026-12-06:policy-sweep:horniman"
           ],
           "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Current market/venue pages do not establish the operative 2027 festive exceptions. Structural reconciliation only, using existing retrieved ordinary recurrence evidence; no new holiday source or status promotion. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-25, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:community-food-twelve:herne",
+            "published:2026-12-06:policy-sweep:alexandra",
+            "published:2026-12-06:policy-sweep:herne",
+            "published:2026-12-06:policy-sweep:stepney",
+            "published:2026-12-06:policy-sweep:horniman",
+            "published:2026-12-16:857:herne-operator"
+          ],
+          "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Current market/venue pages do not establish the operative 2027 festive exceptions. Structural reconciliation only, using existing retrieved ordinary recurrence evidence; no new holiday source or status promotion. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-25, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed. Operator confirms ordinary Sunday trading, not the operative 2027 Boxing Day exclusion."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Seek market-specific 2027 festive notice or applicable standing exception policy."
     },
     {

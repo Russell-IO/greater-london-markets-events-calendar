@@ -628,5 +628,35 @@
     "reviewedOn": "2026-12-17",
     "revisitOn": "2026-12-23",
     "reason": "Await market-specific Boxing Day decision; historical venue notice distinguishes market from cafes."
+  },
+  {
+    "claimKey": "[\"brickLaneStreetMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-12-26\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await market-specific Boxing Day notice; proposed designation not adopted evidence."
+  },
+  {
+    "claimKey": "[\"chatsworthRoadMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-12-26\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Seek current primary confirmation of plausible standing post-Christmas Sunday closure."
+  },
+  {
+    "claimKey": "[\"columbiaRoadFlowerMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-12-26\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await market-specific Boxing Day notice; proposed closing hours require separate review."
+  },
+  {
+    "claimKey": "[\"foodSt\",\"normal\",\"exclusions\",{\"dates\":[\"2027-12-26\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await operator festive programme; direct contact recorded."
+  },
+  {
+    "claimKey": "[\"herneHillMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-12-26\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await CCFM market-wide festive decision."
   }
 ]

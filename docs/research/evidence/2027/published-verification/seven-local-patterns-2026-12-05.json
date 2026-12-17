@@ -340,6 +340,19 @@
       "outcome": "retrieved-page-text",
       "locator": "98–108, 117–121",
       "facts": "Council lists Queens Square separately and gives Markets Team telephone 020 8475 8971. No festive opening or closure schedule for the market."
+    },
+    {
+      "id": "published:2026-12-17:48:foodst-operator-contact",
+      "sourceId": "source:https://www.foodst.co.uk/contact",
+      "url": "https://www.foodst.co.uk/contact",
+      "publisher": "Food St",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "18–36",
+      "facts": "Organiser contact page identifies Old Market Place and enquiry phone 07976603098 and info@britishstreetfood.co.uk; no holiday timetable."
     }
   ],
   "checks": [
@@ -1014,9 +1027,10 @@
       "status": "not-established",
       "observationIds": [
         "published:2026-12-05:seven-local:foodSt",
-        "published:2026-12-16:857:foodst-operator"
+        "published:2026-12-16:857:foodst-operator",
+        "published:2026-12-17:48:foodst-operator-contact"
       ],
-      "rationale": "Exact 2027 closure list not established by this page. Operator's current dated January event does not establish the selected Boxing Day 2027 exclusion; no inference from another Chiswick market's closures.",
+      "rationale": "Exact 2027 closure list not established by this page. Operator's current dated January event does not establish the selected Boxing Day 2027 exclusion; no inference from another Chiswick market's closures. Direct operator enquiry route established; no Boxing Day 2027 notice.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1030,9 +1044,23 @@
             "published:2026-12-05:seven-local:foodSt"
           ],
           "rationale": "Exact 2027 closure list not established by this page."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:seven-local:foodSt",
+            "published:2026-12-16:857:foodst-operator"
+          ],
+          "rationale": "Exact 2027 closure list not established by this page. Operator's current dated January event does not establish the selected Boxing Day 2027 exclusion; no inference from another Chiswick market's closures."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Review edition-specific December 2027 operator timetable or applicable licence schedule."
     },
     {
