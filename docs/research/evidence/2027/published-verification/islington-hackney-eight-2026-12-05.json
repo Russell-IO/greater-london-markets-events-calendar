@@ -470,6 +470,32 @@
       "outcome": "retrieved-page-text",
       "locator": "169–182",
       "facts": "Older visitor guide states market closes on Sundays after Christmas and New Year, corroborating indexed trade directory language, but lists older hours 11:00–16:00. Not current council policy or individually dated 2027 notice."
+    },
+    {
+      "id": "published:2026-12-17:48:stroud-green-ofn-policy",
+      "sourceId": "source:https://openfoodnetwork.org.uk/groups/stroud-green-market",
+      "url": "https://openfoodnetwork.org.uk/groups/stroud-green-market",
+      "publisher": "Stroud Green Market (profile hosted by Open Food Network)",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "42–54, 156–173",
+      "facts": "First-person market profile, copyright Stroud Green Market 2026, links its official website and gives matching venue and ordinary Sunday hours. Explicit recurring days off are Easter Day and the Sunday following Christmas. 26 December 2027 is the Sunday after Christmas Day."
+    },
+    {
+      "id": "published:2026-12-17:48:stroud-green-local-guide-policy",
+      "sourceId": "source:https://www.mynorthlondon.com/p/the-north-london-farmers-market-guide",
+      "url": "https://www.mynorthlondon.com/p/the-north-london-farmers-market-guide",
+      "publisher": "My North London",
+      "role": "secondary-visitor-guide",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "103–106",
+      "facts": "Local guide corroborates recurring closures on Easter and the Sunday after Christmas, with matching venue and ordinary Sunday hours."
     }
   ],
   "checks": [
@@ -1217,12 +1243,14 @@
         ]
       },
       "scopeBasis": "standing-pattern-not-confirmed-dates",
-      "status": "not-established",
+      "status": "supported",
       "observationIds": [
         "published:2026-12-05:islington-eight",
-        "published:2026-12-16:860:stroud-green-current"
+        "published:2026-12-16:860:stroud-green-current",
+        "published:2026-12-17:48:stroud-green-ofn-policy",
+        "published:2026-12-17:48:stroud-green-local-guide-policy"
       ],
-      "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-25; no new closure evidence, retained dates remain unestablished. Current organiser's December programme does not establish 26 December 2027 closure. Retain unverified exact exclusion.",
+      "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-25; no new closure evidence, retained dates remain unestablished. Current organiser's December programme does not establish 26 December 2027 closure. Retain unverified exact exclusion. The market's own first-person Open Food Network profile gives an explicit standing exception for the Sunday after Christmas; a local guide corroborates this. 26 December 2027 falls on that Sunday. Supports the standing exclusion pattern, not an individually announced 2027 cancellation. Recheck when the 2027 programme is published.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1251,10 +1279,24 @@
             "published:2026-12-05:islington-eight"
           ],
           "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-25; no new closure evidence, retained dates remain unestablished."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:islington-eight",
+            "published:2026-12-16:860:stroud-green-current"
+          ],
+          "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-25; no new closure evidence, retained dates remain unestablished. Current organiser's December programme does not establish 26 December 2027 closure. Retain unverified exact exclusion."
         }
       ],
-      "reviewedOn": "2026-12-16",
-      "nextReviewTrigger": "Check organiser's December 2027 programme or standing exception."
+      "reviewedOn": "2026-12-17",
+      "nextReviewTrigger": "Recheck operator's 2027 festive programme for any change to standing policy before December."
     },
     {
       "productionId": "stroudGreenMarket",

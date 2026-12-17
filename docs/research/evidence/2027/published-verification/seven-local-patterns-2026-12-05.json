@@ -353,6 +353,19 @@
       "outcome": "retrieved-page-text",
       "locator": "18–36",
       "facts": "Organiser contact page identifies Old Market Place and enquiry phone 07976603098 and info@britishstreetfood.co.uk; no holiday timetable."
+    },
+    {
+      "id": "published:2026-12-17:48:ridley-collective-loopline",
+      "sourceId": "source:https://tryloopline.com/london/ridley-road-market/",
+      "url": "https://tryloopline.com/london/ridley-road-market/",
+      "publisher": "Loopline",
+      "role": "secondary-visitor-guide",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "20–31, 84–87",
+      "facts": "Guide distinguishes Mon–Sat main market bank holiday closure policy from Sunday Collective launched March 2026, 10:00–16:00. Library updated November 2026. No Sunday-specific festive exception."
     }
   ],
   "checks": [
@@ -601,9 +614,10 @@
       "observationIds": [
         "published:2026-12-05:seven-local:ridleyRoadSundayCollective",
         "published:2026-12-16:859:ridley-sunday-announcement-current",
-        "published:2026-12-16:859:ridley-weekday-holiday-policy"
+        "published:2026-12-16:859:ridley-weekday-holiday-policy",
+        "published:2026-12-17:48:ridley-collective-loopline"
       ],
-      "rationale": "Exact 2027 closure list not established by this page. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-01-01, 2027-12-25. No new closure evidence or promotion; remaining operative dates require review. Sunday launch notice confirms ordinary Sunday pattern. Council bank-holiday policy page describes only Mon–Sat, and does not establish application to separate Sunday Collective or actual 26 December 2027.",
+      "rationale": "Exact 2027 closure list not established by this page. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-01-01, 2027-12-25. No new closure evidence or promotion; remaining operative dates require review. Sunday launch notice confirms ordinary Sunday pattern. Council bank-holiday policy page describes only Mon–Sat, and does not establish application to separate Sunday Collective or actual 26 December 2027. Secondary guide confirms the scope distinction; main market holiday wording does not establish Sunday Collective closure.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -632,9 +646,24 @@
             "published:2026-12-05:seven-local:ridleyRoadSundayCollective"
           ],
           "rationale": "Exact 2027 closure list not established by this page. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-01-01, 2027-12-25. No new closure evidence or promotion; remaining operative dates require review."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:seven-local:ridleyRoadSundayCollective",
+            "published:2026-12-16:859:ridley-sunday-announcement-current",
+            "published:2026-12-16:859:ridley-weekday-holiday-policy"
+          ],
+          "rationale": "Exact 2027 closure list not established by this page. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-01-01, 2027-12-25. No new closure evidence or promotion; remaining operative dates require review. Sunday launch notice confirms ordinary Sunday pattern. Council bank-holiday policy page describes only Mon–Sat, and does not establish application to separate Sunday Collective or actual 26 December 2027."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Seek Sunday Collective-specific holiday notice or explicit policy coverage."
     },
     {

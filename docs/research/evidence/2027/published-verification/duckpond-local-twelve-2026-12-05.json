@@ -626,6 +626,32 @@
       "outcome": "retrieved-page-text",
       "locator": "5–21",
       "facts": "Operator contact page provides telephone 0207 622 8259 and info@vennstreetmarket.co.uk, with trader enquiry route. No holiday schedule."
+    },
+    {
+      "id": "published:2026-12-17:48:victoria-operator-trader-terms",
+      "sourceId": "source:https://victoriaparkmarket.com/terms-and-conditions",
+      "url": "https://victoriaparkmarket.com/terms-and-conditions",
+      "publisher": "The Good Market Company Limited",
+      "role": "primary-organiser-trader-information",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "19–35, 93–98",
+      "facts": "Trader terms identify the licensed operator and ordinary weekly Sunday 10:00–16:00 trading. Operator reserves right to alter place or time with notice; no Christmas or Boxing Day exception specified."
+    },
+    {
+      "id": "published:2026-12-17:48:victoria-inlondon-recurring-series",
+      "sourceId": "source:https://www.inlondontoday.com/event/UR9M1I/victoria-park-market-inside-victoria-park",
+      "url": "https://www.inlondontoday.com/event/UR9M1I/victoria-park-market-inside-victoria-park",
+      "publisher": "In London Today",
+      "role": "secondary-visitor-guide",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "8–60, 63–76",
+      "facts": "Recurring Sunday listings run from 20 December 2026 through 19 September 2027, including 27 December 2026 and 3 January 2027; guide explicitly warns festive hours may differ. Does not reach 26 December 2027."
     }
   ],
   "checks": [
@@ -1512,9 +1538,11 @@
       "status": "not-established",
       "observationIds": [
         "published:2026-12-05:duckpond-local-twelve:victoria",
-        "published:2026-12-16:860:victoria-operator-current"
+        "published:2026-12-16:860:victoria-operator-current",
+        "published:2026-12-17:48:victoria-operator-trader-terms",
+        "published:2026-12-17:48:victoria-inlondon-recurring-series"
       ],
-      "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-01-01, 2027-12-25; these cannot suppress a normal occurrence. Operative exclusion remains unestablished. Current official homepage confirms Sunday trading without a market-specific festive exception; no status promotion.",
+      "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-01-01, 2027-12-25; these cannot suppress a normal occurrence. Operative exclusion remains unestablished. Current official homepage confirms Sunday trading without a market-specific festive exception; no status promotion. Trader terms corroborate ordinary pattern but permit changes; secondary recurring series ends before the date and warns about festive variation. No specific 2027 closure.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1543,9 +1571,23 @@
             "published:2026-12-05:duckpond-local-twelve:victoria"
           ],
           "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-01-01, 2027-12-25; these cannot suppress a normal occurrence. Operative exclusion remains unestablished."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:duckpond-local-twelve:victoria",
+            "published:2026-12-16:860:victoria-operator-current"
+          ],
+          "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-01-01, 2027-12-25; these cannot suppress a normal occurrence. Operative exclusion remains unestablished. Current official homepage confirms Sunday trading without a market-specific festive exception; no status promotion."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Check operator's December 2027 notices or explicit standing exception."
     },
     {

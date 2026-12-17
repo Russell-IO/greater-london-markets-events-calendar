@@ -210,6 +210,32 @@
       "outcome": "retrieved-page-text",
       "locator": "33–76",
       "facts": "Mirrored posts dated 15 November and 25 October 2026 describe every Sunday except unsafe severe weather, contrary contextual evidence to assumed Boxing Day closure; closing times differ (15:30 vs 15:00). Not directly authenticated operator post or date-specific confirmation."
+    },
+    {
+      "id": "published:2026-12-17:48:western-venue-contact-scope",
+      "sourceId": "source:https://westerninternational.co.uk/contact/",
+      "url": "https://westerninternational.co.uk/contact/",
+      "publisher": "Western International Market",
+      "role": "primary-venue-authority",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "35–45, 113–119",
+      "facts": "Venue contact page gives Monday–Saturday wholesale hours and Sunday wholesale closure, then separately links to Bray for Sunday retail market information. Wholesale hours cannot establish Sunday retail closure."
+    },
+    {
+      "id": "published:2026-12-17:48:western-venue-legacy-operator-link-attempt",
+      "sourceId": "source:https://bray-markets.com/bray-markets-western-international-hayes-rd-southall-ub2-5xj",
+      "url": "https://bray-markets.com/bray-markets-western-international-hayes-rd-southall-ub2-5xj",
+      "publisher": "Bray Markets",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "page-inaccessible-via-retrieval-tool",
+      "locator": "Direct link from Western International contact page, line 117; inaccessible error",
+      "facts": "Legacy operator link could not be opened. Current Bray page separately retrieved and rechecked (https://www.braymarkets.co.uk/western-international-sunday-market, lines 59–80), lists Sunday 08:30–15:00 and enquiry contact, but no holiday decision."
     }
   ],
   "checks": [
@@ -767,9 +793,11 @@
         "published:2026-12-05:six-outer:westernInternationalSundayMarket",
         "published:2026-12-16:860:western-bray-current",
         "published:2026-12-16:860:western-venue-current",
-        "published:2026-12-16:860:western-social-mirror"
+        "published:2026-12-16:860:western-social-mirror",
+        "published:2026-12-17:48:western-venue-contact-scope",
+        "published:2026-12-17:48:western-venue-legacy-operator-link-attempt"
       ],
-      "rationale": "Exact holiday exclusion list not established. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-25; these cannot suppress a normal occurrence. Retained dates remain unestablished. Operator ordinary schedule and venue scope distinguish wholesale market. Mirrored social posts suggest Sunday trading except severe weather; this is contrary contextual evidence, not dated 26 December 2027 confirmation. No promotion or schedule change.",
+      "rationale": "Exact holiday exclusion list not established. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-25; these cannot suppress a normal occurrence. Retained dates remain unestablished. Operator ordinary schedule and venue scope distinguish wholesale market. Mirrored social posts suggest Sunday trading except severe weather; this is contrary contextual evidence, not dated 26 December 2027 confirmation. No promotion or schedule change. Venue contact separates wholesale closures from Sunday retail; old link inaccessible, current Bray source rechecked. No exact Boxing Day 2027 confirmation.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -798,9 +826,25 @@
             "published:2026-12-05:six-outer:westernInternationalSundayMarket"
           ],
           "rationale": "Exact holiday exclusion list not established. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-25; these cannot suppress a normal occurrence. Retained dates remain unestablished."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:six-outer:westernInternationalSundayMarket",
+            "published:2026-12-16:860:western-bray-current",
+            "published:2026-12-16:860:western-venue-current",
+            "published:2026-12-16:860:western-social-mirror"
+          ],
+          "rationale": "Exact holiday exclusion list not established. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-25; these cannot suppress a normal occurrence. Retained dates remain unestablished. Operator ordinary schedule and venue scope distinguish wholesale market. Mirrored social posts suggest Sunday trading except severe weather; this is contrary contextual evidence, not dated 26 December 2027 confirmation. No promotion or schedule change."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Seek direct operator festive timetable or explicit exception policy, reconcile variable closing times separately if necessary."
     },
     {

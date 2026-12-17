@@ -262,6 +262,19 @@
       "outcome": "retrieved-page-text",
       "locator": "114–135",
       "facts": "Operator contact page identifies Walthamstow High Street and gives hello@socialstreetmarkets.com and 0203 301 1717 for enquiries. No festive dates."
+    },
+    {
+      "id": "published:2026-12-17:48:sunday-social-visit-us",
+      "sourceId": "source:https://walthamstowsundaysocial.com/visit-us/",
+      "url": "https://walthamstowsundaysocial.com/visit-us/",
+      "publisher": "Social Street Markets",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "114–126",
+      "facts": "Operator visitor page states every Sunday 10:00–16:00 on High Street between Cleveland Park Avenue and Pretoria Avenue. No festive exception specified."
     }
   ],
   "checks": [
@@ -783,9 +796,10 @@
         "published:2026-12-06:policy-sweep:wf-link",
         "published:2026-12-06:policy-sweep:wf-conditions",
         "published:2026-12-16:860:walthamstow-social-current",
-        "published:2026-12-16:860:walthamstow-sunday-council-current"
+        "published:2026-12-16:860:walthamstow-sunday-council-current",
+        "published:2026-12-17:48:sunday-social-visit-us"
       ],
-      "rationale": "No complete 2027 closure policy establishes exact listed exclusions; active dates need confirmation and redundant dates can be removed later. Current linked licence conditions lack an exact blanket closure rule; applicability to independently operated markets not assumed. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-01-01, 2027-12-25. No new closure evidence or promotion; remaining operative dates require review. Current operator and council corroborate Sunday 10:00–16:00 but neither establishes 26 December 2027 closure.",
+      "rationale": "No complete 2027 closure policy establishes exact listed exclusions; active dates need confirmation and redundant dates can be removed later. Current linked licence conditions lack an exact blanket closure rule; applicability to independently operated markets not assumed. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-01-01, 2027-12-25. No new closure evidence or promotion; remaining operative dates require review. Current operator and council corroborate Sunday 10:00–16:00 but neither establishes 26 December 2027 closure. Separate operator visitor page corroborates ordinary recurrence; not a specific 26 December 2027 decision.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -833,9 +847,26 @@
             "published:2026-12-06:policy-sweep:wf-conditions"
           ],
           "rationale": "No complete 2027 closure policy establishes exact listed exclusions; active dates need confirmation and redundant dates can be removed later. Current linked licence conditions lack an exact blanket closure rule; applicability to independently operated markets not assumed. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-01-01, 2027-12-25. No new closure evidence or promotion; remaining operative dates require review."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:waltham-forest-nine:sunday",
+            "published:2026-12-06:policy-sweep:wf-link",
+            "published:2026-12-06:policy-sweep:wf-conditions",
+            "published:2026-12-16:860:walthamstow-social-current",
+            "published:2026-12-16:860:walthamstow-sunday-council-current"
+          ],
+          "rationale": "No complete 2027 closure policy establishes exact listed exclusions; active dates need confirmation and redundant dates can be removed later. Current linked licence conditions lack an exact blanket closure rule; applicability to independently operated markets not assumed. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-01-01, 2027-12-25. No new closure evidence or promotion; remaining operative dates require review. Current operator and council corroborate Sunday 10:00–16:00 but neither establishes 26 December 2027 closure."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Review operator's December 2027 schedule or explicit standing exception."
     },
     {

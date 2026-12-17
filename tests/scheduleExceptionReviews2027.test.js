@@ -120,7 +120,7 @@ test.each([["bromleyCharterMarket",["2027-01-01","2027-12-25"]],["hounslowWestMa
  expect(calendarData.holidayReviewEventIds).toContain(id);
 });
 
-test.each([["hoxtonStreetMarket",["2027-12-25"],true],["ridleyRoadMarket",["2027-01-01","2027-03-29","2027-05-03","2027-05-31","2027-08-30","2027-12-25","2027-12-27","2027-12-28"],true],["archwayMarket",["2027-12-25"],false],["camdenPassageMarket",["2027-12-25"],false],["exmouthMarket",["2027-01-01"],false],["stroudGreenMarket",["2027-12-26"],false],["tufnellParkMarket",["2027-12-25"],true],["whitecrossStreetMarket",["2027-01-01"],false],["chatsworthRoadMarket",["2027-12-26"],false],["princessMayCarBoot",["2027-12-25","2027-12-26"],false],["stAugustinesCarBoot",["2027-12-25"],false],["lowerMarshMarket",["2027-01-01"],false]])("%s keeps operative holiday dates and the correct review status",(id,dates,supported)=>{
+test.each([["hoxtonStreetMarket",["2027-12-25"],true],["ridleyRoadMarket",["2027-01-01","2027-03-29","2027-05-03","2027-05-31","2027-08-30","2027-12-25","2027-12-27","2027-12-28"],true],["archwayMarket",["2027-12-25"],false],["camdenPassageMarket",["2027-12-25"],false],["exmouthMarket",["2027-01-01"],false],["stroudGreenMarket",["2027-12-26"],true],["tufnellParkMarket",["2027-12-25"],true],["whitecrossStreetMarket",["2027-01-01"],false],["chatsworthRoadMarket",["2027-12-26"],false],["princessMayCarBoot",["2027-12-25","2027-12-26"],false],["stAugustinesCarBoot",["2027-12-25"],false],["lowerMarshMarket",["2027-01-01"],false]])("%s keeps operative holiday dates and the correct review status",(id,dates,supported)=>{
  const rule=calendarData.normalSchedules.find(r=>r.eventId===id);
  expect(rule.exclude.dates).toEqual(dates);
  expect(calendarData.holidayReviewEventIds.includes(id)).toBe(!supported);
@@ -190,4 +190,13 @@ test("St James's market excludes all eight English bank holidays, not ordinary w
  for(const day of ["2027-01-04","2027-03-25","2027-03-30","2027-05-04","2027-06-01","2027-08-31","2027-12-29"]){
   expect(getNormalScheduleEvents(date(day),calendarData).find(e=>e.name===name).time).toBe("11:00–15:00");
  }
+});
+
+test("Stroud Green's supported Sunday-after-Christmas exception does not surface an unresolved review",()=>{
+ const rule=calendarData.normalSchedules.find(r=>r.eventId==="stroudGreenMarket");
+ const normal=getEventsForDate(date("2027-12-19"),calendarData).find(e=>e.name==="Stroud Green Market");
+ expect(normal).toBeDefined();
+ expect(rule.exclude.dates).toEqual(["2027-12-26"]);
+ expect(getEventsForDate(date("2027-12-26"),calendarData).some(e=>e.name===normal.name)).toBe(false);
+ expect(getScheduleExceptionReviews(date("2027-12-26"),calendarData).some(e=>e.name===normal.name)).toBe(false);
 });
