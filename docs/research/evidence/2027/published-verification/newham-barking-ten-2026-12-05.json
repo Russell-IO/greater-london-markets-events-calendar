@@ -262,6 +262,32 @@
       "outcome": "retrieved-page-text",
       "locator": "82–109",
       "facts": "Ordinary Tue–Sat plus casual Sunday; 09:00–18:00. Sunday casual operation does not establish a specific Boxing Day edition."
+    },
+    {
+      "id": "published:2026-12-17:48:stratford-centre-home",
+      "sourceId": "source:https://stratfordshopping.co.uk/",
+      "url": "https://stratfordshopping.co.uk/",
+      "publisher": "Stratford Shopping Centre",
+      "role": "primary-venue-authority",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "16–19",
+      "facts": "Centre website identifies itself as a shopping mall and indoor market; published centre hours Mon–Sat 09:00–18:00 and Sun 10:00–18:00. No dated festive hours. Centre Sunday hours differ from council indoor-market hours (10:00–16:00); do not transfer centre hours to market."
+    },
+    {
+      "id": "published:2026-12-17:48:stratford-outdoor-vendorsmap",
+      "sourceId": "source:https://vendorsmap.com/events/44877",
+      "url": "https://vendorsmap.com/events/44877",
+      "publisher": "VendorsMap",
+      "role": "secondary-visitor-guide",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "30–37, 49–73, 162",
+      "facts": "Directory lists recurring Tue–Sun 09:00–18:00 and includes 1 January 2027, as well as 25 and 26 December 2026. Repeating schedule includes holidays without separate exceptions and says it continues; no market-authority confirmation of those dates."
     }
   ],
   "checks": [
@@ -775,9 +801,10 @@
         "published:2026-12-06:trader-policy-reconciliation:newham-2025-festive",
         "published:2026-12-06:trader-policy-reconciliation:newham-policy",
         "published:2026-12-16:860:stratford-indoor-current",
-        "published:2026-12-16:860:newham-festive-archive-recheck"
+        "published:2026-12-16:860:newham-festive-archive-recheck",
+        "published:2026-12-17:48:stratford-centre-home"
       ],
-      "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Historical council schedule explicitly allowed Boxing Day trading at Stratford, contrary to assuming universal festive closure; it concerns 2025 only. Council policy does not establish a 2027 closure. Retain unresolved. Direct current council page confirms ordinary hours; historical festive table reconfirms prior Boxing Day trading. Neither establishes the exact 2027 closure list.",
+      "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Historical council schedule explicitly allowed Boxing Day trading at Stratford, contrary to assuming universal festive closure; it concerns 2025 only. Council policy does not establish a 2027 closure. Retain unresolved. Direct current council page confirms ordinary hours; historical festive table reconfirms prior Boxing Day trading. Neither establishes the exact 2027 closure list. Centre website corroborates venue identity, not exact festive closures; its Sunday centre hours differ from council market hours.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -810,9 +837,28 @@
             "published:2026-12-06:trader-policy-reconciliation:newham-policy"
           ],
           "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Historical council schedule explicitly allowed Boxing Day trading at Stratford, contrary to assuming universal festive closure; it concerns 2025 only. Council policy does not establish a 2027 closure. Retain unresolved."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25",
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:newham-barking-ten:indoor",
+            "published:2026-12-06:trader-policy-reconciliation:newham-2025-festive",
+            "published:2026-12-06:trader-policy-reconciliation:newham-policy",
+            "published:2026-12-16:860:stratford-indoor-current",
+            "published:2026-12-16:860:newham-festive-archive-recheck"
+          ],
+          "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Historical council schedule explicitly allowed Boxing Day trading at Stratford, contrary to assuming universal festive closure; it concerns 2025 only. Council policy does not establish a 2027 closure. Retain unresolved. Direct current council page confirms ordinary hours; historical festive table reconfirms prior Boxing Day trading. Neither establishes the exact 2027 closure list."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Seek market-specific 2026/27 and 2027/28 festive tables or explicit standing policy."
     },
     {
@@ -927,9 +973,10 @@
         "published:2026-12-06:trader-policy-reconciliation:newham-2025-festive",
         "published:2026-12-06:trader-policy-reconciliation:newham-policy",
         "published:2026-12-16:860:stratford-outdoor-current",
-        "published:2026-12-16:860:newham-festive-archive-recheck"
+        "published:2026-12-16:860:newham-festive-archive-recheck",
+        "published:2026-12-17:48:stratford-outdoor-vendorsmap"
       ],
-      "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Historical council schedule explicitly allowed Boxing Day trading at Stratford, contrary to assuming universal festive closure; it concerns 2025 only. Council policy does not establish a 2027 closure. Retain unresolved. Direct council recheck distinguishes casual Sunday trading and historical reduced Boxing Day hours; no current exact 2027 closure list.",
+      "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Historical council schedule explicitly allowed Boxing Day trading at Stratford, contrary to assuming universal festive closure; it concerns 2025 only. Council policy does not establish a 2027 closure. Retain unresolved. Direct council recheck distinguishes casual Sunday trading and historical reduced Boxing Day hours; no current exact 2027 closure list. Directory's repeating schedule lists 1 January 2027, contrary to the current exclusion, but its unqualified recurrence including Christmas 2026 is not an independently confirmed edition.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -962,9 +1009,28 @@
             "published:2026-12-06:trader-policy-reconciliation:newham-policy"
           ],
           "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Historical council schedule explicitly allowed Boxing Day trading at Stratford, contrary to assuming universal festive closure; it concerns 2025 only. Council policy does not establish a 2027 closure. Retain unresolved."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25",
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:newham-barking-ten:outdoor",
+            "published:2026-12-06:trader-policy-reconciliation:newham-2025-festive",
+            "published:2026-12-06:trader-policy-reconciliation:newham-policy",
+            "published:2026-12-16:860:stratford-outdoor-current",
+            "published:2026-12-16:860:newham-festive-archive-recheck"
+          ],
+          "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Historical council schedule explicitly allowed Boxing Day trading at Stratford, contrary to assuming universal festive closure; it concerns 2025 only. Council policy does not establish a 2027 closure. Retain unresolved. Direct council recheck distinguishes casual Sunday trading and historical reduced Boxing Day hours; no current exact 2027 closure list."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Seek market-specific 2026/27 and 2027/28 festive tables, with Sunday casual status."
     },
     {

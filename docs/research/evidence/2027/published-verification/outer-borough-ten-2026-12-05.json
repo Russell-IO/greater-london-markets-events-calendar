@@ -574,6 +574,19 @@
       "outcome": "retrieved-page-text",
       "locator": "10–30, 64–66",
       "facts": "Trade association identifies Mon–Sat standing retail operation, names market operator and provides published operator contact 07983987952. No holiday closure dates stated."
+    },
+    {
+      "id": "published:2026-12-17:48:surrey-street-nmtf",
+      "sourceId": "source:https://www.nmtf.co.uk/market-near-me/surrey-street-outdoor-market",
+      "url": "https://www.nmtf.co.uk/market-near-me/surrey-street-outdoor-market",
+      "publisher": "NMTF",
+      "role": "secondary-trade-association",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "10–36, 76–78",
+      "facts": "Trade directory lists daily trading and Croydon Council as operator, with market inspector contact; Sunday market has distinct goods and artisan food. No selected holiday dates stated."
     }
   ],
   "checks": [
@@ -1807,9 +1820,10 @@
         "published:2026-12-05:outer-borough-ten:surrey",
         "published:2026-12-06:market-specific-late:surrey-visitor",
         "published:2026-12-06:market-specific-late:surrey-trader",
-        "published:2026-12-16:860:surrey-street-current"
+        "published:2026-12-16:860:surrey-street-current",
+        "published:2026-12-17:48:surrey-street-nmtf"
       ],
-      "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Visitor and stall application pages establish no complete festive policy. Current council visitor page lists normal hours and Christmas-themed programming, not exact 2027 exceptions.",
+      "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Visitor and stall application pages establish no complete festive policy. Current council visitor page lists normal hours and Christmas-themed programming, not exact 2027 exceptions. Trade association corroborates seven-day pattern and identifies contact for market-specific enquiry; no holiday exceptions.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1842,9 +1856,27 @@
             "published:2026-12-06:market-specific-late:surrey-trader"
           ],
           "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Visitor and stall application pages establish no complete festive policy."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25",
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:outer-borough-ten:surrey",
+            "published:2026-12-06:market-specific-late:surrey-visitor",
+            "published:2026-12-06:market-specific-late:surrey-trader",
+            "published:2026-12-16:860:surrey-street-current"
+          ],
+          "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Visitor and stall application pages establish no complete festive policy. Current council visitor page lists normal hours and Christmas-themed programming, not exact 2027 exceptions."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Seek market-inspector holiday trading schedule, distinguish Sunday trading."
     },
     {

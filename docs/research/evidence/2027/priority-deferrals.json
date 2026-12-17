@@ -298,5 +298,35 @@
     "reviewedOn": "2026-12-17",
     "revisitOn": "2026-12-23",
     "reason": "Await operator confirmation."
+  },
+  {
+    "claimKey": "[\"stratfordIndoorMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\",\"2027-12-26\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await market-specific Newham festive timetable; shopping-centre hours differ from market hours."
+  },
+  {
+    "claimKey": "[\"stratfordOutdoorMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\",\"2027-12-26\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await Newham festive timetable; repeating directory entries not dated authority."
+  },
+  {
+    "claimKey": "[\"struttonGroundMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await market-specific holiday notice or applicable final conditions."
+  },
+  {
+    "claimKey": "[\"surreyStreetMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\",\"2027-12-26\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await Croydon market inspector confirmation."
+  },
+  {
+    "claimKey": "[\"swissCottageMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await Camden market team holiday notice."
   }
 ]
