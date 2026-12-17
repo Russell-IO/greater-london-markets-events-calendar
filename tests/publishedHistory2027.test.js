@@ -24,7 +24,7 @@ test("source history keeps exact source identity and separate related observatio
  expect(publishedSourceHistory(index,"https://example.invalid/unknown")).toBeNull();
  const claims=publishedHistoryExport(index,"claims");
  expect(claims.filter(r=>!r.retired)).toHaveLength(index.summary.totalClaims);
- expect(claims.filter(r=>r.retired)).toHaveLength(index.summary.retiredExclusionClaims);
+ expect(claims.filter(r=>r.retired)).toHaveLength(index.summary.retiredExclusionClaims+index.summary.supersededClaims);
  expect(publishedHistoryExport(index,"outstanding")).toHaveLength(index.summary.outstanding);
  expect(publishedHistoryExport(index,"observations")).toHaveLength(index.summary.observations);
  const links=publishedHistoryExport(index,"source-links");

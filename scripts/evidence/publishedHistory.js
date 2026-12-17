@@ -6,7 +6,7 @@ export function indexPublishedHistory(inventory,batches){
  const report=auditPublishedClaims(inventory,batches);
  const observations=batches.flatMap(b=>b.observations);
  const enrich=(r,retired=false)=>({...r,retired,observationIds:evidenceIds(r.verification)});
- const rows=[...report.rows.map(r=>enrich(r)),...report.retiredExclusions.map(r=>enrich(r,true))];
+ const rows=[...report.rows.map(r=>enrich(r)),...report.retiredExclusions.map(r=>enrich(r,true)),...report.supersededClaims.map(r=>enrich(r,true))];
  return {year:inventory.year,summary:report.summary,rows,observations};
 }
 export function readPublishedHistory(root){
