@@ -197,6 +197,19 @@
       "outcome": "retrieved-page-text",
       "locator": "24–40",
       "facts": "Operator contact page confirms ordinary Wednesday–Saturday 10:00–16:30 and gives market supervisor contact 07380816136, market@actionwestlondon.org.uk. No dated 2027 winter-break boundaries. Rechecked home page (line 90) and closure page (35–36): late January versus third week of January respectively."
+    },
+    {
+      "id": "published:2026-12-17:48-handoff:acton-saturday-winter",
+      "sourceId": "source:https://www.actonmarket.co.uk/marketw3",
+      "url": "https://www.actonmarket.co.uk/marketw3",
+      "publisher": "Acton Market / Action West London",
+      "role": "primary-operator",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "Lines 24–27, MarketW3",
+      "facts": "The Saturday Market W3 programme operates weekly except for a winter break. This independently identifies the Saturday programme's seasonal qualification but supplies no exact reopening or closing dates for 2027; do not substitute this Saturday-specific statement for weekday dates."
     }
   ],
   "checks": [
@@ -540,9 +553,10 @@
         "published:2026-12-16:856:acton-opening",
         "published:2026-12-16:856:acton-closure",
         "published:2026-12-16:856:acton-home",
-        "published:2026-12-17:48:acton-supervisor-contact"
+        "published:2026-12-17:48:acton-supervisor-contact",
+        "published:2026-12-17:48-handoff:acton-saturday-winter"
       ],
-      "rationale": "The current opening-times, winter-closure and homepage text still do not establish 27 January or 18 December 2027; third-week versus late-January descriptions remain imprecise. Retain conservative projection, not confirmed closure. Operator contact route identified; current winter-break wording remains imprecise and inconsistent. Exact 27 January and 18 December bounds remain unestablished. Focused correction tracked in #871.",
+      "rationale": "The current opening-times, winter-closure and homepage text still do not establish 27 January or 18 December 2027; third-week versus late-January descriptions remain imprecise. Retain conservative projection, not confirmed closure. Operator contact route identified; current winter-break wording remains imprecise and inconsistent. Exact 27 January and 18 December bounds remain unestablished. Focused correction tracked in #871. Saturday programme's separate winter-break wording adds no exact annual bounds. Existing direct supervisor contact remains the appropriate escalation.",
       "scopeBasis": "standing-pattern-not-confirmed-dates",
       "reviewHistory": [
         {
@@ -587,6 +601,24 @@
             "published:2026-12-16:856:acton-home"
           ],
           "rationale": "The current opening-times, winter-closure and homepage text still do not establish 27 January or 18 December 2027; third-week versus late-January descriptions remain imprecise. Retain conservative projection, not confirmed closure."
+        },
+        {
+          "reviewedOn": "2026-12-17",
+          "status": "not-established",
+          "value": {
+            "from": "2027-01-27",
+            "until": "2027-12-18"
+          },
+          "observationIds": [
+            "published:2026-12-05:acton-closures",
+            "published:2026-12-06:late-material:acton-home",
+            "published:2026-12-06:late-material:acton-closures",
+            "published:2026-12-16:856:acton-opening",
+            "published:2026-12-16:856:acton-closure",
+            "published:2026-12-16:856:acton-home",
+            "published:2026-12-17:48:acton-supervisor-contact"
+          ],
+          "rationale": "The current opening-times, winter-closure and homepage text still do not establish 27 January or 18 December 2027; third-week versus late-January descriptions remain imprecise. Retain conservative projection, not confirmed closure. Operator contact route identified; current winter-break wording remains imprecise and inconsistent. Exact 27 January and 18 December bounds remain unestablished. Focused correction tracked in #871."
         }
       ],
       "reviewedOn": "2026-12-17",

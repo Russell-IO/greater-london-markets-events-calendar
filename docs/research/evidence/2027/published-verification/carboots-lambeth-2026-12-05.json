@@ -522,6 +522,32 @@
       "outcome": "page-inaccessible-via-retrieval-tool",
       "locator": "Direct open of indexed article and alternate www/non-trailing-slash URL",
       "facts": "Direct page retrieval failed on all attempted variants; full indexed text available but direct source could not be inspected. HTTP status/cause not established."
+    },
+    {
+      "id": "published:2026-12-17:48-handoff:brixton-news-date",
+      "sourceId": "source:https://brixtonvillage.com/",
+      "url": "https://brixtonvillage.com/",
+      "publisher": "Brixton Village",
+      "role": "primary-operator",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": "2026-12-16",
+      "outcome": "retrieved-page-text",
+      "locator": "Lines 107–113 and 152–157, News",
+      "facts": "Operator homepage lists the Christmas guide with publication date 16 December 2026, whereas search indexing reports 17 December. The landing page exposes only the article teaser, not the festive opening timetable. Preserve earlier indexed observation; record visible publisher date separately."
+    },
+    {
+      "id": "published:2026-12-17:48-handoff:brixton-api-blocked",
+      "sourceId": "source:https://brixtonvillage.com/wp-json/wp/v2/posts?slug=a-last-minute-christmas-guide-for-the-south-london-local",
+      "url": "https://brixtonvillage.com/wp-json/wp/v2/posts?slug=a-last-minute-christmas-guide-for-the-south-london-local",
+      "publisher": "Brixton Village",
+      "role": "primary-operator",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "page-inaccessible-via-retrieval-tool",
+      "locator": "Attempted public WordPress post API; search API and AMP variants also inaccessible",
+      "facts": "No readable article body via alternate public retrieval routes; status/cause not established. No fresh confirmation of exact holiday dates."
     }
   ],
   "checks": [
@@ -1319,9 +1345,11 @@
         "published:2026-12-16:856:brixton-visit",
         "published:2026-12-16:856:brixton-festive",
         "published:2026-12-17:48:brixton-festive-index",
-        "published:2026-12-17:48:brixton-festive-direct-blocked"
+        "published:2026-12-17:48:brixton-festive-direct-blocked",
+        "published:2026-12-17:48-handoff:brixton-news-date",
+        "published:2026-12-17:48-handoff:brixton-api-blocked"
       ],
-      "rationale": "Ordinary seven-day operator timetable and the 2026 Christmas programme do not establish the ten exact 2027 exclusions. Preserve the distinction between individual shops and whole-market operation. New indexed operator article explicitly lists 1 January 2027 closed and normal trading from 2 January. Direct retrieval failed; retain indexed evidence as a strong lead, not direct verification. Monday 28 December 2026 trading contradicts blanket substitute holiday closure assumptions; does not establish 2027 dates. Remaining nine exclusions unestablished. No status promotion.",
+      "rationale": "Ordinary seven-day operator timetable and the 2026 Christmas programme do not establish the ten exact 2027 exclusions. Preserve the distinction between individual shops and whole-market operation. New indexed operator article explicitly lists 1 January 2027 closed and normal trading from 2 January. Direct retrieval failed; retain indexed evidence as a strong lead, not direct verification. Monday 28 December 2026 trading contradicts blanket substitute holiday closure assumptions; does not establish 2027 dates. Remaining nine exclusions unestablished. No status promotion. Operator homepage dates the festive article 16 December; this is more specific than the index publication metadata. Additional public API/AMP retrieval failed. Retain January lead as indexed evidence only; owner-rendered article or direct operator confirmation needed.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1394,6 +1422,34 @@
             "published:2026-12-16:856:brixton-festive"
           ],
           "rationale": "Ordinary seven-day operator timetable and the 2026 Christmas programme do not establish the ten exact 2027 exclusions. Preserve the distinction between individual shops and whole-market operation."
+        },
+        {
+          "reviewedOn": "2026-12-17",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-03-26",
+              "2027-03-29",
+              "2027-05-03",
+              "2027-05-31",
+              "2027-08-30",
+              "2027-12-25",
+              "2027-12-26",
+              "2027-12-27",
+              "2027-12-28"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:carboots-lambeth:brixtonVillageMarketRow",
+            "published:2026-12-06:market-specific-late:brixton-visit",
+            "published:2026-12-06:market-specific-late:brixton-festive",
+            "published:2026-12-16:856:brixton-visit",
+            "published:2026-12-16:856:brixton-festive",
+            "published:2026-12-17:48:brixton-festive-index",
+            "published:2026-12-17:48:brixton-festive-direct-blocked"
+          ],
+          "rationale": "Ordinary seven-day operator timetable and the 2026 Christmas programme do not establish the ten exact 2027 exclusions. Preserve the distinction between individual shops and whole-market operation. New indexed operator article explicitly lists 1 January 2027 closed and normal trading from 2 January. Direct retrieval failed; retain indexed evidence as a strong lead, not direct verification. Monday 28 December 2026 trading contradicts blanket substitute holiday closure assumptions; does not establish 2027 dates. Remaining nine exclusions unestablished. No status promotion."
         }
       ],
       "reviewedOn": "2026-12-17",

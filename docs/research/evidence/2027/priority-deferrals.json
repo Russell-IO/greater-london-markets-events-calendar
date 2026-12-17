@@ -19,9 +19,9 @@
   },
   {
     "claimKey": "[\"berwickStreetMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\"]}]",
-    "reviewedOn": "2026-12-16",
+    "reviewedOn": "2026-12-17",
     "revisitOn": "2026-12-23",
-    "reason": "Existing recorded review requires new authoritative holiday evidence; defer repeat research for seven days."
+    "reason": "17 December editorial review explicitly requires final Westminster decision and applicable licence conditions on or after 23 December; new affirmative evidence can trigger earlier reassessment."
   },
   {
     "claimKey": "[\"bethnalGreenMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\"]}]",
@@ -79,9 +79,9 @@
   },
   {
     "claimKey": "[\"churchStreetMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\"]}]",
-    "reviewedOn": "2026-12-16",
+    "reviewedOn": "2026-12-17",
     "revisitOn": "2026-12-23",
-    "reason": "Existing recorded editorial review requires new authoritative evidence."
+    "reason": "17 December editorial review explicitly requires final Westminster decision and applicable licence conditions on or after 23 December; new affirmative evidence can trigger earlier reassessment."
   },
   {
     "claimKey": "[\"coventGardenAppleMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\",\"2027-12-26\"]}]",
@@ -175,9 +175,9 @@
   },
   {
     "claimKey": "[\"maidaHillMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-03-26\",\"2027-12-25\"]}]",
-    "reviewedOn": "2026-12-16",
+    "reviewedOn": "2026-12-17",
     "revisitOn": "2026-12-23",
-    "reason": "Await market-specific authoritative festive evidence; avoid repeating existing review."
+    "reason": "17 December editorial review explicitly requires final Westminster decision and applicable licence conditions on or after 23 December; new affirmative evidence can trigger earlier reassessment."
   },
   {
     "claimKey": "[\"nagsHeadIndoorMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\",\"2027-12-26\"]}]",
