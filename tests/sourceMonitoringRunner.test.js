@@ -3,6 +3,9 @@ import {readFileSync} from "node:fs";
 import {mkdtemp,mkdir,writeFile,readFile,rm} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
+import {createHash} from "node:crypto";
+import {newSharedMonitoringState} from "../scripts/evidence/sourceMonitoringSharedStore.js";
+import {executeSharedMonitoringOperation} from "../scripts/evidence/sourceMonitoringSharedExecution.js";
 import {EventEmitter} from "node:events";
 import {initializeMonitoringRunJournal,createMonitoringRunJournal,replayMonitoringRunJournal} from "../scripts/evidence/sourceMonitoringRunJournal.js";
 import {executeMonitoringRun} from "../scripts/evidence/sourceMonitoringRunner.js";
@@ -132,4 +135,74 @@ test("actual journal blocks new run after unconfirmed evidence until reconciliat
  await expect(executeMonitoringRun({...input,...restarted,runId:"next"})).rejects.toThrow("Unresolved");
  expect(input.request).toHaveBeenCalledTimes(2);
  expect(await input.readLedger()).toHaveLength(2);
+});
+
+function sharedFixture(){
+ const {input}=fixture(),files=new Map();
+ const sha=bytes=>createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex");
+ const pack=(path,bytes)=>({type:"file",path,encoding:"base64",content:bytes.toString("base64"),size:bytes.length,sha:sha(bytes)});
+ for(const kind of ["lease","runs","reviews","requests","provider"]){
+  const path="source-monitoring-state/"+kind+".json";
+  files.set(path,pack(path,Buffer.from(JSON.stringify(newSharedMonitoringState(kind))+"\n")));
+ }
+ const read=kind=>JSON.parse(Buffer.from(files.get("source-monitoring-state/"+kind+".json").content,"base64"));
+ let failedKind=null;
+ const fetchImpl=jest.fn(async(url,opts)=>{
+  const path=new URL(url).pathname.split("/contents/")[1];
+  const old=files.get(path);
+  if(opts.method==="GET")return new Response(JSON.stringify(old??{}),{status:old?200:404});
+  const body=JSON.parse(opts.body);
+  if(!old||old.sha!==body.sha||path.endsWith("/"+failedKind+".json"))return new Response("{}",{status:409});
+  files.set(path,pack(path,Buffer.from(body.content,"base64")));
+  return new Response("{}",{status:200});
+ });
+ const mail=jest.fn(async()=>new Response(JSON.stringify({id:"12345678-abcd-4321-abcd-123456789abc"}),{status:200}));
+ const args={enabled:true,storage:{token:"synthetic-storage",fetchImpl,delay:async()=>{}},holder:"workflow:1",runId:"fixture",
+  readContext:input.readContext,appendEvidence:input.appendEvidence,clock:input.clock,wait:input.wait,createResolver:input.createResolver,request:input.request,
+  notificationsEnabled:true,email:{token:"synthetic-mail",sender:"sender@example.org",recipient:"owner@example.org",fetchImpl:mail}};
+ return {args,read,mail,files,fail:kind=>{failedKind=kind;}};
+}
+test("shared operation exercises all five journals and suppresses duplicate source checks and email",async()=>{
+ const f=sharedFixture();
+ f.mail.mockImplementation(async()=>{
+  expect(f.read("lease").journal.events.at(-1).type).toBe("acquire");
+  return new Response(JSON.stringify({id:"12345678-abcd-4321-abcd-123456789abc"}),{status:200});
+ });
+ const first=await executeSharedMonitoringOperation(f.args);
+ expect(first.run.outcomes).toHaveLength(2);
+ expect(first.delivery.outcomes.map(o=>o.status)).toEqual(["accepted","accepted"]);
+ expect(f.args.request).toHaveBeenCalledTimes(4);
+ expect(f.mail).toHaveBeenCalledTimes(2);
+ expect(f.read("requests").journal.state.rows).toHaveLength(4);
+ expect(f.read("provider").journal.state.records).toHaveLength(2);
+ expect(f.read("runs").journal.events.at(-1).type).toBe("run-finished");
+ expect(f.read("lease").journal.events.at(-1).type).toBe("release");
+ const second=await executeSharedMonitoringOperation({...f.args,holder:"workflow:2",runId:"next"});
+ expect(second.run.outcomes).toEqual([]);
+ expect(second.delivery.outcomes.map(o=>o.status)).toEqual(["already-accepted","already-accepted"]);
+ expect(f.args.request).toHaveBeenCalledTimes(4);
+ expect(f.mail).toHaveBeenCalledTimes(2);
+});
+test("shared reservation failure prevents HTTP and retains the whole-operation lock",async()=>{
+ const f=sharedFixture();f.fail("requests");
+ await expect(executeSharedMonitoringOperation(f.args)).rejects.toThrow();
+ expect(f.args.request).not.toHaveBeenCalled();
+ expect(f.mail).not.toHaveBeenCalled();
+ expect(f.read("lease").journal.events.at(-1).type).toBe("acquire");
+ await expect(executeSharedMonitoringOperation({...f.args,runId:"next",holder:"workflow:2"})).rejects.toThrow("already held");
+});
+test("missing provider state blocks even source retrieval; disabled operation is inert",async()=>{
+ const f=sharedFixture();f.files.delete("source-monitoring-state/provider.json");
+ expect(await executeSharedMonitoringOperation({...f.args,enabled:false})).toEqual({status:"disabled"});
+ expect(f.read("lease").journal.events).toEqual([]);
+ await expect(executeSharedMonitoringOperation(f.args)).rejects.toThrow("HTTP 404");
+ expect(f.args.request).not.toHaveBeenCalled();
+ expect(f.mail).not.toHaveBeenCalled();
+});
+test("canonical append without readback is not a successful run",async()=>{
+ const f=sharedFixture();
+ await expect(executeSharedMonitoringOperation({...f.args,appendEvidence:async()=>true})).rejects.toThrow("execution unconfirmed");
+ expect(f.args.request).toHaveBeenCalledTimes(2);
+ expect(f.mail).not.toHaveBeenCalled();
+ expect(f.read("lease").journal.events.at(-1).type).toBe("acquire");
 });
