@@ -184,6 +184,19 @@
       "outcome": "retrieved-page-text",
       "locator": "51–55, 76–86",
       "facts": "BID contact page provides info@aldgateconnect.london and weekday food court hours 11:00–15:00, distinct from Sunday market. No New Year closure notice."
+    },
+    {
+      "id": "published:2026-12-17:48:roman-square-council-faq",
+      "sourceId": "source:https://www.towerhamlets.gov.uk/FAQs/THBusinessOpen/Markets.aspx",
+      "url": "https://www.towerhamlets.gov.uk/FAQs/THBusinessOpen/Markets.aspx",
+      "publisher": "Tower Hamlets Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "22–36",
+      "facts": "Council describes year-round trading across its markets and explicitly distinguishes Roman Road Market from Roman Road Square (Globe Town). No market-specific festive dates are stated."
     }
   ],
   "checks": [
@@ -1281,9 +1294,10 @@
         "published:2026-12-05:tower-eight",
         "published:2026-12-06:policy-sweep:th-directory",
         "published:2026-12-06:policy-sweep:th-conditions",
-        "published:2026-12-16:859:roman-road-council-current"
+        "published:2026-12-16:859:roman-road-council-current",
+        "published:2026-12-17:48:roman-square-council-faq"
       ],
-      "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-26. No new closure evidence or promotion; remaining operative dates require review. Separate Globe Town Mon–Sat market has no selected holiday exceptions stated. Do not transfer ordinary Roman Road Market schedule or holiday assumptions.",
+      "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-26. No new closure evidence or promotion; remaining operative dates require review. Separate Globe Town Mon–Sat market has no selected holiday exceptions stated. Do not transfer ordinary Roman Road Market schedule or holiday assumptions. Council FAQ reinforces separate identity; general year-round trading is not proof of operation or closure on either selected date.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1332,9 +1346,26 @@
             "published:2026-12-06:policy-sweep:th-conditions"
           ],
           "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-26. No new closure evidence or promotion; remaining operative dates require review."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:tower-eight",
+            "published:2026-12-06:policy-sweep:th-directory",
+            "published:2026-12-06:policy-sweep:th-conditions",
+            "published:2026-12-16:859:roman-road-council-current"
+          ],
+          "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-26. No new closure evidence or promotion; remaining operative dates require review. Separate Globe Town Mon–Sat market has no selected holiday exceptions stated. Do not transfer ordinary Roman Road Market schedule or holiday assumptions."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Seek explicit Roman Road Square New Year and Christmas 2027 schedule."
     },
     {

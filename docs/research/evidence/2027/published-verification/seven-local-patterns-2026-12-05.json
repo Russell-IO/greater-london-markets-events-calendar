@@ -327,6 +327,19 @@
       "outcome": "retrieved-page-text",
       "locator": "38–44",
       "facts": "Market page states Monday–Saturday 09:30–16:00, closed on public/bank holidays except Good Friday. Page does not incorporate newer Sunday Collective; cannot establish its Boxing Day 2027 closure by transferring weekday policy."
+    },
+    {
+      "id": "published:2026-12-17:48:queens-square-market-team",
+      "sourceId": "source:https://www.newham.gov.uk/business-licensing-regulation/market-trading-licences/1",
+      "url": "https://www.newham.gov.uk/business-licensing-regulation/market-trading-licences/1",
+      "publisher": "Newham Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "98–108, 117–121",
+      "facts": "Council lists Queens Square separately and gives Markets Team telephone 020 8475 8971. No festive opening or closure schedule for the market."
     }
   ],
   "checks": [
@@ -416,9 +429,10 @@
         "published:2026-12-05:seven-local:queensSquareMarket",
         "published:2026-12-16:859:queens-square-current",
         "published:2026-12-16:859:queens-square-historical-festive",
-        "published:2026-12-16:859:queens-square-festive-overview-current"
+        "published:2026-12-16:859:queens-square-festive-overview-current",
+        "published:2026-12-17:48:queens-square-market-team"
       ],
-      "rationale": "Exact 2027 closure list not established by this page. Council confirms separate six-day open-air market. 2025/26 closure table is historical only; its blank Sunday cells do not prove closure. Current 2026/27 service overview omits a markets section. All selected 2027 dates remain uncertain.",
+      "rationale": "Exact 2027 closure list not established by this page. Council confirms separate six-day open-air market. 2025/26 closure table is historical only; its blank Sunday cells do not prove closure. Current 2026/27 service overview omits a markets section. All selected 2027 dates remain uncertain. Council market licensing page provides a direct Markets Team contact; team office hours are not market trading hours.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -434,9 +448,27 @@
             "published:2026-12-05:seven-local:queensSquareMarket"
           ],
           "rationale": "Exact 2027 closure list not established by this page."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25",
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:seven-local:queensSquareMarket",
+            "published:2026-12-16:859:queens-square-current",
+            "published:2026-12-16:859:queens-square-historical-festive",
+            "published:2026-12-16:859:queens-square-festive-overview-current"
+          ],
+          "rationale": "Exact 2027 closure list not established by this page. Council confirms separate six-day open-air market. 2025/26 closure table is historical only; its blank Sunday cells do not prove closure. Current 2026/27 service overview omits a markets section. All selected 2027 dates remain uncertain."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Seek dated Queens Square-specific 2026/27 and 2027/28 holiday schedules, including Sunday operation."
     },
     {

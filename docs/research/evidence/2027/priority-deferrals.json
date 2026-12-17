@@ -238,5 +238,35 @@
     "reviewedOn": "2026-12-16",
     "revisitOn": "2026-12-23",
     "reason": "Await dated Newham market timetable."
+  },
+  {
+    "claimKey": "[\"queensSquareMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\",\"2027-12-26\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await authoritative market-specific holiday timetable; new source does not establish exact closures."
+  },
+  {
+    "claimKey": "[\"rathboneMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await authoritative market-specific holiday timetable; new source does not establish exact closures."
+  },
+  {
+    "claimKey": "[\"romanRoadSquareMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await authoritative market-specific holiday timetable; new source does not establish exact closures."
+  },
+  {
+    "claimKey": "[\"romfordMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await authoritative market-specific holiday timetable; new source does not establish exact closures."
+  },
+  {
+    "claimKey": "[\"rupertStreetMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await authoritative market-specific holiday timetable; new source does not establish exact closures."
   }
 ]

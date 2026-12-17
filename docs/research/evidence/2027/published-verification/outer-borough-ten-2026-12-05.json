@@ -548,6 +548,19 @@
       "outcome": "retrieved-page-text",
       "locator": "Visit the market",
       "facts": "Ordinary Thursday–Saturday 09:00–16:00; daily food court is distinct. No specific 2027 holiday exceptions."
+    },
+    {
+      "id": "published:2026-12-17:48:romford-december-event",
+      "sourceId": "source:https://www.havering.gov.uk/events/event/3562/celebrate-christmas-in-romford",
+      "url": "https://www.havering.gov.uk/events/event/3562/celebrate-christmas-in-romford",
+      "publisher": "Havering Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "41–55",
+      "facts": "Council lists Romford BID Christmas entertainment at Romford Market on Sunday 20 December 2026, 12:00–16:00. No ordinary trading timetable for the selected 2027 holidays."
     }
   ],
   "checks": [
@@ -1123,9 +1136,10 @@
         "published:2026-12-05:outer-borough-ten:romford-detail",
         "published:2026-12-06:market-specific-late:romford",
         "published:2026-12-16:859:romford-market-current",
-        "published:2026-12-16:859:romford-service-holidays"
+        "published:2026-12-16:859:romford-service-holidays",
+        "published:2026-12-17:48:romford-december-event"
       ],
-      "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Council town-centre guide mentions extra pre-Christmas trading only. Removed only non-operative dates (outside the normal rule's weekdays or bounds): 2027-12-26. Remaining dates are not promoted. Council's market listing supports usual schedule. General council contact closure on New Year's Day 2027 is not market closure evidence; council specifically directs event enquiries to organisers. Christmas 2027 remains outside the published service period.",
+      "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Council town-centre guide mentions extra pre-Christmas trading only. Removed only non-operative dates (outside the normal rule's weekdays or bounds): 2027-12-26. Remaining dates are not promoted. Council's market listing supports usual schedule. General council contact closure on New Year's Day 2027 is not market closure evidence; council specifically directs event enquiries to organisers. Christmas 2027 remains outside the published service period. The dated BID event at the market site is separate from ordinary market operations and does not establish either selected closure.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1158,9 +1172,27 @@
             "published:2026-12-06:market-specific-late:romford"
           ],
           "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Council town-centre guide mentions extra pre-Christmas trading only. Removed only non-operative dates (outside the normal rule's weekdays or bounds): 2027-12-26. Remaining dates are not promoted."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:outer-borough-ten:romford",
+            "published:2026-12-05:outer-borough-ten:romford-detail",
+            "published:2026-12-06:market-specific-late:romford",
+            "published:2026-12-16:859:romford-market-current",
+            "published:2026-12-16:859:romford-service-holidays"
+          ],
+          "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Council town-centre guide mentions extra pre-Christmas trading only. Removed only non-operative dates (outside the normal rule's weekdays or bounds): 2027-12-26. Remaining dates are not promoted. Council's market listing supports usual schedule. General council contact closure on New Year's Day 2027 is not market closure evidence; council specifically directs event enquiries to organisers. Christmas 2027 remains outside the published service period."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Check market-specific New Year 2027 and Christmas 2027 announcements."
     },
     {

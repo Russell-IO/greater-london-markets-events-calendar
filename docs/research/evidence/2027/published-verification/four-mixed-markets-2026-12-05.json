@@ -197,6 +197,19 @@
       "outcome": "retrieved-page-text",
       "locator": "95–99",
       "facts": "Council identifies Rathbone as privately operated by Tudor Markets and directs readers to operator website. No holiday timetable for this market."
+    },
+    {
+      "id": "published:2026-12-17:48:rathbone-switch-on",
+      "sourceId": "source:https://www.newham.gov.uk/community-parks-leisure/celebrate-christmas-neighbourhood/2",
+      "url": "https://www.newham.gov.uk/community-parks-leisure/celebrate-christmas-neighbourhood/2",
+      "publisher": "Newham Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "157–166",
+      "facts": "Council lists a Christmas lights event at Rathbone Market on 11 December 2026, 15:00–18:00. This is a specific festive event, not ordinary market trading or a holiday closure timetable."
     }
   ],
   "checks": [
@@ -301,9 +314,10 @@
         "published:2026-12-05:mixed:rathbone-council",
         "published:2026-12-05:mixed:rathbone-operator",
         "published:2026-12-16:859:rathbone-operator-current",
-        "published:2026-12-16:859:rathbone-council-current"
+        "published:2026-12-16:859:rathbone-council-current",
+        "published:2026-12-17:48:rathbone-switch-on"
       ],
-      "rationale": "Exact holiday exclusions not established. Structural reconciliation against supported ordinary weekdays removes only 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished. Council defers to private operator, whose current listing confirms ordinary schedule only. Both selected holiday dates remain unestablished.",
+      "rationale": "Exact holiday exclusions not established. Structural reconciliation against supported ordinary weekdays removes only 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished. Council defers to private operator, whose current listing confirms ordinary schedule only. Both selected holiday dates remain unestablished. The dated council lights event is distinct from ordinary Tudor-operated trading and does not establish 2027 closures.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -335,9 +349,26 @@
             "published:2026-12-05:mixed:rathbone-operator"
           ],
           "rationale": "Exact holiday exclusions not established. Structural reconciliation against supported ordinary weekdays removes only 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:mixed:rathbone-council",
+            "published:2026-12-05:mixed:rathbone-operator",
+            "published:2026-12-16:859:rathbone-operator-current",
+            "published:2026-12-16:859:rathbone-council-current"
+          ],
+          "rationale": "Exact holiday exclusions not established. Structural reconciliation against supported ordinary weekdays removes only 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished. Council defers to private operator, whose current listing confirms ordinary schedule only. Both selected holiday dates remain unestablished."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Seek Tudor Markets dated New Year and Christmas 2027 notice."
     },
     {
