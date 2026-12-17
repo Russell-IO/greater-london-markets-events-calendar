@@ -3,14 +3,22 @@ import argparse
 import json
 import re
 import shutil
+import subprocess
 import tempfile
 from pathlib import Path
 from assemble_postcode_preview import PUBLIC_FILES, PUBLIC_DIRS, MAX_SITE_FILES, MAX_SITE_BYTES, MAX_FILE_BYTES
 from consume_postcode_release import consume, release_identity
 
+FEED_NAME = "calendar.ics"
+
+def write_calendar_feed(repo, path):
+    subprocess.run(["node", str(repo / "scripts/build-calendar-feed.mjs"), str(path)], check=True)
+    if path.stat().st_size > MAX_FILE_BYTES:
+        raise ValueError("Calendar feed exceeds the per-file budget")
+
 CONFIG = re.compile(r'export const POSTCODE_RELEASE = Object\.freeze\(\{enabled:(true|false),snapshotSha256:(null|"[0-9a-f]{64}")\}\);')
 
-def stage_site(repo, destination, consumer=consume):
+def stage_site(repo, destination, consumer=consume, feed=write_calendar_feed):
     repo, destination = repo.resolve(), destination.resolve()
     if destination.exists() or destination.is_relative_to(repo):
         raise ValueError("Use a fresh destination outside checkout")
@@ -27,7 +35,9 @@ def stage_site(repo, destination, consumer=consume):
         release_identity(lock)
         if selected != lock["provenanceSha256"]:
             raise ValueError("Configuration and published lock differ")
-        return consumer(repo, lock, destination)
+        report = consumer(repo, lock, destination)
+        feed(repo, destination / FEED_NAME)
+        return report
     if selected is not None:
         raise ValueError("Disabled release must not select a snapshot")
     with tempfile.TemporaryDirectory(dir=destination.parent) as tmp:
@@ -41,6 +51,7 @@ def stage_site(repo, destination, consumer=consume):
                 shutil.copy2(source, site / name)
             else:
                 shutil.copytree(source, site / name)
+        feed(repo, site / FEED_NAME)
         sizes = [p.stat().st_size for p in site.rglob("*") if p.is_file()]
         if not sizes or len(sizes) > MAX_SITE_FILES or sum(sizes) > MAX_SITE_BYTES or max(sizes) > MAX_FILE_BYTES:
             raise ValueError("Site exceeds project budget")

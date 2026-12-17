@@ -33,6 +33,21 @@ To add a future year:
 
 No central import or registry needs to be edited when a year is added. Only the new year's data and thin adapter are needed.
 
+## Calendar subscription feed
+
+The site publishes `calendar.ics`, an iCalendar feed that visitors can subscribe to in Google Calendar, Apple Calendar or Outlook. Unlike the page, the feed is not limited to `ACTIVE_YEAR`: it lists every occurrence of every year folder under `data/`, past and future, including provisional years. Each entry matches what the site shows (or will show) for that date.
+
+- Every entry is an all-day event. Short hours such as `10:00–16:00` appear in the title. Every hours text appears in the notes.
+- Usual-schedule (normal) entries are titled `Usual: ...`, and their notes say they are not confirmed dates.
+- Notes contain only the hours, the usual-schedule warning and the organiser link. Research and evidence fields are never published.
+- An entry's UID is built from its event ID, date, kind and session. A renamed event updates in place. A moved date, or a usual-schedule date replaced by a confirmed one, appears as a new entry.
+
+The feed is generated at deploy time by `scripts/metadata/stage_public_site.py`, which runs `node scripts/build-calendar-feed.mjs`. It is not committed. To inspect it locally:
+
+```bash
+node scripts/build-calendar-feed.mjs /tmp/calendar.ics
+```
+
 ## Shared defaults and annual overrides
 
 Event descriptions are shared where they genuinely remain the same. An annual schedule can override individual properties without copying the whole definition.
