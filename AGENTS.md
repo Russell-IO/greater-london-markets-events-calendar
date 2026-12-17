@@ -10,6 +10,8 @@ Prefer the organiser, venue or responsible authority for the specific claim. Rec
 
 Distinguish an explicitly confirmed date from a projection using a normal schedule. Check exceptions, effective hours and seasonal bounds separately. Preserve conflicts and unresolved claims, including prior observations when recording a correction. Never fabricate dates, opening hours, citations, sources, retrieval results or verification claims. Evidence integrity takes precedence over reducing the outstanding count.
 
+Apply the [continuous evidence maintenance policy](docs/architecture/evidence-maintenance-policy.md) to past and future events, including completed years. Discover missing past events, correct historical claims and append later evidence with its true consultation date. Preserve original archives and use normal reviewed publication gates. Elapsed time does not prove an event took place.
+
 ## Autonomous batches
 
 The coordinator starts from the current branch, PRs and freshly generated outstanding worklist. Assign each worker disjoint event IDs, fields and evidence files. Use separate branches and worktrees for independent edits. Give shared records a single writer. Run independent research and validation concurrently where practical.
