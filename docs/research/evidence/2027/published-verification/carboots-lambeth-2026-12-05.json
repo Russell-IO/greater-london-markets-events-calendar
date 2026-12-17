@@ -392,6 +392,19 @@
       "outcome": "retrieved-page-text",
       "locator": "6–25, 31–43",
       "facts": "Ordinary Saturday indoor/outdoor car boot, early access 07:30 and standard access 10:30–14:00. Notices do not identify Christmas Day 2027 closure."
+    },
+    {
+      "id": "published:2026-12-17:48:lower-marsh-dated-guide",
+      "sourceId": "source:https://thingstodoin-london.com/things-to-do-in-waterloo/",
+      "url": "https://thingstodoin-london.com/things-to-do-in-waterloo/",
+      "publisher": "Things to Do in London",
+      "role": "secondary-listing",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "126–128; 155–159; 169–175",
+      "facts": "Guide reports a 23 November 2026 check and explicitly frames the closure from 25 December to 4 January in the Christmas 2026 period. This corroborates the contextual year of the operator's undated notice but cites that notice, not independent operator confirmation."
     }
   ],
   "checks": [
@@ -1301,9 +1314,10 @@
       "observationIds": [
         "published:2026-12-05:carboots-lambeth:lowerMarshMarket",
         "published:2026-12-16:858:lower-marsh-visit-current",
-        "published:2026-12-16:858:lower-marsh-bid-festive"
+        "published:2026-12-16:858:lower-marsh-bid-festive",
+        "published:2026-12-17:48:lower-marsh-dated-guide"
       ],
-      "rationale": "Festive closure notice lacks year; exact exclusion list not established and may omit dates. Structural reconciliation against supported ordinary weekdays removes only 2027-12-25, 2027-12-26; no new closure evidence, retained dates remain unestablished. Updated undated notice has inconsistent closure start dates (24 vs 25 December) but same January 4 reopening. Strong contextual lead for 1 January 2027 closure, without explicit year on closure notice. Preserve conservative status rather than silently treating it as an exact dated confirmation.",
+      "rationale": "Festive closure notice lacks year; exact exclusion list not established and may omit dates. Structural reconciliation against supported ordinary weekdays removes only 2027-12-25, 2027-12-26; no new closure evidence, retained dates remain unestablished. Updated undated notice has inconsistent closure start dates (24 vs 25 December) but same January 4 reopening. Strong contextual lead for 1 January 2027 closure, without explicit year on closure notice. Preserve conservative status rather than silently treating it as an exact dated confirmation. Secondary guide expressly places closure in Christmas 2026 and reports checking in November 2026; it relies on the same operator site, so exact primary confirmation remains outstanding.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1332,9 +1346,24 @@
             "published:2026-12-05:carboots-lambeth:lowerMarshMarket"
           ],
           "rationale": "Festive closure notice lacks year; exact exclusion list not established and may omit dates. Structural reconciliation against supported ordinary weekdays removes only 2027-12-25, 2027-12-26; no new closure evidence, retained dates remain unestablished."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:carboots-lambeth:lowerMarshMarket",
+            "published:2026-12-16:858:lower-marsh-visit-current",
+            "published:2026-12-16:858:lower-marsh-bid-festive"
+          ],
+          "rationale": "Festive closure notice lacks year; exact exclusion list not established and may omit dates. Structural reconciliation against supported ordinary weekdays removes only 2027-12-25, 2027-12-26; no new closure evidence, retained dates remain unestablished. Updated undated notice has inconsistent closure start dates (24 vs 25 December) but same January 4 reopening. Strong contextual lead for 1 January 2027 closure, without explicit year on closure notice. Preserve conservative status rather than silently treating it as an exact dated confirmation."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Confirm year of current closure notice with operator; do not confuse December 2027 with 2026."
     },
     {

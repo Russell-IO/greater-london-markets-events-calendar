@@ -148,5 +148,35 @@
     "reviewedOn": "2026-12-17",
     "revisitOn": "2026-12-23",
     "reason": "Await market-specific authoritative festive evidence; avoid repeating existing review."
+  },
+  {
+    "claimKey": "[\"kellandRoadMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-16",
+    "revisitOn": "2026-12-23",
+    "reason": "Await market-specific authoritative festive evidence; avoid repeating existing review."
+  },
+  {
+    "claimKey": "[\"leatherLaneMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\"]}]",
+    "reviewedOn": "2026-12-16",
+    "revisitOn": "2026-12-23",
+    "reason": "Await market-specific authoritative festive evidence; avoid repeating existing review."
+  },
+  {
+    "claimKey": "[\"lewishamMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\",\"2027-12-26\"]}]",
+    "reviewedOn": "2026-12-16",
+    "revisitOn": "2026-12-23",
+    "reason": "Await market-specific authoritative festive evidence; avoid repeating existing review."
+  },
+  {
+    "claimKey": "[\"lowerMarshMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await market-specific authoritative festive evidence; avoid repeating existing review."
+  },
+  {
+    "claimKey": "[\"maidaHillMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-03-26\",\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-16",
+    "revisitOn": "2026-12-23",
+    "reason": "Await market-specific authoritative festive evidence; avoid repeating existing review."
   }
 ]
