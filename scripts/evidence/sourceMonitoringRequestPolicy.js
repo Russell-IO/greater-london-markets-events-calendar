@@ -12,7 +12,7 @@ const maxima={
  maxRequestsPerHostPerRolling24Hours:3,maxConcurrentRequests:1,
  minHostSpacingSeconds:10,timeoutSeconds:20,maxResponseBytes:2097152,maxRedirects:2,maxRunMinutes:10
 };
-function validBudget(b){
+export function validBudget(b){
  return b&&Object.entries(maxima).every(([k,v])=>k==="minHostSpacingSeconds"?int(b[k],v,600):int(b[k],1,v))&&b.maxConcurrentRequests===1;
 }
 

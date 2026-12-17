@@ -15,7 +15,7 @@ const validRow=row=>row&&Object.keys(row).sort().join(",")==="at,hostname,kind,r
  typeof row.sourceId==="string"&&row.sourceId.startsWith("source:https://")&&row.sourceId.length<=2055&&
  ["source","redirect","robots"].includes(row.kind);
 
-function checkedRows(rows){
+export function checkedRows(rows){
  if(!Array.isArray(rows)||!rows.every(validRow)||new Set(rows.map(row=>row.reservationId)).size!==rows.length)
   throw Error("Invalid request ledger");
  const counts=new Map();
