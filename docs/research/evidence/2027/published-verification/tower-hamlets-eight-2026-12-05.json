@@ -171,6 +171,19 @@
       "outcome": "retrieved-page-text",
       "locator": "46–74",
       "facts": "Describes year-round trading and links standard conditions; no specific holiday closure rule in retrieved directory."
+    },
+    {
+      "id": "published:2026-12-17:48:petticoat-bid-contact",
+      "sourceId": "source:https://petticoatlane.london/contact/",
+      "url": "https://petticoatlane.london/contact/",
+      "publisher": "Aldgate Connect BID",
+      "role": "local-business-improvement-district",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "51–55, 76–86",
+      "facts": "BID contact page provides info@aldgateconnect.london and weekday food court hours 11:00–15:00, distinct from Sunday market. No New Year closure notice."
     }
   ],
   "checks": [
@@ -950,9 +963,10 @@
         "published:2026-12-06:policy-sweep:th-conditions",
         "published:2026-12-16:859:petticoat-council",
         "published:2026-12-16:859:petticoat-bid-faq",
-        "published:2026-12-16:859:tower-designation-notice"
+        "published:2026-12-16:859:tower-designation-notice",
+        "published:2026-12-17:48:petticoat-bid-contact"
       ],
-      "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-25, 2027-12-26. No new closure evidence or promotion; remaining operative dates require review. BID food-court visitor hours and council street-trading hours differ; neither establishes 1 January 2027 closure. Proposed designation does not establish operation or festive exceptions.",
+      "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-25, 2027-12-26. No new closure evidence or promotion; remaining operative dates require review. BID food-court visitor hours and council street-trading hours differ; neither establishes 1 January 2027 closure. Proposed designation does not establish operation or festive exceptions. BID contact page provides a direct enquiry route and repeats ordinary weekday food court hours; no Jan 1 confirmation.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1000,9 +1014,27 @@
             "published:2026-12-06:policy-sweep:th-conditions"
           ],
           "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-25, 2027-12-26. No new closure evidence or promotion; remaining operative dates require review."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:tower-eight",
+            "published:2026-12-06:policy-sweep:th-directory",
+            "published:2026-12-06:policy-sweep:th-conditions",
+            "published:2026-12-16:859:petticoat-council",
+            "published:2026-12-16:859:petticoat-bid-faq",
+            "published:2026-12-16:859:tower-designation-notice"
+          ],
+          "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Council trader directory reviewed, but linked standard conditions inaccessible; no blanket holiday policy established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-25, 2027-12-26. No new closure evidence or promotion; remaining operative dates require review. BID food-court visitor hours and council street-trading hours differ; neither establishes 1 January 2027 closure. Proposed designation does not establish operation or festive exceptions."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Seek operator/council New Year notice and clarify visitor hours separately."
     },
     {

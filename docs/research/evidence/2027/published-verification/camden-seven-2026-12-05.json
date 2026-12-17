@@ -263,6 +263,19 @@
       "outcome": "retrieved-page-text",
       "locator": "348–375",
       "facts": "General Swiss Cottage street market trades Tuesday to Saturday, ordinarily active 10:00–17:00. The separate Wednesday farmers market is operated by London Farmers' Markets. No explicit festive exclusion for the general market in this section."
+    },
+    {
+      "id": "published:2026-12-17:48:plender-cindex",
+      "sourceId": "source:https://cindex.camden.gov.uk/kb5/camden/cd/service.page?id=wyOs7skURNQ",
+      "url": "https://cindex.camden.gov.uk/kb5/camden/cd/service.page?id=wyOs7skURNQ",
+      "publisher": "Camden Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "11–26, 49–60, 70–72",
+      "facts": "Council community directory, updated 1 October 2026, lists Mon–Sat 10:00–16:00 and marketsteam@camden.gov.uk. No specific holiday exceptions."
     }
   ],
   "checks": [
@@ -1079,9 +1092,10 @@
       "observationIds": [
         "published:2026-12-05:camden-seven",
         "published:2026-12-06:policy-sweep:camden-licence",
-        "published:2026-12-16:859:plender-current"
+        "published:2026-12-16:859:plender-current",
+        "published:2026-12-17:48:plender-cindex"
       ],
-      "rationale": "Inspected page does not establish all listed 2027 exceptions. Nonmatching weekdays are redundant; applicable closure dates need source support or a separate explicit editorial policy. Council licence conditions reviewed; no applicable blanket festive closure found. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-26. No new closure evidence or promotion; remaining operative dates require review. Market-specific council page has ordinary schedule only. Queen's Crescent closure policy does not apply to Plender Street without explicit evidence.",
+      "rationale": "Inspected page does not establish all listed 2027 exceptions. Nonmatching weekdays are redundant; applicable closure dates need source support or a separate explicit editorial policy. Council licence conditions reviewed; no applicable blanket festive closure found. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-26. No new closure evidence or promotion; remaining operative dates require review. Market-specific council page has ordinary schedule only. Queen's Crescent closure policy does not apply to Plender Street without explicit evidence. Council community directory dated 1 October 2026 corroborates ordinary hours and identifies direct market-team contact; no Jan 1 or Christmas exception. The holiday wording on the council markets page is specifically under Queen’s Crescent.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1128,9 +1142,25 @@
             "published:2026-12-06:policy-sweep:camden-licence"
           ],
           "rationale": "Inspected page does not establish all listed 2027 exceptions. Nonmatching weekdays are redundant; applicable closure dates need source support or a separate explicit editorial policy. Council licence conditions reviewed; no applicable blanket festive closure found. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-26. No new closure evidence or promotion; remaining operative dates require review."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:camden-seven",
+            "published:2026-12-06:policy-sweep:camden-licence",
+            "published:2026-12-16:859:plender-current"
+          ],
+          "rationale": "Inspected page does not establish all listed 2027 exceptions. Nonmatching weekdays are redundant; applicable closure dates need source support or a separate explicit editorial policy. Council licence conditions reviewed; no applicable blanket festive closure found. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-26. No new closure evidence or promotion; remaining operative dates require review. Market-specific council page has ordinary schedule only. Queen's Crescent closure policy does not apply to Plender Street without explicit evidence."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Seek Plender-specific holiday policy or dated announcement."
     },
     {

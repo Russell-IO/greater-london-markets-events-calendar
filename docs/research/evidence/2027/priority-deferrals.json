@@ -208,5 +208,35 @@
     "reviewedOn": "2026-12-17",
     "revisitOn": "2026-12-23",
     "reason": "Await market-specific authoritative festive evidence; avoid repeating existing review."
+  },
+  {
+    "claimKey": "[\"petticoatLaneStreetFood\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await BID/council confirmation."
+  },
+  {
+    "claimKey": "[\"pilgrimsWayMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\",\"2027-12-26\"]}]",
+    "reviewedOn": "2026-12-16",
+    "revisitOn": "2026-12-23",
+    "reason": "Await dated Newham market timetable."
+  },
+  {
+    "claimKey": "[\"plenderStreetMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await market-specific council confirmation."
+  },
+  {
+    "claimKey": "[\"portobelloGreenMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-01-02\",\"2027-01-03\",\"2027-12-25\",\"2027-12-26\"]}]",
+    "reviewedOn": "2026-12-16",
+    "revisitOn": "2026-12-23",
+    "reason": "January dates already supported; await December 2027 timetable."
+  },
+  {
+    "claimKey": "[\"queensMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-16",
+    "revisitOn": "2026-12-23",
+    "reason": "Await dated Newham market timetable."
   }
 ]
