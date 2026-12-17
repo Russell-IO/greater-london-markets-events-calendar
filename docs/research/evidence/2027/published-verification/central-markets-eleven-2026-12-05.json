@@ -314,6 +314,45 @@
       "outcome": "retrieved-page-text",
       "locator": "Contact us",
       "facts": "Operator lists info@jubileemarket.co.uk and 020 7836 2139; ordinary daily trading advertised, no specific festive exceptions."
+    },
+    {
+      "id": "published:2026-12-17:48:covent-shared-bank-holiday",
+      "sourceId": "source:https://www.coventgarden.london/experience/bank-holiday-weekends",
+      "url": "https://www.coventgarden.london/experience/bank-holiday-weekends",
+      "publisher": "Covent Garden estate",
+      "role": "primary-operator",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "60–67",
+      "facts": "Estate August bank holiday visitor guide explicitly promotes East Colonnade and Jubilee stalls alongside Apple Market. This extends the scope of the existing Apple-specific observation, not a new independent source. Does not establish New Year or Christmas opening."
+    },
+    {
+      "id": "published:2026-12-17:48:covent-festive-secondary",
+      "sourceId": "source:https://covent-garden.london/christmas-in-covent-garden-2026-dates-menus-hours",
+      "url": "https://covent-garden.london/christmas-in-covent-garden-2026-dates-menus-hours",
+      "publisher": "Inside Covent Garden",
+      "role": "secondary-listing",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": "2026-11-30",
+      "outcome": "retrieved-page-text",
+      "locator": "11–27, 43–54",
+      "facts": "Guide dated 30 November 2026 reports official estate pages lack specific Christmas and New Year hours; the separate cocktail bar runs to 3 January 2027. Bar operation is not Apple Market stall operation."
+    },
+    {
+      "id": "published:2026-12-17:48:covent-stall-holiday-guide",
+      "sourceId": "source:https://christmaswanders.com/market/london-christmas-market/covent-garden/",
+      "url": "https://christmaswanders.com/market/london-christmas-market/covent-garden/",
+      "publisher": "Christmas Wanders",
+      "role": "secondary-listing",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "26, 32–55, 75–79",
+      "facts": "Visitor guide checked 21 November 2026 distinguishes public access, ordinary Apple and East Colonnade stall hours and unspecified festive dates including New Year's Day. It relies on estate material and is not independent operator confirmation."
     }
   ],
   "checks": [
@@ -632,9 +671,11 @@
         "published:2026-12-16:857:covent-faq",
         "published:2026-12-16:857:covent-markets",
         "published:2026-12-17:910:bank-holiday",
-        "published:2026-12-17:910:faq"
+        "published:2026-12-17:910:faq",
+        "published:2026-12-17:48:covent-festive-secondary",
+        "published:2026-12-17:48:covent-stall-holiday-guide"
       ],
-      "rationale": "Inspected sources do not establish all listed 2027 closure dates. Fresh operator pages establish ordinary trading and unspecified public holiday exceptions only; no exact 2027 closure set. Operator confirms ordinary weekly trading pattern and distinguishes public building access from stall operation. No exact closure for any of the three selected dates. Operator August bank holiday promotion challenges blanket holiday closure assumptions but does not establish any of the three exact dates.",
+      "rationale": "Inspected sources do not establish all listed 2027 closure dates. Fresh operator pages establish ordinary trading and unspecified public holiday exceptions only; no exact 2027 closure set. Operator confirms ordinary weekly trading pattern and distinguishes public building access from stall operation. No exact closure for any of the three selected dates. Operator August bank holiday promotion challenges blanket holiday closure assumptions but does not establish any of the three exact dates. Two directly retrieved secondary guides expressly distinguish ordinary hours and unpublished festive hours; temporary bar duration is not stall confirmation. No status promotion.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -691,6 +732,29 @@
             "published:2026-12-16:857:covent-markets"
           ],
           "rationale": "Inspected sources do not establish all listed 2027 closure dates. Fresh operator pages establish ordinary trading and unspecified public holiday exceptions only; no exact 2027 closure set. Operator confirms ordinary weekly trading pattern and distinguishes public building access from stall operation. No exact closure for any of the three selected dates."
+        },
+        {
+          "reviewedOn": "2026-12-17",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25",
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:central-markets-eleven:coventfaq",
+            "published:2026-12-05:central-markets-eleven:coventmarkets",
+            "published:2026-12-06:policy-sweep:alfies",
+            "published:2026-12-06:policy-sweep:covent",
+            "published:2026-12-06:policy-sweep:jubilee",
+            "published:2026-12-16:857:covent-faq",
+            "published:2026-12-16:857:covent-markets",
+            "published:2026-12-17:910:bank-holiday",
+            "published:2026-12-17:910:faq"
+          ],
+          "rationale": "Inspected sources do not establish all listed 2027 closure dates. Fresh operator pages establish ordinary trading and unspecified public holiday exceptions only; no exact 2027 closure set. Operator confirms ordinary weekly trading pattern and distinguishes public building access from stall operation. No exact closure for any of the three selected dates. Operator August bank holiday promotion challenges blanket holiday closure assumptions but does not establish any of the three exact dates."
         }
       ],
       "reviewedOn": "2026-12-17",
@@ -803,9 +867,12 @@
         "published:2026-12-06:policy-sweep:covent",
         "published:2026-12-06:policy-sweep:jubilee",
         "published:2026-12-16:857:covent-faq",
-        "published:2026-12-16:857:covent-markets"
+        "published:2026-12-16:857:covent-markets",
+        "published:2026-12-17:48:covent-shared-bank-holiday",
+        "published:2026-12-17:48:covent-festive-secondary",
+        "published:2026-12-17:48:covent-stall-holiday-guide"
       ],
-      "rationale": "Inspected sources do not establish all listed 2027 closure dates. Fresh operator pages establish ordinary trading and unspecified public holiday exceptions only; no exact 2027 closure set. Operator confirms daily ordinary trading; open public space is not confirmation that stalls operate on holidays. None of the three selected dates is established.",
+      "rationale": "Inspected sources do not establish all listed 2027 closure dates. Fresh operator pages establish ordinary trading and unspecified public holiday exceptions only; no exact 2027 closure set. Operator confirms daily ordinary trading; open public space is not confirmation that stalls operate on holidays. None of the three selected dates is established. Estate bank-holiday promotion explicitly includes East Colonnade; secondary guides distinguish ordinary hours from unpublished festive hours. No status promotion.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -841,9 +908,30 @@
             "published:2026-12-06:policy-sweep:jubilee"
           ],
           "rationale": "Inspected sources do not establish all listed 2027 closure dates. Fresh operator pages establish ordinary trading and unspecified public holiday exceptions only; no exact 2027 closure set."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25",
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:central-markets-eleven:coventfaq",
+            "published:2026-12-05:central-markets-eleven:coventmarkets",
+            "published:2026-12-06:policy-sweep:alfies",
+            "published:2026-12-06:policy-sweep:covent",
+            "published:2026-12-06:policy-sweep:jubilee",
+            "published:2026-12-16:857:covent-faq",
+            "published:2026-12-16:857:covent-markets"
+          ],
+          "rationale": "Inspected sources do not establish all listed 2027 closure dates. Fresh operator pages establish ordinary trading and unspecified public holiday exceptions only; no exact 2027 closure set. Operator confirms daily ordinary trading; open public space is not confirmation that stalls operate on holidays. None of the three selected dates is established."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Seek East Colonnade-specific festive trading policy or 2027 operator notice."
     },
     {
@@ -1060,9 +1148,10 @@
         "published:2026-12-06:policy-sweep:jubilee",
         "published:2026-12-16:858:jubilee-operator",
         "published:2026-12-17:48:jubilee-directory",
-        "published:2026-12-17:48:jubilee-contact"
+        "published:2026-12-17:48:jubilee-contact",
+        "published:2026-12-17:48:covent-shared-bank-holiday"
       ],
-      "rationale": "Inspected sources do not establish all listed 2027 closure dates. Fresh operator pages establish ordinary trading and unspecified public holiday exceptions only; no exact 2027 closure set. Daily schedule not equivalent to individual festive-day confirmation; neither closure nor opening established on the three dates. Dated directory entries begin Jan 2; absence of Jan 1 does not establish closure. Operator contact recorded.",
+      "rationale": "Inspected sources do not establish all listed 2027 closure dates. Fresh operator pages establish ordinary trading and unspecified public holiday exceptions only; no exact 2027 closure set. Daily schedule not equivalent to individual festive-day confirmation; neither closure nor opening established on the three dates. Dated directory entries begin Jan 2; absence of Jan 1 does not establish closure. Operator contact recorded. Estate bank-holiday promotion explicitly includes Jubilee, contrary to a blanket public-holiday closure inference; no Jubilee-specific festive dates. No status promotion.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1118,6 +1207,28 @@
             "published:2026-12-16:858:jubilee-operator"
           ],
           "rationale": "Inspected sources do not establish all listed 2027 closure dates. Fresh operator pages establish ordinary trading and unspecified public holiday exceptions only; no exact 2027 closure set. Daily schedule not equivalent to individual festive-day confirmation; neither closure nor opening established on the three dates."
+        },
+        {
+          "reviewedOn": "2026-12-17",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25",
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:central-markets-eleven:jubilee",
+            "published:2026-12-05:central-markets-eleven:coventmarkets",
+            "published:2026-12-06:policy-sweep:alfies",
+            "published:2026-12-06:policy-sweep:covent",
+            "published:2026-12-06:policy-sweep:jubilee",
+            "published:2026-12-16:858:jubilee-operator",
+            "published:2026-12-17:48:jubilee-directory",
+            "published:2026-12-17:48:jubilee-contact"
+          ],
+          "rationale": "Inspected sources do not establish all listed 2027 closure dates. Fresh operator pages establish ordinary trading and unspecified public holiday exceptions only; no exact 2027 closure set. Daily schedule not equivalent to individual festive-day confirmation; neither closure nor opening established on the three dates. Dated directory entries begin Jan 2; absence of Jan 1 does not establish closure. Operator contact recorded."
         }
       ],
       "reviewedOn": "2026-12-17",
