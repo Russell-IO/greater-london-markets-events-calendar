@@ -184,6 +184,19 @@
       "outcome": "retrieved-page-text",
       "locator": "27, 37, 90",
       "facts": "Homepage describes winter break spanning late December and late January. No exact 2027 boundary; weekday descriptions vary within page."
+    },
+    {
+      "id": "published:2026-12-17:48:acton-supervisor-contact",
+      "sourceId": "source:https://www.actonmarket.co.uk/contact-us",
+      "url": "https://www.actonmarket.co.uk/contact-us",
+      "publisher": "Action West London",
+      "role": "primary-operator",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "24–40",
+      "facts": "Operator contact page confirms ordinary Wednesday–Saturday 10:00–16:30 and gives market supervisor contact 07380816136, market@actionwestlondon.org.uk. No dated 2027 winter-break boundaries. Rechecked home page (line 90) and closure page (35–36): late January versus third week of January respectively."
     }
   ],
   "checks": [
@@ -526,9 +539,10 @@
         "published:2026-12-06:late-material:acton-closures",
         "published:2026-12-16:856:acton-opening",
         "published:2026-12-16:856:acton-closure",
-        "published:2026-12-16:856:acton-home"
+        "published:2026-12-16:856:acton-home",
+        "published:2026-12-17:48:acton-supervisor-contact"
       ],
-      "rationale": "The current opening-times, winter-closure and homepage text still do not establish 27 January or 18 December 2027; third-week versus late-January descriptions remain imprecise. Retain conservative projection, not confirmed closure.",
+      "rationale": "The current opening-times, winter-closure and homepage text still do not establish 27 January or 18 December 2027; third-week versus late-January descriptions remain imprecise. Retain conservative projection, not confirmed closure. Operator contact route identified; current winter-break wording remains imprecise and inconsistent. Exact 27 January and 18 December bounds remain unestablished. Focused correction tracked in #871.",
       "scopeBasis": "standing-pattern-not-confirmed-dates",
       "reviewHistory": [
         {
@@ -556,9 +570,26 @@
             "published:2026-12-06:late-material:acton-closures"
           ],
           "rationale": "Winter break wording does not establish these exact bounds. Fresh homepage says late January while closure page says third week; December end is described only relative to Christmas. Neither establishes exact 27 January/18 December."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "from": "2027-01-27",
+            "until": "2027-12-18"
+          },
+          "observationIds": [
+            "published:2026-12-05:acton-closures",
+            "published:2026-12-06:late-material:acton-home",
+            "published:2026-12-06:late-material:acton-closures",
+            "published:2026-12-16:856:acton-opening",
+            "published:2026-12-16:856:acton-closure",
+            "published:2026-12-16:856:acton-home"
+          ],
+          "rationale": "The current opening-times, winter-closure and homepage text still do not establish 27 January or 18 December 2027; third-week versus late-January descriptions remain imprecise. Retain conservative projection, not confirmed closure."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Obtain a dated 2027 winter-break notice or direct operator confirmation; review unsupported bounds through #871 before any changed-key correction."
     },
     {

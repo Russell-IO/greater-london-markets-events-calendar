@@ -405,6 +405,19 @@
       "outcome": "retrieved-page-text",
       "locator": "126–128; 155–159; 169–175",
       "facts": "Guide reports a 23 November 2026 check and explicitly frames the closure from 25 December to 4 January in the Christmas 2026 period. This corroborates the contextual year of the operator's undated notice but cites that notice, not independent operator confirmation."
+    },
+    {
+      "id": "published:2026-12-17:48:capital-carboot-map",
+      "sourceId": "source:https://carbootmap.co.uk/sale/capital-carboot-pimlico-academy/",
+      "url": "https://carbootmap.co.uk/sale/capital-carboot-pimlico-academy/",
+      "publisher": "Car Boot Map",
+      "role": "secondary-visitor-guide",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "8–25, 39–41",
+      "facts": "Directory reports year-round Sundays plus first two Saturdays, with Easter, Christmas, New Year and August bank holiday exceptions. Its 3 January 2027 date is explicitly recurrence-derived and unconfirmed. Current primary homepage lines 15–21 and 94–107 also states year-round operation with exceptions."
     }
   ],
   "checks": [
@@ -930,9 +943,10 @@
         "published:2026-12-05:carboots-lambeth:capitalCarbootSunday",
         "published:2026-12-06:evening-operator:capital-home",
         "published:2026-12-06:evening-operator:capital-about",
-        "published:2026-12-16:856:capital-home"
+        "published:2026-12-16:856:capital-home",
+        "published:2026-12-17:48:capital-carboot-map"
       ],
-      "rationale": "Operator explicitly describes year-round ordinary Sunday trading with holiday exceptions, rather than a February–November season; no exact 2027 seasonal anchors. Preserve conflicting evidence and do not infer specific holiday closures.",
+      "rationale": "Operator explicitly describes year-round ordinary Sunday trading with holiday exceptions, rather than a February–November season; no exact 2027 seasonal anchors. Preserve conflicting evidence and do not infer specific holiday closures. New directory corroborates standing year-round pattern, not exact seasonal bounds or January edition; organiser homepage rechecked. Retain review trigger for deliberate correction.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -959,9 +973,24 @@
             "published:2026-12-06:evening-operator:capital-about"
           ],
           "rationale": "Operator states year-round trading with holiday exceptions, not exact February–November bounds; review scope in reconciliation. Rechecked both operator pages; Sunday standing pattern is expressly year-round with named holiday exceptions and no exact seasonal boundary. The homepage also names New Year, absent from the About page. Keep unresolved pending specific 2027 season dates."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "from": "2027-02-01",
+            "until": "2027-11-30"
+          },
+          "observationIds": [
+            "published:2026-12-05:carboots-lambeth:capitalCarbootSunday",
+            "published:2026-12-06:evening-operator:capital-home",
+            "published:2026-12-06:evening-operator:capital-about",
+            "published:2026-12-16:856:capital-home"
+          ],
+          "rationale": "Operator explicitly describes year-round ordinary Sunday trading with holiday exceptions, rather than a February–November season; no exact 2027 seasonal anchors. Preserve conflicting evidence and do not infer specific holiday closures."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Check edition-specific booking calendar or dated operator notice. Reconcile the unsupported current seasonal bounds in a reviewed correction after #871 enables preservation of superseded keys."
     },
     {

@@ -358,5 +358,35 @@
     "reviewedOn": "2026-12-17",
     "revisitOn": "2026-12-23",
     "reason": "Await authoritative market-specific festive timetable or direct operator confirmation."
+  },
+  {
+    "claimKey": "[\"whitecrossStreetMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await market-specific New Year notice."
+  },
+  {
+    "claimKey": "[\"woodStreetIndoorMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "January confirmed; await Christmas 2027 notice."
+  },
+  {
+    "claimKey": "[\"actonGeneralMarket\",\"normal\",\"bounds\",{\"from\":\"2027-01-27\",\"until\":\"2027-12-18\"}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await dated operator bounds; correction review #871."
+  },
+  {
+    "claimKey": "[\"localMakers\",\"explicit\",\"visitorLink\",\"https://localmakers.uk/markets\"]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await browser-readable visitor programme or operator confirmation."
+  },
+  {
+    "claimKey": "[\"capitalCarbootSunday\",\"normal\",\"bounds\",{\"from\":\"2027-02-01\",\"until\":\"2027-11-30\"}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await dated booking calendar or reviewed bounds correction."
   }
 ]

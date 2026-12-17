@@ -405,6 +405,19 @@
       "outcome": "retrieved-page-text",
       "locator": "12–32; 80–82; 182–195",
       "facts": "Operator lists more than 47 businesses, variable individual trader hours, address and info@nagsheadmarket.com. No market-wide festive closure dates stated."
+    },
+    {
+      "id": "published:2026-12-17:48:whitecross-linked-directory",
+      "sourceId": "source:https://www.whitecross-street-market.co.uk/",
+      "url": "https://www.whitecross-street-market.co.uk/",
+      "publisher": "Whitecross Street Market stalls and shops website",
+      "role": "secondary-visitor-guide",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "1–58, 59–194",
+      "facts": "Council-linked local market directory retrieved successfully; lists stall and shop identities but does not publish a New Year opening or closure timetable."
     }
   ],
   "checks": [
@@ -1374,9 +1387,10 @@
       "observationIds": [
         "published:2026-12-05:islington-eight",
         "published:2026-12-16:860:whitecross-council-current",
-        "published:2026-12-16:860:whitecross-life-current"
+        "published:2026-12-16:860:whitecross-life-current",
+        "published:2026-12-17:48:whitecross-linked-directory"
       ],
-      "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Structural reconciliation against supported ordinary weekdays removes only 2027-12-25, 2027-12-26; no new closure evidence, retained dates remain unestablished. Council and its magazine repeat ordinary hours, not 1 January 2027 exception. Council-linked bitecross site inaccessible on recheck.",
+      "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Structural reconciliation against supported ordinary weekdays removes only 2027-12-25, 2027-12-26; no new closure evidence, retained dates remain unestablished. Council and its magazine repeat ordinary hours, not 1 January 2027 exception. Council-linked bitecross site inaccessible on recheck. The council-linked stall directory is now retrievable, but it supplies no market-wide New Year's Day trading decision.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1405,9 +1419,24 @@
             "published:2026-12-05:islington-eight"
           ],
           "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Structural reconciliation against supported ordinary weekdays removes only 2027-12-25, 2027-12-26; no new closure evidence, retained dates remain unestablished."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:islington-eight",
+            "published:2026-12-16:860:whitecross-council-current",
+            "published:2026-12-16:860:whitecross-life-current"
+          ],
+          "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Structural reconciliation against supported ordinary weekdays removes only 2027-12-25, 2027-12-26; no new closure evidence, retained dates remain unestablished. Council and its magazine repeat ordinary hours, not 1 January 2027 exception. Council-linked bitecross site inaccessible on recheck."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Prioritise market-specific New Year 2027 notice or explicit applicable standing policy."
     },
     {
