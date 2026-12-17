@@ -301,6 +301,19 @@
       "outcome": "retrieved-page-text",
       "locator": "0–2, 21–32",
       "facts": "Operator trader enquiry page repeats seven-day opening and lists market office telephone and email. No festive exceptions stated."
+    },
+    {
+      "id": "published:2026-12-17:48:hampstead-stall-craft-dec19",
+      "sourceId": "source:https://www.stallandcraftcollective.co.uk/hampstead-saturday-indoor-market-58215-event",
+      "url": "https://www.stallandcraftcollective.co.uk/hampstead-saturday-indoor-market-58215-event",
+      "publisher": "Stall & Craft Collective",
+      "role": "secondary-visitor-guide",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "35–51, 61–63",
+      "facts": "Trade/event listing identifies a dated 19 December 2026 edition at Hampstead Community Centre 10:00–17:00 and a named organiser contact route. Not a 2027 timetable."
     }
   ],
   "checks": [
@@ -683,9 +696,10 @@
       "observationIds": [
         "published:2026-12-05:six-local:hampsteadSaturdayIndoorMarket",
         "published:2026-12-06:outer-local-operative:hampstead-indoor",
-        "published:2026-12-16:857:hampstead-indoor"
+        "published:2026-12-16:857:hampstead-indoor",
+        "published:2026-12-17:48:hampstead-stall-craft-dec19"
       ],
-      "rationale": "Exact 2027 holiday exclusion list not established. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished. Newly retrieved operator/council material does not establish the retained festive dates. Separate indoor market operates Saturdays ordinarily; Christmas Day 2027 closure not established.",
+      "rationale": "Exact 2027 holiday exclusion list not established. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished. Newly retrieved operator/council material does not establish the retained festive dates. Separate indoor market operates Saturdays ordinarily; Christmas Day 2027 closure not established. Dated trade-directory listing corroborates pre-Christmas 2026 trading only; no 25 December 2027 exception.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -715,9 +729,24 @@
             "published:2026-12-06:outer-local-operative:hampstead-indoor"
           ],
           "rationale": "Exact 2027 holiday exclusion list not established. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished. Newly retrieved operator/council material does not establish the retained festive dates."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:six-local:hampsteadSaturdayIndoorMarket",
+            "published:2026-12-06:outer-local-operative:hampstead-indoor",
+            "published:2026-12-16:857:hampstead-indoor"
+          ],
+          "rationale": "Exact 2027 holiday exclusion list not established. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished. Newly retrieved operator/council material does not establish the retained festive dates. Separate indoor market operates Saturdays ordinarily; Christmas Day 2027 closure not established."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Seek indoor market-specific 2027 festive notice."
     },
     {

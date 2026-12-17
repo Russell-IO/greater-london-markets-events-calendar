@@ -159,6 +159,19 @@
       "outcome": "retrieved-page-text",
       "locator": "6–24, 28–40",
       "facts": "Operator's contact page identifies Camberwell Green Farmers Market and public contact emails and phone. No holiday trading decision stated."
+    },
+    {
+      "id": "published:2026-12-17:48:fulham-corner-notice",
+      "sourceId": "source:https://cornernotice.com/regulars/fulham-farmers-market",
+      "url": "https://cornernotice.com/regulars/fulham-farmers-market",
+      "publisher": "The Corner Notice",
+      "role": "secondary-visitor-guide",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": "2026-11-21",
+      "outcome": "retrieved-page-text",
+      "locator": "4–22, 32",
+      "facts": "Local curated listing describes Saturday 09:30–15:00 at New Kings Road School and lists only 12 and 19 December 2026 as upcoming dates in retrieved version. Does not reach Christmas 2027."
     }
   ],
   "checks": [
@@ -239,9 +252,10 @@
       "status": "not-established",
       "observationIds": [
         "published:2026-12-05:fulham-southwark:fulhamFarmersMarket",
-        "published:2026-12-16:857:fulham-operator"
+        "published:2026-12-16:857:fulham-operator",
+        "published:2026-12-17:48:fulham-corner-notice"
       ],
-      "rationale": "Ordinary opening pattern does not establish exact holiday exclusions for 2027. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished. Ordinary Saturday opening does not establish the operative Christmas Day 2027 exclusion.",
+      "rationale": "Ordinary opening pattern does not establish exact holiday exclusions for 2027. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished. Ordinary Saturday opening does not establish the operative Christmas Day 2027 exclusion. Local curated listing corroborates ordinary Saturday hours but no exact Christmas 2027 date.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -270,9 +284,23 @@
             "published:2026-12-05:fulham-southwark:fulhamFarmersMarket"
           ],
           "rationale": "Ordinary opening pattern does not establish exact holiday exclusions for 2027. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:fulham-southwark:fulhamFarmersMarket",
+            "published:2026-12-16:857:fulham-operator"
+          ],
+          "rationale": "Ordinary opening pattern does not establish exact holiday exclusions for 2027. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished. Ordinary Saturday opening does not establish the operative Christmas Day 2027 exclusion."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Review operator's 2027 festive notice or explicit standing policy."
     },
     {

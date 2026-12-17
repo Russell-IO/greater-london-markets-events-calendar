@@ -210,6 +210,19 @@
       "outcome": "retrieved-page-text",
       "locator": "157–166",
       "facts": "Council lists a Christmas lights event at Rathbone Market on 11 December 2026, 15:00–18:00. This is a specific festive event, not ordinary market trading or a holiday closure timetable."
+    },
+    {
+      "id": "published:2026-12-17:48:elephant-passage-operator-contact",
+      "sourceId": "source:https://sites.google.com/elephantpassage.co.uk/elephantpassage/home",
+      "url": "https://sites.google.com/elephantpassage.co.uk/elephantpassage/home",
+      "publisher": "Elephant Passage",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "34–42, 48–60",
+      "facts": "Organiser identifies Saturday street market at Liverpool Grove separately from the Walworth Road stores and supplies public contact details. No specific 25 December 2027 notice. Council calendar rechecked (lines 475–489) still lists Christmas 2027 and New Year 2028 in the repeating Saturday series."
     }
   ],
   "checks": [
@@ -586,9 +599,10 @@
       "status": "not-established",
       "observationIds": [
         "published:2026-12-05:mixed:elephant",
-        "published:2026-12-16:857:elephant-council-dates"
+        "published:2026-12-16:857:elephant-council-dates",
+        "published:2026-12-17:48:elephant-passage-operator-contact"
       ],
-      "rationale": "Exact holiday exclusions not established. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished. Explicit dated listing contradicts the selected exclusion but identical weekly entries including New Year's Day 2028 make individual confirmation uncertain. Retain not-established pending organiser confirmation; no inference of closure or opening.",
+      "rationale": "Exact holiday exclusions not established. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished. Explicit dated listing contradicts the selected exclusion but identical weekly entries including New Year's Day 2028 make individual confirmation uncertain. Retain not-established pending organiser confirmation; no inference of closure or opening. Newly located organiser page corroborates Saturday recurrence and supplies an enquiry route. The council's explicit date remains contrary evidence but a repeating calendar is not a confirmed individual holiday edition.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -617,9 +631,23 @@
             "published:2026-12-05:mixed:elephant"
           ],
           "rationale": "Exact holiday exclusions not established. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:mixed:elephant",
+            "published:2026-12-16:857:elephant-council-dates"
+          ],
+          "rationale": "Exact holiday exclusions not established. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished. Explicit dated listing contradicts the selected exclusion but identical weekly entries including New Year's Day 2028 make individual confirmation uncertain. Retain not-established pending organiser confirmation; no inference of closure or opening."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Ask organiser to confirm whether the 25 December 2027 entry is intentional; review dated festive notice."
     },
     {

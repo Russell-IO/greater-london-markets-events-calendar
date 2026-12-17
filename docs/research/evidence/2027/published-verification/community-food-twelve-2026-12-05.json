@@ -457,6 +457,19 @@
       "outcome": "retrieved-page-text",
       "locator": "21–31, 47–103, 118–122",
       "facts": "Directory describes weekly Saturday 10:00–14:00 trading at Lewisham College car park. Retrieved dated schedule starts 29 August 2026 and ends 14 November; no Christmas 2027 edition or closure."
+    },
+    {
+      "id": "published:2026-12-17:48:crystal-palace-dec4-news",
+      "sourceId": "source:https://newsfromcrystalpalace.wordpress.com/2026/12/04/events-7/",
+      "url": "https://newsfromcrystalpalace.wordpress.com/2026/12/04/events-7/",
+      "publisher": "News from Crystal Palace",
+      "role": "secondary-visitor-guide",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": "2026-12-04",
+      "outcome": "retrieved-page-text",
+      "locator": "6, 31–37",
+      "facts": "Local news reproduces the early December 2026 festive programme with no market on 26 December 2026 and an initially planned return on 2 January 2027. Later primary homepage (rechecked 17 December, lines 69–73) supersedes that return date with no market on 2 January and reopening 9 January 2027. Neither establishes 25 December 2027."
     }
   ],
   "checks": [
@@ -930,9 +943,10 @@
       "status": "not-established",
       "observationIds": [
         "published:2026-12-05:community-food-twelve:crystal",
-        "published:2026-12-16:857:crystal-festive"
+        "published:2026-12-16:857:crystal-festive",
+        "published:2026-12-17:48:crystal-palace-dec4-news"
       ],
-      "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Structural reconciliation only, using existing retrieved ordinary recurrence evidence; no new holiday source or status promotion. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-26, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed. Organiser's dated 2026/early-2027 Christmas plan confirms historical closures and special trading, not Christmas Day 2027. The sole operative exclusion remains unconfirmed.",
+      "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Structural reconciliation only, using existing retrieved ordinary recurrence evidence; no new holiday source or status promotion. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-26, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed. Organiser's dated 2026/early-2027 Christmas plan confirms historical closures and special trading, not Christmas Day 2027. The sole operative exclusion remains unconfirmed. Historical local report preserves the superseded January 2 plan; current primary homepage confirms January 9 return. No new Christmas 2027 confirmation.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -961,9 +975,23 @@
             "published:2026-12-05:community-food-twelve:crystal"
           ],
           "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Structural reconciliation only, using existing retrieved ordinary recurrence evidence; no new holiday source or status promotion. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-26, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:community-food-twelve:crystal",
+            "published:2026-12-16:857:crystal-festive"
+          ],
+          "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Structural reconciliation only, using existing retrieved ordinary recurrence evidence; no new holiday source or status promotion. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-26, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed. Organiser's dated 2026/early-2027 Christmas plan confirms historical closures and special trading, not Christmas Day 2027. The sole operative exclusion remains unconfirmed."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Check organiser's Christmas 2027 plan when published."
     },
     {

@@ -587,6 +587,19 @@
       "outcome": "retrieved-page-text",
       "locator": "10–36, 76–78",
       "facts": "Trade directory lists daily trading and Croydon Council as operator, with market inspector contact; Sunday market has distinct goods and artisan food. No selected holiday dates stated."
+    },
+    {
+      "id": "published:2026-12-17:48:hounslow-west-askgreaterlondon",
+      "sourceId": "source:https://askgreaterlondon.co.uk/events/967159",
+      "url": "https://askgreaterlondon.co.uk/events/967159",
+      "publisher": "AskGreaterLondon",
+      "role": "secondary-visitor-guide",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "34–45, 52–74",
+      "facts": "Aggregator lists Saturday 19 December (2026 context) at the correct Hounslow West station car park, 07:00–17:00, unlike current Bray operator hours 06:00–15:00 (operator page lines 61–79). Aggregator advises checking organiser. No 2027 holiday decision; not Hounslow Heath Car Boot."
     }
   ],
   "checks": [
@@ -899,9 +912,10 @@
       "observationIds": [
         "published:2026-12-05:outer-borough-ten:hounslow",
         "published:2026-12-06:outer-local-operative:bray-hounslow",
-        "published:2026-12-16:857:hounslow-bray"
+        "published:2026-12-16:857:hounslow-bray",
+        "published:2026-12-17:48:hounslow-west-askgreaterlondon"
       ],
-      "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01; these cannot suppress a normal occurrence. Retained dates remain unestablished. Newly retrieved operator/council material does not establish the retained festive dates. Bray's ordinary weekend schedule does not establish either operative 2027 festive exclusion.",
+      "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01; these cannot suppress a normal occurrence. Retained dates remain unestablished. Newly retrieved operator/council material does not establish the retained festive dates. Bray's ordinary weekend schedule does not establish either operative 2027 festive exclusion. Secondary dated listing has conflicting hours; retain current primary Bray ordinary hours and await market-specific Christmas 2027 timetable.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -932,9 +946,25 @@
             "published:2026-12-06:outer-local-operative:bray-hounslow"
           ],
           "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01; these cannot suppress a normal occurrence. Retained dates remain unestablished. Newly retrieved operator/council material does not establish the retained festive dates."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-25",
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:outer-borough-ten:hounslow",
+            "published:2026-12-06:outer-local-operative:bray-hounslow",
+            "published:2026-12-16:857:hounslow-bray"
+          ],
+          "rationale": "No exact 2027 holiday closure policy in inspected pages; no assumption of closure from holiday alone. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01; these cannot suppress a normal occurrence. Retained dates remain unestablished. Newly retrieved operator/council material does not establish the retained festive dates. Bray's ordinary weekend schedule does not establish either operative 2027 festive exclusion."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Seek Bray Markets' 2027 Christmas trading notice or explicit standing policy."
     },
     {

@@ -448,5 +448,35 @@
     "reviewedOn": "2026-12-17",
     "revisitOn": "2026-12-23",
     "reason": "Await browser-readable operator Christmas 2027 notice."
+  },
+  {
+    "claimKey": "[\"crystalPalaceFoodMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await 2027 Christmas operator notice; historical 2026/27 programme does not establish the date."
+  },
+  {
+    "claimKey": "[\"elephantPassageLatinAmericanMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Seek direct organiser clarification of contrary council recurring listing."
+  },
+  {
+    "claimKey": "[\"fulhamFarmersMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await market-specific Christmas 2027 notice."
+  },
+  {
+    "claimKey": "[\"hampsteadSaturdayIndoorMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await market-specific Christmas 2027 notice."
+  },
+  {
+    "claimKey": "[\"hounslowWestMarketCarBoot\",\"normal\",\"exclusions\",{\"dates\":[\"2027-12-25\",\"2027-12-26\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await Bray's market-specific Christmas 2027 notice."
   }
 ]
