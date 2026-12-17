@@ -100,3 +100,26 @@ Research consulted 17 December 2026. A browser retrieval limitation is not an ob
 **Gate for each source:** establish exact-source and exact-robots terms authorization with dated review reference and expiry; obtain fresh robots response through bounded approved transport and evaluate it for the project agent; only then obtain a permitted raw source response within the configured request ledger budget and not-before date. Compare actual extracted fields, boundaries, omissions and edition scope against an independent human inspection of the same response. If uncertain, fail closed and retain the manual-only path; do not infer cancellation or create supporting claims from automated results. Record timestamp, exact URL, digest, extraction version, comparison findings and reviewer disposition without committing raw HTML or robots bodies unless explicit retention rights exist. Synthetic fixtures may be adapted to confirmed structure without copying protected material. Do not mark a synthetic test as live DOM validation.
 
 Readiness as of this review: **0/4 verified raw-response layouts, 0/4 affirmative access reviews, 0/4 live network approvals**. Keep the pilot disabled. Remaining #738 work includes independent safety review, any offline fixes and resolution of the raw-response validation gate (or a clearly documented, separately tracked blocked handoff with owner agreement). Scheduling, shared deployed state and alert delivery remain #739. No request to the cutover infrastructure or published-data change.
+
+## Engineering closeout and activation handover (#738)
+
+As of 17 December 2026, the bounded implementation is complete on main subject to this documentation PR's checks. The engineering acceptance criteria are reconciled below; earlier slice-specific remaining-work notes above are historical, not the current status.
+
+| #738 criterion | Evidence / disposition |
+| --- | --- |
+| Broken, redirected and unavailable source classification | Offline detector and bounded single-hop transport distinguish 404/410, blocked, redirect, throttled, timeout/network and server errors. Redirects are recorded, not followed. |
+| Meaningful change and stale-year detection | Four source-specific extractors, scoped fingerprints, explicit year coverage and fail-closed parser uncertainty. Synthetic fixtures and multi-run rehearsal (#986); real DOM compatibility explicitly unverified. |
+| Distinguish transient outages | Isolated server failures retained without premature review escalation, repeated failures and recovery classified; last usable baseline preserved (#986). |
+| Append-only canonical observations | Access provenance (#982), local ledger integration (#983), sanitized robots outcomes (#985), multi-run history (#986), unconditional storage-layer guard (#988). No second evidence store or automatic claim promotion. |
+| Access restrictions and request limits | Exact terms approvals, conservative robots evaluation, bounded DNS/HTTPS, durable shared local request accounting and spacing (#984–985). No live approvals or network activation. |
+| Tests and no publication changes | Synthetic integration and unit tests, CI & Deploy and Annual metadata provenance checks passed for #988 at head 80cfe406e2f25d3b0b8aafdfa0ef9616e61519f0 (runs 50158860001 and 50158859915). No production event changes, cancellation inference or automatic editorial decisions. |
+
+The code review in #988 corrected the conditional low-level append guard and tested direct staging, historical rewrites, editorial promotions, claim-check changes and duplicate observations. This is a code-review and synthetic-test closeout, not independent live validation, operational certification or an assertion that no other defects exist.
+
+### Explicit handover
+
+- #989 owns source access permission, real-response extractor comparison and explicit disposition of each of the four candidates. The readiness counts remain 0/4 access approvals and 0/4 verified raw layouts. No live source is authorized. Keep unresolved sources disabled/manual-only; a held source is not a validated source. Preserve the original #49 live-pilot requirements.
+- #739 owns the deduplicated review queue, scheduled execution, shared durable deployment state, missed-run and stale-lock recovery, alert delivery, cost assessment and operational rehearsal. Development can proceed offline; activation is blocked until #989 and relevant operational acceptance gates are satisfied. In particular, the local filesystem adapters must not be treated as shared storage across ephemeral runners.
+- #49 remains the umbrella and must not close until its applicable acceptance criteria, including actual pilot readiness, are reconciled.
+
+Engineering scope only: the configuration remains disabled and unapproved, with no approved sources. The final documentation PR closes #738 on merge, not #49, #739 or #989.
