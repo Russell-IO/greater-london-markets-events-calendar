@@ -327,6 +327,19 @@
       "outcome": "retrieved-page-text",
       "locator": "69–91, 171–175",
       "facts": "Guide checked 6 November 2026 describes expected 2027 first-Sunday dates as unconfirmed, and says September 2027 may move to the festival weekend. It relies on Redbridge and Ace sources. No definite September 2027 exception."
+    },
+    {
+      "id": "published:2026-12-17:48:woodgrange-redbridge-directory",
+      "sourceId": "source:https://www.redbridge.gov.uk/discover/directory/woodgrange-market-place/",
+      "url": "https://www.redbridge.gov.uk/discover/directory/woodgrange-market-place/",
+      "publisher": "Discover Redbridge / Redbridge Council",
+      "role": "council-directory",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "14–31",
+      "facts": "Directory identifies Woodgrange and Serbert Road, Forest Gate E7, and lists ordinary Saturdays 10:00–16:00. No holiday exceptions. Additional corroboration of the 16:00 closing time, not a new operator decision."
     }
   ],
   "checks": [
@@ -673,9 +686,10 @@
         "published:2026-12-05:seven-east:woodgrangeMarket",
         "published:2026-12-16:860:woodgrange-council-final",
         "published:2026-12-16:860:woodgrange-ward-report",
-        "published:2026-12-16:860:woodgrange-festive-event"
+        "published:2026-12-16:860:woodgrange-festive-event",
+        "published:2026-12-17:48:woodgrange-redbridge-directory"
       ],
-      "rationale": "Exact 2027 holiday exclusion list not established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-01-01, 2027-12-26. No new closure evidence or promotion; remaining operative dates require review. Current council listing, dated councillor relaunch report and 5 December 2026 festive event establish ordinary Saturday trading, not Christmas Day 2027 closure. Closing time differs between directory and councillor; separate ordinary-hours review needed.",
+      "rationale": "Exact 2027 holiday exclusion list not established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-01-01, 2027-12-26. No new closure evidence or promotion; remaining operative dates require review. Current council listing, dated councillor relaunch report and 5 December 2026 festive event establish ordinary Saturday trading, not Christmas Day 2027 closure. Closing time differs between directory and councillor; separate ordinary-hours review needed. Additional council directory supports 16:00 rather than 15:00; retain separate hours review (#904) and outstanding Christmas claim.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -704,9 +718,25 @@
             "published:2026-12-05:seven-east:woodgrangeMarket"
           ],
           "rationale": "Exact 2027 holiday exclusion list not established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-01-01, 2027-12-26. No new closure evidence or promotion; remaining operative dates require review."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:seven-east:woodgrangeMarket",
+            "published:2026-12-16:860:woodgrange-council-final",
+            "published:2026-12-16:860:woodgrange-ward-report",
+            "published:2026-12-16:860:woodgrange-festive-event"
+          ],
+          "rationale": "Exact 2027 holiday exclusion list not established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-01-01, 2027-12-26. No new closure evidence or promotion; remaining operative dates require review. Current council listing, dated councillor relaunch report and 5 December 2026 festive event establish ordinary Saturday trading, not Christmas Day 2027 closure. Closing time differs between directory and councillor; separate ordinary-hours review needed."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Seek current organiser December 2027 schedule or standing exception; reconcile 15:00 versus 16:00 separately."
     },
     {

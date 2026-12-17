@@ -613,6 +613,19 @@
       "outcome": "retrieved-page-text",
       "locator": "7–18, 30–32",
       "facts": "Curated listing updated 12 December 2026 gives ordinary weekend market at Heron Square TW9 1EP, lists only 13, 19 and 20 December 2026 and says new dates added as confirmed. Does not establish Christmas 2027 trading or closure."
+    },
+    {
+      "id": "published:2026-12-17:48:venn-operator-contact",
+      "sourceId": "source:https://www.vennstreetmarket.co.uk/contact/",
+      "url": "https://www.vennstreetmarket.co.uk/contact/",
+      "publisher": "Venn Street Market",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "5–21",
+      "facts": "Operator contact page provides telephone 0207 622 8259 and info@vennstreetmarket.co.uk, with trader enquiry route. No holiday schedule."
     }
   ],
   "checks": [
@@ -1295,9 +1308,10 @@
         "published:2026-12-06:trader-policy-reconciliation:venn-2026-terms",
         "published:2026-12-16:860:venn-festive-news",
         "published:2026-12-16:860:venn-bid-2026",
-        "published:2026-12-16:860:venn-roster-dec-jan"
+        "published:2026-12-16:860:venn-roster-dec-jan",
+        "published:2026-12-17:48:venn-operator-contact"
       ],
-      "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-01-01, 2027-12-26; these cannot suppress a normal occurrence. Operative exclusion remains unestablished. Trader terms and roster do not establish a 2027 Christmas Day closure; trader terms also reveal a seasonal summer closing-time discrepancy requiring separate hours review. Newer 2026 agreement resolves the standing-hours conflict separately; does not establish Christmas Day closure. Operator Christmas 2026 event and BID 2026 dated series end at 19 December; trader roster provides additional contextual dates only. No extrapolation to 25 December 2027.",
+      "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-01-01, 2027-12-26; these cannot suppress a normal occurrence. Operative exclusion remains unestablished. Trader terms and roster do not establish a 2027 Christmas Day closure; trader terms also reveal a seasonal summer closing-time discrepancy requiring separate hours review. Newer 2026 agreement resolves the standing-hours conflict separately; does not establish Christmas Day closure. Operator Christmas 2026 event and BID 2026 dated series end at 19 December; trader roster provides additional contextual dates only. No extrapolation to 25 December 2027. Direct operator contact route recorded; local Clapham News programme checked (12 and 19 December 2026), no Christmas 2027 confirmation.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1347,9 +1361,29 @@
             "published:2026-12-06:trader-policy-reconciliation:venn-2026-terms"
           ],
           "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-01-01, 2027-12-26; these cannot suppress a normal occurrence. Operative exclusion remains unestablished. Trader terms and roster do not establish a 2027 Christmas Day closure; trader terms also reveal a seasonal summer closing-time discrepancy requiring separate hours review. Newer 2026 agreement resolves the standing-hours conflict separately; does not establish Christmas Day closure."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:duckpond-local-twelve:venn",
+            "published:2026-12-05:duckpond-local-twelve:bid",
+            "published:2026-12-06:weekend-scope:venn-terms",
+            "published:2026-12-06:weekend-scope:venn-traders",
+            "published:2026-12-06:trader-policy-reconciliation:venn-2026-terms",
+            "published:2026-12-16:860:venn-festive-news",
+            "published:2026-12-16:860:venn-bid-2026",
+            "published:2026-12-16:860:venn-roster-dec-jan"
+          ],
+          "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-01-01, 2027-12-26; these cannot suppress a normal occurrence. Operative exclusion remains unestablished. Trader terms and roster do not establish a 2027 Christmas Day closure; trader terms also reveal a seasonal summer closing-time discrepancy requiring separate hours review. Newer 2026 agreement resolves the standing-hours conflict separately; does not establish Christmas Day closure. Operator Christmas 2026 event and BID 2026 dated series end at 19 December; trader roster provides additional contextual dates only. No extrapolation to 25 December 2027."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Review operator's 2027 festive trading programme or standing closure policy."
     },
     {

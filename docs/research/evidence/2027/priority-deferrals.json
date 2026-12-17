@@ -598,5 +598,35 @@
     "reviewedOn": "2026-12-17",
     "revisitOn": "2026-12-23",
     "reason": "Await market-wide festive notice; individual trader schedule does not establish market closure."
+  },
+  {
+    "claimKey": "[\"vennStreetMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await operator's explicit Christmas Day decision; direct contact available."
+  },
+  {
+    "claimKey": "[\"walthamstowSaturdaySocial\",\"normal\",\"exclusions\",{\"dates\":[\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await operator's festive programme; direct contact available."
+  },
+  {
+    "claimKey": "[\"woodgrangeMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await market-specific Christmas decision; ordinary hours discrepancy tracked separately."
+  },
+  {
+    "claimKey": "[\"alexandraPalaceFarmersMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-12-26\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await operator's dated 2027 venue schedule."
+  },
+  {
+    "claimKey": "[\"beckenhamPlaceFarmers\",\"normal\",\"exclusions\",{\"dates\":[\"2027-12-26\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await market-specific Boxing Day decision; historical venue notice distinguishes market from cafes."
   }
 ]
