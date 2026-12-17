@@ -574,6 +574,32 @@
       "outcome": "page-inaccessible-via-retrieval-tool",
       "locator": "direct retrieval: zero readable lines",
       "facts": "Direct retrieval returned zero readable lines again. Search index gives 2027 visitor-page title but not directly inspected content."
+    },
+    {
+      "id": "published:2026-12-17:48:good-apples-direct-recheck",
+      "sourceId": "source:https://www.goodapples.london/markets",
+      "url": "https://www.goodapples.london/markets",
+      "publisher": "Good Apples",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "page-inaccessible-via-retrieval-tool",
+      "locator": "Direct retrieval: zero readable lines",
+      "facts": "Direct open returned zero readable lines. Search index returned market-related content but cannot establish the exact visitor link content."
+    },
+    {
+      "id": "published:2026-12-17:48:good-apples-whats-on-recheck",
+      "sourceId": "source:https://www.goodapples.london/whats-on",
+      "url": "https://www.goodapples.london/whats-on",
+      "publisher": "Good Apples",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "page-inaccessible-via-retrieval-tool",
+      "locator": "Direct retrieval: zero readable lines",
+      "facts": "Alternate What's On page also returned zero readable lines; cannot substitute it for the published markets link."
     }
   ],
   "checks": [
@@ -1160,9 +1186,11 @@
         "published:2026-12-06:late-material:goodapples-garden",
         "published:2026-12-06:venue-scope:boston-news",
         "published:2026-12-16:856:goodapples-direct",
-        "published:2026-12-16:856:goodapples-index"
+        "published:2026-12-16:856:goodapples-index",
+        "published:2026-12-17:48:good-apples-direct-recheck",
+        "published:2026-12-17:48:good-apples-whats-on-recheck"
       ],
-      "rationale": "Direct extraction again returns zero readable lines; indexed content still includes 2027 market listings. Do not certify the exact live link from index alone.",
+      "rationale": "Direct extraction again returns zero readable lines; indexed content still includes 2027 market listings. Do not certify the exact live link from index alone. Fresh direct retrieval of the markets page and alternate What's On page failed; no visitor-link promotion.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1260,9 +1288,37 @@
             "published:2026-12-06:venue-scope:boston-news"
           ],
           "rationale": "Current direct extraction still returns no readable text at organiser URL. Search index is insufficient to certify a live visitor link. Keep outstanding. Repeat direct retrieval including alternate host or public programme did not yield readable content; no promotion. Fresh direct open of the current indexed result again yielded zero readable lines. Fresh alternative visitor and venue pages returned zero readable lines; no promotion. Independent local report corroborates market identity and historical operator link, not direct retrieval of current 2027 visitor page."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": "https://www.goodapples.london/markets",
+          "observationIds": [
+            "published:2026-12-05:local-market-review:good-live",
+            "published:2026-12-05:local-market-review:good-index",
+            "published:2026-12-06:access-recheck:market-attempt",
+            "published:2026-12-06:access-recheck:garden-attempt",
+            "published:2026-12-06:evening-link-recheck:goodapples",
+            "published:2026-12-06:evening-link-recheck:goodapples-alt",
+            "published:2026-12-06:evening-link-recheck:goodapples-whats-on",
+            "published:2026-12-06:evening-material:goodapples-markets",
+            "published:2026-12-06:late-material:goodapples",
+            "published:2026-12-06:late-material:goodapples-garden",
+            "published:2026-12-06:venue-scope:boston-news",
+            "published:2026-12-16:856:goodapples-direct",
+            "published:2026-12-16:856:goodapples-index"
+          ],
+          "rationale": "Direct extraction again returns zero readable lines; indexed content still includes 2027 market listings. Do not certify the exact live link from index alone.",
+          "dates": [
+            "2027-03-06",
+            "2027-04-03",
+            "2027-05-01",
+            "2027-06-05",
+            "2027-07-03"
+          ]
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Use owner-assisted ordinary browser verification of exact URL and Boston Manor 2027 market content, or obtain directly readable official replacement. Avoid repetitive automated retries until access changes."
     },
     {
@@ -1429,9 +1485,11 @@
         "published:2026-12-06:late-material:goodapples-garden",
         "published:2026-12-06:market-specific-late:brentford-venue",
         "published:2026-12-16:856:goodapples-direct",
-        "published:2026-12-16:856:goodapples-index"
+        "published:2026-12-16:856:goodapples-index",
+        "published:2026-12-17:48:good-apples-direct-recheck",
+        "published:2026-12-17:48:good-apples-whats-on-recheck"
       ],
-      "rationale": "Direct extraction again returns zero readable lines; indexed content still includes 2027 market listings. Do not certify the exact live link from index alone.",
+      "rationale": "Direct extraction again returns zero readable lines; indexed content still includes 2027 market listings. Do not certify the exact live link from index alone. Fresh direct retrieval of the markets page and alternate What's On page failed; no visitor-link promotion.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1548,9 +1606,43 @@
             "published:2026-12-06:market-specific-late:brentford-venue"
           ],
           "rationale": "Current direct extraction still returns no readable text at organiser URL. Search index is insufficient to certify a live visitor link. Keep outstanding. Repeat direct retrieval including alternate host or public programme did not yield readable content; no promotion. Fresh direct open of the current indexed result again yielded zero readable lines. Fresh alternative visitor and venue pages returned zero readable lines; no promotion. Alternative venue route returned navigation/footer only, insufficient to replace the market visitor page."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": "https://www.goodapples.london/markets",
+          "observationIds": [
+            "published:2026-12-05:local-market-review:good-live",
+            "published:2026-12-05:local-market-review:good-index",
+            "published:2026-12-06:access-recheck:market-attempt",
+            "published:2026-12-06:access-recheck:garden-attempt",
+            "published:2026-12-06:evening-link-recheck:goodapples",
+            "published:2026-12-06:evening-link-recheck:goodapples-alt",
+            "published:2026-12-06:evening-link-recheck:goodapples-whats-on",
+            "published:2026-12-06:evening-material:goodapples-markets",
+            "published:2026-12-06:late-material:goodapples",
+            "published:2026-12-06:late-material:goodapples-garden",
+            "published:2026-12-06:market-specific-late:brentford-venue",
+            "published:2026-12-16:856:goodapples-direct",
+            "published:2026-12-16:856:goodapples-index"
+          ],
+          "rationale": "Direct extraction again returns zero readable lines; indexed content still includes 2027 market listings. Do not certify the exact live link from index alone.",
+          "dates": [
+            "2027-02-27",
+            "2027-03-13",
+            "2027-03-27",
+            "2027-04-10",
+            "2027-04-24",
+            "2027-05-08",
+            "2027-05-22",
+            "2027-06-12",
+            "2027-06-26",
+            "2027-07-10",
+            "2027-07-24"
+          ]
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Use owner-assisted ordinary browser verification of exact URL and Brentford Project 2027 market content, or obtain directly readable official replacement. Avoid repetitive automated retries until access changes."
     }
   ]

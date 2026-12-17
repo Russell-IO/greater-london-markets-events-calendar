@@ -158,6 +158,19 @@
       "outcome": "retrieved-page-text",
       "locator": "15–27",
       "facts": "Operator advertises regular Saturday 09:30–15:00 farmers market. No specific Christmas Day 2027 exception in readable homepage."
+    },
+    {
+      "id": "published:2026-12-17:48:barnes-corner-notice",
+      "sourceId": "source:https://cornernotice.com/regulars/barnes-farmers-market-essex-house-surgery",
+      "url": "https://cornernotice.com/regulars/barnes-farmers-market-essex-house-surgery",
+      "publisher": "The Corner Notice",
+      "role": "secondary-visitor-guide",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "4–28, 40–45",
+      "facts": "Curated listing shows 19 December 2026 then 2 January 2027, omitting 26 December 2026; upcoming dates end in March. Absence is not confirmation of Christmas 2027 closure."
     }
   ],
   "checks": [
@@ -254,9 +267,10 @@
         "published:2026-12-16:856:barnes-operator",
         "published:2026-12-16:856:barnes-trader-index",
         "published:2026-12-16:856:barnes-trader-attempt",
-        "published:2026-12-16:856:barnes-directory"
+        "published:2026-12-16:856:barnes-directory",
+        "published:2026-12-17:48:barnes-corner-notice"
       ],
-      "rationale": "Ordinary Saturday operator schedule does not establish Christmas Day closure. A trader index suggests 25 December 2027 trading but direct retrieval failed; directory direct content does not establish that date either. Preserve contradictory lead without promotion to verified opening or closure.",
+      "rationale": "Ordinary Saturday operator schedule does not establish Christmas Day closure. A trader index suggests 25 December 2027 trading but direct retrieval failed; directory direct content does not establish that date either. Preserve contradictory lead without promotion to verified opening or closure. Additional curated listing skips Boxing Day 2026 but does not reach Christmas 2027; no exact 2027 closure established.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -285,9 +299,26 @@
             "published:2026-12-05:four-patterns:barnesFarmers"
           ],
           "rationale": "Inspected ordinary schedule does not establish exact 2027 holiday exclusions; nonmatching weekdays should be reviewed separately. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-01-01, 2027-12-26; these cannot suppress a normal occurrence. Operative exclusion remains unestablished."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:four-patterns:barnesFarmers",
+            "published:2026-12-16:856:barnes-operator",
+            "published:2026-12-16:856:barnes-trader-index",
+            "published:2026-12-16:856:barnes-trader-attempt",
+            "published:2026-12-16:856:barnes-directory"
+          ],
+          "rationale": "Ordinary Saturday operator schedule does not establish Christmas Day closure. A trader index suggests 25 December 2027 trading but direct retrieval failed; directory direct content does not establish that date either. Preserve contradictory lead without promotion to verified opening or closure."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Obtain organiser's specific 25 December 2027 holiday decision or applicable standing festive policy."
     },
     {

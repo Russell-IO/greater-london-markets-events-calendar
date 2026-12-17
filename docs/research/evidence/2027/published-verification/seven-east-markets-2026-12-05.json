@@ -314,6 +314,19 @@
       "outcome": "retrieved-page-text",
       "locator": "98–108, 117–121",
       "facts": "Council lists the Grove separately and publishes Markets Team contact 020 8475 8971; office hours are not the market schedule. No festive closure dates."
+    },
+    {
+      "id": "published:2026-12-17:48:wanstead-local-guide-recheck",
+      "sourceId": "source:https://madeinwanstead.com/posts/wanstead-market",
+      "url": "https://madeinwanstead.com/posts/wanstead-market",
+      "publisher": "Made in Wanstead",
+      "role": "secondary-visitor-guide",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "69–91, 171–175",
+      "facts": "Guide checked 6 November 2026 describes expected 2027 first-Sunday dates as unconfirmed, and says September 2027 may move to the festival weekend. It relies on Redbridge and Ace sources. No definite September 2027 exception."
     }
   ],
   "checks": [
@@ -1120,9 +1133,10 @@
         "published:2026-12-06:venue-scope:ace",
         "published:2026-12-16:860:wanstead-ace-current",
         "published:2026-12-16:860:wanstead-redbridge-current",
-        "published:2026-12-16:860:wanstead-guide-current"
+        "published:2026-12-16:860:wanstead-guide-current",
+        "published:2026-12-17:48:wanstead-local-guide-recheck"
       ],
-      "rationale": "Operator says first Sunday every month; September exception not established, nor exact holiday exclusions. Council explains the festival-related September displacement in 2026, but not a 2027 September date or an indefinite month closure. The first-Sunday ordinary pattern makes all three prior exact festive dates non-operative. Preserve September hold pending 2027 operator or council festival timetable; no promotion. Current operator, council and local guide still do not establish September 2027 displacement. A month hold is not a confirmed closure.",
+      "rationale": "Operator says first Sunday every month; September exception not established, nor exact holiday exclusions. Council explains the festival-related September displacement in 2026, but not a 2027 September date or an indefinite month closure. The first-Sunday ordinary pattern makes all three prior exact festive dates non-operative. Preserve September hold pending 2027 operator or council festival timetable; no promotion. Current operator, council and local guide still do not establish September 2027 displacement. A month hold is not a confirmed closure. Fresh guide recheck explicitly labels September displacement uncertain; operator still lists first Sunday and council's September 13 example relates to 2026.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1157,9 +1171,28 @@
             "published:2026-12-06:venue-scope:ace"
           ],
           "rationale": "Operator says first Sunday every month; September exception not established, nor exact holiday exclusions. Council explains the festival-related September displacement in 2026, but not a 2027 September date or an indefinite month closure. The first-Sunday ordinary pattern makes all three prior exact festive dates non-operative. Preserve September hold pending 2027 operator or council festival timetable; no promotion."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "months": [
+              9
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:seven-east:wansteadMarket",
+            "published:2026-12-06:venue-scope:redbridge",
+            "published:2026-12-06:venue-scope:wanstead-guide",
+            "published:2026-12-06:venue-scope:ace",
+            "published:2026-12-16:860:wanstead-ace-current",
+            "published:2026-12-16:860:wanstead-redbridge-current",
+            "published:2026-12-16:860:wanstead-guide-current"
+          ],
+          "rationale": "Operator says first Sunday every month; September exception not established, nor exact holiday exclusions. Council explains the festival-related September displacement in 2026, but not a 2027 September date or an indefinite month closure. The first-Sunday ordinary pattern makes all three prior exact festive dates non-operative. Preserve September hold pending 2027 operator or council festival timetable; no promotion. Current operator, council and local guide still do not establish September 2027 displacement. A month hold is not a confirmed closure."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Seek 2027 festival date and operator/council displaced market notice; review September hold."
     }
   ]

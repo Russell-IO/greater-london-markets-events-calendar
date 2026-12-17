@@ -418,6 +418,19 @@
       "outcome": "retrieved-page-text",
       "locator": "1–58, 59–194",
       "facts": "Council-linked local market directory retrieved successfully; lists stall and shop identities but does not publish a New Year opening or closure timetable."
+    },
+    {
+      "id": "published:2026-12-17:48:archway-town-centre",
+      "sourceId": "source:https://www.archwaylondon.com/archway-market",
+      "url": "https://www.archwaylondon.com/archway-market",
+      "publisher": "Archway Town Centre Group",
+      "role": "secondary-visitor-guide",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "52–66, 76–81",
+      "facts": "Town centre group lists Saturday 10:00–17:00 at Navigator Square and links the operator. No Christmas Day 2027 exception."
     }
   ],
   "checks": [
@@ -447,9 +460,10 @@
       "observationIds": [
         "published:2026-12-05:islington-eight",
         "published:2026-12-16:856:archway-council",
-        "published:2026-12-16:856:archway-operator"
+        "published:2026-12-16:856:archway-operator",
+        "published:2026-12-17:48:archway-town-centre"
       ],
-      "rationale": "Council and operator ordinary schedule descriptions do not establish the operative Christmas Day 2027 exclusion. Do not infer closure or opening from weekday recurrence.",
+      "rationale": "Council and operator ordinary schedule descriptions do not establish the operative Christmas Day 2027 exclusion. Do not infer closure or opening from weekday recurrence. Town centre group's visitor listing corroborates ordinary Saturday hours only.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -478,9 +492,24 @@
             "published:2026-12-05:islington-eight"
           ],
           "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-26; no new closure evidence, retained dates remain unestablished."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:islington-eight",
+            "published:2026-12-16:856:archway-council",
+            "published:2026-12-16:856:archway-operator"
+          ],
+          "rationale": "Council and operator ordinary schedule descriptions do not establish the operative Christmas Day 2027 exclusion. Do not infer closure or opening from weekday recurrence."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Review operator's dated Christmas 2027 schedule or explicitly applicable standing exception."
     },
     {

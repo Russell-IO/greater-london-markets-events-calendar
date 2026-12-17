@@ -388,5 +388,35 @@
     "reviewedOn": "2026-12-17",
     "revisitOn": "2026-12-23",
     "reason": "Await dated booking calendar or reviewed bounds correction."
+  },
+  {
+    "claimKey": "[\"brentfordProjectMarket\",\"explicit\",\"visitorLink\",\"https://www.goodapples.london/markets\"]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await browser-readable operator programme."
+  },
+  {
+    "claimKey": "[\"bostonManorFarmers\",\"explicit\",\"visitorLink\",\"https://www.goodapples.london/markets\"]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await browser-readable operator programme."
+  },
+  {
+    "claimKey": "[\"wansteadMarket\",\"normal\",\"exclusions\",{\"months\":[9]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await 2027 festival timetable and operator confirmation."
+  },
+  {
+    "claimKey": "[\"archwayMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await Christmas 2027 operator notice."
+  },
+  {
+    "claimKey": "[\"barnesFarmers\",\"normal\",\"exclusions\",{\"dates\":[\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await Christmas 2027 operator notice."
   }
 ]
