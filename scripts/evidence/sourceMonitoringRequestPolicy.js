@@ -48,9 +48,9 @@ function safeUrl(value){
  }catch{return null;}
 }
 
-export function reserveRequest({config,sourceId,url,kind,redirectDepth=0,approvals=[],addresses=[],ledger=[],runId,runStartedAt,now}){
+export function preflightMonitoringRequest({config,sourceId,url,kind,redirectDepth=0,approvals=[],ledger=[],runId,runStartedAt,now}){
  const b=config?.budget;
- if(!validBudget(b)||!Array.isArray(config?.sources)||!int(now,0,Number.MAX_SAFE_INTEGER)||
+ if(!validBudget(b)||!Array.isArray(config?.sources)||!int(now,0,8640000000000000)||
     !int(runStartedAt,0,now)||typeof runId!=="string"||!runId.trim()||
     !Array.isArray(ledger)||!Array.isArray(approvals))return fail("invalid-context");
  const asOf=new Date(now).toISOString().slice(0,10);
@@ -75,8 +75,6 @@ export function reserveRequest({config,sourceId,url,kind,redirectDepth=0,approva
     typeof a.reviewRef!=="string"||!a.reviewRef.trim()||
     !int(a.reviewedAt,0,now)||!int(a.expiresAt,now+1,Number.MAX_SAFE_INTEGER)||
     a.expiresAt-a.reviewedAt>7*dayMs)return fail("access-not-approved");
- // Reject a mixed DNS answer rather than silently choose a safe subset.
- if(!Array.isArray(addresses)||addresses.length===0||!addresses.every(publicIPv4))return fail("unsafe-dns");
  if(!ledger.every(x=>x&&typeof x.runId==="string"&&typeof x.hostname==="string"&&
     int(x.at,0,now)&&typeof x.reservationId==="string"))return fail("invalid-ledger");
  if(new Set(ledger.map(x=>x.reservationId)).size!==ledger.length)return fail("invalid-ledger");
@@ -88,5 +86,14 @@ export function reserveRequest({config,sourceId,url,kind,redirectDepth=0,approva
  if(sameHost.some(x=>now-x.at<b.minHostSpacingSeconds*1000))return fail("host-spacing");
  const reservation={reservationId:runId+":"+ledger.filter(x=>x.runId===runId).length,runId,at:now,hostname:parsed.hostname,sourceId,kind};
  if(ledger.some(x=>x.reservationId===reservation.reservationId))return fail("invalid-ledger");
- return {allowed:true,reservation,request:{url,pinnedAddress:addresses[0],hostname:parsed.hostname,method:"GET",timeoutMs:Math.min(b.timeoutSeconds*1000,b.maxRunMinutes*60000-(now-runStartedAt)),maxResponseBytes:b.maxResponseBytes,followRedirects:false}};
+ return {allowed:true,reservation,request:{url,hostname:parsed.hostname,method:"GET",timeoutMs:Math.min(b.timeoutSeconds*1000,b.maxRunMinutes*60000-(now-runStartedAt)),maxResponseBytes:b.maxResponseBytes,followRedirects:false}};
+}
+
+export function reserveRequest(context){
+ const decision=preflightMonitoringRequest(context);
+ if(!decision.allowed)return decision;
+ const addresses=context.addresses;
+ // No DNS result may authorize a request if any returned A record is unsafe.
+ if(!Array.isArray(addresses)||!addresses.length||addresses.length>64||!addresses.every(publicIPv4))return fail("unsafe-dns");
+ return {...decision,request:{...decision.request,pinnedAddress:addresses[0]}};
 }
