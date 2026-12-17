@@ -301,6 +301,19 @@
       "outcome": "retrieved-page-text",
       "locator": "137–146",
       "facts": "Council confirms regular Saturday market alongside lights switch-on on 5 December 2026. Switch-on 15:45–17:00 is a separate event; no Christmas 2027 trading decision."
+    },
+    {
+      "id": "published:2026-12-17:48:grove-licensing-contact",
+      "sourceId": "source:https://www.newham.gov.uk/business-licensing-regulation/market-trading-licences/1",
+      "url": "https://www.newham.gov.uk/business-licensing-regulation/market-trading-licences/1",
+      "publisher": "Newham Council",
+      "role": "primary-market-authority",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "98–108, 117–121",
+      "facts": "Council lists the Grove separately and publishes Markets Team contact 020 8475 8971; office hours are not the market schedule. No festive closure dates."
     }
   ],
   "checks": [
@@ -779,9 +792,10 @@
         "published:2026-12-05:seven-east:theGroveMarket",
         "published:2026-12-16:860:grove-council",
         "published:2026-12-16:860:grove-historical-festive",
-        "published:2026-12-16:860:grove-current-festive-overview"
+        "published:2026-12-16:860:grove-current-festive-overview",
+        "published:2026-12-17:48:grove-licensing-contact"
       ],
-      "rationale": "Exact 2027 holiday exclusion list not established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-26. No new closure evidence or promotion; remaining operative dates require review. Historical council table identifies Christmas 2025 and New Year 2026 closures and Boxing Day trading, but latest council overview lacks market table. No promotion for 2027.",
+      "rationale": "Exact 2027 holiday exclusion list not established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-26. No new closure evidence or promotion; remaining operative dates require review. Historical council table identifies Christmas 2025 and New Year 2026 closures and Boxing Day trading, but latest council overview lacks market table. No promotion for 2027. Additional directory or council contact evidence identifies an enquiry route but does not establish either selected holiday closure.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -811,9 +825,26 @@
             "published:2026-12-05:seven-east:theGroveMarket"
           ],
           "rationale": "Exact 2027 holiday exclusion list not established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-26. No new closure evidence or promotion; remaining operative dates require review."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:seven-east:theGroveMarket",
+            "published:2026-12-16:860:grove-council",
+            "published:2026-12-16:860:grove-historical-festive",
+            "published:2026-12-16:860:grove-current-festive-overview"
+          ],
+          "rationale": "Exact 2027 holiday exclusion list not established. Structural scope reconciliation against the supported ordinary weekday pattern removes only non-operative dates: 2027-12-26. No new closure evidence or promotion; remaining operative dates require review. Historical council table identifies Christmas 2025 and New Year 2026 closures and Boxing Day trading, but latest council overview lacks market table. No promotion for 2027."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Seek current market-specific New Year 2027 and Christmas 2027 timetable."
     },
     {

@@ -328,5 +328,35 @@
     "reviewedOn": "2026-12-17",
     "revisitOn": "2026-12-23",
     "reason": "Await Camden market team holiday notice."
+  },
+  {
+    "claimKey": "[\"tachbrookStreetMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await authoritative market-specific festive timetable or direct operator confirmation."
+  },
+  {
+    "claimKey": "[\"theGroveMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await authoritative market-specific festive timetable or direct operator confirmation."
+  },
+  {
+    "claimKey": "[\"walthamstowMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await authoritative market-specific festive timetable or direct operator confirmation."
+  },
+  {
+    "claimKey": "[\"watneyMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await authoritative market-specific festive timetable or direct operator confirmation."
+  },
+  {
+    "claimKey": "[\"whitechapelMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await authoritative market-specific festive timetable or direct operator confirmation."
   }
 ]
