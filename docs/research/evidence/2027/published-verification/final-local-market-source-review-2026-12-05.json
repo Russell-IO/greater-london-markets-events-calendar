@@ -600,6 +600,32 @@
       "outcome": "page-inaccessible-via-retrieval-tool",
       "locator": "Direct retrieval: zero readable lines",
       "facts": "Alternate What's On page also returned zero readable lines; cannot substitute it for the published markets link."
+    },
+    {
+      "id": "published:2026-12-17:937:good-apples-owner-browser",
+      "url": "https://www.goodapples.london/markets",
+      "publisher": "Good Apples",
+      "locator": "Owner-provided rendered browser screenshot, address bar goodapples.london/markets, All filter",
+      "facts": "Owner supplied screenshot after opening requested link; visible final hostname is non-www (redirect chain not captured). Boston Manor Walled Garden farmers market 6 Mar, 3 Apr, 1 May, 5 Jun, 3 Jul 2027 09:30–14:30; Brentford Project Bradshaw Yard 27 Feb, 13/27 Mar, 10/24 Apr, 8/22 May, 12/26 Jun, 10/24 Jul 09:30–15:00. Arts & Crafts dates coming soon.",
+      "sourceId": "source:https://www.goodapples.london/markets",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text"
+    },
+    {
+      "id": "published:2026-12-17:937:makers-owner-browser",
+      "url": "https://localmakers.uk/markets",
+      "publisher": "Local Makers Market",
+      "locator": "Three owner-provided rendered browser screenshots, 2027 market dates tab, February–December; address bar localmakers.uk/markets?utm (query truncated)",
+      "facts": "London listings: Abney Public Hall Stoke Newington 6–7 Feb, 3–4 Jul, 20–21 Nov; Christchurch Hall Wanstead 27 Nov, all 11:00–16:00. Norwich and Cambridge outside scope. Corner Corner dates 3 Apr, 1 May, 5 Jun, 3 Jul, 7 Aug, 4 Sep not listed as Corner Corner in current visitor programme; separate indexed venue listing conflicts. July 4 Abney missing from current calendar. Absence not proof of cancellation. Browser screenshots supplied in response to exact requested URL; full query/redirect chain not captured.",
+      "sourceId": "source:https://localmakers.uk/markets",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text"
     }
   ],
   "checks": [
@@ -841,27 +867,11 @@
         "2027-11-21",
         "2027-11-27"
       ],
-      "status": "not-established",
+      "status": "supported",
       "observationIds": [
-        "published:2026-12-05:local-market-review:makers-live",
-        "published:2026-12-06:evening-link-recheck:makers",
-        "published:2026-12-06:evening-link-recheck:makers-www",
-        "published:2026-12-06:late-material:local-makers",
-        "published:2026-12-06:late-material:local-makers-root",
-        "published:2026-12-06:late-material:local-makers-corner",
-        "published:2026-12-06:hackney-public-holiday:makers-apply",
-        "published:2026-12-06:venue-scope:makers-archive",
-        "published:2026-12-06:venue-scope:makers-setup",
-        "published:2026-12-16:858:makers-index-current",
-        "published:2026-12-16:858:makers-direct-current",
-        "published:2026-12-16:858:makers-www-current",
-        "published:2026-12-16:858:makers-apply-market-index",
-        "published:2026-12-16:858:makers-apply-index-current",
-        "published:2026-12-16:858:makers-apply-direct-current",
-        "published:2026-12-16:858:makers-corner-index-current",
-        "published:2026-12-17:48:makers-visitor-recheck"
+        "published:2026-12-17:937:makers-owner-browser"
       ],
-      "rationale": "Direct page extraction returned no readable lines; indexed visitor timetable is available but live page content not verified. Repeat direct retrieval including alternate host or public programme did not yield readable content; no promotion. Fresh alternative visitor and venue pages returned zero readable lines; no promotion. Alternative trader application also returned no readable lines; no visitor link promotion. Alternative archive and trader setup links from independently retrieved local guide did not yield readable text; not a substitute for verifying live visitor URL. Exact visitor URL and alternate hostname still yield no readable content. Indexed application versions differ on Corner Corner dates, while indexed venue page lists them. Retain as a possible schedule change lead, not a cancellation or confirmation; no substitution of trader application for visitor link. Direct recheck still returns zero readable lines. Do not treat index visibility as verification; retain browser/operator review trigger.",
+      "rationale": "Owner-assisted rendered browser screenshot verifies relevant public visitor page and named market content. Automated retrieval limitation remains recorded in history. Visitor link verification is distinct from reconciling conflicting Corner Corner dates and missing 4 July Abney occurrence.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -978,10 +988,47 @@
             "2027-11-21",
             "2027-11-27"
           ]
+        },
+        {
+          "reviewedOn": "2026-12-17",
+          "status": "not-established",
+          "value": "https://localmakers.uk/markets",
+          "dates": [
+            "2027-02-06",
+            "2027-02-07",
+            "2027-04-03",
+            "2027-05-01",
+            "2027-06-05",
+            "2027-07-03",
+            "2027-08-07",
+            "2027-09-04",
+            "2027-11-20",
+            "2027-11-21",
+            "2027-11-27"
+          ],
+          "observationIds": [
+            "published:2026-12-05:local-market-review:makers-live",
+            "published:2026-12-06:evening-link-recheck:makers",
+            "published:2026-12-06:evening-link-recheck:makers-www",
+            "published:2026-12-06:late-material:local-makers",
+            "published:2026-12-06:late-material:local-makers-root",
+            "published:2026-12-06:late-material:local-makers-corner",
+            "published:2026-12-06:hackney-public-holiday:makers-apply",
+            "published:2026-12-06:venue-scope:makers-archive",
+            "published:2026-12-06:venue-scope:makers-setup",
+            "published:2026-12-16:858:makers-index-current",
+            "published:2026-12-16:858:makers-direct-current",
+            "published:2026-12-16:858:makers-www-current",
+            "published:2026-12-16:858:makers-apply-market-index",
+            "published:2026-12-16:858:makers-apply-index-current",
+            "published:2026-12-16:858:makers-apply-direct-current",
+            "published:2026-12-16:858:makers-corner-index-current",
+            "published:2026-12-17:48:makers-visitor-recheck"
+          ],
+          "rationale": "Direct page extraction returned no readable lines; indexed visitor timetable is available but live page content not verified. Repeat direct retrieval including alternate host or public programme did not yield readable content; no promotion. Fresh alternative visitor and venue pages returned zero readable lines; no promotion. Alternative trader application also returned no readable lines; no visitor link promotion. Alternative archive and trader setup links from independently retrieved local guide did not yield readable text; not a substitute for verifying live visitor URL. Exact visitor URL and alternate hostname still yield no readable content. Indexed application versions differ on Corner Corner dates, while indexed venue page lists them. Retain as a possible schedule change lead, not a cancellation or confirmation; no substitution of trader application for visitor link. Direct recheck still returns zero readable lines. Do not treat index visibility as verification; retain browser/operator review trigger."
         }
       ],
-      "reviewedOn": "2026-12-17",
-      "nextReviewTrigger": "Obtain readable visitor programme via browser or operator, reconcile Corner Corner dates before any change."
+      "reviewedOn": "2026-12-17"
     },
     {
       "productionId": "localMakers",
@@ -1172,25 +1219,11 @@
         "2027-06-05",
         "2027-07-03"
       ],
-      "status": "not-established",
+      "status": "supported",
       "observationIds": [
-        "published:2026-12-05:local-market-review:good-live",
-        "published:2026-12-05:local-market-review:good-index",
-        "published:2026-12-06:access-recheck:market-attempt",
-        "published:2026-12-06:access-recheck:garden-attempt",
-        "published:2026-12-06:evening-link-recheck:goodapples",
-        "published:2026-12-06:evening-link-recheck:goodapples-alt",
-        "published:2026-12-06:evening-link-recheck:goodapples-whats-on",
-        "published:2026-12-06:evening-material:goodapples-markets",
-        "published:2026-12-06:late-material:goodapples",
-        "published:2026-12-06:late-material:goodapples-garden",
-        "published:2026-12-06:venue-scope:boston-news",
-        "published:2026-12-16:856:goodapples-direct",
-        "published:2026-12-16:856:goodapples-index",
-        "published:2026-12-17:48:good-apples-direct-recheck",
-        "published:2026-12-17:48:good-apples-whats-on-recheck"
+        "published:2026-12-17:937:good-apples-owner-browser"
       ],
-      "rationale": "Direct extraction again returns zero readable lines; indexed content still includes 2027 market listings. Do not certify the exact live link from index alone. Fresh direct retrieval of the markets page and alternate What's On page failed; no visitor-link promotion.",
+      "rationale": "Owner-assisted rendered browser screenshot verifies relevant public visitor page and named market content. Automated retrieval limitation remains recorded in history. Visible final hostname is non-www; requested www URL supplied to owner, redirect chain not captured.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1316,10 +1349,39 @@
             "2027-06-05",
             "2027-07-03"
           ]
+        },
+        {
+          "reviewedOn": "2026-12-17",
+          "status": "not-established",
+          "value": "https://www.goodapples.london/markets",
+          "dates": [
+            "2027-03-06",
+            "2027-04-03",
+            "2027-05-01",
+            "2027-06-05",
+            "2027-07-03"
+          ],
+          "observationIds": [
+            "published:2026-12-05:local-market-review:good-live",
+            "published:2026-12-05:local-market-review:good-index",
+            "published:2026-12-06:access-recheck:market-attempt",
+            "published:2026-12-06:access-recheck:garden-attempt",
+            "published:2026-12-06:evening-link-recheck:goodapples",
+            "published:2026-12-06:evening-link-recheck:goodapples-alt",
+            "published:2026-12-06:evening-link-recheck:goodapples-whats-on",
+            "published:2026-12-06:evening-material:goodapples-markets",
+            "published:2026-12-06:late-material:goodapples",
+            "published:2026-12-06:late-material:goodapples-garden",
+            "published:2026-12-06:venue-scope:boston-news",
+            "published:2026-12-16:856:goodapples-direct",
+            "published:2026-12-16:856:goodapples-index",
+            "published:2026-12-17:48:good-apples-direct-recheck",
+            "published:2026-12-17:48:good-apples-whats-on-recheck"
+          ],
+          "rationale": "Direct extraction again returns zero readable lines; indexed content still includes 2027 market listings. Do not certify the exact live link from index alone. Fresh direct retrieval of the markets page and alternate What's On page failed; no visitor-link promotion."
         }
       ],
-      "reviewedOn": "2026-12-17",
-      "nextReviewTrigger": "Use owner-assisted ordinary browser verification of exact URL and Boston Manor 2027 market content, or obtain directly readable official replacement. Avoid repetitive automated retries until access changes."
+      "reviewedOn": "2026-12-17"
     },
     {
       "productionId": "brentfordProjectMarket",
@@ -1471,25 +1533,11 @@
         "2027-07-10",
         "2027-07-24"
       ],
-      "status": "not-established",
+      "status": "supported",
       "observationIds": [
-        "published:2026-12-05:local-market-review:good-live",
-        "published:2026-12-05:local-market-review:good-index",
-        "published:2026-12-06:access-recheck:market-attempt",
-        "published:2026-12-06:access-recheck:garden-attempt",
-        "published:2026-12-06:evening-link-recheck:goodapples",
-        "published:2026-12-06:evening-link-recheck:goodapples-alt",
-        "published:2026-12-06:evening-link-recheck:goodapples-whats-on",
-        "published:2026-12-06:evening-material:goodapples-markets",
-        "published:2026-12-06:late-material:goodapples",
-        "published:2026-12-06:late-material:goodapples-garden",
-        "published:2026-12-06:market-specific-late:brentford-venue",
-        "published:2026-12-16:856:goodapples-direct",
-        "published:2026-12-16:856:goodapples-index",
-        "published:2026-12-17:48:good-apples-direct-recheck",
-        "published:2026-12-17:48:good-apples-whats-on-recheck"
+        "published:2026-12-17:937:good-apples-owner-browser"
       ],
-      "rationale": "Direct extraction again returns zero readable lines; indexed content still includes 2027 market listings. Do not certify the exact live link from index alone. Fresh direct retrieval of the markets page and alternate What's On page failed; no visitor-link promotion.",
+      "rationale": "Owner-assisted rendered browser screenshot verifies relevant public visitor page and named market content. Automated retrieval limitation remains recorded in history. Visible final hostname is non-www; requested www URL supplied to owner, redirect chain not captured.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1640,10 +1688,45 @@
             "2027-07-10",
             "2027-07-24"
           ]
+        },
+        {
+          "reviewedOn": "2026-12-17",
+          "status": "not-established",
+          "value": "https://www.goodapples.london/markets",
+          "dates": [
+            "2027-02-27",
+            "2027-03-13",
+            "2027-03-27",
+            "2027-04-10",
+            "2027-04-24",
+            "2027-05-08",
+            "2027-05-22",
+            "2027-06-12",
+            "2027-06-26",
+            "2027-07-10",
+            "2027-07-24"
+          ],
+          "observationIds": [
+            "published:2026-12-05:local-market-review:good-live",
+            "published:2026-12-05:local-market-review:good-index",
+            "published:2026-12-06:access-recheck:market-attempt",
+            "published:2026-12-06:access-recheck:garden-attempt",
+            "published:2026-12-06:evening-link-recheck:goodapples",
+            "published:2026-12-06:evening-link-recheck:goodapples-alt",
+            "published:2026-12-06:evening-link-recheck:goodapples-whats-on",
+            "published:2026-12-06:evening-material:goodapples-markets",
+            "published:2026-12-06:late-material:goodapples",
+            "published:2026-12-06:late-material:goodapples-garden",
+            "published:2026-12-06:market-specific-late:brentford-venue",
+            "published:2026-12-16:856:goodapples-direct",
+            "published:2026-12-16:856:goodapples-index",
+            "published:2026-12-17:48:good-apples-direct-recheck",
+            "published:2026-12-17:48:good-apples-whats-on-recheck"
+          ],
+          "rationale": "Direct extraction again returns zero readable lines; indexed content still includes 2027 market listings. Do not certify the exact live link from index alone. Fresh direct retrieval of the markets page and alternate What's On page failed; no visitor-link promotion."
         }
       ],
-      "reviewedOn": "2026-12-17",
-      "nextReviewTrigger": "Use owner-assisted ordinary browser verification of exact URL and Brentford Project 2027 market content, or obtain directly readable official replacement. Avoid repetitive automated retries until access changes."
+      "reviewedOn": "2026-12-17"
     }
   ]
 }
