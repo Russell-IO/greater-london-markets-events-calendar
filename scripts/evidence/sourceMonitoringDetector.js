@@ -33,6 +33,7 @@ export function pilotDisposition(config,sourceId,asOf){
 function retrievalClass(result){
  if(result.kind==="timeout")return "timeout";
  if(result.kind==="network-error")return "network-error";
+ if(result.kind==="invalid-response")return "invalid-response";
  if(result.kind==="access-refused")return "access-refused";
  if(result.kind==="budget-deferred")return "budget-deferred";
  if(result.kind!=="http"||!Number.isInteger(result.status)||result.status<100||result.status>599)throw Error("Invalid retrieval result");
