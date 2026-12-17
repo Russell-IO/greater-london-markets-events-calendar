@@ -210,6 +210,19 @@
       "outcome": "retrieved-page-text",
       "locator": "52–55,63–80",
       "facts": "Ordinary Saturday 09:00–17:00, Sunday 10:00–17:00; council booking/contact guidance, no explicit festive exceptions."
+    },
+    {
+      "id": "published:2026-12-17:48:broadway-bmtra-contact",
+      "sourceId": "source:https://broadwaymarket.co.uk/contact/",
+      "url": "https://broadwaymarket.co.uk/contact/",
+      "publisher": "Broadway Market Traders and Residents Association",
+      "role": "secondary-visitor-guide",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "23–45, 51–57",
+      "facts": "Association contact page distinguishes street operation from market stalls; states market operates 52 weeks yearly with Saturday 09:00–17:00 and Sunday 10:00–16:00. Footer copyright 2019; no explicit Christmas 2027 timetable. Hackney Council handles stall applications."
     }
   ],
   "checks": [
@@ -531,9 +544,10 @@
       "status": "not-established",
       "observationIds": [
         "published:2026-12-05:borough-broadway-six:broadway",
-        "published:2026-12-16:856:broadway-council"
+        "published:2026-12-16:856:broadway-council",
+        "published:2026-12-17:48:broadway-bmtra-contact"
       ],
-      "rationale": "Council's ordinary weekend schedule does not establish 25 or 26 December 2027 closures.",
+      "rationale": "Council's ordinary weekend schedule does not establish 25 or 26 December 2027 closures. Association's standing 52-week description is contrary evidence to the assumed Christmas closures but does not establish either specific 2027 date. Council remains market authority.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -563,9 +577,24 @@
             "published:2026-12-05:borough-broadway-six:broadway"
           ],
           "rationale": "No year-specific holiday exception in council page; active-date exclusions require independent support. Structural reconciliation against supported ordinary weekdays/ordinal removes only 2027-01-01; these cannot suppress a normal occurrence. Operative exclusion remains unestablished."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-25",
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:borough-broadway-six:broadway",
+            "published:2026-12-16:856:broadway-council"
+          ],
+          "rationale": "Council's ordinary weekend schedule does not establish 25 or 26 December 2027 closures."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Check market-specific festive trading schedule or explicit applicable holiday policy closer to December 2027."
     },
     {

@@ -431,6 +431,19 @@
       "outcome": "retrieved-page-text",
       "locator": "52–66, 76–81",
       "facts": "Town centre group lists Saturday 10:00–17:00 at Navigator Square and links the operator. No Christmas Day 2027 exception."
+    },
+    {
+      "id": "published:2026-12-17:48:camden-passage-individual-attempt",
+      "sourceId": "source:https://www.camdenpassageislington.co.uk/markets/camden-passage-market/",
+      "url": "https://www.camdenpassageislington.co.uk/markets/camden-passage-market/",
+      "publisher": "Camden Passage Islington",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "page-inaccessible-via-retrieval-tool",
+      "locator": "Direct retrieval returned inaccessible error",
+      "facts": "Individual market page could not be opened. Search-indexed excerpt describes Wednesday/Saturday trading; the separate markets page is indexed with a Christmas 2026 notice but direct access also failed. Neither establishes Christmas 2027."
     }
   ],
   "checks": [
@@ -604,9 +617,10 @@
         "published:2026-12-16:856:camden-passage-council",
         "published:2026-12-16:856:camden-passage-festive-index",
         "published:2026-12-16:856:camden-passage-www-attempt",
-        "published:2026-12-16:856:camden-passage-alt"
+        "published:2026-12-16:856:camden-passage-alt",
+        "published:2026-12-17:48:camden-passage-individual-attempt"
       ],
-      "rationale": "Council ordinary trading and a historical indexed festive notice for 2026 do not establish the operative Christmas Day 2027 exclusion. Direct festive text retrieval incomplete.",
+      "rationale": "Council ordinary trading and a historical indexed festive notice for 2026 do not establish the operative Christmas Day 2027 exclusion. Direct festive text retrieval incomplete. Fresh individual market and general markets page retrieval attempts failed; no new closure evidence.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -635,9 +649,26 @@
             "published:2026-12-05:islington-eight"
           ],
           "rationale": "Council page does not give a specific 2027 holiday closure policy; do not infer closure from bank holiday alone. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-26; no new closure evidence, retained dates remain unestablished."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:islington-eight",
+            "published:2026-12-16:856:camden-passage-council",
+            "published:2026-12-16:856:camden-passage-festive-index",
+            "published:2026-12-16:856:camden-passage-www-attempt",
+            "published:2026-12-16:856:camden-passage-alt"
+          ],
+          "rationale": "Council ordinary trading and a historical indexed festive notice for 2026 do not establish the operative Christmas Day 2027 exclusion. Direct festive text retrieval incomplete."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Obtain readable market-specific Christmas 2027 notice or applicable standing policy; ordinary browser if needed."
     },
     {

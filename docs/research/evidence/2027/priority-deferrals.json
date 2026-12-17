@@ -418,5 +418,35 @@
     "reviewedOn": "2026-12-17",
     "revisitOn": "2026-12-23",
     "reason": "Await Christmas 2027 operator notice."
+  },
+  {
+    "claimKey": "[\"broadwayMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-12-25\",\"2027-12-26\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await specific Christmas 2027 council timetable; association's 52-week rule is contrary context."
+  },
+  {
+    "claimKey": "[\"brockleyMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await dated operator holiday notice."
+  },
+  {
+    "claimKey": "[\"brookGreenFarmers\",\"normal\",\"exclusions\",{\"dates\":[\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await dated operator holiday notice."
+  },
+  {
+    "claimKey": "[\"camberwellGreenMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await dated independent market operator holiday notice."
+  },
+  {
+    "claimKey": "[\"camdenPassageMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-12-25\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Await browser-readable operator Christmas 2027 notice."
   }
 ]

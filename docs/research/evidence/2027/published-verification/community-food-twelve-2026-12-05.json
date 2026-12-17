@@ -444,6 +444,19 @@
       "outcome": "retrieved-page-text",
       "locator": "28–39, 48–52",
       "facts": "Weekly Saturday 10:00–15:00 in Telegraph Hill lower park; no Christmas Day 2027 closure notice or explicit standing exception."
+    },
+    {
+      "id": "published:2026-12-17:48:brockley-farmmarkets-directory",
+      "sourceId": "source:https://farmmarkets.co.uk/farmers-markets/brockley-market",
+      "url": "https://farmmarkets.co.uk/farmers-markets/brockley-market",
+      "publisher": "Farm Markets",
+      "role": "secondary-visitor-guide",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "21–31, 47–103, 118–122",
+      "facts": "Directory describes weekly Saturday 10:00–14:00 trading at Lewisham College car park. Retrieved dated schedule starts 29 August 2026 and ends 14 November; no Christmas 2027 edition or closure."
     }
   ],
   "checks": [
@@ -777,9 +790,10 @@
       "status": "not-established",
       "observationIds": [
         "published:2026-12-05:community-food-twelve:lewisham",
-        "published:2026-12-16:856:brockley-operator"
+        "published:2026-12-16:856:brockley-operator",
+        "published:2026-12-17:48:brockley-farmmarkets-directory"
       ],
-      "rationale": "Direct operator retrieval exposes predominantly images and navigation rather than a dated holiday timetable. Prior ordinary schedule does not establish 25 December 2027 closure; no inference from missing text.",
+      "rationale": "Direct operator retrieval exposes predominantly images and navigation rather than a dated holiday timetable. Prior ordinary schedule does not establish 25 December 2027 closure; no inference from missing text. Additional directory corroborates ordinary Saturday schedule only; retrieved dates do not reach Christmas 2027.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -808,9 +822,23 @@
             "published:2026-12-05:community-food-twelve:lewisham"
           ],
           "rationale": "Inspected page does not establish the complete exact 2027 holiday closure list. Applicable dates need confirmation; nonmatching weekdays can be removed in correction pass. Structural reconciliation only, using existing retrieved ordinary recurrence evidence; no new holiday source or status promotion. Structural review against supported ordinary weekdays removes only 2027-01-01, 2027-12-26, which cannot suppress a rendered normal occurrence. Operative dates remain unconfirmed."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:community-food-twelve:lewisham",
+            "published:2026-12-16:856:brockley-operator"
+          ],
+          "rationale": "Direct operator retrieval exposes predominantly images and navigation rather than a dated holiday timetable. Prior ordinary schedule does not establish 25 December 2027 closure; no inference from missing text."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Check accessible operator festive announcement or obtain ordinary-browser/direct organiser confirmation of Christmas Day 2027."
     },
     {

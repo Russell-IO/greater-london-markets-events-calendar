@@ -146,6 +146,19 @@
       "outcome": "retrieved-page-text",
       "locator": "4–17, 37–49",
       "facts": "Ordinary Saturday market 09:30–15:00 at New Kings Road School, Fulham. No specific Christmas Day 2027 exclusion stated."
+    },
+    {
+      "id": "published:2026-12-17:48:camberwell-operator-contact",
+      "sourceId": "source:https://www.urban-farmers-market.co.uk/contact/",
+      "url": "https://www.urban-farmers-market.co.uk/contact/",
+      "publisher": "Urban Farmers' Market",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "6–24, 28–40",
+      "facts": "Operator's contact page identifies Camberwell Green Farmers Market and public contact emails and phone. No holiday trading decision stated."
     }
   ],
   "checks": [
@@ -652,9 +665,10 @@
         "published:2026-12-06:standing-holiday:southwark-fulham-southwark",
         "published:2026-12-06:trader-policy-reconciliation:southwark-licence",
         "published:2026-12-16:856:camberwell-council",
-        "published:2026-12-16:856:camberwell-operator"
+        "published:2026-12-16:856:camberwell-operator",
+        "published:2026-12-17:48:camberwell-operator-contact"
       ],
-      "rationale": "Council explicitly links the independent market operator; both describe ordinary Saturday trading. Neither establishes Christmas Day 2027 closure, and the archived street-trader licence conditions cannot automatically be applied to this privately operated market.",
+      "rationale": "Council explicitly links the independent market operator; both describe ordinary Saturday trading. Neither establishes Christmas Day 2027 closure, and the archived street-trader licence conditions cannot automatically be applied to this privately operated market. Operator contact page provides a direct enquiry route but no specific Christmas 2027 exception.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -715,9 +729,26 @@
             "published:2026-12-06:trader-policy-reconciliation:southwark-licence"
           ],
           "rationale": "Ordinary opening pattern does not establish exact holiday exclusions for 2027. June 2026 licensed-location schedule lists Canada Water and Camberwell Green Mon–Sat, but exact visitor-facing market scope needs checking (Deal Porter public directory advertises daily trading; Camberwell Green may be independently operated). Do not automatically apply the street-trader licence condition to all market activity. Structural reconciliation against supported ordinary weekdays removes only 2027-01-01, 2027-12-26; these cannot suppress a normal occurrence. Retained dates remain unestablished. Archived licence clause 36 provides a conditional standing restriction but scope and current applicability to these two exact market identities are not established; no promotion."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:fulham-southwark:camberwellGreenMarket",
+            "published:2026-12-06:standing-holiday:southwark-fulham-southwark",
+            "published:2026-12-06:trader-policy-reconciliation:southwark-licence",
+            "published:2026-12-16:856:camberwell-council",
+            "published:2026-12-16:856:camberwell-operator"
+          ],
+          "rationale": "Council explicitly links the independent market operator; both describe ordinary Saturday trading. Neither establishes Christmas Day 2027 closure, and the archived street-trader licence conditions cannot automatically be applied to this privately operated market."
         }
       ],
-      "reviewedOn": "2026-12-16",
+      "reviewedOn": "2026-12-17",
       "nextReviewTrigger": "Seek operator's dated Christmas 2027 notice or explicit applicable standing holiday policy."
     },
     {
