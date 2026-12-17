@@ -4,6 +4,7 @@ import {mkdtemp,mkdir,writeFile,readFile,rm} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {EventEmitter} from "node:events";
+import {initializeMonitoringRunJournal,createMonitoringRunJournal,replayMonitoringRunJournal} from "../scripts/evidence/sourceMonitoringRunJournal.js";
 import {executeMonitoringRun} from "../scripts/evidence/sourceMonitoringRunner.js";
 import {createMonitoringLedger,initializeMonitoringLedger} from "../scripts/evidence/sourceMonitoringLedger.js";
 import {createCanonicalMonitoringTransaction} from "../scripts/evidence/sourceMonitoringCanonicalTransaction.js";
@@ -105,4 +106,30 @@ test("unconfirmed source intent prevents all network activity",async()=>{
  input.recordCheckpoint=async event=>event.type==="run-started";
  await expect(executeMonitoringRun(input)).rejects.toThrow("checkpoint not confirmed");
  expect(input.request).not.toHaveBeenCalled();
+});
+
+test("actual durable run journal prevents duplicate run after successful execution",async()=>{
+ const {input}=fixture();
+ const path=join(root,"runs.json");
+ await initializeMonitoringRunJournal(path);
+ const journal=createMonitoringRunJournal(path);
+ const result=await executeMonitoringRun({...input,...journal});
+ const restarted=createMonitoringRunJournal(path);
+ const state=replayMonitoringRunJournal(await restarted.read())[0];
+ expect(state.status).toBe("finished");
+ expect(state.outcomes.map(o=>o.observationId)).toEqual(result.outcomes.map(o=>o.observationId));
+ await expect(executeMonitoringRun({...input,...restarted})).rejects.toThrow("already started");
+ expect(input.request).toHaveBeenCalledTimes(4);
+});
+test("actual journal blocks new run after unconfirmed evidence until reconciliation",async()=>{
+ const {input}=fixture();
+ const path=join(root,"runs.json");
+ await initializeMonitoringRunJournal(path);
+ const journal=createMonitoringRunJournal(path);
+ await expect(executeMonitoringRun({...input,...journal,appendEvidence:async()=>false})).rejects.toThrow("execution unconfirmed");
+ const restarted=createMonitoringRunJournal(path);
+ expect(replayMonitoringRunJournal(await restarted.read())[0].status).toBe("failed");
+ await expect(executeMonitoringRun({...input,...restarted,runId:"next"})).rejects.toThrow("Unresolved");
+ expect(input.request).toHaveBeenCalledTimes(2);
+ expect(await input.readLedger()).toHaveLength(2);
 });
