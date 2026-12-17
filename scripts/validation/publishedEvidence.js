@@ -29,6 +29,18 @@ export function validatePublishedObservation(o) {
         return "monitoring access evidence";
     }
     const hex=v=>typeof v==="string"&&/^[a-f0-9]{64}$/.test(v);
+    if(m?.robotsCheck!==undefined){
+      const c=m.robotsCheck;
+      if(!c||c.url!==new URL(o.url).origin+"/robots.txt"||
+         !Number.isSafeInteger(c.checkedAt)||c.checkedAt<0||c.checkedAt>Date.parse(m.consultedAt)||
+         !["http","access-refused","budget-deferred","network-error","timeout","invalid-response"].includes(c.kind)||
+         (c.kind==="http"?(!Number.isInteger(c.status)||c.status<100||c.status>599):c.status!==null)||
+         !text(c.reason)||c.reason.length>120||
+         (c.rawDigest!==null&&(!hex(c.rawDigest)||c.kind!=="http"||c.status!==200))||
+         Object.keys(c).some(k=>!["url","checkedAt","kind","status","reason","rawDigest"].includes(k))||
+         (m.accessEvidence&&(c.rawDigest!==m.accessEvidence.rawDigest||c.kind!=="http"||c.status!==200)))
+        return "monitoring robots check";
+    }
     if(!m||m.schemaVersion!==1||!/^monitoring:[a-f0-9]{64}$/.test(o.id)||
        !text(m.anchorObservationId)||m.anchorObservationId.startsWith("monitoring:")||
        m.editorialStatus!=="not-reviewed"||m.targetYear!==2027||

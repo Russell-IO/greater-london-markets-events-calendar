@@ -5,6 +5,7 @@ import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {createHash} from "node:crypto";
 import {EventEmitter} from "node:events";
+import {monitorSourceWithRobots} from "../scripts/evidence/sourceMonitoringSequence.js";
 import {monitorOneSource} from "../scripts/evidence/sourceMonitoringPipeline.js";
 import {createMonitoringLedger,initializeMonitoringLedger} from "../scripts/evidence/sourceMonitoringLedger.js";
 import {createCanonicalMonitoringTransaction} from "../scripts/evidence/sourceMonitoringCanonicalTransaction.js";
@@ -67,4 +68,72 @@ test("charges a synthetic retrieval, persists its evidence, and enforces budget 
  const stored=JSON.parse(await readFile(batchPath,"utf8"));
  expect(stored.observations.slice(1)).toEqual([first.observation,second.observation]);
  expect(stored.checks).toEqual([]);
+});
+
+function sequenceFixture({robotsStatus=200,robotsRules="User-agent: *\nDisallow:\n",advance=true,expiry=60000}={}){
+ let at=now;
+ const robotsBody=Buffer.from(robotsRules);
+ const page=Buffer.from("<h1>Festive opening times 2026</h1><p>Normal opening hours apply.</p><p>The following exceptions apply:</p><p>25 December closed</p><p>1 January 2027 closed</p><h2>Explore the market</h2>");
+ const request=jest.fn((options,callback)=>{
+  const isRobots=options.path==="/robots.txt";
+  const req=new EventEmitter();
+  req.destroy=jest.fn();
+  req.end=()=>{
+   const response=new EventEmitter();
+   Object.assign(response,{statusCode:isRobots?robotsStatus:200,socket:{remoteAddress:"8.8.8.8"},headers:{"content-type":isRobots?"text/plain":"text/html"},complete:true,destroy:jest.fn()});
+   callback(response);
+   response.emit("data",isRobots?robotsBody:page);
+   response.emit("end");
+  };
+  return req;
+ });
+ const terms={sourceId,url,kind:"source",allowed:true,reviewRef:"synthetic fixture",reviewedAt:now-1000,expiresAt:now+expiry};
+ const wait=jest.fn(async delay=>{if(advance)at+=delay;});
+ const run=async()=>monitorSourceWithRobots({
+  config,sourceId,batches:[JSON.parse(await readFile(batchPath,"utf8"))],report:{rows:[]},
+  terms,robotsTerms:{...terms,url:new URL(url).origin+"/robots.txt",kind:"robots"},
+  runId:"sequence",runStartedAt:now,clock:()=>at,wait,
+  ...createMonitoringLedger(ledgerDir),
+  appendEvidence:createTransactionalMonitoringAppend({transaction:createCanonicalMonitoringTransaction(root)}),
+  createResolver:()=>({resolve4:async()=>["8.8.8.8"],cancel:()=>{}}),request
+ });
+ return {run,request,wait,robotsBody};
+}
+test("two-stage sequence charges both requests and persists sanitized robots outcome",async()=>{
+ const {run,request,wait,robotsBody}=sequenceFixture();
+ const result=await run();
+ expect(result.observation.monitoring.retrieval).toBe("success");
+ expect(wait).toHaveBeenCalledWith(config.budget.minHostSpacingSeconds*1000);
+ expect(request.mock.calls.map(([options])=>options.path)).toEqual(["/robots.txt",new URL(url).pathname+new URL(url).search]);
+ const rows=await createMonitoringLedger(ledgerDir).readLedger();
+ expect(rows.map(row=>row.kind)).toEqual(["robots","source"]);
+ expect(rows[1].at-rows[0].at).toBeGreaterThanOrEqual(config.budget.minHostSpacingSeconds*1000);
+ const stored=JSON.parse(await readFile(batchPath,"utf8")).observations[1];
+ expect(stored).toEqual(result.observation);
+ expect(stored.monitoring.robotsCheck).toEqual({url:new URL(url).origin+"/robots.txt",checkedAt:now,kind:"http",status:200,reason:"robots-permitted",rawDigest:digest(robotsBody)});
+ expect(stored.monitoring.robotsCheck).not.toHaveProperty("body");
+ expect(stored.monitoring.accessEvidence.rawDigest).toBe(digest(robotsBody));
+});
+test.each([
+ [404,"User-agent: *\nDisallow:\n","robots-review-unavailable"],
+ [200,"User-agent: *\nDisallow: /\n","robots-disallowed"]
+])("robots status %i without permission never requests source",async(robotsStatus,robotsRules,reason)=>{
+ const {run,request,wait}=sequenceFixture({robotsStatus,robotsRules});
+ const result=await run();
+ expect(result.observation.monitoring.retrieval).toBe("access-refused");
+ expect(result.observation.monitoring.robotsCheck).toMatchObject({status:robotsStatus,reason});
+ expect(request).toHaveBeenCalledTimes(1);
+ expect(wait).not.toHaveBeenCalled();
+ expect(await createMonitoringLedger(ledgerDir).readLedger()).toHaveLength(1);
+});
+test("an early wake cannot bypass host spacing",async()=>{
+ const {run,request}=sequenceFixture({advance:false});
+ expect((await run()).observation.monitoring.retrieval).toBe("budget-deferred");
+ expect(request).toHaveBeenCalledTimes(1);
+});
+test("approval expiry before the earliest source slot prevents waiting or another request",async()=>{
+ const {run,request,wait}=sequenceFixture({expiry:1000});
+ expect((await run()).observation.monitoring.retrieval).toBe("budget-deferred");
+ expect(request).toHaveBeenCalledTimes(1);
+ expect(wait).not.toHaveBeenCalled();
 });
