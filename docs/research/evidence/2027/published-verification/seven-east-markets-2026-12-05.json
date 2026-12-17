@@ -340,6 +340,32 @@
       "outcome": "retrieved-page-text",
       "locator": "14–31",
       "facts": "Directory identifies Woodgrange and Serbert Road, Forest Gate E7, and lists ordinary Saturdays 10:00–16:00. No holiday exceptions. Additional corroboration of the 16:00 closing time, not a new operator decision."
+    },
+    {
+      "id": "published:2026-12-17:48:wanstead-festival-2026-vision",
+      "sourceId": "source:https://visionrcl.org.uk/parks/wanstead-festival/",
+      "url": "https://visionrcl.org.uk/parks/wanstead-festival/",
+      "publisher": "Vision RCL",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "76–87",
+      "facts": "Festival organiser explicitly identifies Sunday 13 September 2026, Christchurch Green, confirming the year of the council's September 13 displacement reference. No September 2027 programme is published on this page."
+    },
+    {
+      "id": "published:2026-12-17:48:wanstead-townspot-september",
+      "sourceId": "source:https://www.townspot.co/event/wanstead-farmers-market-2893f894-1ebf-4c3e-8490-6575c98139dc",
+      "url": "https://www.townspot.co/event/wanstead-farmers-market-2893f894-1ebf-4c3e-8490-6575c98139dc",
+      "publisher": "TownSpot",
+      "role": "secondary-listing",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "16–31",
+      "facts": "First-Sunday monthly repeat listing includes 5 September 2027 between August and October entries; attribution is Ace Events via Wansteadium. This is a recurrence-derived listing, not independent organiser confirmation, and does not resolve the possible festival displacement."
     }
   ],
   "checks": [
@@ -1164,9 +1190,11 @@
         "published:2026-12-16:860:wanstead-ace-current",
         "published:2026-12-16:860:wanstead-redbridge-current",
         "published:2026-12-16:860:wanstead-guide-current",
-        "published:2026-12-17:48:wanstead-local-guide-recheck"
+        "published:2026-12-17:48:wanstead-local-guide-recheck",
+        "published:2026-12-17:48:wanstead-festival-2026-vision",
+        "published:2026-12-17:48:wanstead-townspot-september"
       ],
-      "rationale": "Operator says first Sunday every month; September exception not established, nor exact holiday exclusions. Council explains the festival-related September displacement in 2026, but not a 2027 September date or an indefinite month closure. The first-Sunday ordinary pattern makes all three prior exact festive dates non-operative. Preserve September hold pending 2027 operator or council festival timetable; no promotion. Current operator, council and local guide still do not establish September 2027 displacement. A month hold is not a confirmed closure. Fresh guide recheck explicitly labels September displacement uncertain; operator still lists first Sunday and council's September 13 example relates to 2026.",
+      "rationale": "Operator says first Sunday every month; September exception not established, nor exact holiday exclusions. Council explains the festival-related September displacement in 2026, but not a 2027 September date or an indefinite month closure. The first-Sunday ordinary pattern makes all three prior exact festive dates non-operative. Preserve September hold pending 2027 operator or council festival timetable; no promotion. Current operator, council and local guide still do not establish September 2027 displacement. A month hold is not a confirmed closure. Fresh guide recheck explicitly labels September displacement uncertain; operator still lists first Sunday and council's September 13 example relates to 2026. Vision RCL directly confirms the festival date as 13 September 2026, corroborating the year of the council displacement. TownSpot includes 5 September 2027 in a repeating series sourced via Wansteadium, not a dated primary decision. The current hold affects the one ordinary first-Sunday occurrence, not a confirmed month-long closure; no change until the September 2027 festival and market dates can be reconciled.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1220,10 +1248,30 @@
             "published:2026-12-16:860:wanstead-guide-current"
           ],
           "rationale": "Operator says first Sunday every month; September exception not established, nor exact holiday exclusions. Council explains the festival-related September displacement in 2026, but not a 2027 September date or an indefinite month closure. The first-Sunday ordinary pattern makes all three prior exact festive dates non-operative. Preserve September hold pending 2027 operator or council festival timetable; no promotion. Current operator, council and local guide still do not establish September 2027 displacement. A month hold is not a confirmed closure."
+        },
+        {
+          "reviewedOn": "2026-12-17",
+          "status": "not-established",
+          "value": {
+            "months": [
+              9
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:seven-east:wansteadMarket",
+            "published:2026-12-06:venue-scope:redbridge",
+            "published:2026-12-06:venue-scope:wanstead-guide",
+            "published:2026-12-06:venue-scope:ace",
+            "published:2026-12-16:860:wanstead-ace-current",
+            "published:2026-12-16:860:wanstead-redbridge-current",
+            "published:2026-12-16:860:wanstead-guide-current",
+            "published:2026-12-17:48:wanstead-local-guide-recheck"
+          ],
+          "rationale": "Operator says first Sunday every month; September exception not established, nor exact holiday exclusions. Council explains the festival-related September displacement in 2026, but not a 2027 September date or an indefinite month closure. The first-Sunday ordinary pattern makes all three prior exact festive dates non-operative. Preserve September hold pending 2027 operator or council festival timetable; no promotion. Current operator, council and local guide still do not establish September 2027 displacement. A month hold is not a confirmed closure. Fresh guide recheck explicitly labels September displacement uncertain; operator still lists first Sunday and council's September 13 example relates to 2026."
         }
       ],
       "reviewedOn": "2026-12-17",
-      "nextReviewTrigger": "Seek 2027 festival date and operator/council displaced market notice; review September hold."
+      "nextReviewTrigger": "Check Ace Events and Redbridge/Vision RCL for 2027 festival and market date when announced, with targeted review by 1 July 2027 or sooner if the programme changes. Do not use a generic first-Sunday projection as confirmation of the September edition."
     }
   ]
 }
