@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "enabled": false,
+  "approvedForNetwork": false,
+  "selectedOn": "2026-12-17",
+  "evidenceBaseCommit": "549326b4a1cfc67999d9673e0065c47df418a651",
+  "budget": {
+    "maxScheduledSources": 4,
+    "maxRequestsPerRun": 12,
+    "maxRequestsPerRolling24Hours": 12,
+    "maxRequestsPerHostPerRolling24Hours": 3,
+    "maxConcurrentRequests": 1,
+    "minHostSpacingSeconds": 10,
+    "timeoutSeconds": 20,
+    "maxResponseBytes": 2097152,
+    "maxRedirects": 2,
+    "maxRunMinutes": 10
+  },
+  "sources": [
+    {
+      "sourceId": "source:https://boroughmarket.org.uk/events/bank-holiday-opening-times/",
+      "anchorObservationId": "published:2026-12-16:856:borough-festive-opening",
+      "mode": "scheduled-candidate",
+      "intervalDays": 7,
+      "notBefore": "2026-12-23",
+      "purpose": "Festive notice and year rollover"
+    },
+    {
+      "sourceId": "source:https://www.actonmarket.co.uk/market-closures-and-bad-weather",
+      "anchorObservationId": "published:2026-12-16:856:acton-closure",
+      "mode": "scheduled-candidate",
+      "intervalDays": 7,
+      "notBefore": "2026-12-23",
+      "purpose": "Winter break and seasonal bounds"
+    },
+    {
+      "sourceId": "source:https://duckpondmarket.com/events?category=Ruislip",
+      "anchorObservationId": "published:2026-12-17:48-ruislip:programme",
+      "mode": "scheduled-candidate",
+      "intervalDays": 7,
+      "notBefore": "2026-12-23",
+      "purpose": "Dated programme and historical archive"
+    },
+    {
+      "sourceId": "source:https://www.westminster.gov.uk/licensing/markets-and-street-trading/street-trading-compliance",
+      "anchorObservationId": "published:2026-12-06:venue-scope:westminster-compliance",
+      "mode": "scheduled-candidate",
+      "intervalDays": 14,
+      "notBefore": "2026-12-23",
+      "purpose": "Authority policy and stale-year condition"
+    },
+    {
+      "sourceId": "source:https://brixtonvillage.com/a-last-minute-christmas-guide-for-the-south-london-local/",
+      "anchorObservationId": "published:2026-12-17:48:brixton-owner-rendered-festive",
+      "mode": "manual-only",
+      "intervalDays": null,
+      "notBefore": "2026-12-23",
+      "purpose": "Owner-rendered evidence; previous direct access failure"
+    },
+    {
+      "sourceId": "source:https://www.capitalcarboot.com/contact",
+      "anchorObservationId": "published:2026-12-17:48-operator-escalation:capital-contact",
+      "mode": "manual-only",
+      "intervalDays": null,
+      "notBefore": "2026-12-23",
+      "purpose": "Contact route, not a programme; no automatic enquiry"
+    },
+    {
+      "sourceId": "source:https://localmakers.uk/markets",
+      "anchorObservationId": "published:2026-12-17:937:makers-owner-browser",
+      "mode": "manual-only",
+      "intervalDays": null,
+      "notBefore": "2026-12-23",
+      "purpose": "Dynamic visitor programme; prior direct retrieval failure"
+    },
+    {
+      "sourceId": "source:https://localmakers.uk/market-locations/corner-corner",
+      "anchorObservationId": "published:2026-12-17:949:corner-owner-browser-404",
+      "mode": "manual-only",
+      "intervalDays": null,
+      "notBefore": "2026-12-23",
+      "purpose": "Held venue programme; rendered 404 not HTTP status"
+    },
+    {
+      "sourceId": "source:https://committees.westminster.gov.uk/mgIssueHistoryHome.aspx?IId=32467&Opt=0",
+      "anchorObservationId": "published:2026-12-17:48:westminster-adoption-primary-blocked",
+      "mode": "manual-only",
+      "intervalDays": null,
+      "notBefore": "2026-12-23",
+      "purpose": "Official decision; prior retrieval failure"
+    }
+  ]
+}

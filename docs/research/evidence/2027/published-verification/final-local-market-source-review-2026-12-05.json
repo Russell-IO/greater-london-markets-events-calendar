@@ -626,6 +626,136 @@
       "timePrecision": "date",
       "publicationDate": null,
       "outcome": "retrieved-page-text"
+    },
+    {
+      "id": "published:2026-12-17:949:visitor-index",
+      "sourceId": "source:https://localmakers.uk/markets",
+      "url": "https://localmakers.uk/markets",
+      "publisher": "Local Makers Market",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "indexed-page-extract",
+      "locator": "Search result crawled today, Market Dates 2027 London entries",
+      "facts": "Abney Public Hall 6–7 February, 3–4 July and 20–21 November; Christchurch Hall 27 November; 11:00–16:00; free entry. No Corner Corner listing. Corroborates owner browser evidence; omission is not cancellation."
+    },
+    {
+      "id": "published:2026-12-17:949:corner-index",
+      "sourceId": "source:https://localmakers.uk/market-locations/corner-corner",
+      "url": "https://localmakers.uk/market-locations/corner-corner",
+      "publisher": "Local Makers Market",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "indexed-page-extract",
+      "locator": "Search result crawled last week, Upcoming market dates",
+      "facts": "Six Corner Corner dates 3 April, 1 May, 5 June, 3 July, 7 August, 4 September 2027, 11:00–16:00, free entry. Conflicts with current visitor programme."
+    },
+    {
+      "id": "published:2026-12-17:949:old-application",
+      "sourceId": "source:https://localmakers.uk/apply-market",
+      "url": "https://localmakers.uk/apply-market",
+      "publisher": "Local Makers Market",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "indexed-page-extract",
+      "locator": "Search result crawled last month, preferred markets",
+      "facts": "Six Corner Corner dates listed in old trader application. Applications are not confirmed pitches or a visitor programme."
+    },
+    {
+      "id": "published:2026-12-17:949:new-application",
+      "sourceId": "source:https://www.localmakers.uk/apply",
+      "url": "https://www.localmakers.uk/apply",
+      "publisher": "Local Makers Market",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "indexed-page-extract",
+      "locator": "Search result crawled six days ago, preferred markets",
+      "facts": "Six Corner Corner dates absent from newer trader application. Also does not list the July Abney dates; omission cannot establish cancellation."
+    },
+    {
+      "id": "published:2026-12-17:949:direct-0",
+      "sourceId": "source:https://localmakers.uk/markets",
+      "url": "https://localmakers.uk/markets",
+      "publisher": "Local Makers Market",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "page-inaccessible-via-retrieval-tool",
+      "locator": "Direct retrieval, zero readable lines",
+      "facts": "No directly readable page body. No rendered venue verification or cancellation evidence obtained."
+    },
+    {
+      "id": "published:2026-12-17:949:direct-1",
+      "sourceId": "source:https://localmakers.uk/market-locations/corner-corner",
+      "url": "https://localmakers.uk/market-locations/corner-corner",
+      "publisher": "Local Makers Market",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "page-inaccessible-via-retrieval-tool",
+      "locator": "Direct retrieval, zero readable lines",
+      "facts": "No directly readable page body. No rendered venue verification or cancellation evidence obtained."
+    },
+    {
+      "id": "published:2026-12-17:949:direct-2",
+      "sourceId": "source:https://localmakers.uk/apply-market",
+      "url": "https://localmakers.uk/apply-market",
+      "publisher": "Local Makers Market",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "page-inaccessible-via-retrieval-tool",
+      "locator": "Direct retrieval, zero readable lines",
+      "facts": "No directly readable page body. No rendered venue verification or cancellation evidence obtained."
+    },
+    {
+      "id": "published:2026-12-17:949:direct-3",
+      "sourceId": "source:https://www.localmakers.uk/apply",
+      "url": "https://www.localmakers.uk/apply",
+      "publisher": "Local Makers Market",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "page-inaccessible-via-retrieval-tool",
+      "locator": "Direct retrieval, zero readable lines",
+      "facts": "No directly readable page body. No rendered venue verification or cancellation evidence obtained."
+    },
+    {
+      "id": "published:2026-12-17:949:faq-index",
+      "sourceId": "source:https://www.localmakers.uk/faq",
+      "url": "https://www.localmakers.uk/faq",
+      "publisher": "Local Makers Market",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "indexed-page-extract",
+      "locator": "FAQ search result crawled three days ago, venues and admission questions",
+      "facts": "FAQ lists Abney and Christchurch Hall among venues, omits Corner Corner, and states visitors never pay entrance fees. Omission is not cancellation; no direct venue confirmation."
+    },
+    {
+      "id": "published:2026-12-17:949:corner-owner-browser-404",
+      "sourceId": "source:https://localmakers.uk/market-locations/corner-corner",
+      "url": "https://localmakers.uk/market-locations/corner-corner",
+      "publisher": "Local Makers Market",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "page-not-found",
+      "locator": "Owner browser screenshot supplied in response to requested exact venue URL; address bar shows localmakers.uk only; on-screen message 404 Page Not Found. HTTP response status and redirect chain not captured.",
+      "facts": "Rendered browser shows 404 Page Not Found and a router error. The old venue listing is not accessible in this browser check. Combined with current visitor programme omitting Corner Corner and newer trader application omitting it, supports withholding the six historical listings; does not prove individual events cancelled."
     }
   ],
   "checks": [
@@ -749,21 +879,42 @@
       "dates": [
         "2027-02-06",
         "2027-02-07",
-        "2027-04-03",
-        "2027-05-01",
-        "2027-06-05",
         "2027-07-03",
-        "2027-08-07",
-        "2027-09-04",
+        "2027-07-04",
         "2027-11-20",
         "2027-11-21",
         "2027-11-27"
       ],
       "status": "supported",
       "observationIds": [
-        "published:2026-12-05:local-market-review:makers-index"
+        "published:2026-12-17:937:makers-owner-browser"
       ],
-      "rationale": "Full indexed organiser visitor timetable supports this value; direct live extraction unavailable, recheck for updates."
+      "rationale": "Owner-rendered current visitor programme confirms this value for the exact retained London date scope; 3–4 July Abney explicitly listed.",
+      "reviewedOn": "2026-12-17",
+      "reviewHistory": [
+        {
+          "reviewedOn": "2026-12-05",
+          "status": "supported",
+          "value": "Local Makers Market",
+          "dates": [
+            "2027-02-06",
+            "2027-02-07",
+            "2027-04-03",
+            "2027-05-01",
+            "2027-06-05",
+            "2027-07-03",
+            "2027-08-07",
+            "2027-09-04",
+            "2027-11-20",
+            "2027-11-21",
+            "2027-11-27"
+          ],
+          "observationIds": [
+            "published:2026-12-05:local-market-review:makers-index"
+          ],
+          "rationale": "Full indexed organiser visitor timetable supports this value; direct live extraction unavailable, recheck for updates."
+        }
+      ]
     },
     {
       "productionId": "localMakers",
@@ -773,21 +924,42 @@
       "dates": [
         "2027-02-06",
         "2027-02-07",
-        "2027-04-03",
-        "2027-05-01",
-        "2027-06-05",
         "2027-07-03",
-        "2027-08-07",
-        "2027-09-04",
+        "2027-07-04",
         "2027-11-20",
         "2027-11-21",
         "2027-11-27"
       ],
       "status": "editorial-classification",
       "observationIds": [
-        "published:2026-12-05:local-market-review:makers-index"
+        "published:2026-12-17:937:makers-owner-browser"
       ],
-      "rationale": "Editorial classification consistent with independent makers."
+      "rationale": "Editorial classification of the independent makers market; current visitor programme confirms identity.",
+      "reviewedOn": "2026-12-17",
+      "reviewHistory": [
+        {
+          "reviewedOn": "2026-12-05",
+          "status": "editorial-classification",
+          "value": "makers-artisan",
+          "dates": [
+            "2027-02-06",
+            "2027-02-07",
+            "2027-04-03",
+            "2027-05-01",
+            "2027-06-05",
+            "2027-07-03",
+            "2027-08-07",
+            "2027-09-04",
+            "2027-11-20",
+            "2027-11-21",
+            "2027-11-27"
+          ],
+          "observationIds": [
+            "published:2026-12-05:local-market-review:makers-index"
+          ],
+          "rationale": "Editorial classification consistent with independent makers."
+        }
+      ]
     },
     {
       "productionId": "localMakers",
@@ -833,21 +1005,42 @@
       "dates": [
         "2027-02-06",
         "2027-02-07",
-        "2027-04-03",
-        "2027-05-01",
-        "2027-06-05",
         "2027-07-03",
-        "2027-08-07",
-        "2027-09-04",
+        "2027-07-04",
         "2027-11-20",
         "2027-11-21",
         "2027-11-27"
       ],
       "status": "supported",
       "observationIds": [
-        "published:2026-12-05:local-market-review:makers-index"
+        "published:2026-12-17:937:makers-owner-browser"
       ],
-      "rationale": "Full indexed organiser visitor timetable supports this value; direct live extraction unavailable, recheck for updates."
+      "rationale": "Owner-rendered current visitor programme confirms this value for the exact retained London date scope; 3–4 July Abney explicitly listed.",
+      "reviewedOn": "2026-12-17",
+      "reviewHistory": [
+        {
+          "reviewedOn": "2026-12-05",
+          "status": "supported",
+          "value": "11:00–16:00",
+          "dates": [
+            "2027-02-06",
+            "2027-02-07",
+            "2027-04-03",
+            "2027-05-01",
+            "2027-06-05",
+            "2027-07-03",
+            "2027-08-07",
+            "2027-09-04",
+            "2027-11-20",
+            "2027-11-21",
+            "2027-11-27"
+          ],
+          "observationIds": [
+            "published:2026-12-05:local-market-review:makers-index"
+          ],
+          "rationale": "Full indexed organiser visitor timetable supports this value; direct live extraction unavailable, recheck for updates."
+        }
+      ]
     },
     {
       "productionId": "localMakers",
@@ -857,12 +1050,8 @@
       "dates": [
         "2027-02-06",
         "2027-02-07",
-        "2027-04-03",
-        "2027-05-01",
-        "2027-06-05",
         "2027-07-03",
-        "2027-08-07",
-        "2027-09-04",
+        "2027-07-04",
         "2027-11-20",
         "2027-11-21",
         "2027-11-27"
@@ -871,7 +1060,7 @@
       "observationIds": [
         "published:2026-12-17:937:makers-owner-browser"
       ],
-      "rationale": "Owner-assisted rendered browser screenshot verifies relevant public visitor page and named market content. Automated retrieval limitation remains recorded in history. Visitor link verification is distinct from reconciling conflicting Corner Corner dates and missing 4 July Abney occurrence.",
+      "rationale": "Owner-rendered current visitor programme confirms this value for the exact retained London date scope; 3–4 July Abney explicitly listed.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1026,6 +1215,28 @@
             "published:2026-12-17:48:makers-visitor-recheck"
           ],
           "rationale": "Direct page extraction returned no readable lines; indexed visitor timetable is available but live page content not verified. Repeat direct retrieval including alternate host or public programme did not yield readable content; no promotion. Fresh alternative visitor and venue pages returned zero readable lines; no promotion. Alternative trader application also returned no readable lines; no visitor link promotion. Alternative archive and trader setup links from independently retrieved local guide did not yield readable text; not a substitute for verifying live visitor URL. Exact visitor URL and alternate hostname still yield no readable content. Indexed application versions differ on Corner Corner dates, while indexed venue page lists them. Retain as a possible schedule change lead, not a cancellation or confirmation; no substitution of trader application for visitor link. Direct recheck still returns zero readable lines. Do not treat index visibility as verification; retain browser/operator review trigger."
+        },
+        {
+          "reviewedOn": "2026-12-17",
+          "status": "supported",
+          "value": "https://localmakers.uk/markets",
+          "dates": [
+            "2027-02-06",
+            "2027-02-07",
+            "2027-04-03",
+            "2027-05-01",
+            "2027-06-05",
+            "2027-07-03",
+            "2027-08-07",
+            "2027-09-04",
+            "2027-11-20",
+            "2027-11-21",
+            "2027-11-27"
+          ],
+          "observationIds": [
+            "published:2026-12-17:937:makers-owner-browser"
+          ],
+          "rationale": "Owner-assisted rendered browser screenshot verifies relevant public visitor page and named market content. Automated retrieval limitation remains recorded in history. Visitor link verification is distinct from reconciling conflicting Corner Corner dates and missing 4 July Abney occurrence."
         }
       ],
       "reviewedOn": "2026-12-17"
@@ -1038,14 +1249,34 @@
       "dates": [
         "2027-02-06",
         "2027-02-07",
+        "2027-07-03",
+        "2027-07-04",
         "2027-11-20",
         "2027-11-21"
       ],
       "status": "supported",
       "observationIds": [
-        "published:2026-12-05:local-market-review:makers-index"
+        "published:2026-12-17:937:makers-owner-browser"
       ],
-      "rationale": "Full indexed visitor timetable explicitly associates venue and dates; live extraction unavailable."
+      "rationale": "Owner-rendered current visitor programme confirms this value for the exact retained London date scope; 3–4 July Abney explicitly listed.",
+      "reviewedOn": "2026-12-17",
+      "reviewHistory": [
+        {
+          "reviewedOn": "2026-12-05",
+          "status": "supported",
+          "value": "Abney Public Hall, Stoke Newington, London",
+          "dates": [
+            "2027-02-06",
+            "2027-02-07",
+            "2027-11-20",
+            "2027-11-21"
+          ],
+          "observationIds": [
+            "published:2026-12-05:local-market-review:makers-index"
+          ],
+          "rationale": "Full indexed visitor timetable explicitly associates venue and dates; live extraction unavailable."
+        }
+      ]
     },
     {
       "productionId": "localMakers",
@@ -1076,9 +1307,24 @@
       ],
       "status": "supported",
       "observationIds": [
-        "published:2026-12-05:local-market-review:makers-index"
+        "published:2026-12-17:937:makers-owner-browser"
       ],
-      "rationale": "Full indexed visitor timetable explicitly associates venue and dates; live extraction unavailable."
+      "rationale": "Owner-rendered current visitor programme confirms this value for the exact retained London date scope; 3–4 July Abney explicitly listed.",
+      "reviewedOn": "2026-12-17",
+      "reviewHistory": [
+        {
+          "reviewedOn": "2026-12-05",
+          "status": "supported",
+          "value": "Christchurch Hall, Wanstead, London",
+          "dates": [
+            "2027-11-27"
+          ],
+          "observationIds": [
+            "published:2026-12-05:local-market-review:makers-index"
+          ],
+          "rationale": "Full indexed visitor timetable explicitly associates venue and dates; live extraction unavailable."
+        }
+      ]
     },
     {
       "productionId": "bostonManorFarmers",
@@ -1727,6 +1973,453 @@
         }
       ],
       "reviewedOn": "2026-12-17"
+    },
+    {
+      "productionId": "localMakers",
+      "scope": "explicit",
+      "field": "dates",
+      "value": [
+        "2027-02-06",
+        "2027-02-07",
+        "2027-07-03",
+        "2027-07-04",
+        "2027-11-20",
+        "2027-11-21",
+        "2027-11-27"
+      ],
+      "dates": [
+        "2027-02-06",
+        "2027-02-07",
+        "2027-07-03",
+        "2027-07-04",
+        "2027-11-20",
+        "2027-11-21",
+        "2027-11-27"
+      ],
+      "status": "supported",
+      "observationIds": [
+        "published:2026-12-17:937:makers-owner-browser"
+      ],
+      "reviewedOn": "2026-12-17",
+      "rationale": "Owner-rendered visitor programme supports the seven published London dates; latest indexed visitor programme corroborates. Six conflicting Corner Corner dates held pending operator or rendered venue confirmation, not declared cancelled. Owner-assisted venue route now renders a page-not-found message; the older index is not a current accessible visitor listing. This supports the editorial hold, not a cancellation finding.",
+      "nextReviewTrigger": "Seek written operator confirmation from hello@localmakers.uk or a newly accessible current venue programme; review all six held dates before the first disputed edition, and reinstate only on affirmative evidence. Do not classify absence or rendered 404 as cancellation."
     }
-  ]
+  ],
+  "supersessions": [
+    {
+      "productionId": "localMakers",
+      "scope": "explicit",
+      "field": "dates",
+      "value": [
+        "2027-02-06",
+        "2027-02-07",
+        "2027-04-03",
+        "2027-05-01",
+        "2027-06-05",
+        "2027-07-03",
+        "2027-08-07",
+        "2027-09-04",
+        "2027-11-20",
+        "2027-11-21",
+        "2027-11-27"
+      ],
+      "disposition": "changed-value",
+      "successor": {
+        "productionId": "localMakers",
+        "scope": "explicit",
+        "field": "dates",
+        "value": [
+          "2027-02-06",
+          "2027-02-07",
+          "2027-07-03",
+          "2027-07-04",
+          "2027-11-20",
+          "2027-11-21",
+          "2027-11-27"
+        ]
+      },
+      "reviewedOn": "2026-12-17",
+      "reason": "Current visitor programme adds 3–4 July Abney. Hold conflicting Corner Corner dates from confirmed publication pending direct review; no cancellation inferred."
+    },
+    {
+      "productionId": "localMakers",
+      "scope": "explicit",
+      "field": "venue",
+      "value": "Corner Corner, Canada Water, London",
+      "disposition": "changed-value",
+      "successor": {
+        "productionId": "localMakers",
+        "scope": "explicit",
+        "field": "venue",
+        "value": "Abney Public Hall, Stoke Newington, London"
+      },
+      "reviewedOn": "2026-12-17",
+      "reason": "Editorially withhold the six disputed venue occurrences and publish the independently confirmed Abney July occurrences. This links the historical published venue claim to the remaining active venue claim, not a claim that six events moved or were cancelled."
+    }
+  ],
+  "programmeReconciliation": {
+    "issue": 949,
+    "reviewedOn": "2026-12-17",
+    "status": "operator-confirmation-pending",
+    "confirmedProgrammeDates": [
+      "2027-02-06",
+      "2027-02-07",
+      "2027-07-03",
+      "2027-07-04",
+      "2027-11-20",
+      "2027-11-21",
+      "2027-11-27"
+    ],
+    "confirmedJulyDates": [
+      "2027-07-03",
+      "2027-07-04"
+    ],
+    "heldOccurrences": [
+      {
+        "date": "2027-04-03",
+        "eventId": "localMakers",
+        "overrides": {
+          "location": "Corner Corner, Canada Water, London",
+          "time": "11:00–16:00",
+          "geography": {
+            "location": "Corner Corner, Canada Water, London",
+            "borough": {
+              "id": "E09000028",
+              "verification": "verified",
+              "source": {
+                "url": "https://www.southwark.gov.uk/southwark-presents/spooksville-surrey-quays",
+                "reviewedOn": "2026-12-09",
+                "method": "Southwark Council identifies Corner Corner next to Canada Water station; organiser lists 2027 market dates there."
+              }
+            },
+            "coordinates": {
+              "latitude": 51.496206,
+              "longitude": -0.0471534,
+              "precision": "venue",
+              "verification": "verified",
+              "source": {
+                "url": "https://ratings.food.gov.uk/business/1813228",
+                "reviewedOn": "2026-12-10",
+                "method": "FHRS Southwark extract, records 1813228, 1813241: Two food-hall businesses at Corner Corner, Maritime Street, SE16 7LL. Exact named venue and address reconciled against organiser and venue sources. WGS84 premises reference point, not a room or entrance. Multiple records sharing a point are not independent spatial measurements. Actions run 48430571931 artifact 16346557487; extract SHA-256 12a9c3a76bbbd04c316419fd70cc9021665e9f5605c7d69b875a71ceb476bcea. Contains Food Standards Agency data licensed under the Open Government Licence v3.0. Reused for Local Makers Market at the same named Corner Corner premises; organiser venue page confirms Canada Water location. Not a separate spatial measurement."
+              }
+            }
+          },
+          "admission": {
+            "status": "free",
+            "currency": "GBP",
+            "options": [
+              {
+                "label": "General visitor admission",
+                "audience": "general",
+                "purpose": "admission",
+                "status": "free",
+                "price": {
+                  "kind": "fixed",
+                  "amountPence": 0
+                },
+                "mandatoryFeePence": 0
+              }
+            ],
+            "evidence": {
+              "url": "https://localmakers.uk/apply",
+              "reviewedOn": "2026-12-10",
+              "verification": "verified"
+            },
+            "notes": "Organiser's 2027 market application states a standing free visitor entry policy for every market. Trader pitch charges are not visitor admission. Purchases separate; recheck if policy changes."
+          }
+        },
+        "status": "disputed-not-cancelled"
+      },
+      {
+        "date": "2027-05-01",
+        "eventId": "localMakers",
+        "overrides": {
+          "location": "Corner Corner, Canada Water, London",
+          "time": "11:00–16:00",
+          "geography": {
+            "location": "Corner Corner, Canada Water, London",
+            "borough": {
+              "id": "E09000028",
+              "verification": "verified",
+              "source": {
+                "url": "https://www.southwark.gov.uk/southwark-presents/spooksville-surrey-quays",
+                "reviewedOn": "2026-12-09",
+                "method": "Southwark Council identifies Corner Corner next to Canada Water station; organiser lists 2027 market dates there."
+              }
+            },
+            "coordinates": {
+              "latitude": 51.496206,
+              "longitude": -0.0471534,
+              "precision": "venue",
+              "verification": "verified",
+              "source": {
+                "url": "https://ratings.food.gov.uk/business/1813228",
+                "reviewedOn": "2026-12-10",
+                "method": "FHRS Southwark extract, records 1813228, 1813241: Two food-hall businesses at Corner Corner, Maritime Street, SE16 7LL. Exact named venue and address reconciled against organiser and venue sources. WGS84 premises reference point, not a room or entrance. Multiple records sharing a point are not independent spatial measurements. Actions run 48430571931 artifact 16346557487; extract SHA-256 12a9c3a76bbbd04c316419fd70cc9021665e9f5605c7d69b875a71ceb476bcea. Contains Food Standards Agency data licensed under the Open Government Licence v3.0. Reused for Local Makers Market at the same named Corner Corner premises; organiser venue page confirms Canada Water location. Not a separate spatial measurement."
+              }
+            }
+          },
+          "admission": {
+            "status": "free",
+            "currency": "GBP",
+            "options": [
+              {
+                "label": "General visitor admission",
+                "audience": "general",
+                "purpose": "admission",
+                "status": "free",
+                "price": {
+                  "kind": "fixed",
+                  "amountPence": 0
+                },
+                "mandatoryFeePence": 0
+              }
+            ],
+            "evidence": {
+              "url": "https://localmakers.uk/apply",
+              "reviewedOn": "2026-12-10",
+              "verification": "verified"
+            },
+            "notes": "Organiser's 2027 market application states a standing free visitor entry policy for every market. Trader pitch charges are not visitor admission. Purchases separate; recheck if policy changes."
+          }
+        },
+        "status": "disputed-not-cancelled"
+      },
+      {
+        "date": "2027-06-05",
+        "eventId": "localMakers",
+        "overrides": {
+          "location": "Corner Corner, Canada Water, London",
+          "time": "11:00–16:00",
+          "geography": {
+            "location": "Corner Corner, Canada Water, London",
+            "borough": {
+              "id": "E09000028",
+              "verification": "verified",
+              "source": {
+                "url": "https://www.southwark.gov.uk/southwark-presents/spooksville-surrey-quays",
+                "reviewedOn": "2026-12-09",
+                "method": "Southwark Council identifies Corner Corner next to Canada Water station; organiser lists 2027 market dates there."
+              }
+            },
+            "coordinates": {
+              "latitude": 51.496206,
+              "longitude": -0.0471534,
+              "precision": "venue",
+              "verification": "verified",
+              "source": {
+                "url": "https://ratings.food.gov.uk/business/1813228",
+                "reviewedOn": "2026-12-10",
+                "method": "FHRS Southwark extract, records 1813228, 1813241: Two food-hall businesses at Corner Corner, Maritime Street, SE16 7LL. Exact named venue and address reconciled against organiser and venue sources. WGS84 premises reference point, not a room or entrance. Multiple records sharing a point are not independent spatial measurements. Actions run 48430571931 artifact 16346557487; extract SHA-256 12a9c3a76bbbd04c316419fd70cc9021665e9f5605c7d69b875a71ceb476bcea. Contains Food Standards Agency data licensed under the Open Government Licence v3.0. Reused for Local Makers Market at the same named Corner Corner premises; organiser venue page confirms Canada Water location. Not a separate spatial measurement."
+              }
+            }
+          },
+          "admission": {
+            "status": "free",
+            "currency": "GBP",
+            "options": [
+              {
+                "label": "General visitor admission",
+                "audience": "general",
+                "purpose": "admission",
+                "status": "free",
+                "price": {
+                  "kind": "fixed",
+                  "amountPence": 0
+                },
+                "mandatoryFeePence": 0
+              }
+            ],
+            "evidence": {
+              "url": "https://localmakers.uk/apply",
+              "reviewedOn": "2026-12-10",
+              "verification": "verified"
+            },
+            "notes": "Organiser's 2027 market application states a standing free visitor entry policy for every market. Trader pitch charges are not visitor admission. Purchases separate; recheck if policy changes."
+          }
+        },
+        "status": "disputed-not-cancelled"
+      },
+      {
+        "date": "2027-07-03",
+        "eventId": "localMakers",
+        "overrides": {
+          "location": "Corner Corner, Canada Water, London",
+          "time": "11:00–16:00",
+          "geography": {
+            "location": "Corner Corner, Canada Water, London",
+            "borough": {
+              "id": "E09000028",
+              "verification": "verified",
+              "source": {
+                "url": "https://www.southwark.gov.uk/southwark-presents/spooksville-surrey-quays",
+                "reviewedOn": "2026-12-09",
+                "method": "Southwark Council identifies Corner Corner next to Canada Water station; organiser lists 2027 market dates there."
+              }
+            },
+            "coordinates": {
+              "latitude": 51.496206,
+              "longitude": -0.0471534,
+              "precision": "venue",
+              "verification": "verified",
+              "source": {
+                "url": "https://ratings.food.gov.uk/business/1813228",
+                "reviewedOn": "2026-12-10",
+                "method": "FHRS Southwark extract, records 1813228, 1813241: Two food-hall businesses at Corner Corner, Maritime Street, SE16 7LL. Exact named venue and address reconciled against organiser and venue sources. WGS84 premises reference point, not a room or entrance. Multiple records sharing a point are not independent spatial measurements. Actions run 48430571931 artifact 16346557487; extract SHA-256 12a9c3a76bbbd04c316419fd70cc9021665e9f5605c7d69b875a71ceb476bcea. Contains Food Standards Agency data licensed under the Open Government Licence v3.0. Reused for Local Makers Market at the same named Corner Corner premises; organiser venue page confirms Canada Water location. Not a separate spatial measurement."
+              }
+            }
+          },
+          "admission": {
+            "status": "free",
+            "currency": "GBP",
+            "options": [
+              {
+                "label": "General visitor admission",
+                "audience": "general",
+                "purpose": "admission",
+                "status": "free",
+                "price": {
+                  "kind": "fixed",
+                  "amountPence": 0
+                },
+                "mandatoryFeePence": 0
+              }
+            ],
+            "evidence": {
+              "url": "https://localmakers.uk/apply",
+              "reviewedOn": "2026-12-10",
+              "verification": "verified"
+            },
+            "notes": "Organiser's 2027 market application states a standing free visitor entry policy for every market. Trader pitch charges are not visitor admission. Purchases separate; recheck if policy changes."
+          }
+        },
+        "status": "disputed-not-cancelled"
+      },
+      {
+        "date": "2027-08-07",
+        "eventId": "localMakers",
+        "overrides": {
+          "location": "Corner Corner, Canada Water, London",
+          "time": "11:00–16:00",
+          "geography": {
+            "location": "Corner Corner, Canada Water, London",
+            "borough": {
+              "id": "E09000028",
+              "verification": "verified",
+              "source": {
+                "url": "https://www.southwark.gov.uk/southwark-presents/spooksville-surrey-quays",
+                "reviewedOn": "2026-12-09",
+                "method": "Southwark Council identifies Corner Corner next to Canada Water station; organiser lists 2027 market dates there."
+              }
+            },
+            "coordinates": {
+              "latitude": 51.496206,
+              "longitude": -0.0471534,
+              "precision": "venue",
+              "verification": "verified",
+              "source": {
+                "url": "https://ratings.food.gov.uk/business/1813228",
+                "reviewedOn": "2026-12-10",
+                "method": "FHRS Southwark extract, records 1813228, 1813241: Two food-hall businesses at Corner Corner, Maritime Street, SE16 7LL. Exact named venue and address reconciled against organiser and venue sources. WGS84 premises reference point, not a room or entrance. Multiple records sharing a point are not independent spatial measurements. Actions run 48430571931 artifact 16346557487; extract SHA-256 12a9c3a76bbbd04c316419fd70cc9021665e9f5605c7d69b875a71ceb476bcea. Contains Food Standards Agency data licensed under the Open Government Licence v3.0. Reused for Local Makers Market at the same named Corner Corner premises; organiser venue page confirms Canada Water location. Not a separate spatial measurement."
+              }
+            }
+          },
+          "admission": {
+            "status": "free",
+            "currency": "GBP",
+            "options": [
+              {
+                "label": "General visitor admission",
+                "audience": "general",
+                "purpose": "admission",
+                "status": "free",
+                "price": {
+                  "kind": "fixed",
+                  "amountPence": 0
+                },
+                "mandatoryFeePence": 0
+              }
+            ],
+            "evidence": {
+              "url": "https://localmakers.uk/apply",
+              "reviewedOn": "2026-12-10",
+              "verification": "verified"
+            },
+            "notes": "Organiser's 2027 market application states a standing free visitor entry policy for every market. Trader pitch charges are not visitor admission. Purchases separate; recheck if policy changes."
+          }
+        },
+        "status": "disputed-not-cancelled"
+      },
+      {
+        "date": "2027-09-04",
+        "eventId": "localMakers",
+        "overrides": {
+          "location": "Corner Corner, Canada Water, London",
+          "time": "11:00–16:00",
+          "geography": {
+            "location": "Corner Corner, Canada Water, London",
+            "borough": {
+              "id": "E09000028",
+              "verification": "verified",
+              "source": {
+                "url": "https://www.southwark.gov.uk/southwark-presents/spooksville-surrey-quays",
+                "reviewedOn": "2026-12-09",
+                "method": "Southwark Council identifies Corner Corner next to Canada Water station; organiser lists 2027 market dates there."
+              }
+            },
+            "coordinates": {
+              "latitude": 51.496206,
+              "longitude": -0.0471534,
+              "precision": "venue",
+              "verification": "verified",
+              "source": {
+                "url": "https://ratings.food.gov.uk/business/1813228",
+                "reviewedOn": "2026-12-10",
+                "method": "FHRS Southwark extract, records 1813228, 1813241: Two food-hall businesses at Corner Corner, Maritime Street, SE16 7LL. Exact named venue and address reconciled against organiser and venue sources. WGS84 premises reference point, not a room or entrance. Multiple records sharing a point are not independent spatial measurements. Actions run 48430571931 artifact 16346557487; extract SHA-256 12a9c3a76bbbd04c316419fd70cc9021665e9f5605c7d69b875a71ceb476bcea. Contains Food Standards Agency data licensed under the Open Government Licence v3.0. Reused for Local Makers Market at the same named Corner Corner premises; organiser venue page confirms Canada Water location. Not a separate spatial measurement."
+              }
+            }
+          },
+          "admission": {
+            "status": "free",
+            "currency": "GBP",
+            "options": [
+              {
+                "label": "General visitor admission",
+                "audience": "general",
+                "purpose": "admission",
+                "status": "free",
+                "price": {
+                  "kind": "fixed",
+                  "amountPence": 0
+                },
+                "mandatoryFeePence": 0
+              }
+            ],
+            "evidence": {
+              "url": "https://localmakers.uk/apply",
+              "reviewedOn": "2026-12-10",
+              "verification": "verified"
+            },
+            "notes": "Organiser's 2027 market application states a standing free visitor entry policy for every market. Trader pitch charges are not visitor admission. Purchases separate; recheck if policy changes."
+          }
+        },
+        "status": "disputed-not-cancelled"
+      }
+    ],
+    "observationIds": [
+      "published:2026-12-17:937:makers-owner-browser",
+      "published:2026-12-17:949:visitor-index",
+      "published:2026-12-17:949:corner-index",
+      "published:2026-12-17:949:old-application",
+      "published:2026-12-17:949:new-application",
+      "published:2026-12-17:949:direct-0",
+      "published:2026-12-17:949:direct-1",
+      "published:2026-12-17:949:direct-2",
+      "published:2026-12-17:949:direct-3",
+      "published:2026-12-17:949:faq-index",
+      "published:2026-12-17:949:corner-owner-browser-404"
+    ],
+    "nextReviewTrigger": "Seek written operator confirmation from hello@localmakers.uk or a newly accessible current venue programme; review all six held dates before the first disputed edition, and reinstate only on affirmative evidence. Do not classify absence or rendered 404 as cancellation.",
+    "publicationDecision": "Publish seven dates in the current visitor programme; withhold the six older Corner Corner entries as disputed-not-cancelled. Owner browser now shows a rendered 404 page at the requested venue route. Current programme evidence is sufficient for editorial selection; cancellation remains unconfirmed."
+  }
 }

@@ -5,7 +5,7 @@ import {getEventsForDate} from "../js/core/eventEngine.js";
 const inventory=publishedClaimInventory(),batches=readPublishedChecks(process.cwd()),report=auditPublishedClaims(inventory,batches);
 test("live rendered values and dates are enumerated, not inferred from the frozen archive",()=>{
  expect(inventory.identities).toBe(328);
- expect(inventory.renderedOccurrences.explicit).toBe(627);
+ expect(inventory.renderedOccurrences.explicit).toBe(623);
  expect(inventory.renderedOccurrences.legacy).toBe(0);
  const all=Array.from({length:365},(_,i)=>new Date(2027,0,i+1,12)).reduce((n,d)=>n+getEventsForDate(d,calendarData).length,0);
  expect(Object.values(inventory.renderedOccurrences).reduce((a,b)=>a+b,0)).toBe(all);
@@ -124,4 +124,39 @@ test("Camden festive hours have separate supported exact checks and unchanged or
  expect(ordinary.status).toBe("supported");
  expect(ordinary.dates).not.toContain("2027-01-01");
  expect(rows.find(r=>r.field==="exceptionHours")).toMatchObject({status:"supported",value:{"2027-01-01":{opens:"12:00",closes:"18:00"}}});
+});
+
+test("Local Makers July Abney dates are supported while Corner Corner is held without cancellation",()=>{
+ const rows=report.rows.filter(r=>r.productionId==="localMakers");
+ expect(rows.find(r=>r.field==="dates")).toMatchObject({status:"supported",value:["2027-02-06","2027-02-07","2027-07-03","2027-07-04","2027-11-20","2027-11-21","2027-11-27"]});
+ expect(rows.find(r=>r.field==="venue"&&r.value==="Abney Public Hall, Stoke Newington, London")).toMatchObject({status:"supported",dates:["2027-02-06","2027-02-07","2027-07-03","2027-07-04","2027-11-20","2027-11-21"]});
+ expect(rows.some(r=>r.field==="venue"&&r.value==="Corner Corner, Canada Water, London")).toBe(false);
+ const historical=report.supersededClaims.find(r=>r.productionId==="localMakers"&&r.field==="venue"&&r.value==="Corner Corner, Canada Water, London");
+ expect(historical.verification.dates).toEqual(["2027-04-03","2027-05-01","2027-06-05","2027-07-03","2027-08-07","2027-09-04"]);
+ const hold=batches.find(b=>b.programmeReconciliation?.issue===949).programmeReconciliation;
+ expect(hold.status).toBe("operator-confirmation-pending");
+ expect(hold.heldOccurrences.map(e=>e.date)).toEqual(historical.verification.dates);
+ expect(hold.heldOccurrences.every(e=>e.status==="disputed-not-cancelled")).toBe(true);
+});
+
+test("Local Makers rendered venue page-not-found is retained as non-confirmatory evidence",()=>{
+ const batch=batches.find(b=>b.programmeReconciliation?.issue===949);
+ const observation=batch.observations.find(o=>o.id==="published:2026-12-17:949:corner-owner-browser-404");
+ expect(observation).toMatchObject({outcome:"page-not-found",url:"https://localmakers.uk/market-locations/corner-corner"});
+ expect(batch.programmeReconciliation.observationIds).toContain(observation.id);
+ expect(batch.programmeReconciliation.heldOccurrences.every(e=>e.status==="disputed-not-cancelled")).toBe(true);
+ expect(report.rows.filter(r=>r.verification?.observationIds.includes(observation.id))).toEqual([]);
+});
+
+
+test("Brixton owner-rendered festive timetable confirms January only, not the aggregate 2027 holiday claim",()=>{
+ const row=report.rows.find(r=>r.productionId==="brixtonVillageMarketRow"&&r.field==="exclusions");
+ const observation=batches.flatMap(b=>b.observations).find(o=>o.id==="published:2026-12-17:48:brixton-owner-rendered-festive");
+ expect(observation).toMatchObject({outcome:"owner-rendered-browser-screenshot",url:"https://brixtonvillage.com/a-last-minute-christmas-guide-for-the-south-london-local/"});
+ expect(observation.facts).toContain("Confirms only 2027-01-01 closure");
+ expect(row.verification.observationIds).toContain(observation.id);
+ expect(row.status).toBe("not-established");
+ expect(row.value.dates).toHaveLength(10);
+ expect(row.value.dates).toContain("2027-01-01");
+ expect(row.verification.nextReviewTrigger).toContain("Do not repeat 1 January verification");
 });

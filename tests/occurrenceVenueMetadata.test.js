@@ -13,17 +13,13 @@ const expected = {
   "affordableArtFair|2027-03-05": "E09000032",
   "affordableArtFair|2027-03-06": "E09000032",
   "affordableArtFair|2027-03-07": "E09000032",
-  "localMakers|2027-04-03": "E09000028",
-  "localMakers|2027-05-01": "E09000028",
   "affordableArtFair|2027-05-05": "E09000007",
   "affordableArtFair|2027-05-06": "E09000007",
   "affordableArtFair|2027-05-07": "E09000007",
   "affordableArtFair|2027-05-08": "E09000007",
   "affordableArtFair|2027-05-09": "E09000007",
-  "localMakers|2027-06-05": "E09000028",
-  "localMakers|2027-07-03": "E09000028",
-  "localMakers|2027-08-07": "E09000028",
-  "localMakers|2027-09-04": "E09000028",
+  "localMakers|2027-07-03": "E09000012",
+  "localMakers|2027-07-04": "E09000012",
   "affordableArtFair|2027-10-13": "E09000032",
   "affordableArtFair|2027-10-14": "E09000032",
   "affordableArtFair|2027-10-15": "E09000032",
@@ -36,7 +32,7 @@ const expected = {
 test("variable venue series resolves geography for each dated occurrence",()=>{
  const index=buildOccurrenceIndex(calendarData);
  const rows=index.occurrences.filter(o=>["localMakers","affordableArtFair"].includes(o.eventId));
- expect(rows).toHaveLength(26);
+ expect(rows).toHaveLength(22);
  for(const o of rows){
   const boroughId=expected[o.eventId+"|"+o.date];
   expect(boroughId).toBeDefined();

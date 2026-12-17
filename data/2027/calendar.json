@@ -4781,60 +4781,6 @@
     },
     {
       "date": "2027-04-03",
-      "eventId": "localMakers",
-      "overrides": {
-        "location": "Corner Corner, Canada Water, London",
-        "time": "11:00–16:00",
-        "geography": {
-          "location": "Corner Corner, Canada Water, London",
-          "borough": {
-            "id": "E09000028",
-            "verification": "verified",
-            "source": {
-              "url": "https://www.southwark.gov.uk/southwark-presents/spooksville-surrey-quays",
-              "reviewedOn": "2026-12-09",
-              "method": "Southwark Council identifies Corner Corner next to Canada Water station; organiser lists 2027 market dates there."
-            }
-          },
-          "coordinates": {
-            "latitude": 51.496206,
-            "longitude": -0.0471534,
-            "precision": "venue",
-            "verification": "verified",
-            "source": {
-              "url": "https://ratings.food.gov.uk/business/1813228",
-              "reviewedOn": "2026-12-10",
-              "method": "FHRS Southwark extract, records 1813228, 1813241: Two food-hall businesses at Corner Corner, Maritime Street, SE16 7LL. Exact named venue and address reconciled against organiser and venue sources. WGS84 premises reference point, not a room or entrance. Multiple records sharing a point are not independent spatial measurements. Actions run 48430571931 artifact 16346557487; extract SHA-256 12a9c3a76bbbd04c316419fd70cc9021665e9f5605c7d69b875a71ceb476bcea. Contains Food Standards Agency data licensed under the Open Government Licence v3.0. Reused for Local Makers Market at the same named Corner Corner premises; organiser venue page confirms Canada Water location. Not a separate spatial measurement."
-            }
-          }
-        },
-        "admission": {
-          "status": "free",
-          "currency": "GBP",
-          "options": [
-            {
-              "label": "General visitor admission",
-              "audience": "general",
-              "purpose": "admission",
-              "status": "free",
-              "price": {
-                "kind": "fixed",
-                "amountPence": 0
-              },
-              "mandatoryFeePence": 0
-            }
-          ],
-          "evidence": {
-            "url": "https://localmakers.uk/apply",
-            "reviewedOn": "2026-12-10",
-            "verification": "verified"
-          },
-          "notes": "Organiser's 2027 market application states a standing free visitor entry policy for every market. Trader pitch charges are not visitor admission. Purchases separate; recheck if policy changes."
-        }
-      }
-    },
-    {
-      "date": "2027-04-03",
       "eventId": "londonCoinFair",
       "overrides": {
         "link": "https://www.coinfairs.co.uk/events/london-coin-fair-3-2027-04-03/"
@@ -5655,60 +5601,6 @@
               "method": "Council identifies the park and visitor postcode TW8 9JU; Walled Garden venue is within the park."
             }
           }
-        }
-      }
-    },
-    {
-      "date": "2027-05-01",
-      "eventId": "localMakers",
-      "overrides": {
-        "location": "Corner Corner, Canada Water, London",
-        "time": "11:00–16:00",
-        "geography": {
-          "location": "Corner Corner, Canada Water, London",
-          "borough": {
-            "id": "E09000028",
-            "verification": "verified",
-            "source": {
-              "url": "https://www.southwark.gov.uk/southwark-presents/spooksville-surrey-quays",
-              "reviewedOn": "2026-12-09",
-              "method": "Southwark Council identifies Corner Corner next to Canada Water station; organiser lists 2027 market dates there."
-            }
-          },
-          "coordinates": {
-            "latitude": 51.496206,
-            "longitude": -0.0471534,
-            "precision": "venue",
-            "verification": "verified",
-            "source": {
-              "url": "https://ratings.food.gov.uk/business/1813228",
-              "reviewedOn": "2026-12-10",
-              "method": "FHRS Southwark extract, records 1813228, 1813241: Two food-hall businesses at Corner Corner, Maritime Street, SE16 7LL. Exact named venue and address reconciled against organiser and venue sources. WGS84 premises reference point, not a room or entrance. Multiple records sharing a point are not independent spatial measurements. Actions run 48430571931 artifact 16346557487; extract SHA-256 12a9c3a76bbbd04c316419fd70cc9021665e9f5605c7d69b875a71ceb476bcea. Contains Food Standards Agency data licensed under the Open Government Licence v3.0. Reused for Local Makers Market at the same named Corner Corner premises; organiser venue page confirms Canada Water location. Not a separate spatial measurement."
-            }
-          }
-        },
-        "admission": {
-          "status": "free",
-          "currency": "GBP",
-          "options": [
-            {
-              "label": "General visitor admission",
-              "audience": "general",
-              "purpose": "admission",
-              "status": "free",
-              "price": {
-                "kind": "fixed",
-                "amountPence": 0
-              },
-              "mandatoryFeePence": 0
-            }
-          ],
-          "evidence": {
-            "url": "https://localmakers.uk/apply",
-            "reviewedOn": "2026-12-10",
-            "verification": "verified"
-          },
-          "notes": "Organiser's 2027 market application states a standing free visitor entry policy for every market. Trader pitch charges are not visitor admission. Purchases separate; recheck if policy changes."
         }
       }
     },
@@ -7384,60 +7276,6 @@
     },
     {
       "date": "2027-06-05",
-      "eventId": "localMakers",
-      "overrides": {
-        "location": "Corner Corner, Canada Water, London",
-        "time": "11:00–16:00",
-        "geography": {
-          "location": "Corner Corner, Canada Water, London",
-          "borough": {
-            "id": "E09000028",
-            "verification": "verified",
-            "source": {
-              "url": "https://www.southwark.gov.uk/southwark-presents/spooksville-surrey-quays",
-              "reviewedOn": "2026-12-09",
-              "method": "Southwark Council identifies Corner Corner next to Canada Water station; organiser lists 2027 market dates there."
-            }
-          },
-          "coordinates": {
-            "latitude": 51.496206,
-            "longitude": -0.0471534,
-            "precision": "venue",
-            "verification": "verified",
-            "source": {
-              "url": "https://ratings.food.gov.uk/business/1813228",
-              "reviewedOn": "2026-12-10",
-              "method": "FHRS Southwark extract, records 1813228, 1813241: Two food-hall businesses at Corner Corner, Maritime Street, SE16 7LL. Exact named venue and address reconciled against organiser and venue sources. WGS84 premises reference point, not a room or entrance. Multiple records sharing a point are not independent spatial measurements. Actions run 48430571931 artifact 16346557487; extract SHA-256 12a9c3a76bbbd04c316419fd70cc9021665e9f5605c7d69b875a71ceb476bcea. Contains Food Standards Agency data licensed under the Open Government Licence v3.0. Reused for Local Makers Market at the same named Corner Corner premises; organiser venue page confirms Canada Water location. Not a separate spatial measurement."
-            }
-          }
-        },
-        "admission": {
-          "status": "free",
-          "currency": "GBP",
-          "options": [
-            {
-              "label": "General visitor admission",
-              "audience": "general",
-              "purpose": "admission",
-              "status": "free",
-              "price": {
-                "kind": "fixed",
-                "amountPence": 0
-              },
-              "mandatoryFeePence": 0
-            }
-          ],
-          "evidence": {
-            "url": "https://localmakers.uk/apply",
-            "reviewedOn": "2026-12-10",
-            "verification": "verified"
-          },
-          "notes": "Organiser's 2027 market application states a standing free visitor entry policy for every market. Trader pitch charges are not visitor admission. Purchases separate; recheck if policy changes."
-        }
-      }
-    },
-    {
-      "date": "2027-06-05",
       "eventId": "londonCoinFair"
     },
     {
@@ -7977,28 +7815,17 @@
       "date": "2027-07-03",
       "eventId": "localMakers",
       "overrides": {
-        "location": "Corner Corner, Canada Water, London",
+        "location": "Abney Public Hall, Stoke Newington, London",
         "time": "11:00–16:00",
         "geography": {
-          "location": "Corner Corner, Canada Water, London",
+          "location": "Abney Public Hall, Stoke Newington, London",
           "borough": {
-            "id": "E09000028",
+            "id": "E09000012",
             "verification": "verified",
             "source": {
-              "url": "https://www.southwark.gov.uk/southwark-presents/spooksville-surrey-quays",
+              "url": "https://ratings.food.gov.uk/business/469632",
               "reviewedOn": "2026-12-09",
-              "method": "Southwark Council identifies Corner Corner next to Canada Water station; organiser lists 2027 market dates there."
-            }
-          },
-          "coordinates": {
-            "latitude": 51.496206,
-            "longitude": -0.0471534,
-            "precision": "venue",
-            "verification": "verified",
-            "source": {
-              "url": "https://ratings.food.gov.uk/business/1813228",
-              "reviewedOn": "2026-12-10",
-              "method": "FHRS Southwark extract, records 1813228, 1813241: Two food-hall businesses at Corner Corner, Maritime Street, SE16 7LL. Exact named venue and address reconciled against organiser and venue sources. WGS84 premises reference point, not a room or entrance. Multiple records sharing a point are not independent spatial measurements. Actions run 48430571931 artifact 16346557487; extract SHA-256 12a9c3a76bbbd04c316419fd70cc9021665e9f5605c7d69b875a71ceb476bcea. Contains Food Standards Agency data licensed under the Open Government Licence v3.0. Reused for Local Makers Market at the same named Corner Corner premises; organiser venue page confirms Canada Water location. Not a separate spatial measurement."
+              "method": "Food Standards Agency identifies Hackney as local authority for Abney Public Hall; organiser's 2027 application schedule names this venue."
             }
           }
         },
@@ -8019,11 +7846,11 @@
             }
           ],
           "evidence": {
-            "url": "https://localmakers.uk/apply",
-            "reviewedOn": "2026-12-10",
+            "url": "https://localmakers.uk/markets",
+            "reviewedOn": "2026-12-17",
             "verification": "verified"
           },
-          "notes": "Organiser's 2027 market application states a standing free visitor entry policy for every market. Trader pitch charges are not visitor admission. Purchases separate; recheck if policy changes."
+          "notes": "Organiser's 2027 visitor programme states free admission to every market. Purchases separate; recheck if policy changes."
         }
       }
     },
@@ -8032,6 +7859,49 @@
       "eventId": "prideLondonParade",
       "overrides": {
         "link": "https://prideinlondon.org/"
+      }
+    },
+    {
+      "date": "2027-07-04",
+      "eventId": "localMakers",
+      "overrides": {
+        "location": "Abney Public Hall, Stoke Newington, London",
+        "time": "11:00–16:00",
+        "geography": {
+          "location": "Abney Public Hall, Stoke Newington, London",
+          "borough": {
+            "id": "E09000012",
+            "verification": "verified",
+            "source": {
+              "url": "https://ratings.food.gov.uk/business/469632",
+              "reviewedOn": "2026-12-09",
+              "method": "Food Standards Agency identifies Hackney as local authority for Abney Public Hall; organiser's 2027 application schedule names this venue."
+            }
+          }
+        },
+        "admission": {
+          "status": "free",
+          "currency": "GBP",
+          "options": [
+            {
+              "label": "General visitor admission",
+              "audience": "general",
+              "purpose": "admission",
+              "status": "free",
+              "price": {
+                "kind": "fixed",
+                "amountPence": 0
+              },
+              "mandatoryFeePence": 0
+            }
+          ],
+          "evidence": {
+            "url": "https://localmakers.uk/markets",
+            "reviewedOn": "2026-12-17",
+            "verification": "verified"
+          },
+          "notes": "Organiser's 2027 visitor programme states free admission to every market. Purchases separate; recheck if policy changes."
+        }
       }
     },
     {
@@ -8201,60 +8071,6 @@
     {
       "date": "2027-08-07",
       "eventId": "spitalfieldsArtsMarket"
-    },
-    {
-      "date": "2027-08-07",
-      "eventId": "localMakers",
-      "overrides": {
-        "location": "Corner Corner, Canada Water, London",
-        "time": "11:00–16:00",
-        "geography": {
-          "location": "Corner Corner, Canada Water, London",
-          "borough": {
-            "id": "E09000028",
-            "verification": "verified",
-            "source": {
-              "url": "https://www.southwark.gov.uk/southwark-presents/spooksville-surrey-quays",
-              "reviewedOn": "2026-12-09",
-              "method": "Southwark Council identifies Corner Corner next to Canada Water station; organiser lists 2027 market dates there."
-            }
-          },
-          "coordinates": {
-            "latitude": 51.496206,
-            "longitude": -0.0471534,
-            "precision": "venue",
-            "verification": "verified",
-            "source": {
-              "url": "https://ratings.food.gov.uk/business/1813228",
-              "reviewedOn": "2026-12-10",
-              "method": "FHRS Southwark extract, records 1813228, 1813241: Two food-hall businesses at Corner Corner, Maritime Street, SE16 7LL. Exact named venue and address reconciled against organiser and venue sources. WGS84 premises reference point, not a room or entrance. Multiple records sharing a point are not independent spatial measurements. Actions run 48430571931 artifact 16346557487; extract SHA-256 12a9c3a76bbbd04c316419fd70cc9021665e9f5605c7d69b875a71ceb476bcea. Contains Food Standards Agency data licensed under the Open Government Licence v3.0. Reused for Local Makers Market at the same named Corner Corner premises; organiser venue page confirms Canada Water location. Not a separate spatial measurement."
-            }
-          }
-        },
-        "admission": {
-          "status": "free",
-          "currency": "GBP",
-          "options": [
-            {
-              "label": "General visitor admission",
-              "audience": "general",
-              "purpose": "admission",
-              "status": "free",
-              "price": {
-                "kind": "fixed",
-                "amountPence": 0
-              },
-              "mandatoryFeePence": 0
-            }
-          ],
-          "evidence": {
-            "url": "https://localmakers.uk/apply",
-            "reviewedOn": "2026-12-10",
-            "verification": "verified"
-          },
-          "notes": "Organiser's 2027 market application states a standing free visitor entry policy for every market. Trader pitch charges are not visitor admission. Purchases separate; recheck if policy changes."
-        }
-      }
     },
     {
       "date": "2027-08-07",
@@ -8805,60 +8621,6 @@
     {
       "date": "2027-09-04",
       "eventId": "vipRecordVictoria"
-    },
-    {
-      "date": "2027-09-04",
-      "eventId": "localMakers",
-      "overrides": {
-        "location": "Corner Corner, Canada Water, London",
-        "time": "11:00–16:00",
-        "geography": {
-          "location": "Corner Corner, Canada Water, London",
-          "borough": {
-            "id": "E09000028",
-            "verification": "verified",
-            "source": {
-              "url": "https://www.southwark.gov.uk/southwark-presents/spooksville-surrey-quays",
-              "reviewedOn": "2026-12-09",
-              "method": "Southwark Council identifies Corner Corner next to Canada Water station; organiser lists 2027 market dates there."
-            }
-          },
-          "coordinates": {
-            "latitude": 51.496206,
-            "longitude": -0.0471534,
-            "precision": "venue",
-            "verification": "verified",
-            "source": {
-              "url": "https://ratings.food.gov.uk/business/1813228",
-              "reviewedOn": "2026-12-10",
-              "method": "FHRS Southwark extract, records 1813228, 1813241: Two food-hall businesses at Corner Corner, Maritime Street, SE16 7LL. Exact named venue and address reconciled against organiser and venue sources. WGS84 premises reference point, not a room or entrance. Multiple records sharing a point are not independent spatial measurements. Actions run 48430571931 artifact 16346557487; extract SHA-256 12a9c3a76bbbd04c316419fd70cc9021665e9f5605c7d69b875a71ceb476bcea. Contains Food Standards Agency data licensed under the Open Government Licence v3.0. Reused for Local Makers Market at the same named Corner Corner premises; organiser venue page confirms Canada Water location. Not a separate spatial measurement."
-            }
-          }
-        },
-        "admission": {
-          "status": "free",
-          "currency": "GBP",
-          "options": [
-            {
-              "label": "General visitor admission",
-              "audience": "general",
-              "purpose": "admission",
-              "status": "free",
-              "price": {
-                "kind": "fixed",
-                "amountPence": 0
-              },
-              "mandatoryFeePence": 0
-            }
-          ],
-          "evidence": {
-            "url": "https://localmakers.uk/apply",
-            "reviewedOn": "2026-12-10",
-            "verification": "verified"
-          },
-          "notes": "Organiser's 2027 market application states a standing free visitor entry policy for every market. Trader pitch charges are not visitor admission. Purchases separate; recheck if policy changes."
-        }
-      }
     },
     {
       "date": "2027-09-04",

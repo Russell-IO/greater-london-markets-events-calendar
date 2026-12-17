@@ -54,7 +54,12 @@ test("published worklist snapshot covers every outstanding live claim exactly on
  expect(report.outstanding.every(r=>keys.includes(r.claimKey)||[successor,ruislipAfter,capitalNewEx].includes(r.claimKey))).toBe(true);
  for(const row of manifest.rows){
   const current=live.get(key(row));
-  if(current&&row.scope==="explicit")expect(current.dates).toEqual(row.dates);
+  if(current&&row.scope==="explicit"){
+   if(row.productionId==="localMakers"&&row.field==="visitorLink"){
+    expect(current.dates).toEqual(["2027-02-06","2027-02-07","2027-07-03","2027-07-04","2027-11-20","2027-11-21","2027-11-27"]);
+    expect(current.verification.reviewHistory.some(h=>JSON.stringify(h.dates)===JSON.stringify(row.dates))).toBe(true);
+   }else expect(current.dates).toEqual(row.dates);
+  }
  }
  const ids=[...new Set(manifest.rows.map(r=>r.productionId))].sort();
  const partitions=manifest.partition.flatMap(p=>p.productionIds);

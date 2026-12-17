@@ -18,9 +18,13 @@ describe("Good Apples 2027 announced markets",()=>{
     for(const key of ["2027-01-02","2027-02-06","2027-08-07"])expect(find(key,"Boston Manor Farmers Market")).toEqual([]);
     for(const key of ["2027-01-09","2027-02-13","2027-08-14"])expect(find(key,"The Brentford Project Market")).toEqual([]);
   });
-  test.each(["2027-02-06","2027-02-07","2027-04-03","2027-05-01","2027-06-05","2027-07-03","2027-08-07","2027-09-04","2027-11-20","2027-11-21","2027-11-27"])("Local Makers %s visitor hours",key=>{
+  test.each(["2027-02-06","2027-02-07","2027-07-03","2027-07-04","2027-11-20","2027-11-21","2027-11-27"])("Local Makers %s visitor hours",key=>{
     const entries=find(key,"Local Makers Market");
     expect(entries).toHaveLength(1);
     expect(entries[0].time).toBe("11:00–16:00");
   });
+});
+
+test.each(["2027-04-03","2027-05-01","2027-06-05","2027-07-03","2027-08-07","2027-09-04"])("Local Makers disputed Corner Corner edition %s is not published",key=>{
+ expect(find(key,"Local Makers Market").some(e=>e.location.includes("Corner Corner"))).toBe(false);
 });

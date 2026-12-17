@@ -4,13 +4,21 @@ import {readMetadataHistory,metadataHistorySummary} from "../scripts/evidence/me
 const ledger=JSON.parse(readFileSync("docs/research/evidence/metadata-audits/2026-12-10-direct-url-gap-review-105.json","utf8"));
 // Historical pointers are commit-relative. A live occurrence link uses its
 // stable identity/date selector so calendar insertions cannot retarget it.
+// #949 retains six historical Corner Corner editions outside the public schedule.
+const makersReview=JSON.parse(readFileSync("docs/research/evidence/2027/published-verification/final-local-market-source-review-2026-12-05.json","utf8")).programmeReconciliation;
+const originalCornerCommit="a540ed51493504a5dbdc044b3c746d2e9c4c82a3";
+function historicalCorner(ref){
+ if(ref.commit!==originalCornerCommit||ref.occurrence?.eventId!=="localMakers")return undefined;
+ return makersReview.heldOccurrences.find(e=>e.eventId===ref.occurrence.eventId&&e.date===ref.occurrence.date);
+}
 function resolve(ref, value=JSON.parse(readFileSync(ref.path,"utf8"))){
  let parts=ref.pointer.slice(1).split("/");
  if(ref.occurrence){
   expect(ref.path).toBe("data/2027/calendar.json");
   expect(parts[0]).toBe("individualEvents");
   expect(parts[1]).toMatch(/^\d+$/);
-  const matches=value.individualEvents.filter(e=>e.eventId===ref.occurrence.eventId&&e.date===ref.occurrence.date);
+  const held=historicalCorner(ref);
+  const matches=held?[held]:value.individualEvents.filter(e=>e.eventId===ref.occurrence.eventId&&e.date===ref.occurrence.date);
   expect(matches).toHaveLength(1);
   value=matches[0];
   parts=parts.slice(2);
@@ -47,7 +55,17 @@ test("historical occurrence links remain exact after insertion or reordering",()
  const data=JSON.parse(readFileSync("data/2027/calendar.json","utf8"));
  const reordered={...data,individualEvents:[...data.individualEvents].reverse()};
  for(const link of links)expect(resolve(link,reordered)).toEqual(resolve(link,data));
- const first=links[0];
+ const first=links.find(link=>!historicalCorner(link));
  const missing={...data,individualEvents:data.individualEvents.filter(e=>e.eventId!==first.occurrence.eventId||e.date!==first.occurrence.date)};
  expect(()=>resolve(first,missing)).toThrow();
+});
+
+test("superseded Corner Corner links retain the original Southwark source, including 3 July",()=>{
+ const links=ledger.reviews.flatMap(row=>row.links).filter(link=>historicalCorner(link));
+ expect(links).toHaveLength(6);
+ expect(links.map(link=>link.occurrence.date)).toEqual(["2027-04-03","2027-05-01","2027-06-05","2027-07-03","2027-08-07","2027-09-04"]);
+ for(const link of links){
+  expect(historicalCorner(link).status).toBe("disputed-not-cancelled");
+  expect(resolve(link).url).toBe("https://www.southwark.gov.uk/southwark-presents/spooksville-surrey-quays");
+ }
 });

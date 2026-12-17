@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-17",
+  "scope": "Issue #949: exact July Abney Public Hall occurrence metadata. Prior venue geography reused with its original review date; 2027 visitor programme confirms the two dates and standing free admission.",
+  "records": [
+    {
+      "year": 2027,
+      "eventId": "localMakers",
+      "date": "2027-07-03",
+      "location": "Abney Public Hall, Stoke Newington, London",
+      "geography": {
+        "location": "Abney Public Hall, Stoke Newington, London",
+        "borough": {
+          "id": "E09000012",
+          "verification": "verified",
+          "source": {
+            "url": "https://ratings.food.gov.uk/business/469632",
+            "reviewedOn": "2026-12-09",
+            "method": "Food Standards Agency identifies Hackney as local authority for Abney Public Hall; organiser's 2027 application schedule names this venue."
+          }
+        }
+      },
+      "admission": {
+        "status": "free",
+        "currency": "GBP",
+        "options": [
+          {
+            "label": "General visitor admission",
+            "audience": "general",
+            "purpose": "admission",
+            "status": "free",
+            "price": {
+              "kind": "fixed",
+              "amountPence": 0
+            },
+            "mandatoryFeePence": 0
+          }
+        ],
+        "evidence": {
+          "url": "https://localmakers.uk/markets",
+          "reviewedOn": "2026-12-17",
+          "verification": "verified"
+        },
+        "notes": "Organiser's 2027 visitor programme states free admission to every market. Purchases separate; recheck if policy changes."
+      },
+      "observations": [
+        {
+          "url": "https://localmakers.uk/markets",
+          "consultedOn": "2026-12-17",
+          "sourceRole": "primary organiser",
+          "field": "venue and dates",
+          "outcome": "retrieved-page-text",
+          "observedValue": "Owner-provided rendered browser screenshots: Abney Public Hall, Stoke Newington, London, 3–4 July 2027, 11:00–16:00.",
+          "locator": "Issue #937 / PR #948, published:2026-12-17:937:makers-owner-browser"
+        },
+        {
+          "url": "https://localmakers.uk/markets",
+          "consultedOn": "2026-12-17",
+          "sourceRole": "primary organiser",
+          "field": "admission",
+          "outcome": "retrieved-page-text",
+          "observedValue": "Owner-rendered visitor programme verifies the London edition; indexed visitor programme states free entry for every market.",
+          "locator": "Issue #937 / PR #948 and 17 December search-indexed visitor programme"
+        },
+        {
+          "url": "https://localmakers.uk/markets",
+          "consultedOn": "2026-12-17",
+          "sourceRole": "primary organiser",
+          "field": "admission",
+          "outcome": "indexed-page-extract",
+          "observedValue": "Every market is free to enter for visitors; July Abney edition explicitly listed.",
+          "locator": "Search-indexed programme crawled today"
+        },
+        {
+          "url": "https://ratings.food.gov.uk/business/469632",
+          "consultedOn": "2026-12-09",
+          "sourceRole": "responsible authority",
+          "field": "borough",
+          "outcome": "historical-record-reused",
+          "observedValue": "Existing recorded Food Standards Agency evidence identifies Hackney as local authority for Abney Public Hall. No new FSA retrieval claimed.",
+          "locator": "2026-12-09-occurrences-19.json; same named venue"
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "eventId": "localMakers",
+      "date": "2027-07-04",
+      "location": "Abney Public Hall, Stoke Newington, London",
+      "geography": {
+        "location": "Abney Public Hall, Stoke Newington, London",
+        "borough": {
+          "id": "E09000012",
+          "verification": "verified",
+          "source": {
+            "url": "https://ratings.food.gov.uk/business/469632",
+            "reviewedOn": "2026-12-09",
+            "method": "Food Standards Agency identifies Hackney as local authority for Abney Public Hall; organiser's 2027 application schedule names this venue."
+          }
+        }
+      },
+      "admission": {
+        "status": "free",
+        "currency": "GBP",
+        "options": [
+          {
+            "label": "General visitor admission",
+            "audience": "general",
+            "purpose": "admission",
+            "status": "free",
+            "price": {
+              "kind": "fixed",
+              "amountPence": 0
+            },
+            "mandatoryFeePence": 0
+          }
+        ],
+        "evidence": {
+          "url": "https://localmakers.uk/markets",
+          "reviewedOn": "2026-12-17",
+          "verification": "verified"
+        },
+        "notes": "Organiser's 2027 visitor programme states free admission to every market. Purchases separate; recheck if policy changes."
+      },
+      "observations": [
+        {
+          "url": "https://localmakers.uk/markets",
+          "consultedOn": "2026-12-17",
+          "sourceRole": "primary organiser",
+          "field": "venue and dates",
+          "outcome": "retrieved-page-text",
+          "observedValue": "Owner-provided rendered browser screenshots: Abney Public Hall, Stoke Newington, London, 3–4 July 2027, 11:00–16:00.",
+          "locator": "Issue #937 / PR #948, published:2026-12-17:937:makers-owner-browser"
+        },
+        {
+          "url": "https://localmakers.uk/markets",
+          "consultedOn": "2026-12-17",
+          "sourceRole": "primary organiser",
+          "field": "admission",
+          "outcome": "retrieved-page-text",
+          "observedValue": "Owner-rendered visitor programme verifies the London edition; indexed visitor programme states free entry for every market.",
+          "locator": "Issue #937 / PR #948 and 17 December search-indexed visitor programme"
+        },
+        {
+          "url": "https://localmakers.uk/markets",
+          "consultedOn": "2026-12-17",
+          "sourceRole": "primary organiser",
+          "field": "admission",
+          "outcome": "indexed-page-extract",
+          "observedValue": "Every market is free to enter for visitors; July Abney edition explicitly listed.",
+          "locator": "Search-indexed programme crawled today"
+        },
+        {
+          "url": "https://ratings.food.gov.uk/business/469632",
+          "consultedOn": "2026-12-09",
+          "sourceRole": "responsible authority",
+          "field": "borough",
+          "outcome": "historical-record-reused",
+          "observedValue": "Existing recorded Food Standards Agency evidence identifies Hackney as local authority for Abney Public Hall. No new FSA retrieval claimed.",
+          "locator": "2026-12-09-occurrences-19.json; same named venue"
+        }
+      ]
+    }
+  ]
+}

@@ -262,6 +262,19 @@
       "outcome": "retrieved-page-text",
       "locator": "58–64, 102–124, 211–213",
       "facts": "Secondary guide explicitly reports checking official festive article on 25 November 2026 and still describes New Year's Day retail stalls as closed. Direct 17 December recheck of https://oldspitalfieldsmarket.com/journal/our-christmas-2026-new-year-opening-times lines 18–43 now advertises Vinyl Friday and some stalls on the intended 1 January 2027, with printed year error; 31 December now vintage market rather than daily market as in guide. Guide reflects earlier source version, not independent closure confirmation."
+    },
+    {
+      "id": "published:2026-12-17:48-operator-escalation:canopy-contact",
+      "sourceId": "source:https://canopymarket.co.uk/contact/",
+      "url": "https://canopymarket.co.uk/contact/",
+      "publisher": "Real Food Markets Ltd / Canopy Market",
+      "role": "primary-operator",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "33–38, 61–77",
+      "facts": "Operator gives info@realfoodfestival.co.uk and +44 (0)203 291 1956; footer identifies Christmas programme ending 23 December, without a January reopening date or December 2027 timetable."
     }
   ],
   "checks": [
@@ -294,9 +307,10 @@
         "published:2026-12-05:spitalfields-canopy-eleven:canopy",
         "published:2026-12-06:market-specific-late:canopy",
         "published:2026-12-16:856:canopy-christmas",
-        "published:2026-12-17:48:canopy-estate-festive-scope"
+        "published:2026-12-17:48:canopy-estate-festive-scope",
+        "published:2026-12-17:48-operator-escalation:canopy-contact"
       ],
-      "rationale": "Operator's dated festive programme explicitly covers November–December 2026, not the current 2027 rule. No support for the aggregate 1 January, 25 December and 26 December 2027 closure set. Estate festive overview explicitly separates West Handyside Canopy and Granary Square Winter Market; the latter's January 1 closure must not be attributed to ordinary Canopy. No promotion.",
+      "rationale": "Operator's dated festive programme explicitly covers November–December 2026, not the current 2027 rule. No support for the aggregate 1 January, 25 December and 26 December 2027 closure set. Estate festive overview explicitly separates West Handyside Canopy and Granary Square Winter Market; the latter's January 1 closure must not be attributed to ordinary Canopy. No promotion. Operator gives info@realfoodfestival.co.uk and +44 (0)203 291 1956; footer identifies Christmas programme ending 23 December, without a January reopening date or December 2027 timetable. No status promotion; direct enquiry is an escalation route, not evidence of contact or a response.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -345,10 +359,28 @@
             "published:2026-12-16:856:canopy-christmas"
           ],
           "rationale": "Operator's dated festive programme explicitly covers November–December 2026, not the current 2027 rule. No support for the aggregate 1 January, 25 December and 26 December 2027 closure set."
+        },
+        {
+          "reviewedOn": "2026-12-17",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25",
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:spitalfields-canopy-eleven:canopy",
+            "published:2026-12-06:market-specific-late:canopy",
+            "published:2026-12-16:856:canopy-christmas",
+            "published:2026-12-17:48:canopy-estate-festive-scope"
+          ],
+          "rationale": "Operator's dated festive programme explicitly covers November–December 2026, not the current 2027 rule. No support for the aggregate 1 January, 25 December and 26 December 2027 closure set. Estate festive overview explicitly separates West Handyside Canopy and Granary Square Winter Market; the latter's January 1 closure must not be attributed to ordinary Canopy. No promotion."
         }
       ],
       "reviewedOn": "2026-12-17",
-      "nextReviewTrigger": "Seek 2027 New Year operating decision and dated December 2027 schedule; do not conflate separate King's Cross festive markets."
+      "nextReviewTrigger": "Seek exact 1 January decision and separate Christmas 2027 policy from info@realfoodfestival.co.uk; distinguish ordinary Canopy from Granary Square."
     },
     {
       "productionId": "canopyMarket",

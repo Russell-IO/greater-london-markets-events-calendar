@@ -190,8 +190,7 @@ const expectedDatesByEventId = {
   ],
   openArtShow: datesBetween("2027-02-04", "2027-02-09"),
   localMakers: [
-    "2027-02-06", "2027-02-07", "2027-04-03", "2027-05-01",
-    "2027-06-05", "2027-07-03", "2027-08-07", "2027-09-04",
+    "2027-02-06", "2027-02-07", "2027-07-03", "2027-07-04",
     "2027-11-20", "2027-11-21", "2027-11-27"
   ],
   affordableArtFair: [
@@ -223,7 +222,7 @@ describe("Greater London 2027 individually announced events", () => {
       .map(event => `${event.date}|${event.eventId}`)
       .sort();
 
-    expect(calendarData.individualEvents).toHaveLength(627);
+    expect(calendarData.individualEvents).toHaveLength(623);
     expect(actualPairs).toEqual(expectedPairs);
   });
 

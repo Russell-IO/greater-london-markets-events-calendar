@@ -612,7 +612,17 @@ describe("2027 provenance database frozen inventory and migration",()=>{
     expect(vinylDate.status).toBe("supported");
     expect(vinylDate.value).toEqual(["2027-01-01"]);
     const announcedVinyl=vinylDate.value.map(date=>({date,eventId:vinylDate.productionId}));
-    expect([...closeout181Corrected,...newlyAnnouncedCarBoot,...announcedVinyl].sort(byKey)).toEqual([...calendarData.individualEvents].sort(byKey));
+    // #949: preserve the frozen Corner Corner records, but hold the six unresolved editions.
+    const makersReconciliation=json("docs/research/evidence/2027/published-verification/final-local-market-source-review-2026-12-05.json").programmeReconciliation;
+    const heldMakers=makersReconciliation.heldOccurrences;
+    expect(heldMakers.map(e=>e.date)).toEqual(["2027-04-03","2027-05-01","2027-06-05","2027-07-03","2027-08-07","2027-09-04"]);
+    expect(heldMakers.every(e=>e.status==="disputed-not-cancelled")).toBe(true);
+    const heldKeys=new Set(heldMakers.map(e=>e.date+"|"+e.eventId));
+    expect(closeout181Corrected.filter(e=>heldKeys.has(e.date+"|"+e.eventId)).sort(byKey)).toEqual(heldMakers.map(e=>({date:e.date,eventId:e.eventId,overrides:e.overrides})).sort(byKey));
+    const retainedMakers=closeout181Corrected.filter(e=>!heldKeys.has(e.date+"|"+e.eventId));
+    const abneyFixture=retainedMakers.find(e=>e.eventId==="localMakers"&&e.date==="2027-02-06");
+    const julyMakers=["2027-07-03","2027-07-04"].map(date=>({...abneyFixture,date,overrides:{...abneyFixture.overrides,admission:{...abneyFixture.overrides.admission,evidence:{url:"https://localmakers.uk/markets",reviewedOn:"2026-12-17",verification:"verified"},notes:"Organiser's 2027 visitor programme states free admission to every market. Purchases separate; recheck if policy changes."}}}));
+    expect([...retainedMakers,...julyMakers,...newlyAnnouncedCarBoot,...announcedVinyl].sort(byKey)).toEqual([...calendarData.individualEvents].sort(byKey));
     const byId=(a,b)=>a.eventId.localeCompare(b.eventId);
     // Preserve the frozen migration inventory; apply only explicitly evidenced live corrections.
     const frozenRules=db.inventory.production.flatMap(p=>p.normalRule?[p.normalRule]:[]);
