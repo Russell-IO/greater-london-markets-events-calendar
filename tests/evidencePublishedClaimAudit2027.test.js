@@ -147,3 +147,16 @@ test("Local Makers rendered venue page-not-found is retained as non-confirmatory
  expect(batch.programmeReconciliation.heldOccurrences.every(e=>e.status==="disputed-not-cancelled")).toBe(true);
  expect(report.rows.filter(r=>r.verification?.observationIds.includes(observation.id))).toEqual([]);
 });
+
+
+test("Brixton owner-rendered festive timetable confirms January only, not the aggregate 2027 holiday claim",()=>{
+ const row=report.rows.find(r=>r.productionId==="brixtonVillageMarketRow"&&r.field==="exclusions");
+ const observation=batches.flatMap(b=>b.observations).find(o=>o.id==="published:2026-12-17:48:brixton-owner-rendered-festive");
+ expect(observation).toMatchObject({outcome:"owner-rendered-browser-screenshot",url:"https://brixtonvillage.com/a-last-minute-christmas-guide-for-the-south-london-local/"});
+ expect(observation.facts).toContain("Confirms only 2027-01-01 closure");
+ expect(row.verification.observationIds).toContain(observation.id);
+ expect(row.status).toBe("not-established");
+ expect(row.value.dates).toHaveLength(10);
+ expect(row.value.dates).toContain("2027-01-01");
+ expect(row.verification.nextReviewTrigger).toContain("Do not repeat 1 January verification");
+});

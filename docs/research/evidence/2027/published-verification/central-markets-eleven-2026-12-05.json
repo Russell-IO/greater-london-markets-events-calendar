@@ -405,6 +405,32 @@
       "outcome": "retrieved-page-text",
       "locator": "94–123,155",
       "facts": "Visitor page repeats festive 1 January 12:00–18:00 and ordinary Camden Market daily 10:00–19:00 including bank holidays. Individual traders may vary; separate Hawley Wharf schedule is not attributed to Camden Market."
+    },
+    {
+      "id": "published:2026-12-17:48-operator-escalation:alfies-management",
+      "sourceId": "source:https://alfiesantiques.com/contact-us/",
+      "url": "https://alfiesantiques.com/contact-us/",
+      "publisher": "Alfies Antique Market",
+      "role": "primary-operator",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "15–19, 27–32",
+      "facts": "Management office lists info@alfiesantiques.com and 020 7723 6066; ordinary Tuesday–Saturday 10:00–18:00. No exact 2027 festive dates."
+    },
+    {
+      "id": "published:2026-12-17:48-operator-escalation:east-colonnade-festive-guide",
+      "sourceId": "source:https://www.coventgarden.london/the-cg-edit/100-reasons-to-visit-covent-garden-this-christmas",
+      "url": "https://www.coventgarden.london/the-cg-edit/100-reasons-to-visit-covent-garden-this-christmas",
+      "publisher": "Covent Garden estate",
+      "role": "primary-estate",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "Items 2 and 66, lines 11 and 138",
+      "facts": "2026 festive guide promotes East Colonnade shopping but gives no stall-specific holiday dates or hours. Other named attractions' dates cannot establish East Colonnade trading."
     }
   ],
   "checks": [
@@ -439,9 +465,10 @@
         "published:2026-12-06:policy-sweep:jubilee",
         "published:2026-12-16:856:alfies-faq",
         "published:2026-12-17:48:alfies-2015-festive",
-        "published:2026-12-17:48:alfies-2016-festive"
+        "published:2026-12-17:48:alfies-2016-festive",
+        "published:2026-12-17:48-operator-escalation:alfies-management"
       ],
-      "rationale": "Current operator FAQ confirms unspecified public-holiday closures, but does not establish the operative 1 January and 25 December 2027 exclusions. No inferred closures. Two dated operator archive notices corroborate previous closures across Christmas and New Year. Current FAQ refers only to certain public holidays, not a specifically inclusive recurring policy; neither archive establishes exact 2027 dates.",
+      "rationale": "Current operator FAQ confirms unspecified public-holiday closures, but does not establish the operative 1 January and 25 December 2027 exclusions. No inferred closures. Two dated operator archive notices corroborate previous closures across Christmas and New Year. Current FAQ refers only to certain public holidays, not a specifically inclusive recurring policy; neither archive establishes exact 2027 dates. Management office lists info@alfiesantiques.com and 020 7723 6066; ordinary Tuesday–Saturday 10:00–18:00. No exact 2027 festive dates. No status promotion; direct enquiry is an escalation route, not evidence of contact or a response.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -510,10 +537,30 @@
             "published:2026-12-16:856:alfies-faq"
           ],
           "rationale": "Current operator FAQ confirms unspecified public-holiday closures, but does not establish the operative 1 January and 25 December 2027 exclusions. No inferred closures."
+        },
+        {
+          "reviewedOn": "2026-12-17",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:central-markets-eleven:alfies",
+            "published:2026-12-06:policy-sweep:alfies",
+            "published:2026-12-06:policy-sweep:covent",
+            "published:2026-12-06:policy-sweep:jubilee",
+            "published:2026-12-16:856:alfies-faq",
+            "published:2026-12-17:48:alfies-2015-festive",
+            "published:2026-12-17:48:alfies-2016-festive"
+          ],
+          "rationale": "Current operator FAQ confirms unspecified public-holiday closures, but does not establish the operative 1 January and 25 December 2027 exclusions. No inferred closures. Two dated operator archive notices corroborate previous closures across Christmas and New Year. Current FAQ refers only to certain public holidays, not a specifically inclusive recurring policy; neither archive establishes exact 2027 dates."
         }
       ],
       "reviewedOn": "2026-12-17",
-      "nextReviewTrigger": "Check market-specific 2027 festive schedule or explicit standing policy covering both dates; retain uncertainty until then."
+      "nextReviewTrigger": "Seek management confirmation of 1 January and applicable Christmas 2027 policy via info@alfiesantiques.com; retain both dates as unestablished until supported."
     },
     {
       "productionId": "alfiesAntiques",
@@ -942,9 +989,10 @@
         "published:2026-12-16:857:covent-markets",
         "published:2026-12-17:48:covent-shared-bank-holiday",
         "published:2026-12-17:48:covent-festive-secondary",
-        "published:2026-12-17:48:covent-stall-holiday-guide"
+        "published:2026-12-17:48:covent-stall-holiday-guide",
+        "published:2026-12-17:48-operator-escalation:east-colonnade-festive-guide"
       ],
-      "rationale": "Inspected sources do not establish all listed 2027 closure dates. Fresh operator pages establish ordinary trading and unspecified public holiday exceptions only; no exact 2027 closure set. Operator confirms daily ordinary trading; open public space is not confirmation that stalls operate on holidays. None of the three selected dates is established. Estate bank-holiday promotion explicitly includes East Colonnade; secondary guides distinguish ordinary hours from unpublished festive hours. No status promotion.",
+      "rationale": "Inspected sources do not establish all listed 2027 closure dates. Fresh operator pages establish ordinary trading and unspecified public holiday exceptions only; no exact 2027 closure set. Operator confirms daily ordinary trading; open public space is not confirmation that stalls operate on holidays. None of the three selected dates is established. Estate bank-holiday promotion explicitly includes East Colonnade; secondary guides distinguish ordinary hours from unpublished festive hours. No status promotion. 2026 festive guide promotes East Colonnade shopping but gives no stall-specific holiday dates or hours. Other named attractions' dates cannot establish East Colonnade trading. No status promotion; direct enquiry is an escalation route, not evidence of contact or a response.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1001,10 +1049,34 @@
             "published:2026-12-16:857:covent-markets"
           ],
           "rationale": "Inspected sources do not establish all listed 2027 closure dates. Fresh operator pages establish ordinary trading and unspecified public holiday exceptions only; no exact 2027 closure set. Operator confirms daily ordinary trading; open public space is not confirmation that stalls operate on holidays. None of the three selected dates is established."
+        },
+        {
+          "reviewedOn": "2026-12-17",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25",
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:central-markets-eleven:coventfaq",
+            "published:2026-12-05:central-markets-eleven:coventmarkets",
+            "published:2026-12-06:policy-sweep:alfies",
+            "published:2026-12-06:policy-sweep:covent",
+            "published:2026-12-06:policy-sweep:jubilee",
+            "published:2026-12-16:857:covent-faq",
+            "published:2026-12-16:857:covent-markets",
+            "published:2026-12-17:48:covent-shared-bank-holiday",
+            "published:2026-12-17:48:covent-festive-secondary",
+            "published:2026-12-17:48:covent-stall-holiday-guide"
+          ],
+          "rationale": "Inspected sources do not establish all listed 2027 closure dates. Fresh operator pages establish ordinary trading and unspecified public holiday exceptions only; no exact 2027 closure set. Operator confirms daily ordinary trading; open public space is not confirmation that stalls operate on holidays. None of the three selected dates is established. Estate bank-holiday promotion explicitly includes East Colonnade; secondary guides distinguish ordinary hours from unpublished festive hours. No status promotion."
         }
       ],
       "reviewedOn": "2026-12-17",
-      "nextReviewTrigger": "Seek East Colonnade-specific festive trading policy or 2027 operator notice."
+      "nextReviewTrigger": "Seek East Colonnade-specific trading notice or estate confirmation for the three exact holidays; do not infer opening from estate festivities."
     },
     {
       "productionId": "coventGardenEastColonnadeMarket",

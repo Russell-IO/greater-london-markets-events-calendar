@@ -548,6 +548,32 @@
       "outcome": "page-inaccessible-via-retrieval-tool",
       "locator": "Attempted public WordPress post API; search API and AMP variants also inaccessible",
       "facts": "No readable article body via alternate public retrieval routes; status/cause not established. No fresh confirmation of exact holiday dates."
+    },
+    {
+      "id": "published:2026-12-17:48-operator-escalation:capital-contact",
+      "sourceId": "source:https://www.capitalcarboot.com/contact",
+      "url": "https://www.capitalcarboot.com/contact",
+      "publisher": "Capital Carboot Sale Pimlico",
+      "role": "primary-operator",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "4–29, 46–48",
+      "facts": "Operator provides bookings@capitalcarboot.com and generic year-round Sunday wording; no specific 3 January or 26 December 2027 availability. Homepage lines 94–107 separately qualify ordinary trading with holiday periods."
+    },
+    {
+      "id": "published:2026-12-17:48:brixton-owner-rendered-festive",
+      "sourceId": "source:https://brixtonvillage.com/a-last-minute-christmas-guide-for-the-south-london-local/",
+      "url": "https://brixtonvillage.com/a-last-minute-christmas-guide-for-the-south-london-local/",
+      "publisher": "Brixton Village",
+      "role": "primary-operator",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "owner-rendered-browser-screenshot",
+      "locator": "Owner supplied screenshot in response to requested exact article URL. Browser hostname brixtonvillage.com; heading Festive Opening Times: Brixton Village and Market Row; full path, redirect chain, article publication date and HTTP status not visible. SHA-256 of supplied image bytes: 4e91ae6311d30d11ea56eeaadb2fe1ce58b6b905e61f014fb19d7999350823c8. Image not committed.",
+      "facts": "Rendered timetable covers both markets. Thursday 24 December 06:00–18:00; Friday 25 and Saturday 26 closed; Sunday 27 08:00–midnight; Monday 28 06:00–18:00; Tuesday 29 and Wednesday 30 06:00–midnight; Thursday 31 06:00–03:00 next day; Friday 1 January closed; Saturday 2 January onward normal hours. Year inferred unambiguously for this current festive programme from weekday/date alignment and previous indexed article and dated homepage: December 2026 and January 2027. Confirms only 2027-01-01 closure within the ten-date claim. Opening on 28 December 2026 does not establish 28 December 2027. No March–August or December 2027 closure dates confirmed."
     }
   ],
   "checks": [
@@ -1105,11 +1131,40 @@
         "published:2026-12-17:48:capital-carboot-map",
         "published:2026-12-17:936:capital-home",
         "published:2026-12-17:936:capital-about",
-        "published:2026-12-17:936:capital-booking"
+        "published:2026-12-17:936:capital-booking",
+        "published:2026-12-17:48-operator-escalation:capital-contact"
       ],
-      "rationale": "Year-round ordinary Sunday recurrence directly supported. Retain previously supported Easter Sunday 28 March and August bank holiday Sunday 29 August exceptions; the historic exact two-date review remains supported. Hold 3 January and 26 December conservatively as unresolved festive exceptions because organiser names holiday periods but not exact dates, and the booking page supplies no readable dates. Neither hold is a confirmed closure; full four-date exclusion key remains not-established. The seven other previously suppressed January/December Sundays are ordinary projections, not confirmed editions.",
+      "rationale": "Year-round ordinary Sunday recurrence directly supported. Retain previously supported Easter Sunday 28 March and August bank holiday Sunday 29 August exceptions; the historic exact two-date review remains supported. Hold 3 January and 26 December conservatively as unresolved festive exceptions because organiser names holiday periods but not exact dates, and the booking page supplies no readable dates. Neither hold is a confirmed closure; full four-date exclusion key remains not-established. The seven other previously suppressed January/December Sundays are ordinary projections, not confirmed editions. Operator provides bookings@capitalcarboot.com and generic year-round Sunday wording; no specific 3 January or 26 December 2027 availability. Homepage lines 94–107 separately qualify ordinary trading with holiday periods. No status promotion; direct enquiry is an escalation route, not evidence of contact or a response.",
       "reviewedOn": "2026-12-17",
-      "nextReviewTrigger": "Check organiser availability and dated January and December 2027 programme, prioritising 3 January before cutover; reassess Christmas period closer to date."
+      "nextReviewTrigger": "Ask bookings@capitalcarboot.com whether 3 January is operating and separately seek 26 December 2027 availability. Preserve previously supported Easter/August exceptions. No new holiday confirmation.",
+      "reviewHistory": [
+        {
+          "reviewedOn": "2026-12-17",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-03",
+              "2027-03-28",
+              "2027-08-29",
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-06:standing-holiday:capital-home",
+            "published:2026-12-06:standing-holiday:capital-about",
+            "published:2026-12-06:standing-holiday:bank-holidays",
+            "published:2026-12-05:carboots-lambeth:capitalCarbootSunday",
+            "published:2026-12-06:evening-operator:capital-home",
+            "published:2026-12-06:evening-operator:capital-about",
+            "published:2026-12-16:856:capital-home",
+            "published:2026-12-17:48:capital-carboot-map",
+            "published:2026-12-17:936:capital-home",
+            "published:2026-12-17:936:capital-about",
+            "published:2026-12-17:936:capital-booking"
+          ],
+          "rationale": "Year-round ordinary Sunday recurrence directly supported. Retain previously supported Easter Sunday 28 March and August bank holiday Sunday 29 August exceptions; the historic exact two-date review remains supported. Hold 3 January and 26 December conservatively as unresolved festive exceptions because organiser names holiday periods but not exact dates, and the booking page supplies no readable dates. Neither hold is a confirmed closure; full four-date exclusion key remains not-established. The seven other previously suppressed January/December Sundays are ordinary projections, not confirmed editions."
+        }
+      ]
     },
     {
       "productionId": "capitalCarbootSunday",
@@ -1347,9 +1402,10 @@
         "published:2026-12-17:48:brixton-festive-index",
         "published:2026-12-17:48:brixton-festive-direct-blocked",
         "published:2026-12-17:48-handoff:brixton-news-date",
-        "published:2026-12-17:48-handoff:brixton-api-blocked"
+        "published:2026-12-17:48-handoff:brixton-api-blocked",
+        "published:2026-12-17:48:brixton-owner-rendered-festive"
       ],
-      "rationale": "Ordinary seven-day operator timetable and the 2026 Christmas programme do not establish the ten exact 2027 exclusions. Preserve the distinction between individual shops and whole-market operation. New indexed operator article explicitly lists 1 January 2027 closed and normal trading from 2 January. Direct retrieval failed; retain indexed evidence as a strong lead, not direct verification. Monday 28 December 2026 trading contradicts blanket substitute holiday closure assumptions; does not establish 2027 dates. Remaining nine exclusions unestablished. No status promotion. Operator homepage dates the festive article 16 December; this is more specific than the index publication metadata. Additional public API/AMP retrieval failed. Retain January lead as indexed evidence only; owner-rendered article or direct operator confirmation needed.",
+      "rationale": "Ordinary seven-day operator timetable and the 2026 Christmas programme do not establish the ten exact 2027 exclusions. Preserve the distinction between individual shops and whole-market operation. New indexed operator article explicitly lists 1 January 2027 closed and normal trading from 2 January. Direct retrieval failed; retain indexed evidence as a strong lead, not direct verification. Monday 28 December 2026 trading contradicts blanket substitute holiday closure assumptions; does not establish 2027 dates. Remaining nine exclusions unestablished. No status promotion. Operator homepage dates the festive article 16 December; this is more specific than the index publication metadata. Additional public API/AMP retrieval failed. Retain January lead as indexed evidence only; owner-rendered article or direct operator confirmation needed. Owner-rendered screenshot now confirms 1 January 2027 closed for both markets, with normal trading resuming 2 January. This resolves the January evidence gap, but the other nine dates remain unestablished. Preserve aggregate not-established; existing conservative exclusions unchanged.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -1450,10 +1506,40 @@
             "published:2026-12-17:48:brixton-festive-direct-blocked"
           ],
           "rationale": "Ordinary seven-day operator timetable and the 2026 Christmas programme do not establish the ten exact 2027 exclusions. Preserve the distinction between individual shops and whole-market operation. New indexed operator article explicitly lists 1 January 2027 closed and normal trading from 2 January. Direct retrieval failed; retain indexed evidence as a strong lead, not direct verification. Monday 28 December 2026 trading contradicts blanket substitute holiday closure assumptions; does not establish 2027 dates. Remaining nine exclusions unestablished. No status promotion."
+        },
+        {
+          "reviewedOn": "2026-12-17",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-03-26",
+              "2027-03-29",
+              "2027-05-03",
+              "2027-05-31",
+              "2027-08-30",
+              "2027-12-25",
+              "2027-12-26",
+              "2027-12-27",
+              "2027-12-28"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:carboots-lambeth:brixtonVillageMarketRow",
+            "published:2026-12-06:market-specific-late:brixton-visit",
+            "published:2026-12-06:market-specific-late:brixton-festive",
+            "published:2026-12-16:856:brixton-visit",
+            "published:2026-12-16:856:brixton-festive",
+            "published:2026-12-17:48:brixton-festive-index",
+            "published:2026-12-17:48:brixton-festive-direct-blocked",
+            "published:2026-12-17:48-handoff:brixton-news-date",
+            "published:2026-12-17:48-handoff:brixton-api-blocked"
+          ],
+          "rationale": "Ordinary seven-day operator timetable and the 2026 Christmas programme do not establish the ten exact 2027 exclusions. Preserve the distinction between individual shops and whole-market operation. New indexed operator article explicitly lists 1 January 2027 closed and normal trading from 2 January. Direct retrieval failed; retain indexed evidence as a strong lead, not direct verification. Monday 28 December 2026 trading contradicts blanket substitute holiday closure assumptions; does not establish 2027 dates. Remaining nine exclusions unestablished. No status promotion. Operator homepage dates the festive article 16 December; this is more specific than the index publication metadata. Additional public API/AMP retrieval failed. Retain January lead as indexed evidence only; owner-rendered article or direct operator confirmation needed."
         }
       ],
       "reviewedOn": "2026-12-17",
-      "nextReviewTrigger": "Open dated festive article in ordinary browser before 1 January 2027; separately establish applicable March–August and December 2027 holiday policy, with special attention to substitute holidays."
+      "nextReviewTrigger": "Seek explicit 2027 March–August and December festive trading decisions or authoritative standing policy, especially substitute holidays. Do not repeat 1 January verification unless new contrary information appears."
     },
     {
       "productionId": "brixtonVillageMarketRow",

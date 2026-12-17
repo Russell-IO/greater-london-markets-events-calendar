@@ -1,9 +1,9 @@
 [
   {
     "claimKey": "[\"alfiesAntiques\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\"]}]",
-    "reviewedOn": "2026-12-16",
+    "reviewedOn": "2026-12-17",
     "revisitOn": "2026-12-23",
-    "reason": "Existing recorded review requires new authoritative holiday evidence; defer repeat research for seven days."
+    "reason": "Fresh source review did not establish outstanding exact dates; await operator notice or affirmative response. Earlier evidence can trigger review."
   },
   {
     "claimKey": "[\"barkingMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-03-26\",\"2027-03-29\",\"2027-05-03\",\"2027-05-31\",\"2027-08-30\",\"2027-12-25\",\"2027-12-27\",\"2027-12-28\"]}]",
@@ -37,9 +37,9 @@
   },
   {
     "claimKey": "[\"brixtonVillageMarketRow\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-03-26\",\"2027-03-29\",\"2027-05-03\",\"2027-05-31\",\"2027-08-30\",\"2027-12-25\",\"2027-12-26\",\"2027-12-27\",\"2027-12-28\"]}]",
-    "reviewedOn": "2026-12-16",
+    "reviewedOn": "2026-12-17",
     "revisitOn": "2026-12-23",
-    "reason": "Existing editorial review requires new authoritative holiday evidence; defer repeat research for seven days."
+    "reason": "Owner-rendered festive timetable establishes January 1 closure; remaining nine later 2027 exclusions await separate authority. Recheck on 23 December or earlier affirmative evidence."
   },
   {
     "claimKey": "[\"bromleyCharterMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\"]}]",
@@ -49,9 +49,9 @@
   },
   {
     "claimKey": "[\"canopyMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\",\"2027-12-26\"]}]",
-    "reviewedOn": "2026-12-16",
+    "reviewedOn": "2026-12-17",
     "revisitOn": "2026-12-23",
-    "reason": "Existing editorial review requires new authoritative holiday evidence; defer repeat research for seven days."
+    "reason": "Fresh source review did not establish outstanding exact dates; await operator notice or affirmative response. Earlier evidence can trigger review."
   },
   {
     "claimKey": "[\"catfordMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\"]}]",
@@ -91,9 +91,9 @@
   },
   {
     "claimKey": "[\"coventGardenEastColonnadeMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\",\"2027-12-26\"]}]",
-    "reviewedOn": "2026-12-16",
+    "reviewedOn": "2026-12-17",
     "revisitOn": "2026-12-23",
-    "reason": "Await authoritative market-specific holiday evidence."
+    "reason": "Fresh source review did not establish outstanding exact dates; await operator notice or affirmative response. Earlier evidence can trigger review."
   },
   {
     "claimKey": "[\"dealPorterSquareMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-01\",\"2027-12-25\",\"2027-12-26\"]}]",
@@ -700,5 +700,17 @@
     "reviewedOn": "2026-12-17",
     "revisitOn": "2026-12-23",
     "reason": "Await Bray's festive decision; wholesale closure is not applicable to retail market."
+  },
+  {
+    "claimKey": "[\"capitalCarbootSunday\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-03\",\"2027-03-28\",\"2027-08-29\",\"2027-12-26\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "Fresh source review did not establish outstanding exact dates; await operator notice or affirmative response. Earlier evidence can trigger review."
+  },
+  {
+    "claimKey": "[\"ruislipDuckPondMarket\",\"normal\",\"exclusions\",{\"dates\":[\"2027-01-03\"]}]",
+    "reviewedOn": "2026-12-17",
+    "revisitOn": "2026-12-23",
+    "reason": "New filtered operator programme ends 20 December; await dated January publication or affirmative operator response. Preserve unresolved 3 January hold."
   }
 ]

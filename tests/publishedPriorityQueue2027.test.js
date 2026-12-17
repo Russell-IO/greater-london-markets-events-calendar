@@ -35,3 +35,27 @@ test("Westminster decision-dependent claims remain deferred until the recorded 2
   expect(next.researchState).toBe("ready");
  }
 });
+
+
+test("fresh operator escalation retains unresolved holiday claims and avoids repeated research until review date",()=>{
+ const inventory=publishedClaimInventory(),batches=readPublishedChecks(process.cwd()),report=auditPublishedClaims(inventory,batches);
+ const deferrals=JSON.parse(readFileSync("docs/research/evidence/2027/priority-deferrals.json","utf8"));
+ const before=publishedPriorityQueue(inventory,report,batches,{deferrals,asOf:"2026-12-22"});
+ const after=publishedPriorityQueue(inventory,report,batches,{deferrals,asOf:"2026-12-23"});
+ for(const id of ["alfiesAntiques","coventGardenEastColonnadeMarket","canopyMarket","capitalCarbootSunday"]){
+  const prior=before.claims.find(c=>c.productionId===id&&c.field==="exclusions");
+  expect(prior).toMatchObject({outstanding:true,status:"not-established",researchState:"awaiting-evidence"});
+  expect(after.claims.find(c=>c.claimKey===prior.claimKey).researchState).toBe("ready");
+ }
+});
+
+
+test("Ruislip first-Sunday holiday hold remains unresolved pending fresh dated programme",()=>{
+ const inventory=publishedClaimInventory(),batches=readPublishedChecks(process.cwd()),report=auditPublishedClaims(inventory,batches);
+ const deferrals=JSON.parse(readFileSync("docs/research/evidence/2027/priority-deferrals.json","utf8"));
+ const before=publishedPriorityQueue(inventory,report,batches,{deferrals,asOf:"2026-12-22"});
+ const after=publishedPriorityQueue(inventory,report,batches,{deferrals,asOf:"2026-12-23"});
+ const prior=before.claims.find(c=>c.productionId==="ruislipDuckPondMarket"&&c.field==="exclusions");
+ expect(prior).toMatchObject({outstanding:true,status:"not-established",researchState:"awaiting-evidence",value:{dates:["2027-01-03"]}});
+ expect(after.claims.find(c=>c.claimKey===prior.claimKey).researchState).toBe("ready");
+});
