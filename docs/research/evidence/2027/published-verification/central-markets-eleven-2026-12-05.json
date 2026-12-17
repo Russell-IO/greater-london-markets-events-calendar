@@ -262,6 +262,32 @@
       "outcome": "retrieved-page-text",
       "locator": "19–35,64–86",
       "facts": "Operator advertises ordinary daily opening, with antiques Monday 05:00–17:00, general market Tue–Fri 10:30–19:00, crafts weekends 10:00–18:00. No specific 2027 holiday exceptions stated."
+    },
+    {
+      "id": "published:2026-12-17:910:bank-holiday",
+      "sourceId": "source:https://www.coventgarden.london/experience/bank-holiday-weekends",
+      "url": "https://www.coventgarden.london/experience/bank-holiday-weekends",
+      "publisher": "Shaftesbury Capital PLC",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "60–69; 11–15",
+      "facts": "Operator promotes Apple Market stall trading during the advertised August bank holiday weekend. This is not a New Year or Christmas policy."
+    },
+    {
+      "id": "published:2026-12-17:910:faq",
+      "sourceId": "source:https://www.coventgarden.london/about/faqs",
+      "url": "https://www.coventgarden.london/about/faqs",
+      "publisher": "Shaftesbury Capital PLC",
+      "role": "primary-organiser",
+      "consultedOn": "2026-12-17",
+      "timePrecision": "date",
+      "publicationDate": null,
+      "outcome": "retrieved-page-text",
+      "locator": "38–47; 124–132",
+      "facts": "Operator states ordinary daily 10:00–18:00 trading and distinguishes public building access from market stalls. No exact festive dates."
     }
   ],
   "checks": [
@@ -578,9 +604,11 @@
         "published:2026-12-06:policy-sweep:covent",
         "published:2026-12-06:policy-sweep:jubilee",
         "published:2026-12-16:857:covent-faq",
-        "published:2026-12-16:857:covent-markets"
+        "published:2026-12-16:857:covent-markets",
+        "published:2026-12-17:910:bank-holiday",
+        "published:2026-12-17:910:faq"
       ],
-      "rationale": "Inspected sources do not establish all listed 2027 closure dates. Fresh operator pages establish ordinary trading and unspecified public holiday exceptions only; no exact 2027 closure set. Operator confirms ordinary weekly trading pattern and distinguishes public building access from stall operation. No exact closure for any of the three selected dates.",
+      "rationale": "Inspected sources do not establish all listed 2027 closure dates. Fresh operator pages establish ordinary trading and unspecified public holiday exceptions only; no exact 2027 closure set. Operator confirms ordinary weekly trading pattern and distinguishes public building access from stall operation. No exact closure for any of the three selected dates. Operator August bank holiday promotion challenges blanket holiday closure assumptions but does not establish any of the three exact dates.",
       "reviewHistory": [
         {
           "reviewedOn": "2026-12-05",
@@ -616,10 +644,31 @@
             "published:2026-12-06:policy-sweep:jubilee"
           ],
           "rationale": "Inspected sources do not establish all listed 2027 closure dates. Fresh operator pages establish ordinary trading and unspecified public holiday exceptions only; no exact 2027 closure set."
+        },
+        {
+          "reviewedOn": "2026-12-16",
+          "status": "not-established",
+          "value": {
+            "dates": [
+              "2027-01-01",
+              "2027-12-25",
+              "2027-12-26"
+            ]
+          },
+          "observationIds": [
+            "published:2026-12-05:central-markets-eleven:coventfaq",
+            "published:2026-12-05:central-markets-eleven:coventmarkets",
+            "published:2026-12-06:policy-sweep:alfies",
+            "published:2026-12-06:policy-sweep:covent",
+            "published:2026-12-06:policy-sweep:jubilee",
+            "published:2026-12-16:857:covent-faq",
+            "published:2026-12-16:857:covent-markets"
+          ],
+          "rationale": "Inspected sources do not establish all listed 2027 closure dates. Fresh operator pages establish ordinary trading and unspecified public holiday exceptions only; no exact 2027 closure set. Operator confirms ordinary weekly trading pattern and distinguishes public building access from stall operation. No exact closure for any of the three selected dates."
         }
       ],
-      "reviewedOn": "2026-12-16",
-      "nextReviewTrigger": "Seek Apple Market-specific festive trading policy or 2027 operator notice."
+      "reviewedOn": "2026-12-17",
+      "nextReviewTrigger": "Resolve #910 with market-specific New Year decision and separate December evidence."
     },
     {
       "productionId": "coventGardenAppleMarket",
