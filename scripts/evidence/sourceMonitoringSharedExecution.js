@@ -11,7 +11,12 @@ export async function executeSharedMonitoringOperation({enabled=false,storage,ho
  if(enabled!==true)return {status:"disabled"};
  need(typeof readContext==="function"&&typeof appendEvidence==="function"&&typeof clock==="function","Missing canonical evidence controls");
  const lease=createSharedMonitoringLease({...storage,holder,clock});
- return lease.withLease(async({assertOwned})=>{
+ return lease.withLease(({assertOwned})=>executeMonitoringUnderLease({storage,runId,readContext,appendEvidence,notificationsEnabled,email,clock,createResolver,request,wait,assertOwned}));
+}
+// Internal composition boundary: caller must own the shared operation lease.
+export async function executeMonitoringUnderLease({storage,runId,readContext,appendEvidence,notificationsEnabled=false,email,clock=Date.now,createResolver,request,wait,assertOwned}){
+ need(typeof assertOwned==="function","Shared operation lease required");
+ await assertOwned();
   let poisoned=false,requestScope=null,runActive=false;
   // Some lower-level transport errors are classified rather than thrown.
   // Preserve any ambiguous storage/ownership failure at operation level.
@@ -110,5 +115,4 @@ export async function executeSharedMonitoringOperation({enabled=false,storage,ho
   });
   need(!poisoned,"Shared notification state unconfirmed");
   return {status:"finished",run:result,delivery};
- });
 }
