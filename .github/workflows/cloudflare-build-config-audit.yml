@@ -136,6 +136,43 @@ jobs:
                              "previewsEnabled": config.get("previews_enabled"),
                              "production": settings(config.get("production_settings")),
                              "previewBase": settings(config.get("previews_base_config"))})
+              # Report only known branch-filter field names and safe exact
+              # patterns. Unknown values are withheld and cannot prove exclusion.
+              safe_patterns = {"main", "*", "**", "ops/*", "ops/**",
+                               "ops/source-monitoring-storage-drill-*",
+                               "ops/source-monitoring-storage-drill-**"}
+              filter_names = {"branch_includes", "branch_excludes",
+                              "include_branches", "exclude_branches",
+                              "preview_branch_includes", "preview_branch_excludes",
+                              "branches", "branch_filters", "branch_filter",
+                              "branch_patterns", "include", "exclude"}
+              def branch_fields(obj):
+                  if not isinstance(obj, dict):
+                      return None
+                  result = {}
+                  for key in sorted(filter_names.intersection(obj)):
+                      value = obj[key]
+                      if isinstance(value, list):
+                          result[key] = [v if isinstance(v, str) and v in safe_patterns
+                                         else "[withheld]" for v in value[:100]]
+                      elif isinstance(value, dict):
+                          result[key] = {k: [v if isinstance(v, str) and v in safe_patterns
+                                             else "[withheld]" for v in value[k][:100]]
+                                         for k in ("include", "exclude", "includes", "excludes")
+                                         if isinstance(value.get(k), list)}
+                      else:
+                          result[key] = value if isinstance(value, str) and value in safe_patterns else "[withheld]"
+                  return result
+              report["monitoringDrillBranchAudit"] = {
+                  "productionBranchIsMain": repo.get("branch") == "main",
+                  "previewsEnabled": config.get("previews_enabled"),
+                  "buildFilters": branch_fields(config),
+                  "repositoryFilters": branch_fields(repo),
+                  "previewFilters": branch_fields(config.get("previews_base_config")),
+                  "productionFilters": branch_fields(config.get("production_settings")),
+                  "exclusionVerified": False,
+                  "note": "Diagnostic only; verify documented filter semantics and all connected builds before approval."
+              }
               if expected_sha:
                   report["expectedProductionSha"] = expected_sha
                   verify_production_identity()
