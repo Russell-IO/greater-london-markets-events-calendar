@@ -1,3 +1,4 @@
+import {newMonitoringPendingState,validateMonitoringPendingState,advanceMonitoringPendingState} from "./sourceMonitoringPendingState.js";
 // Isolated GitHub-backed CAS for operational monitoring journals. Does not
 // create branches, initialize remote state or publish evidence.
 import {Buffer} from "node:buffer";
@@ -27,6 +28,7 @@ function validateAccounting(journal,validateState,revisionFor){
 const requestRevision=rows=>rows.length;
 const providerRevision=rows=>rows.length+rows.filter(row=>row.providerId!==undefined).length;
 const kinds=Object.freeze({
+ pending:{path:"source-monitoring-state/pending.json",initial:newMonitoringPendingState,validate:validateMonitoringPendingState,advance:advanceMonitoringPendingState},
  publication:{path:"source-monitoring-state/publication.json",initial:newMonitoringPublicationJournal,validate:replayMonitoringPublicationJournal,advance:advanceMonitoringPublicationJournal},
  lease:{path:"source-monitoring-state/lease.json",initial:newMonitoringLeaseState,validate:replayMonitoringLeaseState,advance:advanceMonitoringLeaseState},
  requests:{
