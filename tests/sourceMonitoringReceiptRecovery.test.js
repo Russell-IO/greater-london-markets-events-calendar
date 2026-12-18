@@ -9,7 +9,7 @@ import {prepareMonitoringEvidence} from "../scripts/evidence/sourceMonitoringEvi
 import {deliverMonitoringReviews} from "../scripts/evidence/sourceMonitoringNotifications.js";
 import {monitoringResendRequest} from "../scripts/evidence/sourceMonitoringResend.js";
 import {inspectMonitoringRecovery} from "../scripts/evidence/sourceMonitoringRecoveryReport.js";
-import {reconcileConfirmedMonitoringReceipt} from "../scripts/evidence/sourceMonitoringReceiptRecovery.js";
+import {reconcileConfirmedMonitoringReceipt,reconcileMissingMonitoringReceipt} from "../scripts/evidence/sourceMonitoringReceiptRecovery.js";
 
 const config=JSON.parse(readFileSync("docs/architecture/source-monitoring-pilot.json","utf8"));
 const {sourceId,anchorObservationId}=config.sources.find(s=>s.mode==="scheduled-candidate");
@@ -39,11 +39,13 @@ async function fixture({receipt=true}={}){
  const reviewId=replayMonitoringReviewState(states.reviews.journal)[0].reviewId;
  const read=async kind=>({state:JSON.parse(JSON.stringify(states[kind])),blobSha:sha(states[kind])});
  const advance=jest.fn(async(kind,change)=>{
-  if(kind!=="reviews"||change.expectedBlobSha!==sha(states[kind])||change.expectedRevision!==states[kind].journal.revision)throw Error("Unexpected mutation");
-  states[kind].journal=advanceMonitoringReviewState(states[kind].journal,change.event);return read(kind);
+  if(!["reviews","provider"].includes(kind)||change.expectedBlobSha!==sha(states[kind])||change.expectedRevision!==states[kind].journal.revision)throw Error("Unexpected mutation");
+  if(kind==="provider")states[kind].journal={revision:states[kind].journal.revision+1,state:transitionMonitoringProviderState(states[kind].journal.state,change.event.type,change.event.input).state};
+  else states[kind].journal=advanceMonitoringReviewState(states[kind].journal,change.event);
+  return read(kind);
  });
  const makeStore=({kind})=>({read:()=>read(kind),advance:change=>advance(kind,change)});
- const verify=jest.fn(async()=>({holder,leaseId,conclusion:"failure"}));
+ const verify=jest.fn(async()=>({holder,leaseId,conclusion:"failure",completedAt:new Date(now+500).toISOString()}));
  const reader={mainHead:jest.fn(async()=>commit),snapshot:jest.fn(async commitSha=>({commitSha,files:batches.map(batch=>({batch}))}))};
  const storage={token:"fixture"},options={enabled:true,storage,makeStore,makeVerifier:()=>verify,makeReader:()=>reader,email,clock:()=>now+1000};
  const inspect=()=>inspectMonitoringRecovery({enabled:true,storage,makeStore});
@@ -84,4 +86,33 @@ test("missing canonical evidence or moving main prevents reconciliation",async()
  f.reader.mainHead.mockResolvedValueOnce(commit).mockResolvedValueOnce("c".repeat(40));
  await expect(reconcileConfirmedMonitoringReceipt({...f.options,approval})).rejects.toThrow("Main advanced");
  expect(f.advance).not.toHaveBeenCalled();
+});
+
+test("missing receipt recovery persists verified acceptance before review checkpoint without resending",async()=>{
+ const f=await fixture({receipt:false}),approval={...await f.approve(),providerId};
+ const lookup=jest.fn(async()=>({providerId,createdAt:now,payloadProof:"c".repeat(64)}));
+ expect(await reconcileMissingMonitoringReceipt({...f.options,approval,makeReceiptReader:()=>lookup})).toMatchObject({status:"reconciled",reviewId:f.reviewId,leaseReleased:false});
+ expect(f.advance.mock.calls.map(c=>c[0])).toEqual(["provider","reviews"]);
+ expect(f.states.provider.journal.state.records[0].providerId).toBe(providerId);
+ expect((await f.inspect()).reasons).toEqual(["lease-held"]);
+ expect(f.send).toHaveBeenCalledTimes(1);
+ expect(lookup).toHaveBeenCalledTimes(1);
+});
+test("unconfirmed lookup keeps both journals unchanged",async()=>{
+ const f=await fixture({receipt:false}),approval={...await f.approve(),providerId};
+ const lookup=jest.fn(async()=>{throw Error("Provider lookup unconfirmed");});
+ await expect(reconcileMissingMonitoringReceipt({...f.options,approval,makeReceiptReader:()=>lookup})).rejects.toThrow("Provider lookup unconfirmed");
+ expect(f.advance).not.toHaveBeenCalled();
+});
+test("partial receipt recovery can resume using the existing confirmed path",async()=>{
+ const f=await fixture({receipt:false}),approval={...await f.approve(),providerId},original=f.advance.getMockImplementation();
+ f.advance.mockImplementation(async(kind,change)=>{
+  if(kind==="reviews")throw Error("Lost review checkpoint");
+  return original(kind,change);
+ });
+ await expect(reconcileMissingMonitoringReceipt({...f.options,approval,makeReceiptReader:()=>async()=>({providerId,createdAt:now,payloadProof:"c".repeat(64)})})).rejects.toThrow("Lost review checkpoint");
+ expect(f.states.provider.journal.state.records[0].providerId).toBe(providerId);
+ f.advance.mockImplementation(original);
+ expect((await reconcileConfirmedMonitoringReceipt({...f.options,approval:await f.approve()})).status).toBe("reconciled");
+ expect(f.send).toHaveBeenCalledTimes(1);
 });
