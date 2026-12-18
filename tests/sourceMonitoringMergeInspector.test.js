@@ -47,3 +47,16 @@ test("unsubmitted proof requires a successful empty all-state and all-base PR lo
  f.routes.delete(list);
  await expect(f.inspectUnsubmitted({headCommit:b})).rejects.toThrow("Merge inspection read failed");
 });
+
+test("existing submission requires one exact same-repository main PR",async()=>{
+ const f=fixture(),list="/pulls?state=all&head="+encodeURIComponent("SachinKainth:ops/source-monitoring-evidence-"+b)+"&per_page=100";
+ Object.assign(f.pr,{state:"open",merged:false,merged_at:null});
+ f.routes.set(list,[f.pr]);
+ expect(await f.inspectExistingSubmission({headCommit:b})).toEqual({prNumber:12,headCommit:b,state:"open",merged:false,mergeCommit:null});
+ f.routes.set(list,[f.pr,{...f.pr,number:13}]);
+ await expect(f.inspectExistingSubmission({headCommit:b})).rejects.toThrow("ambiguous");
+ f.routes.set(list,[{...f.pr,state:"closed"}]);
+ await expect(f.inspectExistingSubmission({headCommit:b})).rejects.toThrow("identity changed");
+ f.routes.set(list,[f.pr]);f.pr.base.ref="other";
+ await expect(f.inspectExistingSubmission({headCommit:b})).rejects.toThrow("ambiguous");
+});

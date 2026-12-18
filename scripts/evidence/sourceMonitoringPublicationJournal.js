@@ -23,8 +23,8 @@ export function replayMonitoringPublicationJournal(state){
   }else{
    need(prior&&active===e.proposalDigest,"Publication is not pending");
    if(e.type==="submitted"){
-    need(keys(e,"at,prNumber,proposalDigest,type")&&prior.status==="prepared"&&Number.isSafeInteger(e.prNumber)&&e.prNumber>0,"Invalid publication submission");
-    entries.set(e.proposalDigest,{...prior,prNumber:e.prNumber,status:"submitted"});
+    need((keys(e,"at,prNumber,proposalDigest,type")||keys(e,"at,evidenceDigest,prNumber,proposalDigest,type")&&hex(e.evidenceDigest))&&prior.status==="prepared"&&Number.isSafeInteger(e.prNumber)&&e.prNumber>0,"Invalid publication submission");
+    entries.set(e.proposalDigest,{...prior,prNumber:e.prNumber,status:"submitted",...(e.evidenceDigest?{submissionRecoveryDigest:e.evidenceDigest}:{})});
    }else if(e.type==="published"){
     need(keys(e,"at,mergeCommit,proposalDigest,type")&&prior.status==="submitted"&&sha(e.mergeCommit),"Invalid publication confirmation");
     entries.set(e.proposalDigest,{...prior,mergeCommit:e.mergeCommit,status:"published"});active=null;

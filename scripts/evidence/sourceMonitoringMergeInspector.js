@@ -58,11 +58,23 @@ export function createMonitoringMergeInspector({token,requiredChecks,fetchImpl=g
   need(Array.isArray(matches)&&matches.length===0,"Unsubmitted proposal has a PR or ambiguous history");
   return {headCommit,prNumber:null,closedAt:null};
  }
+ // Recover a lost submission checkpoint, not proof of publication.
+ // Inspect every target and state for the deterministic proposal branch.
+ async function inspectExistingSubmission({headCommit}){
+  need(sha(headCommit),"Invalid existing submission identity");
+  const branch="ops/source-monitoring-evidence-"+headCommit;
+  const exact=pr=>Number.isSafeInteger(pr?.number)&&pr.number>0&&pr.head?.sha===headCommit&&pr.head.ref===branch&&pr.head.repo?.full_name===repo&&pr.base?.ref==="main"&&pr.base.repo?.full_name===repo&&["open","closed"].includes(pr.state);
+  const matches=await get("/pulls?state=all&head="+encodeURIComponent("SachinKainth:"+branch)+"&per_page=100");
+  need(Array.isArray(matches)&&matches.length===1&&exact(matches[0]),"Existing submission missing or ambiguous");
+  const listed=matches[0],pr=await get("/pulls/"+listed.number);
+  need(exact(pr)&&pr.number===listed.number&&pr.state===listed.state&&typeof pr.merged==="boolean"&&(!pr.merged||pr.state==="closed")&&pr.merged_at===listed.merged_at&&(pr.merged?typeof pr.merged_at==="string"&&sha(pr.merge_commit_sha):pr.merged_at===null),"Existing submission identity changed");
+  return {prNumber:pr.number,headCommit,state:pr.state,merged:pr.merged,mergeCommit:pr.merged?pr.merge_commit_sha:null};
+ }
  async function isAncestor(ancestor,head){
   need(sha(ancestor)&&sha(head),"Invalid ancestry commit");
   if(ancestor===head)return true;
   const result=await get("/compare/"+ancestor+"..."+head+"?per_page=1");
   return result.status==="ahead"&&result.merge_base_commit?.sha===ancestor&&result.base_commit?.sha===ancestor&&result.behind_by===0&&Number.isSafeInteger(result.ahead_by)&&result.ahead_by>0;
  }
- return {inspectMerge,isAncestor,inspectAbandoned,inspectUnsubmitted};
+ return {inspectMerge,isAncestor,inspectAbandoned,inspectUnsubmitted,inspectExistingSubmission};
 }

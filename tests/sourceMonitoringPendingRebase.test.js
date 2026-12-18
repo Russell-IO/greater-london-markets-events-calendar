@@ -6,7 +6,7 @@ import {advanceMonitoringLeaseState} from "../scripts/evidence/sourceMonitoringL
 import {advanceMonitoringPendingState} from "../scripts/evidence/sourceMonitoringPendingState.js";
 import {advanceMonitoringPublicationJournal} from "../scripts/evidence/sourceMonitoringPublicationJournal.js";
 import {prepareMonitoringEvidence} from "../scripts/evidence/sourceMonitoringEvidence.js";
-import {inspectAbandonedMonitoringPublication,recoverAbandonedMonitoringPublication} from "../scripts/evidence/sourceMonitoringPublicationAbandonment.js";
+import {inspectAbandonedMonitoringPublication,recoverAbandonedMonitoringPublication,inspectLostMonitoringSubmission,recoverLostMonitoringSubmission} from "../scripts/evidence/sourceMonitoringPublicationAbandonment.js";
 import {verifyMonitoringEvidenceProposal} from "../scripts/evidence/sourceMonitoringPublication.js";
 import {replayMonitoringPublicationJournal} from "../scripts/evidence/sourceMonitoringPublicationJournal.js";
 import {planMonitoringPendingRebase,inspectMonitoringPendingRebase,recoverMonitoringPendingBase} from "../scripts/evidence/sourceMonitoringPendingRebase.js";
@@ -150,5 +150,40 @@ test("PR discovered after review prevents abandonment",async()=>{
  const f=abandonedFixture({unsubmitted:true}),approval=await f.approve();
  f.inspectUnsubmitted.mockRejectedValue(Error("Unsubmitted proposal has a PR or ambiguous history"));
  await expect(recoverAbandonedMonitoringPublication({...f.options,approval})).rejects.toThrow("ambiguous history");
+ expect(f.advance).not.toHaveBeenCalled();
+});
+
+function lostSubmissionFixture(){
+ const f=abandonedFixture({unsubmitted:true});
+ const headCommit="d".repeat(40);
+ const inspectExistingSubmission=jest.fn(async()=>({prNumber:42,headCommit,state:"open",merged:false,mergeCommit:null}));
+ const options={...f.options,makeInspector:()=>({isAncestor:f.isAncestor,inspectAbandoned:f.inspectAbandoned,inspectUnsubmitted:f.inspectUnsubmitted,inspectExistingSubmission})};
+ const approve=async()=>{
+  const report=await inspectLostMonitoringSubmission(options);
+  return {exclusiveRecoveryConfirmed:true,evidenceRef:"review/submission",evidenceDigest:"c".repeat(64),snapshotDigest:report.snapshotDigest,planDigest:report.plan.planDigest};
+ };
+ return {...f,options,approve,inspectExistingSubmission};
+}
+test("lost submission recovery records only exact existing PR identity and approval proof",async()=>{
+ const f=lostSubmissionFixture(),pending=JSON.stringify(f.states.pending),lease=JSON.stringify(f.states.lease);
+ const result=await recoverLostMonitoringSubmission({...f.options,approval:await f.approve()});
+ expect(result).toMatchObject({status:"submitted",prNumber:42,proposalDigest:f.proof.proposalDigest,leaseReleased:false});
+ expect(replayMonitoringPublicationJournal(f.states.publication.journal)[0]).toMatchObject({status:"submitted",prNumber:42,submissionRecoveryDigest:result.evidenceDigest});
+ expect(JSON.stringify(f.states.pending)).toBe(pending);
+ expect(JSON.stringify(f.states.lease)).toBe(lease);
+ expect(f.advance.mock.calls.map(c=>c[0])).toEqual(["publication"]);
+});
+test("even an already merged PR is only recorded as submitted, not published",async()=>{
+ const f=lostSubmissionFixture();
+ f.inspectExistingSubmission.mockResolvedValue({prNumber:42,headCommit:"d".repeat(40),state:"closed",merged:true,mergeCommit:"e".repeat(40)});
+ expect((await recoverLostMonitoringSubmission({...f.options,approval:await f.approve()})).status).toBe("submitted");
+ expect(replayMonitoringPublicationJournal(f.states.publication.journal)[0].status).toBe("submitted");
+});
+test("changed or ambiguous PR identity prevents lost submission checkpoint",async()=>{
+ const f=lostSubmissionFixture(),approval=await f.approve();
+ f.inspectExistingSubmission.mockResolvedValue({prNumber:43,headCommit:"d".repeat(40),state:"open",merged:false,mergeCommit:null});
+ await expect(recoverLostMonitoringSubmission({...f.options,approval})).rejects.toThrow("stale");
+ f.inspectExistingSubmission.mockRejectedValue(Error("Existing submission missing or ambiguous"));
+ await expect(inspectLostMonitoringSubmission(f.options)).rejects.toThrow("ambiguous");
  expect(f.advance).not.toHaveBeenCalled();
 });
