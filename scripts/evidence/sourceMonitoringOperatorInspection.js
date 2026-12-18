@@ -11,7 +11,7 @@ const need=(ok,message)=>{if(!ok)throw Error(message);};
 const modes=new Set(["status","worker","interrupted","pending-rebase","abandoned","lost-submission"]);
 const journalPaths=new Set(initialSharedMonitoringFiles().map(f=>"/contents/"+f.path));
 export const OPERATOR_INSPECTION_MAX_READS=3500;
-function allowed(url,branch){
+export function isMonitoringOperatorReadAllowed(url,branch){
  if(typeof url!=="string"||!url.startsWith(root+"/"))return false;
  const path=url.slice(root.length).split("?")[0];
  if(journalPaths.has(path))return url===root+path+"?ref="+encodeURIComponent(branch);
@@ -34,7 +34,7 @@ export async function inspectMonitoringOperator({mode="status",env={},fetchImpl=
  const branch=target==="production"?MONITORING_STATE_BRANCH:target;
  let reads=0;
  const readOnly=(url,options)=>{
-  need(allowed(url,branch)&&options?.method==="GET"&&options.redirect==="error"&&options.body===undefined&&options.headers?.Authorization==="Bearer "+token,"Disallowed operator inspection request");
+  need(isMonitoringOperatorReadAllowed(url,branch)&&options?.method==="GET"&&options.redirect==="error"&&options.body===undefined&&options.headers?.Authorization==="Bearer "+token,"Disallowed operator inspection request");
   need(reads<OPERATOR_INSPECTION_MAX_READS,"Operator inspection read budget exceeded");reads++;
   return fetchImpl(url,options);
  };
