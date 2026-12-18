@@ -81,20 +81,21 @@ test("worker termination verification and main stability are mandatory",async()=
  expect(f.advance).not.toHaveBeenCalled();
 });
 
-function abandonedFixture(){
+function abandonedFixture({unsubmitted=false}={}){
  const f=fixture(),headCommit="d".repeat(40),candidate={commitSha:headCommit,files:[{path,batch:amendment.batches[0]}]};
  const proof=verifyMonitoringEvidenceProposal({base:f.previous,candidate,changedPaths:[path]});
  const journal=advanceMonitoringPublicationJournal(f.states.publication.journal,{type:"prepared",at:1000,baseCommit,headCommit,proposalDigest:proof.proposalDigest,observationIds:proof.observationIds});
- f.states.publication.journal=advanceMonitoringPublicationJournal(journal,{type:"submitted",at:1001,proposalDigest:proof.proposalDigest,prNumber:42});
+ f.states.publication.journal=unsubmitted?journal:advanceMonitoringPublicationJournal(journal,{type:"submitted",at:1001,proposalDigest:proof.proposalDigest,prNumber:42});
  f.reader.snapshot.mockImplementation(async commit=>clone(commit===headCommit?candidate:commit===baseCommit?f.previous:f.current));
  f.reader.changedPaths=jest.fn(async()=>[path]);
  const inspectAbandoned=jest.fn(async()=>({prNumber:42,headCommit,closedAt:"2026-12-23T12:00:00Z"}));
- const options={...f.options,makeInspector:()=>({isAncestor:f.isAncestor,inspectAbandoned}),clock:()=>2000};
+ const inspectUnsubmitted=jest.fn(async()=>({prNumber:null,headCommit,closedAt:null}));
+ const options={...f.options,makeInspector:()=>({isAncestor:f.isAncestor,inspectAbandoned,inspectUnsubmitted}),clock:()=>2000};
  const approve=async()=>{
   const report=await inspectAbandonedMonitoringPublication(options);
   return {exclusiveRecoveryConfirmed:true,evidenceRef:"review/abandoned",evidenceDigest:"c".repeat(64),snapshotDigest:report.snapshotDigest,planDigest:report.plan.planDigest};
  };
- return {...f,options,approve,inspectAbandoned,proof};
+ return {...f,options,approve,inspectAbandoned,inspectUnsubmitted,proof};
 }
 test("abandoned proposal retains history and pending records through separately approved hold and reconciliation",async()=>{
  const f=abandonedFixture(),pending=JSON.stringify(f.states.pending),approval=await f.approve();
@@ -125,5 +126,29 @@ test("stale proof or active worker blocks abandonment",async()=>{
  await expect(recoverAbandonedMonitoringPublication({...f.options,approval:{...approval,planDigest:"f".repeat(64)}})).rejects.toThrow("abandonment is stale");
  f.verify.mockRejectedValueOnce(Error("Worker active"));
  await expect(recoverAbandonedMonitoringPublication({...f.options,approval})).rejects.toThrow("Worker active");
+ expect(f.advance).not.toHaveBeenCalled();
+});
+
+test("unsubmitted stale proposal follows the existing hold and reconciliation path",async()=>{
+ const f=abandonedFixture({unsubmitted:true}),pending=JSON.stringify(f.states.pending);
+ const report=await inspectAbandonedMonitoringPublication(f.options);
+ expect(report.plan).toMatchObject({proposalStatus:"prepared",prNumber:null,closedAt:null});
+ expect((await recoverAbandonedMonitoringPublication({...f.options,approval:await f.approve()})).status).toBe("held");
+ expect((await recoverAbandonedMonitoringPublication({...f.options,approval:await f.approve()})).status).toBe("reconciled");
+ expect(f.states.publication.journal.events.map(e=>e.type)).toEqual(["prepared","held","reconciled"]);
+ expect(JSON.stringify(f.states.pending)).toBe(pending);
+ expect(f.inspectAbandoned).not.toHaveBeenCalled();
+ expect(f.advance.mock.calls.map(c=>c[0])).toEqual(["publication","publication"]);
+});
+test("unconfirmed submission history cannot authorize abandonment",async()=>{
+ const f=abandonedFixture({unsubmitted:true});
+ f.inspectUnsubmitted.mockRejectedValue(Error("Unsubmitted proposal has a PR or ambiguous history"));
+ await expect(inspectAbandonedMonitoringPublication(f.options)).rejects.toThrow("ambiguous history");
+ expect(f.advance).not.toHaveBeenCalled();
+});
+test("PR discovered after review prevents abandonment",async()=>{
+ const f=abandonedFixture({unsubmitted:true}),approval=await f.approve();
+ f.inspectUnsubmitted.mockRejectedValue(Error("Unsubmitted proposal has a PR or ambiguous history"));
+ await expect(recoverAbandonedMonitoringPublication({...f.options,approval})).rejects.toThrow("ambiguous history");
  expect(f.advance).not.toHaveBeenCalled();
 });

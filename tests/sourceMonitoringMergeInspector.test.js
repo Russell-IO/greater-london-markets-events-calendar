@@ -37,3 +37,13 @@ test("abandonment verifies exact closed unmerged PR and unique branch history",a
  f.routes.set(list,[f.pr]);f.pr.state="open";
  await expect(f.inspectAbandoned({prNumber:12,headCommit:b})).rejects.toThrow("not confirmed abandoned");
 });
+
+test("unsubmitted proof requires a successful empty all-state and all-base PR lookup",async()=>{
+ const f=fixture(),list="/pulls?state=all&head="+encodeURIComponent("SachinKainth:ops/source-monitoring-evidence-"+b)+"&per_page=100";
+ f.routes.set(list,[]);
+ expect(await f.inspectUnsubmitted({headCommit:b})).toEqual({headCommit:b,prNumber:null,closedAt:null});
+ f.routes.set(list,[{...f.pr,base:{ref:"other"}}]);
+ await expect(f.inspectUnsubmitted({headCommit:b})).rejects.toThrow("ambiguous history");
+ f.routes.delete(list);
+ await expect(f.inspectUnsubmitted({headCommit:b})).rejects.toThrow("Merge inspection read failed");
+});

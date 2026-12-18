@@ -49,11 +49,20 @@ export function createMonitoringMergeInspector({token,requiredChecks,fetchImpl=g
   need(exact(confirmed)&&confirmed.closed_at===pr.closed_at,"Publication PR changed during inspection");
   return {prNumber,headCommit,closedAt:pr.closed_at};
  }
+ // All PR states and target branches matter. A successful empty result,
+ // not a failed lookup or missing ref, is required for absence evidence.
+ async function inspectUnsubmitted({headCommit}){
+  need(sha(headCommit),"Invalid unsubmitted publication identity");
+  const branch="ops/source-monitoring-evidence-"+headCommit;
+  const matches=await get("/pulls?state=all&head="+encodeURIComponent("SachinKainth:"+branch)+"&per_page=100");
+  need(Array.isArray(matches)&&matches.length===0,"Unsubmitted proposal has a PR or ambiguous history");
+  return {headCommit,prNumber:null,closedAt:null};
+ }
  async function isAncestor(ancestor,head){
   need(sha(ancestor)&&sha(head),"Invalid ancestry commit");
   if(ancestor===head)return true;
   const result=await get("/compare/"+ancestor+"..."+head+"?per_page=1");
   return result.status==="ahead"&&result.merge_base_commit?.sha===ancestor&&result.base_commit?.sha===ancestor&&result.behind_by===0&&Number.isSafeInteger(result.ahead_by)&&result.ahead_by>0;
  }
- return {inspectMerge,isAncestor,inspectAbandoned};
+ return {inspectMerge,isAncestor,inspectAbandoned,inspectUnsubmitted};
 }

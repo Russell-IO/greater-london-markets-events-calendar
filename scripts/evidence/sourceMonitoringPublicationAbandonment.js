@@ -1,4 +1,4 @@
-// Operator-reviewed abandonment of an exact, closed, unmerged proposal.
+// Operator-reviewed abandonment of an exact closed or unsubmitted stale proposal.
 // Never close a PR, delete its branch, erase pending evidence or release a lease.
 import {createHash} from "node:crypto";
 import {createSharedMonitoringStore} from "./sourceMonitoringSharedStore.js";
@@ -28,10 +28,13 @@ export async function inspectAbandonedMonitoringPublication({enabled=false,stora
  }
  const journal=await read("publication"),pending=await read("pending"),records=validateMonitoringPendingState(pending);
  const entry=replayMonitoringPublicationJournal(journal).at(-1);
- need(entry&&["submitted","held"].includes(entry.status)&&Number.isSafeInteger(entry.prNumber)&&entry.prNumber>0&&entry.baseCommit===pending.baseCommit&&sorted(entry.observationIds)===sorted(records.map(r=>r.observation.id)),"No matching submitted abandoned proposal");
- const reader=makeReader(publication),{inspectAbandoned,isAncestor}=makeInspector(publication);
- const closed=await inspectAbandoned({prNumber:entry.prNumber,headCommit:entry.headCommit});
- need(closed?.prNumber===entry.prNumber&&closed.headCommit===entry.headCommit,"Abandoned PR identity mismatch");
+ need(entry&&["prepared","submitted","held"].includes(entry.status)&&entry.baseCommit===pending.baseCommit&&sorted(entry.observationIds)===sorted(records.map(r=>r.observation.id)),"No matching abandoned proposal");
+ const unsubmitted=entry.prNumber===undefined;
+ need(unsubmitted?["prepared","held"].includes(entry.status):["submitted","held"].includes(entry.status)&&Number.isSafeInteger(entry.prNumber)&&entry.prNumber>0,"Invalid abandoned submission state");
+ const reader=makeReader(publication),{inspectAbandoned,inspectUnsubmitted,isAncestor}=makeInspector(publication);
+ const inspectPR=()=>unsubmitted?inspectUnsubmitted({headCommit:entry.headCommit}):inspectAbandoned({prNumber:entry.prNumber,headCommit:entry.headCommit});
+ const closed=await inspectPR();
+ need(closed?.prNumber===(entry.prNumber??null)&&closed.headCommit===entry.headCommit&&(unsubmitted?closed.closedAt===null:typeof closed.closedAt==="string"),"Abandoned PR identity mismatch");
  const main=await reader.mainHead();
  need(main!==entry.baseCommit&&await isAncestor(entry.baseCommit,main)===true,"Abandoned proposal requires a confirmed newer main");
  const base=await reader.snapshot(entry.baseCommit),candidate=await reader.snapshot(entry.headCommit),current=await reader.snapshot(main);
@@ -46,12 +49,12 @@ export async function inspectAbandonedMonitoringPublication({enabled=false,stora
  // buffer could still be appended. Nothing is mutated during inspection.
  let simulated=journal;
  const at=journal.events.at(-1).at;
- if(entry.status==="submitted")simulated=advanceMonitoringPublicationJournal(simulated,{type:"held",at,proposalDigest:entry.proposalDigest,evidenceDigest:hash(closed)});
+ if(entry.status!=="held")simulated=advanceMonitoringPublicationJournal(simulated,{type:"held",at,proposalDigest:entry.proposalDigest,evidenceDigest:hash(closed)});
  simulated=advanceMonitoringPublicationJournal(simulated,{type:"reconciled",at,proposalDigest:entry.proposalDigest,evidenceDigest:hash(closed)});
  const rebase=planMonitoringPendingRebase({state:pending,previous:base,current,publicationJournal:simulated});
- need(await reader.mainHead()===main&&hash(await inspectAbandoned({prNumber:entry.prNumber,headCommit:entry.headCommit}))===hash(closed),"Abandoned proposal facts changed");
+ need(await reader.mainHead()===main&&hash(await inspectPR())===hash(closed),"Abandoned proposal facts changed");
  need((await inspect()).snapshotDigest===before.snapshotDigest,"State changed during abandonment inspection");
- const facts={proposalDigest:entry.proposalDigest,proposalStatus:entry.status,prNumber:entry.prNumber,headCommit:entry.headCommit,baseCommit:entry.baseCommit,mainCommit:main,closedAt:closed.closedAt,observationIds:entry.observationIds,rebasePlanDigest:rebase.planDigest};
+ const facts={proposalDigest:entry.proposalDigest,proposalStatus:entry.status,prNumber:entry.prNumber??null,headCommit:entry.headCommit,baseCommit:entry.baseCommit,mainCommit:main,closedAt:closed.closedAt,observationIds:entry.observationIds,rebasePlanDigest:rebase.planDigest};
  return {status:"review-required",snapshotDigest:before.snapshotDigest,lease:before.lease,plan:{...facts,planDigest:hash(facts)},recoveryAuthorized:false};
 }
 
@@ -73,7 +76,7 @@ export async function recoverAbandonedMonitoringPublication({enabled=false,stora
  need(hash(await verify(before.lease))===hash(worker),"Worker termination proof changed");
  const final=await inspect();
  need(final.snapshotDigest===before.snapshotDigest&&final.plan.planDigest===before.plan.planDigest,"Abandonment facts changed before write");
- const type=before.plan.proposalStatus==="submitted"?"held":"reconciled";
+ const type=before.plan.proposalStatus==="held"?"reconciled":"held";
  const evidenceDigest=hash({approval,worker,plan:before.plan});
  const event={type,at:clock(),proposalDigest:before.plan.proposalDigest,evidenceDigest};
  const expected=advanceMonitoringPublicationJournal(value.state.journal,event);
