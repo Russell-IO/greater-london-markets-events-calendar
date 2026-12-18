@@ -6,6 +6,9 @@ import {advanceMonitoringLeaseState} from "../scripts/evidence/sourceMonitoringL
 import {advanceMonitoringPendingState} from "../scripts/evidence/sourceMonitoringPendingState.js";
 import {advanceMonitoringPublicationJournal} from "../scripts/evidence/sourceMonitoringPublicationJournal.js";
 import {prepareMonitoringEvidence} from "../scripts/evidence/sourceMonitoringEvidence.js";
+import {inspectAbandonedMonitoringPublication,recoverAbandonedMonitoringPublication} from "../scripts/evidence/sourceMonitoringPublicationAbandonment.js";
+import {verifyMonitoringEvidenceProposal} from "../scripts/evidence/sourceMonitoringPublication.js";
+import {replayMonitoringPublicationJournal} from "../scripts/evidence/sourceMonitoringPublicationJournal.js";
 import {planMonitoringPendingRebase,inspectMonitoringPendingRebase,recoverMonitoringPendingBase} from "../scripts/evidence/sourceMonitoringPendingRebase.js";
 const config=JSON.parse(readFileSync("docs/architecture/source-monitoring-pilot.json","utf8"));
 const {sourceId,anchorObservationId}=config.sources.find(s=>s.mode==="scheduled-candidate");
@@ -26,8 +29,8 @@ function fixture(){
  const current={commitSha:mainCommit,files:[{path,batch:{...batch,checks:[{fixture:"unchanged by rebase"}]}}]};
  const read=async kind=>({state:clone(states[kind]),blobSha:sha(states[kind])});
  const advance=jest.fn(async(kind,change)=>{
-  if(kind!=="pending"||change.expectedBlobSha!==sha(states[kind])||change.expectedRevision!==states[kind].journal.revision)throw Error("Unexpected mutation");
-  states[kind].journal=advanceMonitoringPendingState(states[kind].journal,change.event);return read(kind);
+  if(!["pending","publication"].includes(kind)||change.expectedBlobSha!==sha(states[kind])||change.expectedRevision!==states[kind].journal.revision)throw Error("Unexpected mutation");
+  states[kind].journal=(kind==="pending"?advanceMonitoringPendingState:advanceMonitoringPublicationJournal)(states[kind].journal,change.event);return read(kind);
  });
  const makeStore=({kind})=>({read:()=>read(kind),advance:change=>advance(kind,change)});
  const reader={mainHead:jest.fn(async()=>mainCommit),snapshot:jest.fn(async commit=>clone(commit===baseCommit?previous:current))};
@@ -75,5 +78,52 @@ test("worker termination verification and main stability are mandatory",async()=
  await expect(recoverMonitoringPendingBase({...f.options,approval})).rejects.toThrow("Worker active");
  f.reader.mainHead.mockResolvedValueOnce(mainCommit).mockResolvedValueOnce("f".repeat(40));
  await expect(recoverMonitoringPendingBase({...f.options,approval})).rejects.toThrow("Main advanced");
+ expect(f.advance).not.toHaveBeenCalled();
+});
+
+function abandonedFixture(){
+ const f=fixture(),headCommit="d".repeat(40),candidate={commitSha:headCommit,files:[{path,batch:amendment.batches[0]}]};
+ const proof=verifyMonitoringEvidenceProposal({base:f.previous,candidate,changedPaths:[path]});
+ const journal=advanceMonitoringPublicationJournal(f.states.publication.journal,{type:"prepared",at:1000,baseCommit,headCommit,proposalDigest:proof.proposalDigest,observationIds:proof.observationIds});
+ f.states.publication.journal=advanceMonitoringPublicationJournal(journal,{type:"submitted",at:1001,proposalDigest:proof.proposalDigest,prNumber:42});
+ f.reader.snapshot.mockImplementation(async commit=>clone(commit===headCommit?candidate:commit===baseCommit?f.previous:f.current));
+ f.reader.changedPaths=jest.fn(async()=>[path]);
+ const inspectAbandoned=jest.fn(async()=>({prNumber:42,headCommit,closedAt:"2026-12-23T12:00:00Z"}));
+ const options={...f.options,makeInspector:()=>({isAncestor:f.isAncestor,inspectAbandoned}),clock:()=>2000};
+ const approve=async()=>{
+  const report=await inspectAbandonedMonitoringPublication(options);
+  return {exclusiveRecoveryConfirmed:true,evidenceRef:"review/abandoned",evidenceDigest:"c".repeat(64),snapshotDigest:report.snapshotDigest,planDigest:report.plan.planDigest};
+ };
+ return {...f,options,approve,inspectAbandoned,proof};
+}
+test("abandoned proposal retains history and pending records through separately approved hold and reconciliation",async()=>{
+ const f=abandonedFixture(),pending=JSON.stringify(f.states.pending),approval=await f.approve();
+ expect((await recoverAbandonedMonitoringPublication({...f.options,approval})).status).toBe("held");
+ await expect(recoverAbandonedMonitoringPublication({...f.options,approval})).rejects.toThrow("abandonment is stale");
+ expect((await recoverAbandonedMonitoringPublication({...f.options,approval:await f.approve()})).status).toBe("reconciled");
+ expect(JSON.stringify(f.states.pending)).toBe(pending);
+ expect(f.advance.mock.calls.map(c=>c[0])).toEqual(["publication","publication"]);
+ expect(replayMonitoringPublicationJournal(f.states.publication.journal)[0]).toMatchObject({status:"reconciled",prNumber:42,proposalDigest:f.proof.proposalDigest});
+ expect(f.states.publication.journal.events.map(e=>e.type)).toEqual(["prepared","submitted","held","reconciled"]);
+ expect((await recoverMonitoringPendingBase({...f.options,approval:await (async()=>{
+  const report=await inspectMonitoringPendingRebase(f.options);
+  return {exclusiveRecoveryConfirmed:true,evidenceRef:"review/rebase",evidenceDigest:"c".repeat(64),snapshotDigest:report.snapshotDigest,planDigest:report.plan.planDigest};
+ })()})).status).toBe("rebased");
+});
+test("cannot abandon when the PR is open, ambiguous or already merged",async()=>{
+ const f=abandonedFixture();f.inspectAbandoned.mockRejectedValue(Error("Publication PR not confirmed abandoned"));
+ await expect(inspectAbandonedMonitoringPublication(f.options)).rejects.toThrow("not confirmed abandoned");
+ expect(f.advance).not.toHaveBeenCalled();
+});
+test("cannot abandon when observations are already canonical",async()=>{
+ const f=abandonedFixture();f.current.files[0].batch=amendment.batches[0];
+ await expect(inspectAbandonedMonitoringPublication(f.options)).rejects.toThrow();
+ expect(f.advance).not.toHaveBeenCalled();
+});
+test("stale proof or active worker blocks abandonment",async()=>{
+ const f=abandonedFixture(),approval=await f.approve();
+ await expect(recoverAbandonedMonitoringPublication({...f.options,approval:{...approval,planDigest:"f".repeat(64)}})).rejects.toThrow("abandonment is stale");
+ f.verify.mockRejectedValueOnce(Error("Worker active"));
+ await expect(recoverAbandonedMonitoringPublication({...f.options,approval})).rejects.toThrow("Worker active");
  expect(f.advance).not.toHaveBeenCalled();
 });

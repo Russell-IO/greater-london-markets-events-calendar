@@ -34,11 +34,26 @@ export function createMonitoringMergeInspector({token,requiredChecks,fetchImpl=g
   }
   return {state:"closed",merged:true,baseBranch:"main",headCommit:pr.head.sha,baseCommit:commit.parents[0].sha,mergeCommit:commit.sha,requiredChecksPassed:true};
  }
+ // A known proposal can be abandoned only after exact, closed-unmerged
+ // PR identity and the complete deterministic-branch PR list agree.
+ async function inspectAbandoned({prNumber,headCommit}){
+  need(Number.isSafeInteger(prNumber)&&prNumber>0&&sha(headCommit),"Invalid abandoned publication identity");
+  const branch="ops/source-monitoring-evidence-"+headCommit;
+  const exact=pr=>pr?.number===prNumber&&pr.head?.sha===headCommit&&pr.head.ref===branch&&pr.head.repo?.full_name===repo&&pr.base?.ref==="main"&&pr.base.repo?.full_name===repo&&pr.state==="closed"&&pr.merged===false&&pr.merged_at===null&&typeof pr.closed_at==="string"&&Number.isFinite(Date.parse(pr.closed_at));
+  const pr=await get("/pulls/"+prNumber);
+  need(exact(pr),"Publication PR not confirmed abandoned");
+  const matches=await get("/pulls?state=all&head="+encodeURIComponent("SachinKainth:"+branch)+"&base=main&per_page=100");
+  // List entries do not necessarily include the merged boolean.
+  need(Array.isArray(matches)&&matches.length===1&&matches[0].number===prNumber&&matches[0].head?.sha===headCommit&&matches[0].head.ref===branch&&matches[0].head.repo?.full_name===repo&&matches[0].base?.ref==="main"&&matches[0].base.repo?.full_name===repo&&matches[0].state==="closed"&&matches[0].merged_at===null&&matches[0].closed_at===pr.closed_at,"Ambiguous abandoned publication PR history");
+  const confirmed=await get("/pulls/"+prNumber);
+  need(exact(confirmed)&&confirmed.closed_at===pr.closed_at,"Publication PR changed during inspection");
+  return {prNumber,headCommit,closedAt:pr.closed_at};
+ }
  async function isAncestor(ancestor,head){
   need(sha(ancestor)&&sha(head),"Invalid ancestry commit");
   if(ancestor===head)return true;
   const result=await get("/compare/"+ancestor+"..."+head+"?per_page=1");
   return result.status==="ahead"&&result.merge_base_commit?.sha===ancestor&&result.base_commit?.sha===ancestor&&result.behind_by===0&&Number.isSafeInteger(result.ahead_by)&&result.ahead_by>0;
  }
- return {inspectMerge,isAncestor};
+ return {inspectMerge,isAncestor,inspectAbandoned};
 }

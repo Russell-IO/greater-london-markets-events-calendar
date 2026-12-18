@@ -25,3 +25,15 @@ test("open and abandoned PRs are not published",async()=>{
 test("divergent main is not ancestry proof",async()=>{
  const f=fixture();f.routes.get("/compare/"+c+"..."+b+"?per_page=1").status="diverged";expect(await f.isAncestor(c,b)).toBe(false);
 });
+
+test("abandonment verifies exact closed unmerged PR and unique branch history",async()=>{
+ const f=fixture(),closedAt="2026-12-23T12:00:00Z";
+ Object.assign(f.pr,{merged:false,merged_at:null,closed_at:closedAt});
+ const list="/pulls?state=all&head="+encodeURIComponent("SachinKainth:ops/source-monitoring-evidence-"+b)+"&base=main&per_page=100";
+ f.routes.set(list,[f.pr]);
+ expect(await f.inspectAbandoned({prNumber:12,headCommit:b})).toEqual({prNumber:12,headCommit:b,closedAt});
+ f.routes.set(list,[f.pr,{...f.pr,number:13}]);
+ await expect(f.inspectAbandoned({prNumber:12,headCommit:b})).rejects.toThrow("Ambiguous");
+ f.routes.set(list,[f.pr]);f.pr.state="open";
+ await expect(f.inspectAbandoned({prNumber:12,headCommit:b})).rejects.toThrow("not confirmed abandoned");
+});
