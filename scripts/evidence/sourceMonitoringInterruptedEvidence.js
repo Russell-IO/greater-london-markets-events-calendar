@@ -22,7 +22,7 @@ export async function inspectInterruptedMonitoringEvidence({enabled=false,storag
  if(enabled!==true)return {status:"disabled"};
  const inspect=()=>inspectMonitoringRecovery({enabled:true,storage,makeStore});
  const before=await inspect();
- need(before.lease&&before.latestRun?.runId===before.lease.holder&&["running","failed","reconciled"].includes(before.latestRun.status),"No matching interrupted monitoring run");
+ need(before.lease&&before.latestRun?.runId===before.lease.holder&&["running","failed","reconciled","finished"].includes(before.latestRun.status),"No matching interrupted monitoring run");
  async function read(kind){
   const value=await makeStore({...storage,kind}).read();
   need(value.blobSha===before.snapshots[kind].blobSha&&value.state.journal.revision===before.snapshots[kind].revision,"Recovery journal changed");

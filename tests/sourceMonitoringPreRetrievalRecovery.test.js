@@ -1,10 +1,11 @@
 /** @jest-environment node */
 import {createHash} from "node:crypto";
 import {newSharedMonitoringState} from "../scripts/evidence/sourceMonitoringSharedStore.js";
+import {advanceMonitoringReviewState} from "../scripts/evidence/sourceMonitoringReviewState.js";
 import {advanceMonitoringLeaseState} from "../scripts/evidence/sourceMonitoringLeaseState.js";
 import {appendMonitoringRunCheckpoint} from "../scripts/evidence/sourceMonitoringRunJournal.js";
 import {inspectMonitoringRecovery} from "../scripts/evidence/sourceMonitoringRecoveryReport.js";
-import {recoverPreRetrievalMonitoringRun,recoverInterruptedMonitoringRun} from "../scripts/evidence/sourceMonitoringPreRetrievalRecovery.js";
+import {recoverPreRetrievalMonitoringRun,recoverInterruptedMonitoringRun,recoverFinishedMonitoringLease,recoverUnstartedMonitoringLease} from "../scripts/evidence/sourceMonitoringPreRetrievalRecovery.js";
 import {monitoringRequestState} from "../scripts/evidence/sourceMonitoringLedger.js";
 import {inspectInterruptedMonitoringEvidence} from "../scripts/evidence/sourceMonitoringInterruptedEvidence.js";
 import {createMonitoringWorkerVerifier} from "../scripts/evidence/sourceMonitoringWorkerVerification.js";
@@ -135,4 +136,56 @@ test("main change after run reconciliation retains the lease",async()=>{
  await expect(recoverInterruptedMonitoringRun({...f.options,approval})).rejects.toThrow("Evidence changed before lease reconciliation");
  expect(f.advance.mock.calls.map(c=>c[0])).toEqual(["runs"]);
  expect((await f.inspect()).lease.leaseId).toBe(leaseId);
+});
+
+test("finished retrieval lease recovery preserves terminal run journal",async()=>{
+ const f=interruptedFixture();
+ let journal=appendMonitoringRunCheckpoint(newSharedMonitoringState("runs").journal,{type:"run-started",runId:holder,at:now,decisions:[]});
+ f.states.runs.journal=appendMonitoringRunCheckpoint(journal,{type:"run-finished",runId:holder,at:now+100,recorded:0,skipped:0});
+ f.states.requests=newSharedMonitoringState("requests");
+ const before=JSON.stringify(f.states.runs),approval=await f.approve();
+ expect(await recoverFinishedMonitoringLease({...f.options,approval})).toMatchObject({status:"reconciled",runId:holder});
+ expect(f.advance.mock.calls.map(c=>c[0])).toEqual(["lease"]);
+ expect(JSON.stringify(f.states.runs)).toBe(before);
+ expect((await f.inspect()).latestRun.status).toBe("finished");
+});
+test("finished lease cannot be cleared with an unconfirmed recorded observation",async()=>{
+ const f=interruptedFixture();
+ let journal=appendMonitoringRunCheckpoint(newSharedMonitoringState("runs").journal,{type:"run-started",runId:holder,at:now,decisions:[{sourceId:f.sourceId,dueAt:now,lastReservationAt:null,reason:"selected"}]});
+ journal=appendMonitoringRunCheckpoint(journal,{type:"source-started",runId:holder,sourceId:f.sourceId,at:now});
+ journal=appendMonitoringRunCheckpoint(journal,{type:"source-finished",runId:holder,sourceId:f.sourceId,at:now+100,status:"recorded",observationId:"monitoring:"+"c".repeat(64),retrieval:"not-found",content:"not-assessed"});
+ f.states.runs.journal=appendMonitoringRunCheckpoint(journal,{type:"run-finished",runId:holder,at:now+101,recorded:1,skipped:0});
+ const approval=await f.approve();
+ await expect(recoverFinishedMonitoringLease({...f.options,approval})).rejects.toThrow("Interrupted evidence requires separate reconciliation");
+ expect(f.advance).not.toHaveBeenCalled();
+});
+function unstartedFixture(){
+ const f=fixture();
+ f.states.runs=newSharedMonitoringState("runs");
+ const options={enabled:true,storage:{token:"fixture"},makeStore:f.makeStore,makeVerifier:f.makeVerifier,clock:()=>2000};
+ const approve=async()=>({exclusiveRecoveryConfirmed:true,snapshotDigest:(await f.inspect()).snapshotDigest,evidenceDigest:"a".repeat(64),evidenceRef:"review/unstarted"});
+ return {...f,options,approve};
+}
+test("unstarted lease recovery preserves earlier terminal run and never creates a run",async()=>{
+ const f=unstartedFixture();
+ let journal=appendMonitoringRunCheckpoint(f.states.runs.journal,{type:"run-started",runId:"github:122:1",at:100,decisions:[]});
+ f.states.runs.journal=appendMonitoringRunCheckpoint(journal,{type:"run-finished",runId:"github:122:1",at:200,recorded:0,skipped:0});
+ const before=JSON.stringify(f.states.runs);
+ expect(await recoverUnstartedMonitoringLease({...f.options,approval:await f.approve()})).toMatchObject({status:"reconciled",runId:null});
+ expect(f.advance.mock.calls.map(c=>c[0])).toEqual(["lease"]);
+ expect(JSON.stringify(f.states.runs)).toBe(before);
+});
+test("unstarted lease cannot bypass a request reservation for its owner",async()=>{
+ const f=unstartedFixture();
+ f.states.requests.journal={revision:1,state:monitoringRequestState([{runId:holder,reservationId:holder+":0",sourceId:"source:https://example.org",hostname:"example.org",kind:"source",at:now}])};
+ await expect(recoverUnstartedMonitoringLease({...f.options,approval:await f.approve()})).rejects.toThrow("associated or unresolved run history");
+ expect(f.advance).not.toHaveBeenCalled();
+});
+test("unstarted lease cannot bypass an unresolved notification",async()=>{
+ const f=unstartedFixture();
+ const reviewId="monitoring-review:"+"a".repeat(64),at=new Date(now).toISOString();
+ let journal=advanceMonitoringReviewState(f.states.reviews.journal,{type:"reserve",reviewId,at,value:"b".repeat(64)});
+ f.states.reviews.journal=advanceMonitoringReviewState(journal,{type:"attempt",reviewId,at,value:null});
+ await expect(recoverUnstartedMonitoringLease({...f.options,approval:await f.approve()})).rejects.toThrow("separate evidence or provider reconciliation");
+ expect(f.advance).not.toHaveBeenCalled();
 });
