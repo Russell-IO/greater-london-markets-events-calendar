@@ -1,0 +1,52 @@
+name: Source monitoring pilot
+
+on:
+  schedule:
+    - cron: '17 6,18 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: source-monitoring-pilot
+  cancel-in-progress: false
+
+jobs:
+  disabled:
+    if: github.repository == 'SachinKainth/greater-london-markets-events-calendar' && github.ref == 'refs/heads/main' && vars.SOURCE_MONITORING_ENABLED != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Record disabled pilot
+        run: echo 'Source monitoring disabled; no monitoring credentials or network retrieval used.'
+
+  monitor:
+    if: github.repository == 'SachinKainth/greater-london-markets-events-calendar' && github.ref == 'refs/heads/main' && vars.SOURCE_MONITORING_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout exact trusted main commit
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install locked dependencies without lifecycle scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Run protected monitoring operation
+        env:
+          SOURCE_MONITORING_ENABLED: ${{ vars.SOURCE_MONITORING_ENABLED }}
+          SOURCE_MONITORING_NOTIFICATIONS_ENABLED: ${{ vars.SOURCE_MONITORING_NOTIFICATIONS_ENABLED }}
+          SOURCE_MONITORING_REQUIRED_CHECKS_JSON: ${{ vars.SOURCE_MONITORING_REQUIRED_CHECKS_JSON }}
+          SOURCE_MONITORING_STORAGE_TOKEN: ${{ secrets.SOURCE_MONITORING_STORAGE_TOKEN }}
+          SOURCE_MONITORING_PUBLICATION_TOKEN: ${{ secrets.SOURCE_MONITORING_PUBLICATION_TOKEN }}
+          SOURCE_MONITORING_RESEND_TOKEN: ${{ secrets.SOURCE_MONITORING_RESEND_TOKEN }}
+          SOURCE_MONITORING_EMAIL_FROM: ${{ secrets.SOURCE_MONITORING_EMAIL_FROM }}
+          SOURCE_MONITORING_EMAIL_TO: ${{ secrets.SOURCE_MONITORING_EMAIL_TO }}
+        run: node scripts/evidence/run-source-monitoring.js
