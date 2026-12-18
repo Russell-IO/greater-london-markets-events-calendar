@@ -1,0 +1,43 @@
+name: Source monitoring storage rehearsal
+
+on:
+  workflow_dispatch:
+    inputs:
+      approve_isolated_drill:
+        description: 'Approve creation of a new synthetic drill branch; confirm deployment exclusion and free-tier headroom'
+        type: boolean
+        required: true
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: source-monitoring-storage-rehearsal
+  cancel-in-progress: false
+
+jobs:
+  rehearsal:
+    if: github.repository == 'SachinKainth/greater-london-markets-events-calendar' && github.ref == 'refs/heads/main' && inputs.approve_isolated_drill && vars.SOURCE_MONITORING_DRILL_DEPLOY_EXCLUDED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout exact reviewed main commit
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Rehearse isolated storage
+        env:
+          SOURCE_MONITORING_DRILL_APPROVED: 'true'
+          SOURCE_MONITORING_DRILL_DEPLOY_EXCLUDED: ${{ vars.SOURCE_MONITORING_DRILL_DEPLOY_EXCLUDED }}
+          SOURCE_MONITORING_DRILL_TOKEN: ${{ github.token }}
+        run: node scripts/evidence/run-source-monitoring-storage-rehearsal.js
