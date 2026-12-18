@@ -119,19 +119,94 @@ test("publishes the active year and earlier years, never a provisional future fo
   expect(() => selectPublishedYears([2027], 2026)).toThrow("no data folder");
 });
 
-test("the published feed matches the site's occurrences for every published year, field by field", async () => {
-  const folders = readdirSync("data", {withFileTypes: true})
-    .filter(entry => entry.isDirectory() && /^\d{4}$/.test(entry.name)).map(entry => Number(entry.name));
-  const calendars = await Promise.all(selectPublishedYears(folders, ACTIVE_YEAR).map(getCalendarData));
-  const parsed = new Map(parseEvents(buildCalendarFeed(calendars, generatedAt)).map(event => [event.uid, event]));
-  const occurrences = calendars.flatMap(calendarData => buildOccurrenceIndex(calendarData).occurrences);
-  expect(parsed.size).toBe(occurrences.length);
-  for (const {eventId, date, event} of occurrences) {
-    const entry = parsed.get(eventId + "/" + date + "@greater-london-markets-events-calendar");
-    expect(entry.start.toString()).toBe(date);
-    expect(entry.summary.startsWith((event.scheduleStatus === "normal" ? "Usual: " : "") + event.name)).toBe(true);
-    expect(entry.location ?? undefined).toBe(event.location);
-    expect(entry.description).toContain(event.link);
-    if (event.time) expect(entry.description).toContain("Hours: " + event.time);
-  }
+const UID_SUFFIX = "@greater-london-markets-events-calendar";
+const USUAL_WARNING = "Usual schedule, not a confirmed date: check with the organiser before travelling.";
+const SATURDAYS = {6: {opens: "09:00", closes: "15:00"}};
+const byStart = feed => new Map(parseEvents(feed).map(event => [event.start.toString(), event]));
+
+test("emits the exact production fields, with session-aware encoded UIDs", () => {
+  const feed = buildCalendarFeed([year({individualEvents: [
+    {...edition("2027-03-31", {name: "Night, Market", time: "18:00–23:00", location: "Yard; Unit 4", link: "https://example.org/n"}), sessionId: "late/b;c"}
+  ]})], generatedAt);
+  const [event] = parseEvents(feed);
+  expect(event.uid).toBe("foodMarket/2027-03-31/late%2Fb%3Bc" + UID_SUFFIX);
+  expect(event.start.toICALString()).toBe("20270331");
+  expect(event.end.toICALString()).toBe("20270401");
+  expect(event.summary).toBe("Night, Market (18:00–23:00)");
+  expect(event.location).toBe("Yard; Unit 4");
+  expect(event.description).toBe("Hours: 18:00–23:00\nhttps://example.org/n");
 });
+
+test("a usual-schedule entry carries the exact title and warning", () => {
+  const event = only(year({normalSchedules: [{eventId: "foodMarket", days: SATURDAYS, from: "2027-01-02", until: "2027-01-02"}]}));
+  expect(event.uid).toBe("foodMarket/2027-01-02" + UID_SUFFIX);
+  expect(event.summary).toMatch(/^Usual: [^\n]+ \(09:00–15:00\)$/);
+  expect(event.description.split("\n")).toEqual(["Hours: 09:00–15:00", USUAL_WARNING, expect.stringMatching(/^https:/)]);
+});
+
+test("excluded dates, excluded months and withheld holiday-review dates are not published", () => {
+  const calendarData = year({
+    holidayReviewEventIds: ["foodMarket"],
+    normalSchedules: [{eventId: "foodMarket", days: SATURDAYS, until: "2027-02-28", exclude: {dates: ["2027-01-09"], months: [2]}}]
+  });
+  const dates = [...byStart(buildCalendarFeed([calendarData], generatedAt)).keys()];
+  expect(dates).toEqual(["2027-01-02", "2027-01-16", "2027-01-23", "2027-01-30"]);
+});
+
+describe("successive feeds keep subscribers' entries consistent", () => {
+  const before = buildCalendarFeed([year({individualEvents: [edition("2027-01-02", {name: "Market", time: "10:00–14:00"}), edition("2027-01-09", {name: "Market"})]})], generatedAt);
+  const later = new Date("2026-12-18T10:30:00Z");
+
+  test("an ordinary edit updates the same UID in place", () => {
+    const after = buildCalendarFeed([year({individualEvents: [edition("2027-01-02", {name: "Renamed", time: "11:00–15:00", location: "New venue"}), edition("2027-01-09", {name: "Market"})]})], later);
+    const [old, edited] = [byStart(before).get("2027-01-02"), byStart(after).get("2027-01-02")];
+    expect(edited.uid).toBe(old.uid);
+    expect(edited.summary).toBe("Renamed (11:00–15:00)");
+    expect(edited.location).toBe("New venue");
+    expect(edited.stamp.compare(old.stamp)).toBe(1);
+  });
+
+  test("a moved occurrence drops the old UID and publishes the new date", () => {
+    const after = buildCalendarFeed([year({individualEvents: [edition("2027-01-03", {name: "Market", time: "10:00–14:00"}), edition("2027-01-09", {name: "Market"})]})], later);
+    const uids = parseEvents(after).map(event => event.uid);
+    expect(uids).not.toContain(byStart(before).get("2027-01-02").uid);
+    expect(uids).toContain("foodMarket/2027-01-03" + UID_SUFFIX);
+  });
+
+  test("a removed occurrence disappears and the rest are unchanged", () => {
+    const after = buildCalendarFeed([year({individualEvents: [edition("2027-01-09", {name: "Market"})]})], later);
+    expect(parseEvents(after).map(event => event.uid)).toEqual([byStart(before).get("2027-01-09").uid]);
+  });
+});
+
+function expectedEntry({eventId, date, sessionId, event}) {
+  const isUsual = event.scheduleStatus === "normal";
+  const shortHours = /^(From )?\d\d:\d\d(–\d\d:\d\d)?$/.test(event.time ?? "");
+  const [y, m, d] = date.split("-").map(Number);
+  return {
+    uid: [eventId, date, ...(sessionId === null ? [] : [sessionId])].map(encodeURIComponent).join("/") + UID_SUFFIX,
+    start: date.replace(/-/g, ""),
+    end: new Date(Date.UTC(y, m - 1, d + 1)).toISOString().slice(0, 10).replace(/-/g, ""),
+    summary: (isUsual ? "Usual: " : "") + event.name + (shortHours ? " (" + event.time + ")" : ""),
+    location: event.location,
+    description: [event.time && "Hours: " + event.time, isUsual && USUAL_WARNING, event.link].filter(Boolean).join("\n")
+  };
+}
+
+// Simulates activation by passing a different active year; production config is untouched.
+test.each([["the current active year", ACTIVE_YEAR], ["a simulated 2027 activation", 2027]])(
+  "real data under %s: every occurrence is published with exact fields", async (_, activeYear) => {
+    const folders = readdirSync("data", {withFileTypes: true})
+      .filter(entry => entry.isDirectory() && /^\d{4}$/.test(entry.name)).map(entry => Number(entry.name));
+    const years = selectPublishedYears(folders, activeYear);
+    expect(years.every(published => published <= activeYear)).toBe(true);
+    const calendars = await Promise.all(years.map(getCalendarData));
+    const parsed = parseEvents(buildCalendarFeed(calendars, generatedAt));
+    const occurrences = calendars.flatMap(calendarData => buildOccurrenceIndex(calendarData).occurrences);
+    expect(parsed).toHaveLength(occurrences.length);
+    const actual = parsed.map(event => ({
+      uid: event.uid, start: event.start.toICALString(), end: event.end.toICALString(),
+      summary: event.summary, location: event.location ?? undefined, description: event.description
+    }));
+    expect(actual).toEqual(occurrences.map(expectedEntry));
+  }, 60000);

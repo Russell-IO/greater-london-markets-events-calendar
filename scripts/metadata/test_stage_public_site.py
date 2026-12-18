@@ -112,5 +112,18 @@ class SiteTests(unittest.TestCase):
         with patch("stage_public_site.MAX_SITE_BYTES", total):
             stage_site(self.repo, self.dest, feed=write_feed)
 
+    def test_enabled_byte_budgets_include_feed_at_exact_and_over_limits(self):
+        self.enable_postcodes()
+        total = len("fixture") + len("{}") + len(FEED)
+        largest = len(FEED)
+        for limit, value in (("MAX_SITE_BYTES", total - 1), ("MAX_FILE_BYTES", largest - 1)):
+            with self.subTest(limit=limit), patch("stage_public_site." + limit, value), self.assertRaises(ValueError):
+                stage_site(self.repo, self.dest, staging_consumer, write_feed)
+            self.assertFalse(self.dest.exists())
+        with patch("stage_public_site.MAX_SITE_BYTES", total), patch("stage_public_site.MAX_FILE_BYTES", largest):
+            report = stage_site(self.repo, self.dest, staging_consumer, write_feed)
+        self.assertEqual((report["bytes"], report["largestFileBytes"]), (total, largest))
+        self.assertEqual((self.dest / "calendar.ics").read_text(), FEED)
+
 if __name__ == "__main__":
     unittest.main()
