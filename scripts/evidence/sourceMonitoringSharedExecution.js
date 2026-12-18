@@ -36,10 +36,16 @@ export async function executeSharedMonitoringOperation({enabled=false,storage,ho
   const send=notificationsEnabled===true?createMonitoringResendTransport({
    ...email,enabled:true,clock,
    journal:{
-    reserve:input=>guarded(()=>provider.reserve(input)),
+    reserve:input=>guarded(()=>{
+     need(!poisoned,"Shared notification state unconfirmed");
+     return provider.reserve(input);
+    }),
     accept:input=>guarded(()=>provider.accept(input))
    },
-   fetchImpl:(...args)=>guarded(()=>(email?.fetchImpl??globalThis.fetch)(...args))
+   fetchImpl:(...args)=>guarded(()=>{
+    need(!poisoned,"Shared notification state unconfirmed");
+    return (email?.fetchImpl??globalThis.fetch)(...args);
+   })
   }):null;
   const result=await executeMonitoringRun({
    runId,readContext:context,clock,createResolver,request,wait,
