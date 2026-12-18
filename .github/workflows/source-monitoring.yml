@@ -40,6 +40,7 @@ jobs:
       - name: Install locked dependencies without lifecycle scripts
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Run protected monitoring operation
+        id: execute
         env:
           SOURCE_MONITORING_ENABLED: ${{ vars.SOURCE_MONITORING_ENABLED }}
           SOURCE_MONITORING_NOTIFICATIONS_ENABLED: ${{ vars.SOURCE_MONITORING_NOTIFICATIONS_ENABLED }}
@@ -50,3 +51,6 @@ jobs:
           SOURCE_MONITORING_EMAIL_FROM: ${{ secrets.SOURCE_MONITORING_EMAIL_FROM }}
           SOURCE_MONITORING_EMAIL_TO: ${{ secrets.SOURCE_MONITORING_EMAIL_TO }}
         run: node scripts/evidence/run-source-monitoring.js
+      - name: 'Monitoring result: ${{ steps.execute.outputs.status }}'
+        if: steps.execute.outputs.status != ''
+        run: echo 'Bounded monitoring result recorded.'
