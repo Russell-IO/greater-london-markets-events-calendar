@@ -71,6 +71,11 @@ function validate(kind,state){
 export function newSharedMonitoringState(kind){
  return {schemaVersion:1,kind,mutationId:null,journal:kindInfo(kind).initial()};
 }
+// The initialization plan derives every path and payload from the same
+// registry and encoder used by operational reads and writes.
+export function initialSharedMonitoringFiles(){
+ return Object.keys(kinds).sort().map(kind=>({path:kindInfo(kind).path,content:encode(kind,newSharedMonitoringState(kind)).toString("utf8")}));
+}
 function encode(kind,state){
  validate(kind,state);
  const bytes=Buffer.from(JSON.stringify(state)+"\n","utf8");
