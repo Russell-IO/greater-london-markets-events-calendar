@@ -4,7 +4,9 @@ import {newSharedMonitoringState} from "../scripts/evidence/sourceMonitoringShar
 import {advanceMonitoringLeaseState} from "../scripts/evidence/sourceMonitoringLeaseState.js";
 import {appendMonitoringRunCheckpoint} from "../scripts/evidence/sourceMonitoringRunJournal.js";
 import {inspectMonitoringRecovery} from "../scripts/evidence/sourceMonitoringRecoveryReport.js";
-import {recoverPreRetrievalMonitoringRun} from "../scripts/evidence/sourceMonitoringPreRetrievalRecovery.js";
+import {recoverPreRetrievalMonitoringRun,recoverInterruptedMonitoringRun} from "../scripts/evidence/sourceMonitoringPreRetrievalRecovery.js";
+import {monitoringRequestState} from "../scripts/evidence/sourceMonitoringLedger.js";
+import {inspectInterruptedMonitoringEvidence} from "../scripts/evidence/sourceMonitoringInterruptedEvidence.js";
 import {createMonitoringWorkerVerifier} from "../scripts/evidence/sourceMonitoringWorkerVerification.js";
 const kinds=["lease","pending","provider","publication","requests","reviews","runs"];
 const sha=v=>createHash("sha1").update(JSON.stringify(v)).digest("hex");
@@ -28,7 +30,7 @@ function fixture(){
   const report=await inspect();
   return recoverPreRetrievalMonitoringRun({enabled:true,storage,makeStore,makeVerifier,clock:()=>2000,approval:{exclusiveRecoveryConfirmed:true,snapshotDigest:report.snapshotDigest,evidenceDigest:"a".repeat(64),evidenceRef:"review/123"},...overrides});
  };
- return {states,advance,makeStore,verify,recover,inspect};
+ return {states,advance,makeStore,makeVerifier,verify,recover,inspect};
 }
 test("explicitly reviewed pre-retrieval recovery reconciles run before lease",async()=>{
  const f=fixture(),result=await f.recover();
@@ -83,4 +85,54 @@ test("verifies exact completed run attempt and its monitor job",async()=>{
 test.each([{status:"in_progress"},{jobStatus:"in_progress"},{latestAttempt:2}])("refuses unconfirmed or superseded worker %p",async options=>{
  const f=workerFixture(options);
  await expect(f.verify({holder,leaseId,acquiredAt:now})).rejects.toThrow(/unconfirmed|not confirmed terminal/);
+});
+
+function interruptedFixture(){
+ const f=fixture(),sourceId="source:https://example.org",commit="a".repeat(40);
+ let journal=appendMonitoringRunCheckpoint(newSharedMonitoringState("runs").journal,{type:"run-started",runId:holder,at:now,decisions:[{sourceId,dueAt:now,lastReservationAt:null,reason:"selected"}]});
+ journal=appendMonitoringRunCheckpoint(journal,{type:"source-started",runId:holder,sourceId,at:now});
+ f.states.runs.journal=appendMonitoringRunCheckpoint(journal,{type:"run-failed",runId:holder,sourceId,at:now+100,reason:"source-execution-unconfirmed"});
+ f.states.requests.journal={revision:1,state:monitoringRequestState([{runId:holder,reservationId:holder+":0",sourceId,hostname:"example.org",kind:"source",at:now+50}])};
+ const reader={mainHead:jest.fn(async()=>commit),snapshot:jest.fn(async commitSha=>({commitSha,files:[{path:"fixture.json",batch:{schemaVersion:1,year:2027,observations:[]}}]}))};
+ const options={enabled:true,storage:{token:"fixture"},makeStore:f.makeStore,makeVerifier:f.makeVerifier,makeReader:()=>reader,clock:()=>2000};
+ const approve=async()=>{
+  const report=await inspectInterruptedMonitoringEvidence(options);
+  return {exclusiveRecoveryConfirmed:true,snapshotDigest:report.snapshotDigest,inspectionDigest:report.evidenceDigest,evidenceDigest:"b".repeat(64),evidenceRef:"review/interrupt"};
+ };
+ return {...f,reader,options,approve,sourceId};
+}
+test("reviewed interrupted retrieval preserves request charge and does not fabricate outcomes",async()=>{
+ const f=interruptedFixture(),approval=await f.approve();
+ const previous=JSON.stringify(f.states.requests);
+ expect(await recoverInterruptedMonitoringRun({...f.options,approval})).toMatchObject({status:"reconciled",runId:holder});
+ expect(f.advance.mock.calls.map(c=>c[0])).toEqual(["runs","lease"]);
+ expect(JSON.stringify(f.states.requests)).toBe(previous);
+ const report=await f.inspect();
+ expect(report.latestRun).toMatchObject({status:"reconciled",outcomeCount:0,chargedRequests:1,activeSource:f.sourceId});
+});
+test("rejects stale reviewed inspection even when journal digest is unchanged",async()=>{
+ const f=interruptedFixture(),approval=await f.approve();
+ f.reader.mainHead.mockResolvedValue("c".repeat(40));
+ await expect(recoverInterruptedMonitoringRun({...f.options,approval})).rejects.toThrow("Reviewed evidence inspection is stale");
+ expect(f.advance).not.toHaveBeenCalled();
+});
+test("refuses unconfirmed recorded evidence even with matching reviewed inspection",async()=>{
+ const f=interruptedFixture();
+ let journal=appendMonitoringRunCheckpoint(newSharedMonitoringState("runs").journal,{type:"run-started",runId:holder,at:now,decisions:[{sourceId:f.sourceId,dueAt:now,lastReservationAt:null,reason:"selected"}]});
+ journal=appendMonitoringRunCheckpoint(journal,{type:"source-started",runId:holder,sourceId:f.sourceId,at:now});
+ f.states.runs.journal=appendMonitoringRunCheckpoint(journal,{type:"source-finished",runId:holder,sourceId:f.sourceId,at:now+100,status:"recorded",observationId:"monitoring:"+"c".repeat(64),retrieval:"not-found",content:"not-assessed"});
+ const approval=await f.approve();
+ await expect(recoverInterruptedMonitoringRun({...f.options,approval})).rejects.toThrow("Interrupted evidence requires separate reconciliation");
+ expect(f.advance).not.toHaveBeenCalled();
+});
+test("main change after run reconciliation retains the lease",async()=>{
+ const f=interruptedFixture(),approval=await f.approve(),original=f.advance.getMockImplementation();
+ f.advance.mockImplementation(async(kind,change)=>{
+  const result=await original(kind,change);
+  if(kind==="runs")f.reader.mainHead.mockResolvedValue("c".repeat(40));
+  return result;
+ });
+ await expect(recoverInterruptedMonitoringRun({...f.options,approval})).rejects.toThrow("Evidence changed before lease reconciliation");
+ expect(f.advance.mock.calls.map(c=>c[0])).toEqual(["runs"]);
+ expect((await f.inspect()).lease.leaseId).toBe(leaseId);
 });
