@@ -23,15 +23,21 @@ async function readReceipt(response){
   return JSON.parse(Buffer.concat(chunks).toString("utf8"));
  }finally{await reader.cancel().catch(()=>{});reader.releaseLock();}
 }
+// Pure request identity, shared by delivery and receipt reconciliation.
+export function monitoringResendRequest({token,sender,recipient,key,subject,text,payloadDigest}){
+ need(typeof token==="string"&&token.length>0&&token.length<=1024&&!/[\r\n]/.test(token)&&email(sender)&&email(recipient),"Invalid monitoring email configuration");
+  need(keyOk(key)&&typeof subject==="string"&&subject.length>0&&subject.length<=200&&!/[\r\n]/.test(subject)&&typeof text==="string"&&text.length>0&&text.length<=20000,"Invalid monitoring email payload");
+  need(payloadDigest===createHash("sha256").update(JSON.stringify({key,subject,text})).digest("hex"),"Monitoring email payload digest mismatch");
+  const body=JSON.stringify({from:sender,to:[recipient],subject,text});
+  const fingerprint=createHmac("sha256",token).update(body).digest("hex");
+ return {body,fingerprint};
+}
 export function createMonitoringResendTransport({enabled=false,token,sender,recipient,journal,fetchImpl=globalThis.fetch,clock=Date.now}={}){
  need(enabled===true,"Monitoring email transport disabled");
  need(typeof token==="string"&&token.length>0&&token.length<=1024&&!/[\r\n]/.test(token)&&email(sender)&&email(recipient),"Invalid monitoring email configuration");
  need(typeof journal?.reserve==="function"&&typeof journal.accept==="function"&&typeof fetchImpl==="function"&&typeof clock==="function","Missing monitoring email controls");
  return async function send({key,subject,text,payloadDigest}){
-  need(keyOk(key)&&typeof subject==="string"&&subject.length>0&&subject.length<=200&&!/[\r\n]/.test(subject)&&typeof text==="string"&&text.length>0&&text.length<=20000,"Invalid monitoring email payload");
-  need(payloadDigest===createHash("sha256").update(JSON.stringify({key,subject,text})).digest("hex"),"Monitoring email payload digest mismatch");
-  const body=JSON.stringify({from:sender,to:[recipient],subject,text});
-  const fingerprint=createHmac("sha256",token).update(body).digest("hex");
+  const {body,fingerprint}=monitoringResendRequest({token,sender,recipient,key,subject,text,payloadDigest});
   const now=clock();need(validTime(now),"Invalid email clock");
   const record=await journal.reserve({key,fingerprint,firstAttemptAt:now});
   need(record?.key===key&&record.fingerprint===fingerprint&&validTime(record.firstAttemptAt)&&record.firstAttemptAt<=now,"Conflicting monitoring email reservation");

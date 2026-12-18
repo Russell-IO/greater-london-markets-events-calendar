@@ -30,19 +30,25 @@ function notification(lead,first){
  return {key:"source-monitoring:"+lead.id.slice(18),subject:"Calendar source review: "+lead.kind,text};
 }
 
-export async function deliverMonitoringReviews({enabled=false,batches,store,send,clock=Date.now}){
- if(enabled!==true)return {status:"disabled",outcomes:[]};
- need(typeof store?.read==="function"&&typeof store.advance==="function"&&typeof send==="function"&&typeof clock==="function","Missing notification controls");
+// Both normal delivery and recovery verify the same immutable payloads.
+export function validateMonitoringNotificationReservations(batches,state){
  const queue=deriveMonitoringReviewQueue(batches);
  const observations=new Map(batches.flatMap(b=>b.observations).map(o=>[o.id,o]));
  const payloads=new Map(queue.map(lead=>[lead.id,notification(lead,observations.get(lead.firstObservationId))]));
- let state=await store.read();
- let entries=replayMonitoringReviewState(state);
- // Fail closed before ANY sending if the evidence history is incomplete or
- // a previously reserved immutable payload no longer matches.
+ const entries=replayMonitoringReviewState(state);
  for(const entry of entries){
   need(payloads.has(entry.reviewId)&&entry.payloadDigest===hash(payloads.get(entry.reviewId)),"Reserved notification evidence mismatch");
  }
+ return {queue,payloads,entries};
+}
+
+export async function deliverMonitoringReviews({enabled=false,batches,store,send,clock=Date.now}){
+ if(enabled!==true)return {status:"disabled",outcomes:[]};
+ need(typeof store?.read==="function"&&typeof store.advance==="function"&&typeof send==="function"&&typeof clock==="function","Missing notification controls");
+ let state=await store.read();
+ const validated=validateMonitoringNotificationReservations(batches,state);
+ const {queue,payloads}=validated;
+ let entries=validated.entries;
  let last=state.events.length?Date.parse(state.events.at(-1).at):-1;
  const time=()=>{
   const now=clock();
