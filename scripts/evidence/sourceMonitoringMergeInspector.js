@@ -1,0 +1,44 @@
+// Read-only verification of protected squash-merge facts. The required
+// check names must come from independently reviewed repository policy.
+import {Buffer} from "node:buffer";
+const repo="SachinKainth/greater-london-markets-events-calendar";
+const root="https://api.github.com/repos/"+repo;
+const sha=v=>typeof v==="string"&&/^[a-f0-9]{40}$/.test(v);
+const need=(ok,message)=>{if(!ok)throw Error(message);};
+export function createMonitoringMergeInspector({token,requiredChecks,fetchImpl=globalThis.fetch}={}){
+ need(typeof token==="string"&&token.length>0&&token.length<=1024&&!/\s/.test(token)&&Array.isArray(requiredChecks)&&requiredChecks.length>0&&requiredChecks.every(c=>typeof c==="string"&&c.trim()===c&&c.length>0)&&new Set(requiredChecks).size===requiredChecks.length,"Invalid merge inspection controls");
+ const required=[...requiredChecks];
+ async function get(path){
+  const response=await fetchImpl(root+path,{method:"GET",redirect:"error",signal:AbortSignal.timeout(15000),headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}});
+  need(response.status===200,"Merge inspection read failed");
+  const reader=response.body?.getReader();need(reader,"Missing merge inspection response");
+  let size=0;const chunks=[];
+  try{for(;;){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;need(size<=4*1024*1024,"Merge inspection response too large");chunks.push(Buffer.from(value));}
+   return JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(Buffer.concat(chunks)));
+  }finally{await reader.cancel().catch(()=>{});reader.releaseLock();}
+ }
+ async function inspectMerge(number){
+  need(Number.isSafeInteger(number)&&number>0,"Invalid publication PR number");
+  const pr=await get("/pulls/"+number);
+  need(pr.number===number&&sha(pr.head?.sha)&&pr.head.ref==="ops/source-monitoring-evidence-"+pr.head.sha&&pr.head.repo?.full_name===repo&&pr.base?.ref==="main"&&pr.base.repo?.full_name===repo,"Publication PR identity mismatch");
+  if(pr.state==="open"&&pr.merged===false)return {state:"open",merged:false};
+  if(pr.state==="closed"&&pr.merged===false)return {state:"closed",merged:false};
+  need(pr.state==="closed"&&pr.merged===true&&sha(pr.merge_commit_sha),"Unconfirmed publication merge");
+  const commit=await get("/git/commits/"+pr.merge_commit_sha);
+  need(commit.sha===pr.merge_commit_sha&&Array.isArray(commit.parents)&&commit.parents.length===1&&sha(commit.parents[0].sha),"Expected protected squash merge");
+  const checks=await get("/commits/"+pr.head.sha+"/check-runs?filter=latest&per_page=100");
+  need(Array.isArray(checks.check_runs)&&checks.total_count===checks.check_runs.length&&checks.total_count<=100,"Incomplete publication checks");
+  for(const name of required){
+   const matching=checks.check_runs.filter(c=>c.name===name);
+   need(matching.length===1&&matching[0].head_sha===pr.head.sha&&matching[0].app?.slug==="github-actions"&&matching[0].status==="completed"&&matching[0].conclusion==="success","Required publication check not confirmed");
+  }
+  return {state:"closed",merged:true,baseBranch:"main",headCommit:pr.head.sha,baseCommit:commit.parents[0].sha,mergeCommit:commit.sha,requiredChecksPassed:true};
+ }
+ async function isAncestor(ancestor,head){
+  need(sha(ancestor)&&sha(head),"Invalid ancestry commit");
+  if(ancestor===head)return true;
+  const result=await get("/compare/"+ancestor+"..."+head+"?per_page=1");
+  return result.status==="ahead"&&result.merge_base_commit?.sha===ancestor&&result.base_commit?.sha===ancestor&&result.behind_by===0&&Number.isSafeInteger(result.ahead_by)&&result.ahead_by>0;
+ }
+ return {inspectMerge,isAncestor};
+}
