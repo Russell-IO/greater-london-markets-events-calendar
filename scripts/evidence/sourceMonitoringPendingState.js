@@ -30,6 +30,10 @@ export function advanceMonitoringPendingState(state,event){
   const next=make(state.revision+1,event.baseCommit,[...state.records,JSON.parse(JSON.stringify(event.record))]);
   validateMonitoringPendingState(next);return next;
  }
+ if(event?.type==="rebase"){
+  need(keys(event,"evidenceDigest,fromBaseCommit,observationIds,toBaseCommit,type")&&state.records.length>0&&event.fromBaseCommit===state.baseCommit&&sha(event.toBaseCommit)&&event.toBaseCommit!==state.baseCommit&&typeof event.evidenceDigest==="string"&&/^[a-f0-9]{64}$/.test(event.evidenceDigest)&&JSON.stringify(event.observationIds)===JSON.stringify(state.records.map(r=>r.observation.id)),"Invalid pending evidence rebase");
+  return make(state.revision+1,event.toBaseCommit,state.records);
+ }
  need(event?.type==="clear-published"&&keys(event,"mergeCommit,observationIds,type")&&sha(event.mergeCommit)&&state.records.length>0&&Array.isArray(event.observationIds)&&JSON.stringify(event.observationIds)===JSON.stringify(state.records.map(r=>r.observation.id)),"Pending evidence publication mismatch");
  return make(state.revision+1,null,[]);
 }

@@ -134,7 +134,7 @@ export function createSharedMonitoringStore({kind,token,drillBranch=null,fetchIm
   need(next.journal.revision===expectedRevision+1,"Invalid monitoring revision");
   const bytes=encode(kind,next),wanted=blob(bytes);
   let failed=false;
-  try{await request("PUT",endpoint,{branch,sha:before.blobSha,message:"Record source monitoring "+kind+" revision "+next.journal.revision,content:bytes.toString("base64")});}
+  try{await request("PUT",endpoint,{branch,sha:before.blobSha,message:"Record source monitoring "+kind+" revision "+next.journal.revision+(kind==="pending"&&event.type==="rebase"?"\n\nReviewed rebase "+event.fromBaseCommit+" -> "+event.toBaseCommit+"; evidence "+event.evidenceDigest:""),content:bytes.toString("base64")});}
   catch{failed=true;}
   let after=await read();
   for(const ms of [250,500,1000,2000]){
