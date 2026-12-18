@@ -27,7 +27,6 @@ export async function executeMonitoringUnderLease({storage,runId,readContext,app
   const runs=createSharedMonitoringStore({...storage,kind:"runs"});
   const reviews=createSharedMonitoringStore({...storage,kind:"reviews"});
   const requests=createSharedRequestAccounting(storage);
-  const provider=createSharedProviderJournal(storage);
   const context=()=>guarded(readContext);
   const initial=await context();
   const readRuns=async()=>guarded(()=>runs.read());
@@ -38,20 +37,6 @@ export async function executeMonitoringUnderLease({storage,runId,readContext,app
   await guarded(()=>reviews.read());
   await guarded(()=>createSharedMonitoringStore({...storage,kind:"provider"}).read());
   await guarded(()=>requests.read());
-  const send=notificationsEnabled===true?createMonitoringResendTransport({
-   ...email,enabled:true,clock,
-   journal:{
-    reserve:input=>guarded(()=>{
-     need(!poisoned,"Shared notification state unconfirmed");
-     return provider.reserve(input);
-    }),
-    accept:input=>guarded(()=>provider.accept(input))
-   },
-   fetchImpl:(...args)=>guarded(()=>{
-    need(!poisoned,"Shared notification state unconfirmed");
-    return (email?.fetchImpl??globalThis.fetch)(...args);
-   })
-  }):null;
   const result=await executeMonitoringRun({
    runId,readContext:context,clock,createResolver,request,wait,
    withRunLease:async work=>{
@@ -97,9 +82,35 @@ export async function executeMonitoringUnderLease({storage,runId,readContext,app
   need(!poisoned,"Shared monitoring state unconfirmed");
   const terminal=replayMonitoringRunJournal((await readRuns()).state.journal).at(-1);
   need(terminal?.runId===runId&&terminal.status==="finished","Run terminal checkpoint unconfirmed");
-  const finalContext=await context();
   // Notification delivery is separately gated, and cannot proceed after
   // source monitoring has been disabled in a fresh configuration snapshot.
+  const delivery=await deliverCanonicalMonitoringUnderLease({storage,readContext,notificationsEnabled:notificationsEnabled===true&&initial.config.enabled===true&&initial.config.approvedForNetwork===true,email,clock,assertOwned});
+  return {status:"finished",run:result,delivery};
+}
+
+ // Separate notification boundary for publication recovery without retrieval.
+export async function deliverCanonicalMonitoringUnderLease({storage,readContext,notificationsEnabled=false,email,clock=Date.now,assertOwned}){
+ need(typeof assertOwned==="function"&&typeof readContext==="function","Canonical notification controls required");
+ let poisoned=false;
+ const guarded=async work=>{try{await assertOwned();const result=await work();await assertOwned();return result;}catch(error){poisoned=true;throw error;}};
+ const reviews=createSharedMonitoringStore({...storage,kind:"reviews"});
+ const provider=createSharedProviderJournal(storage);
+ const initial=await guarded(readContext);
+ const finalContext=await guarded(readContext);
+  const send=notificationsEnabled===true?createMonitoringResendTransport({
+   ...email,enabled:true,clock,
+   journal:{
+    reserve:input=>guarded(()=>{
+     need(!poisoned,"Shared notification state unconfirmed");
+     return provider.reserve(input);
+    }),
+    accept:input=>guarded(()=>provider.accept(input))
+   },
+   fetchImpl:(...args)=>guarded(()=>{
+    need(!poisoned,"Shared notification state unconfirmed");
+    return (email?.fetchImpl??globalThis.fetch)(...args);
+   })
+  }):null;
   const delivery=await deliverMonitoringReviews({
    enabled:notificationsEnabled===true&&initial.config.enabled===true&&initial.config.approvedForNetwork===true&&finalContext.config.enabled===true&&finalContext.config.approvedForNetwork===true,
    batches:finalContext.batches,clock,send,
@@ -114,5 +125,5 @@ export async function executeMonitoringUnderLease({storage,runId,readContext,app
    }
   });
   need(!poisoned,"Shared notification state unconfirmed");
-  return {status:"finished",run:result,delivery};
+ return delivery;
 }
