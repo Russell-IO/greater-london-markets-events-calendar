@@ -14,7 +14,7 @@ export async function executeSharedMonitoringOperation({enabled=false,storage,ho
  return lease.withLease(({assertOwned})=>executeMonitoringUnderLease({storage,runId,readContext,appendEvidence,notificationsEnabled,email,clock,createResolver,request,wait,assertOwned}));
 }
 // Internal composition boundary: caller must own the shared operation lease.
-export async function executeMonitoringUnderLease({storage,runId,readContext,appendEvidence,notificationsEnabled=false,email,clock=Date.now,createResolver,request,wait,assertOwned}){
+export async function executeMonitoringUnderLease({storage,runId,readContext,appendEvidence,notificationsEnabled=false,email,clock=Date.now,createResolver,request,wait,assertOwned,pendingOnly=false}){
  need(typeof assertOwned==="function","Shared operation lease required");
  await assertOwned();
   let poisoned=false,requestScope=null,runActive=false;
@@ -84,6 +84,7 @@ export async function executeMonitoringUnderLease({storage,runId,readContext,app
   need(terminal?.runId===runId&&terminal.status==="finished","Run terminal checkpoint unconfirmed");
   // Notification delivery is separately gated, and cannot proceed after
   // source monitoring has been disabled in a fresh configuration snapshot.
+  if(pendingOnly===true)return {status:"finished",run:result};
   const delivery=await deliverCanonicalMonitoringUnderLease({storage,readContext,notificationsEnabled:notificationsEnabled===true&&initial.config.enabled===true&&initial.config.approvedForNetwork===true,email,clock,assertOwned});
   return {status:"finished",run:result,delivery};
 }
